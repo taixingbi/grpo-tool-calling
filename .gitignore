@@ -19,3 +19,10 @@ wandb/
 *.pt
 # large prediction dumps (metrics JSON/CSV and reports are tracked)
 results/**/*.jsonl.gz
+# regenerable scorer-suite artifacts (scripts/build_scorer_suite.py + compare_scorers.py);
+# the bfcl-mode disagreement extract and agreement JSON are tracked
+results/P1_scorer_suite.jsonl
+results/P1_scorer_suite.official.jsonl
+results/P1_scorer_suite.disagreements.jsonl
+# second virtualenv for the official BFCL scorer
+.venv-bfcl/

@@ -133,7 +133,8 @@ def glaive_to_samples(rec: dict, index: int, decision_points: str = "first",
                     messages=list(messages), tools=tools,
                     expected_tool_calls=[] if call is None else [call],
                     metadata={"original_index": index, "decision_point": k,
-                              "no_tool_reason": no_tool_reason},
+                              "no_tool_reason": no_tool_reason,
+                              "gold_text": text if call is None else None},
                 )
                 k += 1
                 if decision_points == "first":
@@ -198,5 +199,10 @@ def bfcl_to_sample(rec: dict, answer: dict | None, category: str, source: str = 
         messages=[{"role": m["role"], "content": m["content"]} for m in rec["question"][0]],
         tools=tools, expected_tool_calls=calls,
         argument_options=options if answer else None, order_sensitive=False,
-        metadata={"original_id": rec["id"], "category": category},
+        # Raw BFCL function docs and ground truth are kept verbatim: BFCL-compatible scoring needs
+        # nested option lists (dict params) and BFCL type names (any/tuple/float) that the
+        # normalized canonical fields do not preserve. Never used as training targets.
+        metadata={"original_id": rec["id"], "category": category,
+                  "bfcl_function": rec["function"],
+                  "bfcl_ground_truth": (answer or {}).get("ground_truth")},
     )

@@ -1,0 +1,2 @@
+    PID    PPID     ELAPSED COMMAND
+ 171246  171187 15-10:32:08 /home/tb/miniconda3/envs/vllm/bin/python3.11 /home/tb/miniconda3/envs/vllm/bin/vllm serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 8000 --dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.80 --enable-prefix-caching --enable-prompt-tokens-details

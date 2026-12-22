@@ -1,0 +1,162 @@
+{
+  "input": "results/p1_runs/p1b_smoke_native.jsonl",
+  "modes": {
+    "lenient": {
+      "overall": {
+        "n": 50,
+        "agreement": 1.0,
+        "custom_true_official_false": 0,
+        "custom_false_official_true": 0
+      },
+      "by_variant": {
+        "model": {
+          "n": 50,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        }
+      },
+      "by_category": {
+        "irrelevance": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_irrelevance": {
+          "n": 11,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_multiple": {
+          "n": 14,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_parallel": {
+          "n": 2,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_parallel_multiple": {
+          "n": 2,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_simple": {
+          "n": 4,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "multiple": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "parallel": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "parallel_multiple": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "simple_python": {
+          "n": 5,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        }
+      }
+    },
+    "bfcl": {
+      "overall": {
+        "n": 50,
+        "agreement": 1.0,
+        "custom_true_official_false": 0,
+        "custom_false_official_true": 0
+      },
+      "by_variant": {
+        "model": {
+          "n": 50,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        }
+      },
+      "by_category": {
+        "irrelevance": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_irrelevance": {
+          "n": 11,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_multiple": {
+          "n": 14,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_parallel": {
+          "n": 2,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_parallel_multiple": {
+          "n": 2,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "live_simple": {
+          "n": 4,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "multiple": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "parallel": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "parallel_multiple": {
+          "n": 3,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        },
+        "simple_python": {
+          "n": 5,
+          "agreement": 1.0,
+          "custom_true_official_false": 0,
+          "custom_false_official_true": 0
+        }
+      }
+    }
+  },
+  "official_vs_intended": {}
+}

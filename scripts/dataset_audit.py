@@ -52,7 +52,8 @@ def norm_text(s: str) -> str:
 
 def template_key(s: str) -> str:
     """Coarser key: also blank quoted strings and capitalised tokens (names/entities)."""
-    s = re.sub(r"(['\"]).*?\1", " Q ", s)
+    s = s.strip().strip('"').strip()               # many queries are wrapped in quotes entirely
+    s = re.sub(r"(['\"])[^'\"]{1,40}?\1", " Q ", s)  # mask short quoted values only
     s = re.sub(r"\b[A-Z][a-zA-Z]+\b", "E", s)
     return norm_text(s)
 
@@ -233,33 +234,120 @@ def token_lengths(samples: list[dict], k: int, seed: int = 0) -> dict:
     return d
 
 
-def contamination(train: list[dict], evals: list[dict]) -> dict:
+_VERBS = {"get", "fetch", "find", "search", "list", "calculate", "calc", "compute", "retrieve",
+          "check", "create", "update", "delete", "set", "generate", "convert", "query", "lookup", "by",
+          "the", "a", "of", "for", "to", "info", "details", "data", "api", "v1", "v2"}
+
+
+def tool_family(name: str) -> str:
+    """Coarse tool family: content words of the tool name (split on _ . camelCase), verbs removed."""
+    parts = re.split(r"[_.\-\s]+|(?<=[a-z])(?=[A-Z])", name)
+    words = sorted({p.lower() for p in parts if p and p.lower() not in _VERBS and not p.isdigit()})
+    return " ".join(words) or name.lower()
+
+
+def tool_schema_key(t: dict) -> str:
+    props = (t.get("parameters") or {}).get("properties") or {}
+    return sha([t["name"].lower(), sorted(props) if isinstance(props, dict) else []])
+
+
+def contamination(train: list[dict], evals: list[dict], examples: int = 8) -> dict:
+    """Overlap of eval samples with a training set at four levels:
+    query (exact / 8-gram), task template (masked query), tool schema (name + parameter names;
+    name + description), tool family (verb-stripped name words)."""
     train_exact = {norm_text(first_user(s)) for s in train}
     train_tmpl = {template_key(first_user(s)) for s in train}
     grams = set()
     for s in train:
         grams |= ngrams(first_user(s))
-    tool_names = {t["name"] for s in train for t in s["tools"]}
-    tool_defs = {sha([t["name"], t.get("description", "")]) for s in train for t in s["tools"]}
-    hit_exact = hit_tmpl = hit_gram = 0
-    eval_tools, eval_tool_defs = set(), set()
+    t_names = {t["name"] for s in train for t in s["tools"]}
+    t_desc = {sha([t["name"], t.get("description", "")]) for s in train for t in s["tools"]}
+    t_desc_only = {norm_text(t.get("description", "")) for s in train for t in s["tools"]
+                   if len(t.get("description", "")) > 20}
+    t_schema = {tool_schema_key(t) for s in train for t in s["tools"]}
+    t_family = {tool_family(t["name"]) for s in train for t in s["tools"]}
+    hits = collections.Counter()
+    by_cat: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    ev_names, ev_desc, ev_desc_only, ev_schema, ev_family = set(), set(), set(), set(), set()
+    ex: dict[str, list] = collections.defaultdict(list)
     for s in evals:
         q = first_user(s)
-        hit_exact += norm_text(q) in train_exact
-        hit_tmpl += template_key(q) in train_tmpl
-        hit_gram += bool(ngrams(q) & grams)
+        cat = s["metadata"].get("category", "all")
+        flags = {
+            "exact_query": norm_text(q) in train_exact,
+            "template": template_key(q) in train_tmpl,
+            "8gram": bool(ngrams(q) & grams),
+            "tool_schema": any(tool_schema_key(t) in t_schema for t in s["tools"]),
+            "tool_family": any(tool_family(t["name"]) in t_family for t in s["tools"]),
+        }
+        by_cat[cat]["n"] += 1
+        for k, v in flags.items():
+            hits[k] += v
+            by_cat[cat][k] += v
+            if v and len(ex[k]) < examples:
+                ex[k].append({"eval_id": s["sample_id"], "query": q[:160]})
         for t in s["tools"]:
-            eval_tools.add(t["name"])
-            eval_tool_defs.add(sha([t["name"], t.get("description", "")]))
+            ev_names.add(t["name"])
+            ev_desc.add(sha([t["name"], t.get("description", "")]))
+            if len(t.get("description", "")) > 20:
+                ev_desc_only.add(norm_text(t["description"]))
+            ev_schema.add(tool_schema_key(t))
+            ev_family.add(tool_family(t["name"]))
     n = max(1, len(evals))
+    frac = lambda a, b: round(len(a & b) / max(1, len(a)), 4)  # noqa: E731
     return {
         "eval_samples": len(evals),
-        "exact_query_match_frac": round(hit_exact / n, 4),
-        "template_match_frac": round(hit_tmpl / n, 4),
-        "any_8gram_overlap_frac": round(hit_gram / n, 4),
-        "eval_tool_names_seen_in_train_frac": round(len(eval_tools & tool_names) / max(1, len(eval_tools)), 4),
-        "eval_tool_name+desc_seen_in_train_frac": round(len(eval_tool_defs & tool_defs) / max(1, len(eval_tool_defs)), 4),
+        "sample_level": {k: round(v / n, 4) for k, v in hits.items()},
+        "sample_level_by_category": {c: {k: round(v / max(1, d["n"]), 4) for k, v in d.items() if k != "n"}
+                                     | {"n": d["n"]} for c, d in sorted(by_cat.items())},
+        "tool_level": {
+            "eval_tool_names_seen": frac(ev_names, t_names),
+            "eval_tool_name+desc_seen": frac(ev_desc, t_desc),
+            "eval_tool_desc_seen": frac(ev_desc_only, t_desc_only),
+            "eval_tool_schema_seen(name+param_names)": frac(ev_schema, t_schema),
+            "eval_tool_family_seen": frac(ev_family, t_family),
+        },
+        "examples": dict(ex),
     }
+
+
+def glaive_no_tool_subset(samples: list[dict], bfcl: list[dict] | None) -> dict:
+    """Candidate supplemental no-tool data: first-decision Glaive samples where tools were offered
+    but the gold answer is text. Deduplicated; checked against BFCL."""
+    cand = [s for s in samples if s["task_type"] == "no_tool"
+            and s["metadata"].get("no_tool_reason") == "tools_not_needed"]
+    seen, dedup = set(), []
+    for s in cand:
+        k = norm_text(first_user(s)) + "|" + "|".join(sorted(t["name"] for t in s["tools"]))
+        if k not in seen:
+            seen.add(k)
+            dedup.append(s)
+    tmpl = collections.Counter(template_key(first_user(s)) for s in dedup)
+    # Heuristic: does the refusal text acknowledge lack of capability, or answer directly?
+    refusal = re.compile(r"(?i)\b(i'?m sorry|i am sorry|i (can ?not|can't|don't have the (ability|capability))|"
+                         r"unable to|not able to|my current (capabilities|functions?))\b")
+    clarify = re.compile(r"(?i)\b(please provide|could you (please )?(provide|tell|share|specify)|"
+                         r"can you (please )?(provide|tell|share|specify)|i need (to know|some|the|more))\b")
+    buckets = collections.Counter()
+    examples = collections.defaultdict(list)
+    for s in dedup:
+        text = (s["metadata"].get("gold_text") or "").strip()
+        if refusal.search(text):
+            b = "out_of_scope_refusal"          # true no-tool: request not served by offered tools
+        elif clarify.search(text) or text.endswith("?"):
+            b = "clarification_request"         # tool relevant but arguments missing (missing-info task)
+        else:
+            b = "other_text"                    # includes label noise ("Let me calculate..." w/o a call)
+        buckets[b] += 1
+        if len(examples[b]) < 3:
+            examples[b].append({"user": first_user(s)[:120], "assistant": text[:140]})
+    out = {"candidates": len(cand), "after_dedup": len(dedup),
+           "template_groups": len(tmpl), "largest_template_group": max(tmpl.values()) if tmpl else 0,
+           "response_buckets": dict(buckets), "bucket_examples": dict(examples),
+           "tools_offered_dist": dist(len(s["tools"]) for s in dedup)}
+    if bfcl:
+        out["contamination_vs_bfcl_v4"] = contamination(dedup, bfcl, examples=3)
+    return out
 
 
 def chat_template_check() -> dict:
@@ -300,6 +388,8 @@ def main() -> int:
             report["datasets"][label]["tokens"] = token_lengths(samples, args.token_sample)
             if bfcl:
                 report["contamination"][f"{label}_vs_bfcl_v4"] = contamination(samples, bfcl)
+        if label == "glaive_v2_first_decision":
+            report["glaive_no_tool_subset"] = glaive_no_tool_subset(samples, bfcl)
         print(f"audited {label}: {len(samples)} samples", flush=True)
 
     report["qwen25_chat_template"] = chat_template_check()

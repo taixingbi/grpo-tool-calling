@@ -30,3 +30,76 @@ Its original launch command is recorded in `reports/P0_infrastructure.md`. Any s
 
 **D-010 · 2026-12-22 · τ-bench deferred.**
 It requires an LLM user simulator (default: a paid API). The multi-step evaluation is reconsidered at P3; candidates are BFCL multi-turn (executable, no simulator) and τ²-bench with a local simulator. ToolSandbox could not be located. *Open.*
+
+---
+## Phase 1 (2026-12-22)
+
+**D-008 update · xLAM audited.**
+HF access was granted and the real-data audit is complete (reports/P0_dataset_audit.md). xLAM stays the primary SFT dataset, with conditions:
+- Decontaminate against BFCL: drop exact-query, template and tool-schema matches, 2,565 samples (4.3%).
+- Drop real label errors.
+- **Add no-tool data.** xLAM has 0 no-tool samples, while unnecessary calls are 42% of baseline failures.
+
+*Accepted. The final SFT mix is decided in P2-A on the dev split.*
+
+**D-011 · xLAM required-parameter rule.**
+A parameter is required only if its type string is not marked `optional` **and** it has no non-empty default. The card says there is a `required` boolean; the data has none. 2,991 of 3,757 omitted "required" args have defaults. *Accepted (supersedes the D-004 risk note).*
+
+**D-012 · The official BFCL scorer is the primary verdict; the custom scorer gives breakdowns.**
+- `bfcl_eval` @ gorilla 6ea5797 runs in its own venv (`.venv-bfcl`).
+- `soundfile` was added because `qwen_agent` imports it without declaring it.
+- The checker is given the `Qwen/Qwen3-1.7B-FC` registry entry, which uses the same `QwenFCHandler` and `underscore_to_dot=False`, because Qwen2.5 is not registered at this commit.
+- Custom-scorer agreement in `bfcl` parse mode: 99.998% (suite) and 100% (real predictions).
+
+*Accepted.*
+
+**D-013 · Parallel calls use bipartite matching in the custom scorer.**
+BFCL uses greedy matching. Greedy fails a valid one-to-one assignment in 1 of 43,402 suite cases and in 0 real predictions. It is kept and documented, and never used for the headline metric. *Accepted.*
+
+**D-014 · Decoding is strict greedy with generation-config defaults disabled.**
+vLLM `generation_config="vllm"`; temperature 0, top_p 1, top_k off, repetition_penalty 1.0, max_tokens 4096 (the BFCL budget), max_model_len 16384. The BFCL leaderboard's vLLM server applies Qwen's defaults (top_p 0.8, top_k 20, rep. 1.05), so our numbers are comparable across our own phases, not identical to the leaderboard setup. *Accepted.*
+
+**D-015 · Batch configuration is part of provenance.**
+- Same prompts in the same batch gave 100% identical text.
+- Batched vs sequential decoding gave 90% identical text and 100% identical verdicts on the smoke set.
+
+All compared runs must use the same batch mode. *Accepted.*
+
+**D-016 · BFCL frozen splits.**
+- dev: 300 (stratified, ≥5 per category; smoke = 50 ⊂ dev).
+- holdout: 3,175.
+- Seed 42, split hash `7eb46b1b…`.
+
+The script refuses to overwrite. Prompt, parser and decoding choices may use only dev. **The holdout is reported, never tuned on.** *Accepted.*
+
+**D-017 · Two prompt conditions.**
+- Native Qwen chat template: **primary**, the SFT format.
+- BFCL official Qwen-FC prompt: secondary, for comparability.
+
+They are statistically indistinguishable overall (70.3% vs 70.8%, McNemar p ≈ 0.40) but differ by category. *Accepted.*
+
+**D-018 · Benchmark labels are never modified.**
+15 canonical gold answers fail the official checker, and 84 holdout samples have schema-invalid gold. All stay in the frozen holdout. Later phases also report accuracy without them, as a sensitivity analysis. *Accepted.*
+
+**D-019 · GPU window procedure.**
+- Detached watchdog with a forced-restore deadline.
+- Restore with the verbatim original launch line.
+- Health, `/v1/models`, version and a chat check after restore.
+- Prompts hashed and re-verified on the node.
+- Separate GPU venv (`~/grpo-tool-calling/.venv-gpu`, frozen to `requirements-gpu.lock`); the existing conda env is never touched.
+
+Incident fix: never pipe the launcher, and never `pgrep -f` with patterns that match one's own shell. *Accepted.*
+
+**D-020 · BFCL multi-turn is evaluation-only.**
+- It is the preferred multi-step benchmark: stateful, deterministic, scripted users, no paid API.
+- It is not a training source: 200 base scenarios, `eval` execution, global state, sparse reward.
+- Phase 3 builds its own training environment with safe dispatch and per-rollout reset.
+
+*Proposed; needs approval at Phase 3.*
+
+**D-021 · Glaive no-tool subset is usable only after filtering.**
+- 9,699 deduplicated samples split into 1,801 refusals (true no-tool), 4,604 clarifications (missing-information data) and 3,294 other (largely label noise, dropped).
+- Very templated.
+- It competes with `xlam-irrelevance-7.5k` and `When2Call`, neither audited yet.
+
+*Open until P2-A.*

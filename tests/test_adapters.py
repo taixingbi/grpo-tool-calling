@@ -20,6 +20,11 @@ from src.datasets.schema import validate_sample
     ("Tuple[int, int]", {"type": "array"}, False),
     ("Optional[str]", {"type": "string"}, True),
     ("Callable", {}, False),
+    ("str, optional, default='fr-FR'", {"type": "string"}, True),
+    ("int, optional, default=100", {"type": "integer"}, True),
+    ("str, default='elonmusk'", {"type": "string"}, False),
+    ("set", {"type": "array"}, False),
+    ("List[Union[int, float]]", {"type": "array"}, False),
 ])
 def test_python_type_to_schema(s, schema, opt):
     assert python_type_to_schema(s) == (schema, opt)
@@ -53,8 +58,16 @@ def test_xlam_parallel():
     s = xlam_to_sample(XLAM)
     assert s["sample_id"] == "xlam60k-000007"
     assert s["task_type"] == "parallel" and len(s["expected_tool_calls"]) == 2
-    assert s["tools"][0]["parameters"]["required"] == ["type"]
+    assert s["tools"][0]["parameters"]["required"] == []      # has default "game" -> optional (D-011)
+    assert s["tools"][0]["parameters"]["properties"]["type"]["default"] == "game"
     assert validate_sample(s) == []
+
+
+def test_xlam_required_rule():
+    from src.datasets.normalize import xlam_parameters_to_schema
+    sch = xlam_parameters_to_schema({"a": {"type": "int"}, "b": {"type": "int", "default": 3},
+                                     "c": {"type": "str, optional"}, "d": {"type": "str", "default": ""}})
+    assert sch["required"] == ["a", "d"]
 
 
 def test_xlam_single_and_bad_json():

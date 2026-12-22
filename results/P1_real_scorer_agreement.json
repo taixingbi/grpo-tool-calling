@@ -1,0 +1,16 @@
+{
+  "native": {
+    "n": 3475,
+    "agree_bfcl_mode": 3475,
+    "agree_lenient_mode": 3474,
+    "agreement_bfcl_mode": 1.0,
+    "agreement_lenient_mode": 0.99971
+  },
+  "bfcl_prompt": {
+    "n": 3475,
+    "agree_bfcl_mode": 3475,
+    "agree_lenient_mode": 3474,
+    "agreement_bfcl_mode": 1.0,
+    "agreement_lenient_mode": 0.99971
+  }
+}

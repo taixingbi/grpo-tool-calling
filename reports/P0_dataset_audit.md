@@ -1,114 +1,119 @@
-# P0 — Dataset audit
+# P0 dataset audit (updated in Phase 1 with the xLAM real-data audit)
 
-Date: 2026-12-22 · Commit: see `git log` · Raw numbers: [`results/P0_dataset_audit_stats.json`](../results/P0_dataset_audit_stats.json)
-Reproduce: `make dataset-download && make dataset-audit`
+Updated 2026-12-22 (Phase 1). The raw numbers are in [`results/P0_dataset_audit_stats.json`](../results/P0_dataset_audit_stats.json).
+To reproduce: `make dataset-download && make dataset-audit`.
 
-**Evidence levels used below**
+**Evidence levels**
 
-- **Measured**: computed by `scripts/dataset_audit.py` on the pinned files listed in `data/manifests/`.
-- **Metadata**: read from the HF Hub or GitHub API on 2026-12-22. A license here is the *declared* license, not a legal review.
-- **Reported**: from the dataset card or paper and **not verified locally**. Treat it as a claim.
+- **Measured**: computed by `scripts/dataset_audit.py` on the pinned files in `data/manifests/`.
+- **Metadata**: read from the Hub or GitHub API. A license here is the *declared* license, not a legal review.
+- **Card**: stated on the dataset card and not independently verified.
 
-## 1. Availability, licenses, revisions
+> **Correction to the Phase 0 version.** The template key used to blank everything between double quotes. Many queries are wrapped entirely in quotes, so they all collapsed to the same key, `q`. That inflated the template-match rate. After the fix, Glaive vs BFCL template overlap is **0.35%**, not the 5.9% reported in Phase 0. All template numbers below use the fixed key.
 
-| Dataset | Source / pinned revision | Declared license | Access | Size | Status |
-|---|---|---|---|---|---|
-| xLAM Function Calling 60K | HF `Salesforce/xlam-function-calling-60k` @ `26d14eb` | CC-BY-4.0 | **Gated (auto-approve)**. Download returns **403**: this HF account has not accepted the terms | 96 MB (1 JSON) | **Blocked; not audited** |
-| Glaive Function Calling v2 | HF `glaiveai/glaive-function-calling-v2` @ `e7f4b64` | Apache-2.0 | open | 271 MB | Measured |
-| BFCL v4 (single-turn AST) | GitHub `ShishirPatil/gorilla` @ `6ea5797`, `bfcl_eval/data` | Apache-2.0 | open | 7.7 MB used | Measured |
-| BFCL v3 | HF `gorilla-llm/Berkeley-Function-Calling-Leaderboard` @ `61fc060` | Apache-2.0 | open | 12 MB | Metadata only. Superseded by v4 in the repo |
-| APIGen | Methodology (Liu et al. 2024); xLAM-60k is its released output | n/a | n/a | n/a | Provenance only (see §4) |
-| APIGen-MT-5k | HF `Salesforce/APIGen-MT-5k` @ `abc4a51` | **CC-BY-NC-4.0** | open | n/a | Metadata only. Non-commercial: unsuitable for the Enterprise track |
-| ToolBench | GitHub `OpenBMB/ToolBench` (Apache-2.0; last push 2025-05); HF mirror `tuandunghcmut/toolbench-v1` (541 MB, unofficial) | Apache-2.0 (code) | open | n/a | Metadata only. Evaluation needs live RapidAPI calls or its cached server, which is not deterministic |
-| τ-bench | GitHub `sierra-research/tau-bench` @ `59a200c` (MIT); successor `tau2-bench` @ `9daa383` (MIT, active) | MIT | open | small | Metadata only. Retail and airline domains, 32 tool files, train/dev/test task splits for retail |
-| API-Bank | HF `liminghao1630/API-Bank` @ `12e8158` | MIT | open | 113 MB | Metadata only. Level 1–3 train and test files |
-| ToolSandbox | `github.com/apple/ToolSandbox`: **API returns Not Found**; `apple/ml-toolsandbox` is also not found | unknown | **unverified** | n/a | **Could not verify availability or license** |
-| Companions (no-tool data) | `MadeAgents/xlam-irrelevance-7.5k` (CC-BY-4.0), `nvidia/When2Call` (CC-BY-4.0), `Team-ACE/ToolACE` (Apache-2.0) | as listed | open | n/a | Metadata only. Candidates to fill xLAM's no-tool gap |
+## 1. Availability, licenses and revisions
+
+| Dataset | Pinned revision | Declared license | Access | Status |
+|---|---|---|---|---|
+| xLAM Function Calling 60K | HF `Salesforce/xlam-function-calling-60k` @ `26d14eb` | CC-BY-4.0 (card: acknowledge the license and cite APIGen) | gated; **access granted in P1** | **Measured** |
+| Glaive Function Calling v2 | HF `glaiveai/glaive-function-calling-v2` @ `e7f4b64` | Apache-2.0 | open | Measured |
+| BFCL v4 single-turn | GitHub `ShishirPatil/gorilla` @ `6ea5797` | Apache-2.0 | open | Measured. The packaged `bfcl_eval` data is byte-identical (18/18 files) |
+| BFCL v4 multi-turn | same commit | Apache-2.0 | open | Investigated in [P1_bfcl_multiturn_investigation.md](P1_bfcl_multiturn_investigation.md) |
+| APIGen-MT-5k | HF `Salesforce/APIGen-MT-5k` @ `abc4a51` | **CC-BY-NC-4.0** | open | Metadata only. Non-commercial |
+| ToolBench | `OpenBMB/ToolBench` | Apache-2.0 (code) | open | Metadata only. Evaluation needs live RapidAPI calls |
+| τ-bench / τ²-bench | `sierra-research/tau-bench` @ `59a200c`, `tau2-bench` @ `9daa383` | MIT | open | Metadata only. Needs an LLM user simulator |
+| API-Bank | HF `liminghao1630/API-Bank` @ `12e8158` | MIT | open | Metadata only |
+| ToolSandbox | `apple/ToolSandbox`: **not found** | unknown | unverified | Not audited |
+
+xLAM provenance, from the card: 3,673 executable APIs in 21 categories. Ids 0–33,658 were generated by DeepSeek-V2-Chat and the rest by Mixtral-8x22B-Inst. Samples passed format, execution and semantic checks, and a human check of 600 samples found more than 95% correct. In July 2024, 1,896 samples were regenerated. APIGen (arXiv 2406.18518) is the pipeline that produced xLAM, so **APIGen and xLAM are the same source, not independent datasets.**
 
 ## 2. Measured statistics
 
-| | Glaive v2 (first decision per conversation) | BFCL v4 (11 single-turn categories) |
+| | xLAM-60k | Glaive v2 (first decision) | BFCL v4 (10 single-turn categories) |
+|---|---|---|---|
+| Records → canonical samples | 60,000 → 60,000 (0 adapter errors) | 112,960 → 112,955 (5 unparsable calls) | 3,475 → 3,475 |
+| Task types | parallel 31,539 · single_step 28,461 · **no_tool 0** | no_tool 75,193 · single_step 37,762 | single 1,911 · parallel 440 · no_tool 1,124 |
+| Unique tool names / distinct definitions | 3,605 / 4,211 | 1,071 / 27,303 | 1,702 / 3,102 |
+| Tools offered per sample (mean / p95 / max) | 2.81 / 6 / 8 | 0.83 / 2 / 2 | 2.46 / 6 / 37 |
+| Calls per sample (mean / p95 / max) | 1.67 / 3 / 52 | 0.33 / 1 / 1 | 0.91 / 3 / 8 |
+| Args per call (mean / p95 / max) | 1.68 / 4 / 19 | 1.79 / 3 / 6 | 2.96 / 5 / 16 |
+| Calls with nested (object/array) args | 9.4% | 12.5% | 11.9% |
+| Calls on tools with enum params | 0.0% | 0.9% | 34.0% |
+| Samples whose gold fails validation | 2,127 (**3.55%**) | 741 (0.66%) | 90 (2.59%) |
+| Exact duplicates (excess copies) | 375 (0.6%) | 27,133 (24.0%) | 3 |
+| Near-duplicates (normalized user text) | 5,266 (8.8%) | 68,207 (60.4%) | 299 |
+| Template groups / largest group | 51,361 / 47 | 44,065 / 3,860 | 3,168 / 36 |
+| Qwen2.5 template tokens, with tools and gold (mean / p95 / max) | 555 / 1,041 / 1,668 | 215 / 364 / 1,157 | 708 / 1,733 / 6,117 |
+
+### xLAM label problems found
+
+Validated under the required-parameter rule described next.
+
+**Required-parameter rule (DECISIONS D-011).** The card says each parameter carries a `required` boolean, but **the data has none**. Optional parameters are marked only by `", optional"` in the type string, sometimes followed by `default=...`. Of 3,757 "required" arguments omitted from gold calls, 2,991 have a default value. So a parameter counts as required only if it is not marked optional **and** has no default.
+
+Measured issues:
+
+| Issue | Count | Interpretation |
 |---|---|---|
-| Raw records → canonical samples | 112,960 → 112,955 (5 unparsable calls) | 3,475 → 3,475 (0 errors); `live_relevance` (16) excluded because it has no gold |
-| Task types | no_tool 75,193 · single_step 37,762 | single_step 1,911 · parallel 440 · no_tool 1,124 |
-| No-tool breakdown | 40,595 tools offered but not needed · 34,598 no tools offered | irrelevance 240 · live_irrelevance 884 |
-| Unique tool names / distinct definitions | 1,071 / 27,303 | 1,702 / 3,102 |
-| Tools offered per sample (mean / p95 / max) | 0.83 / 2 / **2** | 2.46 / 6 / 37 |
-| Calls per sample (mean / max) | 0.33 / 1 (**no parallel calls**) | 0.91 / 8 |
-| Args per call (mean / p95 / max) | 1.79 / 3 / 6 | 2.96 / 5 / 16 |
-| Calls with nested (object/array) args | 12.5% | 11.9% |
-| Calls on tools with enum params | 0.9% | 34.0% |
-| Samples whose gold label fails validation | 741 (0.66%) | 90 (2.59%) |
-| Exact duplicates (excess copies) | **27,133 (24.0%)** | 3 |
-| Near-duplicates (normalized user text, excess) | 68,207 (60.4%) | 299 |
-| Template groups / largest group | 43,885 / 3,860 | 2,974 / 194 |
-| Qwen2.5 chat-template tokens incl. tools and gold (2k sample: mean / p95 / max) | 215 / 364 / 1,157 | 708 / 1,733 / **6,117** (2.1% > 2,048; 0.15% > 4,096) |
+| Float value for a parameter declared `int` | 2,066 calls | The **tool schema** is wrong (latitudes typed `int`). The label is right |
+| Number for a `str` parameter | 559 | Loose RapidAPI typing. Usually harmless |
+| Required parameter (no default) omitted | 766 | Mostly physics constants such as permittivity. The label is plausible and the schema is too strict |
+| `None` passed for a typed parameter | 212 | Label noise |
+| Duplicate tool names in one sample | 260 samples | Same tool listed twice |
+| Python expression as a value, e.g. `"len('radar') // 2"` | 13 | **Real label errors** |
 
-Multi-step: Glaive with all decision points yields 356,797 samples, including 38,211 multi-turn tool calls (a call made after an earlier tool response or user turn) and 83,561 text answers that follow a tool response. These are sequential *conversations*, but there is no executable environment behind them. The tool responses are model-generated text. None of the audited single-turn data supports execution-based task-success metrics.
+The validator flags 3.55% of samples, but most of that is tool-schema quality, not wrong calls. For SFT, the plan is to drop the real label errors and `None` values, and to keep schema-type mismatches. This is to be decided in P2-A, and fixes will never be applied silently.
 
-### Label problems found
+### Glaive no-tool subset (supplemental training data)
 
-- **Glaive.** 351 samples list the same tool twice. 486 calls omit a required argument: 151 at the top level, 335 inside nested objects. 127 calls use arguments not in the schema. 19 tool schemas are invalid JSON Schema (for example `"required": true`). There are 5 unparsable calls. The 24% exact-duplicate rate is mostly repeated canned conversations; it needs deduplication before any use.
-- **BFCL gold violates its own tool schemas in 90 samples.** Causes include `'dontcare'` or `'N/A'` given for enum or integer params (inherited from the SGD-derived live data), `False` for string params, missing required params, and `"data['sales']"` given as an expression for an array param. **Consequence for Phase 1:** BFCL must be scored by matching against its acceptable-value lists (`argument_options`), never by "gold is schema-valid". We report BFCL "schema validity" for model outputs separately and note this ceiling.
-- Two adapter bugs were found and fixed during the audit, which shows the validator catches real problems. Glaive writes `arguments` either as a quoted string or as a raw object (2.4k false parse errors before the fix). BFCL nests acceptable-value lists inside dict arguments (130 false "invalid" labels before the fix).
+Glaive has 40,595 first-decision samples where tools were offered but the gold reply is text. Deduplication leaves **9,699** (4,551 template groups). A heuristic classification of the gold reply:
 
-### Tool categories
+| Bucket | Count | Use |
+|---|---|---|
+| Out-of-scope refusal ("I can't book flights; my function is …") | 1,801 | **True no-tool data.** Very templated (pizza, flights) |
+| Clarification request (relevant tool, missing arguments) | 4,604 | **Missing-information** examples. Not "no tool needed" |
+| Other text | 3,294 | Mostly **label noise**, e.g. "Let me calculate that for you." with no call. Training on these would teach skipping needed calls |
 
-These come from a keyword heuristic over each distinct tool definition (indicative only):
+Glaive no-tool vs BFCL contamination: exact 0.06%, template 0.0%, 8-gram 2.7%, tool schema 1.2%.
 
-- **Glaive** is consumer-heavy: finance 5.5k, media 5.0k, text utilities 4.6k, math 4.0k. It has only 82 devops/enterprise tools.
-- **BFCL** is broader. It has 383 devops/enterprise-like tool definitions, mostly in `live_*`.
-- Neither dataset matches the Phase 3 personal and enterprise tool families well, which is why the custom environment is needed.
+The subset is usable only after filtering: refusals as no-tool data, clarifications as missing-information data, and "other text" dropped. It is small and templated. That matters because the baseline's largest failure category is unnecessary tool calls ([P1_error_analysis.md](P1_error_analysis.md)), so no-tool data quality is the critical gap for SFT.
 
-## 3. Contamination: Glaive vs BFCL v4
+## 3. Contamination vs BFCL v4
 
-| Check (over 3,475 BFCL samples) | Result |
-|---|---|
-| Exact normalized query match | 0.29% (10 samples) |
-| Template match (entities, numbers and quotes masked) | 5.9% |
-| Any shared 8-gram | 6.2% |
-| BFCL tool names seen in Glaive | 4.1% |
-| BFCL tool name+description seen in Glaive | 0.0% |
+Fraction of the 3,475 BFCL samples:
 
-Contamination is low. Template matches are mostly generic phrasing. Before any Glaive-derived training, the 10 exact matches and the template-matching samples will be removed from training.
+| Level | xLAM-60k | Glaive v2 |
+|---|---|---|
+| Query: exact normalized match | 0.29% (10, all in `simple_python` and `multiple`) | 0.29% |
+| Query: any shared 8-gram | 9.1% (parallel 29.5%, parallel_multiple 40.5%) | 6.2% |
+| Task template (entities, numbers and short quotes masked) | 0.46% | 0.35% |
+| Tool schema (name + parameter-name set) in any offered tool | 0.52% | 1.5% |
+| Tool family (verb-stripped name words) in any offered tool | 34.8% | 35.3% |
 
-**xLAM vs BFCL has not been measured** because the data is blocked. This is the more important check. APIGen draws its APIs from ToolBench/RapidAPI (reported), and BFCL's REST/executable categories also use RapidAPI-style APIs. It must run before xLAM is used.
+Tool-level (fraction of distinct BFCL tools):
 
-## 4. Provenance notes
+| Level | xLAM | Glaive |
+|---|---|---|
+| Names seen | 1.9% | 4.1% |
+| Name + description seen | 0.12% | 0.0% |
+| Description seen | 0.20% | 0.78% |
+| Schema seen | 0.29% | 0.97% |
+| Family seen | 6.0% | 7.4% |
 
-- **APIGen and xLAM-60k are not independent.** APIGen (Liu et al., 2024, arXiv 2406.18518) is the generation pipeline, and xLAM-60k is its released dataset. The following are reported, not verified: 60,000 samples, 3,673 APIs in 21 categories, and query styles simple / multiple / parallel / parallel-multiple. They were checked by format, execution and semantic verifiers, and there are **no irrelevance (no-tool) samples**. APIGen-MT-5k is a later multi-turn sibling under an NC license.
-- `MadeAgents/xlam-irrelevance-7.5k` is built from xLAM and is not independent of it.
-- BFCL v4 at the pinned commit is newer than the HF v3 mirror. Use the GitHub commit as the version of record.
-- ToolBench's HF copy is an unofficial mirror. Prefer the official repo if it is used at all.
+Interpretation:
 
-## 5. Recommendation
+- Direct leakage is low.
+- The high 8-gram rates in the parallel categories come from generic phrasing ("could you help me with a few tasks first", "a base of 0 meters and a height of"), not copied items.
+- Tool-family overlap is a coarse domain signal: both sets contain math, geometry and finance helpers. It is expected, and it does not mean the same tool appears in both.
 
-**Primary SFT dataset: xLAM Function Calling 60K, conditional on its audit passing after access is granted.** Reasons:
+**Decontamination for SFT:** drop every xLAM sample whose query matches BFCL exactly or by template, or that offers a tool whose schema matches a BFCL tool. That removes **2,565 samples (4.3%)**, 2,530 of them through the schema rule. Post-SFT results will also be reported separately for BFCL samples with and without any xLAM tool-family overlap.
 
-1. It has the strongest tool-selection signal of the candidates (reported: several candidate tools per sample, parallel calls, 3.6k APIs). Glaive is measured as weak here: at most 2 tools offered, 1.07k tool names, no parallel calls, and 24% exact duplicates.
-2. Its labels are execution-verified (reported).
-3. Its CC-BY-4.0 license permits research and commercial use with attribution.
+## 4. Recommendation (final after the xLAM audit)
 
-Gaps to fill:
-
-- **No-tool data.** Add `xlam-irrelevance-7.5k` (from xLAM) or the deduplicated Glaive `tools_not_needed` subset. Glaive is the more independent choice.
-- **Multi-step data.** Comes from the Phase 3 environment.
-
-**Fallback if xLAM fails its audit** (high BFCL contamination or a label-error rate above 2%): ToolACE (Apache-2.0) plus deduplicated Glaive.
-
-**Independent evaluation benchmark: BFCL v4 single-turn AST categories at gorilla@`6ea5797`.** It is measured clean against Glaive, has 3,475 samples and five behavior types (simple, multiple, parallel, parallel-multiple, irrelevance), and includes multiple-valid-answer gold. BFCL answers are never used for training. All BFCL samples are kept out of training, and Phase 1 builds a frozen BFCL id list.
-
-**Multi-step evaluation (later):**
-
-- BFCL v4 `multi_turn_*` is executable, needs no LLM user simulator, and is Apache-2.0.
-- τ-bench/τ²-bench needs an LLM user simulator. Its default is a paid API, which requires approval, or the local 7B vLLM could serve as the simulator, which deviates from the published protocol.
-- ToolSandbox could not be verified.
-
-Decide on these at Phase 3.
-
-## 6. Open items
-
-1. **Accept the xLAM terms** on the HF account used by this machine, then rerun `make dataset-download dataset-audit`. This fills in xLAM counts, label validity, duplicates, token lengths and xLAM-vs-BFCL contamination.
-2. Choose the no-tool companion: `xlam-irrelevance-7.5k`, `When2Call` or Glaive. Then download it and audit it with the same script.
-3. Confirm ToolSandbox's current location, or drop it.
-4. Licenses above are declared licenses. If the Enterprise track will be used commercially, have someone review them.
+- **Primary SFT data: xLAM-60k**, decontaminated (−2,565) and with real label errors removed, **plus no-tool data**. xLAM has no no-tool samples, while the base model's biggest weakness is calling tools when none fits.
+- **No-tool candidates**, to be chosen in P2-A by a dev-split pilot rather than assumed:
+  - filtered Glaive refusals (1,801, independent of xLAM);
+  - `MadeAgents/xlam-irrelevance-7.5k` (CC-BY-4.0, derived from xLAM, not yet downloaded or audited);
+  - `nvidia/When2Call` (CC-BY-4.0, not yet audited).
+- **Independent evaluation:** BFCL v4 single-turn, frozen in P1 (`data/splits/bfcl_v4_p1_splits.json`). BFCL answers are never used for training.
+- **Multi-step evaluation:** BFCL v4 multi-turn (see the investigation report).

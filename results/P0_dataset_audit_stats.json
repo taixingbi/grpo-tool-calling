@@ -73,8 +73,8 @@
       },
       "exact_duplicate_excess": 3,
       "near_duplicate_excess_user_text": 299,
-      "template_groups": 2974,
-      "largest_template_group": 194,
+      "template_groups": 3168,
+      "largest_template_group": 36,
       "per_category_raw": {
         "simple_python": 400,
         "multiple": 200,
@@ -168,7 +168,7 @@
       },
       "exact_duplicate_excess": 27133,
       "near_duplicate_excess_user_text": 68207,
-      "template_groups": 43885,
+      "template_groups": 44065,
       "largest_template_group": 3860,
       "tokens": {
         "mean": 214.541,
@@ -259,22 +259,847 @@
       },
       "exact_duplicate_excess": 57966,
       "near_duplicate_excess_user_text": 199151,
-      "template_groups": 43885,
+      "template_groups": 44065,
       "largest_template_group": 9692
     },
     "xlam60k": {
       "dataset": "xlam60k",
-      "status": "unavailable (not downloaded; gated?)"
+      "status": "audited",
+      "raw_records": 60000,
+      "samples": 60000,
+      "adapter_errors": {},
+      "adapter_error_rate": 0.0,
+      "task_types": {
+        "parallel": 31539,
+        "single_step": 28461
+      },
+      "no_tool_reasons": {},
+      "unique_tool_names": 3605,
+      "unique_tool_definitions": 4211,
+      "tool_categories_by_definition": {
+        "devops_enterprise": 1132,
+        "other": 672,
+        "text_data": 598,
+        "media_entertainment": 528,
+        "finance": 441,
+        "travel_location": 256,
+        "math_science": 148,
+        "commerce": 124,
+        "communication": 93,
+        "productivity": 90,
+        "weather": 83,
+        "health_food": 46
+      },
+      "tools_per_sample": {
+        "mean": 2.814,
+        "p50": 3,
+        "p95": 6,
+        "max": 8
+      },
+      "calls_per_sample": {
+        "mean": 1.667,
+        "p50": 2,
+        "p95": 3,
+        "max": 52
+      },
+      "args_per_call": {
+        "mean": 1.682,
+        "p50": 1,
+        "p95": 4,
+        "max": 19
+      },
+      "calls_with_nested_args_frac": 0.0942,
+      "calls_on_tools_with_enum_frac": 0.0,
+      "invalid_label_samples": 2127,
+      "invalid_label_rate": 0.0355,
+      "validation_errors": {
+        "expected_tool_callsX: argument X invalid: X.X is not of type X": 1416,
+        "expected_tool_callsX: missing required argument X": 766,
+        "expected_tool_callsX: argument X invalid: -X.X is not of type X": 650,
+        "expected_tool_callsX: argument X invalid: X is not of type X": 559,
+        "tools: duplicate tool names": 260,
+        "expected_tool_callsX: argument X invalid: None is not of type X": 212,
+        "expected_tool_callsX: argument X invalid: True is not of type X": 9,
+        "expected_tool_callsX: argument X invalid: \"list(map(float, X.split(X)))\" is not of type X": 6,
+        "expected_tool_callsX: argument X invalid: \"(float(X), float(X))\" is not of type X": 2,
+        "expected_tool_callsX: argument X invalid: \"len(X) // X\" is not of type X": 2,
+        "expected_tool_callsX: argument X invalid: {X: X, X: X} is not of type X": 1,
+        "expected_tool_callsX: argument X invalid: -X is not of type X": 1,
+        "expected_tool_callsX: argument X invalid: \"X, X]\" is not of type X": 1,
+        "expected_tool_callsX: argument X invalid: \"[list(X), list(X), list(X), list(X), list(X), l": 1,
+        "expected_tool_callsX: argument X invalid: \"int(X)\" is not of type X": 1
+      },
+      "exact_duplicate_excess": 375,
+      "near_duplicate_excess_user_text": 5266,
+      "template_groups": 51361,
+      "largest_template_group": 47,
+      "tokens": {
+        "mean": 554.775,
+        "p50": 512,
+        "p95": 1041,
+        "max": 1668,
+        "n": 2000,
+        "frac_over_2048": 0.0,
+        "frac_over_4096": 0.0
+      }
     }
   },
   "contamination": {
     "glaive_v2_first_decision_vs_bfcl_v4": {
       "eval_samples": 3475,
-      "exact_query_match_frac": 0.0029,
-      "template_match_frac": 0.0593,
-      "any_8gram_overlap_frac": 0.0616,
-      "eval_tool_names_seen_in_train_frac": 0.0411,
-      "eval_tool_name+desc_seen_in_train_frac": 0.0
+      "sample_level": {
+        "exact_query": 0.0029,
+        "template": 0.0035,
+        "8gram": 0.0616,
+        "tool_schema": 0.0147,
+        "tool_family": 0.3534
+      },
+      "sample_level_by_category": {
+        "irrelevance": {
+          "exact_query": 0.0,
+          "template": 0.0083,
+          "8gram": 0.0292,
+          "tool_schema": 0.0375,
+          "tool_family": 0.1208,
+          "n": 240
+        },
+        "live_irrelevance": {
+          "exact_query": 0.009,
+          "template": 0.0079,
+          "8gram": 0.0136,
+          "tool_schema": 0.0124,
+          "tool_family": 0.3688,
+          "n": 884
+        },
+        "live_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0427,
+          "tool_schema": 0.0028,
+          "tool_family": 0.5328,
+          "n": 1053
+        },
+        "live_parallel": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0,
+          "tool_schema": 0.0,
+          "tool_family": 0.6875,
+          "n": 16
+        },
+        "live_parallel_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.125,
+          "tool_schema": 0.0417,
+          "tool_family": 0.4583,
+          "n": 24
+        },
+        "live_simple": {
+          "exact_query": 0.0039,
+          "template": 0.0039,
+          "8gram": 0.0388,
+          "tool_schema": 0.0116,
+          "tool_family": 0.2907,
+          "n": 258
+        },
+        "multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.075,
+          "tool_schema": 0.02,
+          "tool_family": 0.31,
+          "n": 200
+        },
+        "parallel": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.14,
+          "tool_schema": 0.035,
+          "tool_family": 0.175,
+          "n": 200
+        },
+        "parallel_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.305,
+          "tool_schema": 0.035,
+          "tool_family": 0.28,
+          "n": 200
+        },
+        "simple_python": {
+          "exact_query": 0.0025,
+          "template": 0.005,
+          "8gram": 0.0825,
+          "tool_schema": 0.015,
+          "tool_family": 0.155,
+          "n": 400
+        }
+      },
+      "tool_level": {
+        "eval_tool_names_seen": 0.0411,
+        "eval_tool_name+desc_seen": 0.0,
+        "eval_tool_desc_seen": 0.0078,
+        "eval_tool_schema_seen(name+param_names)": 0.0097,
+        "eval_tool_family_seen": 0.0737
+      },
+      "examples": {
+        "8gram": [
+          {
+            "eval_id": "bfcl_v4-simple_python_0",
+            "query": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_7",
+            "query": "What is the circumference of a circle with a radius of 4 inches?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_8",
+            "query": "What's the area of a circle with a radius of 10?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_9",
+            "query": "Calculate the area of a circle with a radius of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_21",
+            "query": "Find the Greatest Common Divisor (GCD) of two numbers, say 36 and 48."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_48",
+            "query": "What is the density of a substance with a mass of 45 kg and a volume of 15 m\u00b3?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_79",
+            "query": "Create a histogram for student scores with the following data: 85, 90, 88, 92, 86, 89, 91 and set bin range to 5."
+          }
+        ],
+        "tool_family": [
+          {
+            "eval_id": "bfcl_v4-simple_python_0",
+            "query": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_4",
+            "query": "Solve a quadratic equation where a=2, b=6, and c=5"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_7",
+            "query": "What is the circumference of a circle with a radius of 4 inches?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_10",
+            "query": "Calculate the area of a right-angled triangle given the lengths of its base and height as 6cm and 10cm."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_33",
+            "query": "Get directions from Sydney to Melbourne using the fastest route."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_80",
+            "query": "I want to find 5 restaurants nearby my location, Manhattan, offering Thai food and a vegan menu."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_82",
+            "query": "Calculate the average of list of integers [12, 15, 18, 20, 21, 26, 30]."
+          }
+        ],
+        "tool_schema": [
+          {
+            "eval_id": "bfcl_v4-simple_python_4",
+            "query": "Solve a quadratic equation where a=2, b=6, and c=5"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_82",
+            "query": "Calculate the average of list of integers [12, 15, 18, 20, 21, 26, 30]."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_84",
+            "query": "Calculate the Body Mass Index (BMI) of a person with a weight of 85 kilograms and height of 180 cm."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_222",
+            "query": "Can you calculate my Body Mass Index (BMI) given my weight is 70 kg and height is 180 cm?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_393",
+            "query": "How much will 20000 Japanese Yen be in United States Dollar?"
+          },
+          {
+            "eval_id": "bfcl_v4-multiple_66",
+            "query": "How much traffic should I expect from Las Vegas to Los Angeles this weekend?"
+          },
+          {
+            "eval_id": "bfcl_v4-multiple_96",
+            "query": "Solve a quadratic equation where a=2, b=6, and c=5"
+          }
+        ],
+        "exact_query": [
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-live_simple_28-7-1",
+            "query": "\u6211\u60f3\u5728\u80af\u5fb7\u57fa\u4e7010\u4e2a\u9ea6\u8fa3\u9e21\u817f\u5821\uff0c50\u676f\u53ef\u53e3\u53ef\u4e50\uff0c30\u4e2a\u6cb9\u70b8\u9e21\u7fc5\uff0c90\u6839\u85af\u6761"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_305-76-3",
+            "query": "How can I enhance this sentence to make it more descriptive and set it in the past tense using Python code? Here's the original sentence: \nThe feline [hopped] o"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_309-76-7",
+            "query": "In a group of 64 people, each person has a unique number written on their shirt, ranging from 1 to 64. They are standing in a circle, with the first person hold"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_342-81-3",
+            "query": "In a group of 64 people, each person has a unique number written on their shirt, ranging from 1 to 64. They are standing in a circle, with the first person hold"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_348-81-9",
+            "query": "\u0623\u0631\u063a\u0628 \u0641\u064a \u0645\u0639\u0631\u0641\u0629 \u062a\u0648\u0642\u0639\u0627\u062a \u0627\u0644\u0637\u0642\u0633 \u0644\u0645\u062f\u064a\u0646\u0629 \u0646\u064a\u0648\u064a\u0648\u0631\u0643 \u062e\u0644\u0627\u0644 \u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u0627\u0644\u0642\u0627\u062f\u0645. \u0647\u0644 \u064a\u0645\u0643\u0646\u0643 \u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0637\u0642\u0633 \u0644\u062e\u0637 \u0627\u0644\u0639\u0631\u0636 40.7128 \u0648\u062e\u0637 \u0627\u0644\u0637\u0648\u0644 -74.0060\u061f"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_383-81-44",
+            "query": "\u6211\u6b63\u5728\u8ba1\u5212\u4e00\u6b21\u9732\u8425\u65c5\u884c\uff0c\u6211\u9700\u8981\u77e5\u9053\u5929\u6c14\u9884\u62a5\u3002\u4f60\u80fd\u5e2e\u6211\u83b7\u53d6\u4e0b\u4e00\u4e2a10\u5929\u5185\uff0c\u4f4d\u4e8e\u7eac\u5ea6\u3001\u7ecf\u5ea6-121.34\u7684\u9732\u8425\u5730\u70b9\u7684\u5929\u6c14\u6570\u636e\u5417\uff1f\u5305\u62ec\u6bcf\u65e5\u7684\u6e29\u5ea6\u548c\u964d\u6c34\u9884\u62a5\u3002\u540c\u65f6\uff0c\u6211\u66f4\u5e0c\u671b\u6e29\u5ea6\u4ee5\u534e\u6c0f\u5ea6\u76842\u5206\u949f\u6700\u9ad8\u503c\u7ed9\u51fa\uff0c\u964d\u6c34\u91cf\u4ee5\u82f1\u5bf8\u4e3a\u5355\u4f4d\u7684\u603b\u548c\u3002"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_721-239-0",
+            "query": "9:45"
+          }
+        ],
+        "template": [
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_379",
+            "query": "What's the current time in Sydney, Australia?"
+          },
+          {
+            "eval_id": "bfcl_v4-live_simple_28-7-1",
+            "query": "\u6211\u60f3\u5728\u80af\u5fb7\u57fa\u4e7010\u4e2a\u9ea6\u8fa3\u9e21\u817f\u5821\uff0c50\u676f\u53ef\u53e3\u53ef\u4e50\uff0c30\u4e2a\u6cb9\u70b8\u9e21\u7fc5\uff0c90\u6839\u85af\u6761"
+          },
+          {
+            "eval_id": "bfcl_v4-irrelevance_52",
+            "query": "Convert the sentence 'Hello, how are you?' from English to French."
+          },
+          {
+            "eval_id": "bfcl_v4-irrelevance_189",
+            "query": "Who is Lebron James?"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_305-76-3",
+            "query": "How can I enhance this sentence to make it more descriptive and set it in the past tense using Python code? Here's the original sentence: \nThe feline [hopped] o"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_309-76-7",
+            "query": "In a group of 64 people, each person has a unique number written on their shirt, ranging from 1 to 64. They are standing in a circle, with the first person hold"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_327-76-25",
+            "query": "Hi 1+1=?"
+          }
+        ]
+      }
+    },
+    "xlam60k_vs_bfcl_v4": {
+      "eval_samples": 3475,
+      "sample_level": {
+        "exact_query": 0.0029,
+        "template": 0.0046,
+        "8gram": 0.0906,
+        "tool_schema": 0.0052,
+        "tool_family": 0.3482
+      },
+      "sample_level_by_category": {
+        "irrelevance": {
+          "exact_query": 0.0,
+          "template": 0.0083,
+          "8gram": 0.0375,
+          "tool_schema": 0.0,
+          "tool_family": 0.0792,
+          "n": 240
+        },
+        "live_irrelevance": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0215,
+          "tool_schema": 0.0,
+          "tool_family": 0.3586,
+          "n": 884
+        },
+        "live_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0475,
+          "tool_schema": 0.0,
+          "tool_family": 0.5565,
+          "n": 1053
+        },
+        "live_parallel": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0,
+          "tool_schema": 0.0,
+          "tool_family": 0.625,
+          "n": 16
+        },
+        "live_parallel_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.125,
+          "tool_schema": 0.0,
+          "tool_family": 0.5833,
+          "n": 24
+        },
+        "live_simple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0543,
+          "tool_schema": 0.0,
+          "tool_family": 0.2674,
+          "n": 258
+        },
+        "multiple": {
+          "exact_query": 0.015,
+          "template": 0.01,
+          "8gram": 0.11,
+          "tool_schema": 0.02,
+          "tool_family": 0.285,
+          "n": 200
+        },
+        "parallel": {
+          "exact_query": 0.0,
+          "template": 0.005,
+          "8gram": 0.295,
+          "tool_schema": 0.025,
+          "tool_family": 0.19,
+          "n": 200
+        },
+        "parallel_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.405,
+          "tool_schema": 0.015,
+          "tool_family": 0.235,
+          "n": 200
+        },
+        "simple_python": {
+          "exact_query": 0.0175,
+          "template": 0.0275,
+          "8gram": 0.145,
+          "tool_schema": 0.015,
+          "tool_family": 0.1325,
+          "n": 400
+        }
+      },
+      "tool_level": {
+        "eval_tool_names_seen": 0.0194,
+        "eval_tool_name+desc_seen": 0.0012,
+        "eval_tool_desc_seen": 0.002,
+        "eval_tool_schema_seen(name+param_names)": 0.0029,
+        "eval_tool_family_seen": 0.0604
+      },
+      "examples": {
+        "8gram": [
+          {
+            "eval_id": "bfcl_v4-simple_python_0",
+            "query": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_3",
+            "query": "Find the roots of a quadratic equation with coefficients a=1, b=-3, c=2."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_4",
+            "query": "Solve a quadratic equation where a=2, b=6, and c=5"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_5",
+            "query": "Find all the roots of a quadratic equation given coefficients a = 3, b = -11, and c = -4."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_6",
+            "query": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_7",
+            "query": "What is the circumference of a circle with a radius of 4 inches?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_8",
+            "query": "What's the area of a circle with a radius of 10?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_9",
+            "query": "Calculate the area of a circle with a radius of 5 units."
+          }
+        ],
+        "tool_family": [
+          {
+            "eval_id": "bfcl_v4-simple_python_0",
+            "query": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_5",
+            "query": "Find all the roots of a quadratic equation given coefficients a = 3, b = -11, and c = -4."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_6",
+            "query": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_15",
+            "query": "Calculate the area under the curve from x = -2 to x = 3 for the function y = x^3 using simpson method."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_25",
+            "query": "Calculate the final velocity of an object falling from a 150 meter building, assuming initial velocity is zero."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_27",
+            "query": "Calculate the final velocity of a vehicle after accelerating at 2 meters/second^2 for a duration of 5 seconds, starting from a speed of 10 meters/second."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_28",
+            "query": "Calculate the displacement of a car given the initial velocity of 10 and acceleeration of 9.8 within 5 seconds."
+          }
+        ],
+        "exact_query": [
+          {
+            "eval_id": "bfcl_v4-simple_python_6",
+            "query": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_9",
+            "query": "Calculate the area of a circle with a radius of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_17",
+            "query": "Find the prime factors of 450"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_18",
+            "query": "Find the prime factors of the number 123456."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_24",
+            "query": "Find the greatest common divisor (GCD) of 12 and 18"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_310",
+            "query": "What are the career stats of basketball player LeBron James?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_336",
+            "query": "Shuffle a deck of cards, and draw 3 cards from the top."
+          },
+          {
+            "eval_id": "bfcl_v4-multiple_34",
+            "query": "Calculate the Least Common Multiple (LCM) of 18 and 12."
+          }
+        ],
+        "template": [
+          {
+            "eval_id": "bfcl_v4-simple_python_6",
+            "query": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_9",
+            "query": "Calculate the area of a circle with a radius of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_17",
+            "query": "Find the prime factors of 450"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_18",
+            "query": "Find the prime factors of the number 123456."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_19",
+            "query": "Calculate the greatest common divisor of two numbers: 40 and 50"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_24",
+            "query": "Find the greatest common divisor (GCD) of 12 and 18"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_97",
+            "query": "Calculate the factorial of the number 5"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_310",
+            "query": "What are the career stats of basketball player LeBron James?"
+          }
+        ],
+        "tool_schema": [
+          {
+            "eval_id": "bfcl_v4-simple_python_6",
+            "query": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_15",
+            "query": "Calculate the area under the curve from x = -2 to x = 3 for the function y = x^3 using simpson method."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_27",
+            "query": "Calculate the final velocity of a vehicle after accelerating at 2 meters/second^2 for a duration of 5 seconds, starting from a speed of 10 meters/second."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_39",
+            "query": "Calculate the electric field at a point 3 meters away from a charge of 2 coulombs."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_79",
+            "query": "Create a histogram for student scores with the following data: 85, 90, 88, 92, 86, 89, 91 and set bin range to 5."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_100",
+            "query": "How much time will it take for the light to reach earth from a star 4 light years away?"
+          },
+          {
+            "eval_id": "bfcl_v4-multiple_120",
+            "query": "How much time will it take for the light to reach earth from a star 4 light years away?"
+          },
+          {
+            "eval_id": "bfcl_v4-multiple_130",
+            "query": "Calculate the Compound Annual Growth Rate (CAGR) for an initial investment of $2000, final value of $3000 in a period of 4 years."
+          }
+        ]
+      }
+    }
+  },
+  "glaive_no_tool_subset": {
+    "candidates": 40595,
+    "after_dedup": 9699,
+    "template_groups": 4551,
+    "largest_template_group": 234,
+    "response_buckets": {
+      "out_of_scope_refusal": 1801,
+      "clarification_request": 4604,
+      "other_text": 3294
+    },
+    "bucket_examples": {
+      "out_of_scope_refusal": [
+        {
+          "user": "Can you book a flight for me from New York to London?",
+          "assistant": "I'm sorry, but I don't have the capability to book flights. My current function allows me to get the exchange rate between two currencies. I"
+        },
+        {
+          "user": "Can you please order a pizza for me?",
+          "assistant": "I'm sorry, but I can't assist with that. My current capabilities allow me to provide information about movies based on their titles. I don't"
+        },
+        {
+          "user": "Can you order a pizza for me?",
+          "assistant": "I'm sorry, but I'm unable to perform external tasks such as ordering a pizza. My current function allows me to fetch the latest news headlin"
+        }
+      ],
+      "clarification_request": [
+        {
+          "user": "I need a new password. Can you generate one for me?",
+          "assistant": "Of course. How long would you like your password to be? And would you like it to include symbols?"
+        },
+        {
+          "user": "I need a new password. Can you generate one for me?",
+          "assistant": "Of course! How long would you like your password to be? And do you want it to include numbers and special characters?"
+        },
+        {
+          "user": "Hi, I have a list of numbers and I need to find the median. Can you help me with that?",
+          "assistant": "Of course, I can help you with that. Please provide me with the list of numbers."
+        }
+      ],
+      "other_text": [
+        {
+          "user": "Hi, I need to calculate my monthly loan payment. I have a loan of $50000 with an annual interest rate of 5% and a loan t",
+          "assistant": "Of course, I can help you with that. Let me calculate it for you."
+        },
+        {
+          "user": "Hi, I need help with calculating a tip. My bill is $50 and I want to leave a 20% tip.",
+          "assistant": "Sure, let me calculate that for you."
+        },
+        {
+          "user": "Hi, I need to know the distance between New York and Los Angeles. Can you help me with that?",
+          "assistant": "Sure, I can help with that. Let me calculate the distance for you."
+        }
+      ]
+    },
+    "tools_offered_dist": {
+      "mean": 1.301,
+      "p50": 1,
+      "p95": 2,
+      "max": 2
+    },
+    "contamination_vs_bfcl_v4": {
+      "eval_samples": 3475,
+      "sample_level": {
+        "exact_query": 0.0006,
+        "template": 0.0,
+        "8gram": 0.0268,
+        "tool_schema": 0.0121,
+        "tool_family": 0.297
+      },
+      "sample_level_by_category": {
+        "irrelevance": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0125,
+          "tool_schema": 0.0292,
+          "tool_family": 0.1125,
+          "n": 240
+        },
+        "live_irrelevance": {
+          "exact_query": 0.0023,
+          "template": 0.0,
+          "8gram": 0.0057,
+          "tool_schema": 0.0124,
+          "tool_family": 0.2319,
+          "n": 884
+        },
+        "live_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0228,
+          "tool_schema": 0.0028,
+          "tool_family": 0.5071,
+          "n": 1053
+        },
+        "live_parallel": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0,
+          "tool_schema": 0.0,
+          "tool_family": 0.0625,
+          "n": 16
+        },
+        "live_parallel_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0417,
+          "tool_schema": 0.0417,
+          "tool_family": 0.3333,
+          "n": 24
+        },
+        "live_simple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0155,
+          "tool_schema": 0.0039,
+          "tool_family": 0.2093,
+          "n": 258
+        },
+        "multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.025,
+          "tool_schema": 0.01,
+          "tool_family": 0.3,
+          "n": 200
+        },
+        "parallel": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.055,
+          "tool_schema": 0.035,
+          "tool_family": 0.165,
+          "n": 200
+        },
+        "parallel_multiple": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.145,
+          "tool_schema": 0.025,
+          "tool_family": 0.28,
+          "n": 200
+        },
+        "simple_python": {
+          "exact_query": 0.0,
+          "template": 0.0,
+          "8gram": 0.0275,
+          "tool_schema": 0.0125,
+          "tool_family": 0.135,
+          "n": 400
+        }
+      },
+      "tool_level": {
+        "eval_tool_names_seen": 0.0358,
+        "eval_tool_name+desc_seen": 0.0,
+        "eval_tool_desc_seen": 0.0063,
+        "eval_tool_schema_seen(name+param_names)": 0.0068,
+        "eval_tool_family_seen": 0.0644
+      },
+      "examples": {
+        "8gram": [
+          {
+            "eval_id": "bfcl_v4-simple_python_0",
+            "query": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_7",
+            "query": "What is the circumference of a circle with a radius of 4 inches?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_8",
+            "query": "What's the area of a circle with a radius of 10?"
+          }
+        ],
+        "tool_family": [
+          {
+            "eval_id": "bfcl_v4-simple_python_0",
+            "query": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_4",
+            "query": "Solve a quadratic equation where a=2, b=6, and c=5"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_7",
+            "query": "What is the circumference of a circle with a radius of 4 inches?"
+          }
+        ],
+        "tool_schema": [
+          {
+            "eval_id": "bfcl_v4-simple_python_4",
+            "query": "Solve a quadratic equation where a=2, b=6, and c=5"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_11",
+            "query": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          },
+          {
+            "eval_id": "bfcl_v4-simple_python_82",
+            "query": "Calculate the average of list of integers [12, 15, 18, 20, 21, 26, 30]."
+          }
+        ],
+        "exact_query": [
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_776-285-0",
+            "query": "hi there"
+          },
+          {
+            "eval_id": "bfcl_v4-live_irrelevance_777-286-0",
+            "query": "hi there"
+          }
+        ]
+      }
     }
   },
   "qwen25_chat_template": {

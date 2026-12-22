@@ -55,6 +55,9 @@ def _has_top_level_comma(s: str) -> bool:
 def python_type_to_schema(type_str: str) -> tuple[dict, bool]:
     """Map an xLAM python-ish type string to (json_schema, optional)."""
     s = (type_str or "").strip()
+    # xLAM variants: "str, optional", "str, optional, default='x'", "int, optional, default=100",
+    # "str, default='elonmusk'" (a default without "optional" is still treated as required).
+    s = re.sub(r",\s*default\b.*$", "", s, flags=re.I).strip()
     optional = bool(re.search(r",\s*optional\s*$", s, re.I)) or s.lower().startswith("optional[")
     s = re.sub(r",\s*optional\s*$", "", s, flags=re.I).strip()
     m = re.fullmatch(r"(?i)optional\[(.*)\]", s)
@@ -84,9 +87,12 @@ def xlam_parameters_to_schema(params: dict) -> dict:
         schema, optional = python_type_to_schema(str(spec.get("type", "")))
         if spec.get("description"):
             schema["description"] = spec["description"]
-        if "default" in spec and spec["default"] not in (None, ""):
+        has_default = "default" in spec and spec["default"] not in (None, "")
+        if has_default:
             schema["default"] = spec["default"]
         props[name] = schema
-        if not optional:
+        # xLAM convention (measured in P1): params with a default behave as optional; 2,991 of
+        # 3,757 omitted "required" args have one. Required = not optional and no default.
+        if not optional and not has_default:
             required.append(name)
     return {"type": "object", "properties": props, "required": required}

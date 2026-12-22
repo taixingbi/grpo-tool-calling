@@ -1,4 +1,10 @@
-# P1 — Baseline evaluation plan (proposed; awaiting approval)
+# P1 — Baseline evaluation plan (approved and executed; kept as the original plan)
+
+> **Executed 2026-12-22. Results: [P1_baseline.md](P1_baseline.md).** Where execution differed from this plan:
+> - **Splits.** The BFCL dev (300) and holdout (3,175) splits are frozen and BFCL is used for all evaluation. The xLAM in-distribution, unseen-tool and unseen-task holdouts move to P2-A, because they depend on the final SFT data mix.
+> - **Generation budget.** max_tokens is 4,096 and max_model_len 16,384, not the planned 512 / 8,192. This matches BFCL's budget, so truncation is measured rather than imposed.
+> - **Prompt conditions.** The BFCL-official prompt was added as a second condition.
+> - **Scorer validation.** It used a 43,402-case synthetic suite plus all real predictions, rather than a 300-sample subset.
 
 Goal: measure `Qwen/Qwen2.5-1.5B-Instruct@989aa79`, with no training, on a frozen BFCL v4 holdout and a frozen in-distribution holdout. Use deterministic decoding and record every run's provenance. Nothing in this plan trains a model.
 
