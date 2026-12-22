@@ -1,0 +1,11 @@
+datasets==5.2.0
+huggingface_hub==2.8.0
+jsonschema==4.26.0
+pytest==9.2.0
+pyyaml==6.0.5
+pandas==3.1.2
+transformers==5.27.1
+jinja2==3.1.6
+pyarrow==27.0.0
+tokenizers==0.23.3
+numpy==2.4.6

@@ -1,0 +1,6 @@
+# Placeholder for the Phase 3 executable environment (synthetic, deterministic tools only).
+seed: 42
+max_tool_calls: 10
+failure_injection: {enabled: false, rate: 0.0}
+latency_ms: {default: 0}
+cost: {default: 1.0}

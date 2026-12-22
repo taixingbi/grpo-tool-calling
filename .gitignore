@@ -1,0 +1,21 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# secrets
+.env
+*.token
+hf_token*
+# large / regenerable artifacts (manifests and splits ARE tracked)
+data/raw/
+data/processed/
+checkpoints/
+experiments/**/runs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+# large prediction dumps (metrics JSON/CSV and reports are tracked)
+results/**/*.jsonl.gz

@@ -1,0 +1,47 @@
+{
+  "name": "qwen25_1p5b_tokenizer",
+  "kind": "hf_model",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "license": "apache-2.0",
+  "gated": false,
+  "downloaded_at": "2026-12-22T20:53:44+00:00",
+  "files": [
+    {
+      "path": "data/raw/qwen25_1p5b_tokenizer/tokenizer_config.json",
+      "source_path": "tokenizer_config.json",
+      "bytes": 7305,
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "data/raw/qwen25_1p5b_tokenizer/tokenizer.json",
+      "source_path": "tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "data/raw/qwen25_1p5b_tokenizer/vocab.json",
+      "source_path": "vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "path": "data/raw/qwen25_1p5b_tokenizer/merges.txt",
+      "source_path": "merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "data/raw/qwen25_1p5b_tokenizer/config.json",
+      "source_path": "config.json",
+      "bytes": 660,
+      "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+    },
+    {
+      "path": "data/raw/qwen25_1p5b_tokenizer/generation_config.json",
+      "source_path": "generation_config.json",
+      "bytes": 242,
+      "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+    }
+  ]
+}

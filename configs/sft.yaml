@@ -1,0 +1,15 @@
+# DRAFT candidates from the project brief (Phase 2). Not final; validated in sft-smoke.
+model: Qwen/Qwen2.5-1.5B-Instruct
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+learning_rate: 0.0001
+max_seq_length: 2048
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 20
+loss_masking: assistant_only   # Qwen2.5 template lacks {% generation %}; see DECISIONS D-007

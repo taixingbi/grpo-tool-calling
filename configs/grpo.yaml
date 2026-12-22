@@ -1,0 +1,8 @@
+# DRAFT candidates from the project brief (Phase 4). Not final.
+method: grpo
+initial_checkpoint: sft_checkpoint
+num_generations: 4
+learning_rate: 0.000005
+max_steps: 20
+max_completion_length: 512
+seed: 42

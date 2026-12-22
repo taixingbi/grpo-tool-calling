@@ -1,0 +1,19 @@
+# DRAFT for Phase 1 (not yet used). Values marked TBD are decided at Phase 1 approval.
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  chat_template: native          # Qwen2.5 Hermes-style <tool_call> template, from tokenizer_config
+inference:
+  backend: vllm                  # TBD: vllm on gpu-node-1 (needs approved service window) or hf-mps local
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 512
+  max_model_len: 8192            # BFCL max rendered prompt 6,117 tokens
+  seed: 42
+eval:
+  benchmark: bfcl_v4
+  revision: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+  categories: [simple_python, multiple, parallel, parallel_multiple, irrelevance,
+               live_simple, live_multiple, live_parallel, live_parallel_multiple, live_irrelevance]
+  stages: {smoke: 50, pilot: 300, full: all}
+  stage_sampling: stratified_by_category

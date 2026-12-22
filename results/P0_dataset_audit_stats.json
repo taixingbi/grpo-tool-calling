@@ -1,0 +1,290 @@
+{
+  "datasets": {
+    "bfcl_v4": {
+      "dataset": "bfcl_v4",
+      "status": "audited",
+      "raw_records": 3475,
+      "samples": 3475,
+      "adapter_errors": {},
+      "adapter_error_rate": 0.0,
+      "task_types": {
+        "single_step": 1911,
+        "parallel": 440,
+        "no_tool": 1124
+      },
+      "no_tool_reasons": {
+        "irrelevance": 240,
+        "live_irrelevance": 884
+      },
+      "unique_tool_names": 1702,
+      "unique_tool_definitions": 3102,
+      "tool_categories_by_definition": {
+        "other": 613,
+        "travel_location": 533,
+        "devops_enterprise": 383,
+        "math_science": 342,
+        "media_entertainment": 282,
+        "finance": 250,
+        "text_data": 186,
+        "productivity": 179,
+        "weather": 162,
+        "communication": 72,
+        "commerce": 59,
+        "health_food": 41
+      },
+      "tools_per_sample": {
+        "mean": 2.455,
+        "p50": 2,
+        "p95": 6,
+        "max": 37
+      },
+      "calls_per_sample": {
+        "mean": 0.907,
+        "p50": 1,
+        "p95": 3,
+        "max": 8
+      },
+      "args_per_call": {
+        "mean": 2.961,
+        "p50": 3,
+        "p95": 5,
+        "max": 16
+      },
+      "calls_with_nested_args_frac": 0.1187,
+      "calls_on_tools_with_enum_frac": 0.3401,
+      "invalid_label_samples": 90,
+      "invalid_label_rate": 0.0259,
+      "validation_errors": {
+        "expected_tool_callsX: argument X invalid: X is not one of X": 47,
+        "expected_tool_callsX: argument X invalid: X is not of type X": 19,
+        "expected_tool_callsX: argument X invalid: False is not of type X": 12,
+        "expected_tool_callsX: missing required argument X": 9,
+        "expected_tool_callsX: argument X invalid: True is not of type X": 5,
+        "expected_tool_callsX: unknown argument(s) X": 4,
+        "expected_tool_callsX: argument X invalid: X is not one of [X, X, X, X, X, X, X, X, X, X, X": 3,
+        "expected_tool_callsX: argument X invalid: \"dataX\" is not of type X": 2,
+        "expected_tool_callsX: argument X invalid: X is not one of [X, X, X, X, X, X, X, X, 'promot": 1,
+        "argument_optionsX.auto_loan_payment_start: no acceptable value": 1,
+        "argument_optionsX.bank_hours_start: no acceptable value": 1,
+        "argument_optionsX.acc_routing_start: no acceptable value": 1,
+        "argument_optionsX.atm_finder_start: no acceptable value": 1,
+        "argument_optionsX.faq_link_accounts_start: no acceptable value": 1,
+        "argument_optionsX.get_balance_start: no acceptable value": 1
+      },
+      "exact_duplicate_excess": 3,
+      "near_duplicate_excess_user_text": 299,
+      "template_groups": 2974,
+      "largest_template_group": 194,
+      "per_category_raw": {
+        "simple_python": 400,
+        "multiple": 200,
+        "live_simple": 258,
+        "live_multiple": 1053,
+        "parallel": 200,
+        "parallel_multiple": 200,
+        "live_parallel": 16,
+        "live_parallel_multiple": 24,
+        "irrelevance": 240,
+        "live_irrelevance": 884,
+        "live_relevance (not converted: no ground truth)": 16
+      },
+      "tokens": {
+        "mean": 707.686,
+        "p50": 536,
+        "p95": 1733,
+        "max": 6117,
+        "n": 2000,
+        "frac_over_2048": 0.0205,
+        "frac_over_4096": 0.0015
+      }
+    },
+    "glaive_v2_first_decision": {
+      "dataset": "glaive_v2_first_decision",
+      "status": "audited",
+      "raw_records": 112960,
+      "samples": 112955,
+      "adapter_errors": {
+        "unparsable functioncall": 5
+      },
+      "adapter_error_rate": 0.0,
+      "task_types": {
+        "no_tool": 75193,
+        "single_step": 37762
+      },
+      "no_tool_reasons": {
+        "tools_not_needed": 40595,
+        "no_tools_available": 34598
+      },
+      "unique_tool_names": 1071,
+      "unique_tool_definitions": 27303,
+      "tool_categories_by_definition": {
+        "finance": 5509,
+        "media_entertainment": 4989,
+        "text_data": 4649,
+        "math_science": 3986,
+        "travel_location": 2187,
+        "productivity": 1885,
+        "health_food": 1787,
+        "other": 1086,
+        "communication": 505,
+        "commerce": 400,
+        "weather": 238,
+        "devops_enterprise": 82
+      },
+      "tools_per_sample": {
+        "mean": 0.826,
+        "p50": 1,
+        "p95": 2,
+        "max": 2
+      },
+      "calls_per_sample": {
+        "mean": 0.334,
+        "p50": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "args_per_call": {
+        "mean": 1.787,
+        "p50": 2,
+        "p95": 3,
+        "max": 6
+      },
+      "calls_with_nested_args_frac": 0.1245,
+      "calls_on_tools_with_enum_frac": 0.009,
+      "invalid_label_samples": 741,
+      "invalid_label_rate": 0.0066,
+      "validation_errors": {
+        "tools: duplicate tool names": 351,
+        "expected_tool_callsX: argument X invalid: X is a required property": 335,
+        "expected_tool_callsX: missing required argument X": 151,
+        "expected_tool_callsX: unknown argument(s) X": 127,
+        "expected_tool_callsX: tool X has invalid schema for X: True is not of type X": 19,
+        "expected_tool_callsX: argument X invalid: X is not of type X": 2,
+        "expected_tool_callsX: argument X invalid: {X: X} is valid under each of {X: {X: {X: X}, X:": 1,
+        "expected_tool_callsX: tool X has invalid schema for X: {X: X, X: X, X: X} is not of type X": 1,
+        "expected_tool_callsX: tool X has malformed parameter schema": 1,
+        "expected_tool_callsX: tool X has invalid schema for X: X has non-unique elements": 1,
+        "expected_tool_callsX: argument X invalid: {X: X} is not valid under any of the given schem": 1
+      },
+      "exact_duplicate_excess": 27133,
+      "near_duplicate_excess_user_text": 68207,
+      "template_groups": 43885,
+      "largest_template_group": 3860,
+      "tokens": {
+        "mean": 214.541,
+        "p50": 218,
+        "p95": 364,
+        "max": 1157,
+        "n": 2000,
+        "frac_over_2048": 0.0,
+        "frac_over_4096": 0.0
+      }
+    },
+    "glaive_v2_all_decisions": {
+      "dataset": "glaive_v2_all_decisions",
+      "status": "audited",
+      "raw_records": 112960,
+      "samples": 356797,
+      "adapter_errors": {
+        "unparsable functioncall": 17,
+        "arguments not an object": 13,
+        "unterminated arguments string": 7,
+        "arguments not JSON": 1
+      },
+      "adapter_error_rate": 0.0003,
+      "task_types": {
+        "no_tool": 273002,
+        "single_step": 45584,
+        "multi_turn": 38211
+      },
+      "no_tool_reasons": {
+        "tools_not_needed": 66835,
+        "post_tool_response": 83561,
+        "no_tools_available": 122606
+      },
+      "unique_tool_names": 1071,
+      "unique_tool_definitions": 27303,
+      "tool_categories_by_definition": {
+        "finance": 5509,
+        "media_entertainment": 4989,
+        "text_data": 4649,
+        "math_science": 3986,
+        "travel_location": 2187,
+        "productivity": 1885,
+        "health_food": 1787,
+        "other": 1086,
+        "communication": 505,
+        "commerce": 400,
+        "weather": 238,
+        "devops_enterprise": 82
+      },
+      "tools_per_sample": {
+        "mean": 0.797,
+        "p50": 1,
+        "p95": 2,
+        "max": 2
+      },
+      "calls_per_sample": {
+        "mean": 0.235,
+        "p50": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "args_per_call": {
+        "mean": 1.876,
+        "p50": 2,
+        "p95": 3,
+        "max": 6
+      },
+      "calls_with_nested_args_frac": 0.1173,
+      "calls_on_tools_with_enum_frac": 0.0135,
+      "invalid_label_samples": 2411,
+      "invalid_label_rate": 0.0068,
+      "validation_errors": {
+        "tools: duplicate tool names": 1150,
+        "expected_tool_callsX: argument X invalid: X is a required property": 912,
+        "expected_tool_callsX: missing required argument X": 447,
+        "expected_tool_callsX: unknown argument(s) X": 299,
+        "expected_tool_callsX: argument X invalid: X is not of type X": 34,
+        "expected_tool_callsX: tool X has invalid schema for X: True is not of type X": 33,
+        "expected_tool_callsX: tool X not in provided tools": 25,
+        "expected_tool_callsX: argument X invalid: None is not of type X": 10,
+        "expected_tool_callsX: tool X has malformed parameter schema": 4,
+        "expected_tool_callsX: tool X has invalid schema for X: {X: X, X: X, X: X} is not of type X": 3,
+        "expected_tool_callsX: tool X has invalid schema for X: X has non-unique elements": 3,
+        "expected_tool_callsX: argument X invalid: {X: X} is not valid under any of the given schem": 2,
+        "expected_tool_callsX: argument X invalid: {X: X} is valid under each of {X: {X: {X: X}, X:": 1,
+        "expected_tool_callsX: tool X has invalid schema for X: {} is not valid under any of the gi": 1,
+        "expected_tool_callsX: argument X invalid: X is not one of X": 1
+      },
+      "exact_duplicate_excess": 57966,
+      "near_duplicate_excess_user_text": 199151,
+      "template_groups": 43885,
+      "largest_template_group": 9692
+    },
+    "xlam60k": {
+      "dataset": "xlam60k",
+      "status": "unavailable (not downloaded; gated?)"
+    }
+  },
+  "contamination": {
+    "glaive_v2_first_decision_vs_bfcl_v4": {
+      "eval_samples": 3475,
+      "exact_query_match_frac": 0.0029,
+      "template_match_frac": 0.0593,
+      "any_8gram_overlap_frac": 0.0616,
+      "eval_tool_names_seen_in_train_frac": 0.0411,
+      "eval_tool_name+desc_seen_in_train_frac": 0.0
+    }
+  },
+  "qwen25_chat_template": {
+    "has_chat_template": true,
+    "template_accepts_tools": true,
+    "emits_tool_call_tags": true,
+    "renders_tool_role": true,
+    "has_generation_markers": false,
+    "eos_token": "<|im_end|>",
+    "pad_token": "<|endoftext|>",
+    "model_max_length": 131072
+  }
+}
