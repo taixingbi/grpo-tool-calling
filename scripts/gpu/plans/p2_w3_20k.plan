@@ -1,0 +1,5 @@
+# Window 3: scale-up with the selected mixture (E2 = 5% When2Call, D-028) to 20,000 rows (1,250 steps = 1 pass)
+p2_E0_dev_w3|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E0_dev_w3.jsonl --select dev
+p2_E2_dev_w3|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E2_dev_w3.jsonl --select dev --model ckpt/E2/merged
+p2_S20k_train|6000|.venv-gpu/bin/python src/training/sft_train.py --config configs/sft.yaml --train data/mix/S20k_r05.train.jsonl.gz --val-dir data/mix --out ckpt/S20k --max-steps 1250 --eval-steps 250 --eval-before
+p2_S20k_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_S20k_dev.jsonl --select dev --model ckpt/S20k/merged

@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ src/training/sft_train.py\ --config\ configs/sft.yaml\ --train\ data/mix/E2.train.jsonl.gz\ --val-dir\ data/mix\ --out\ ckpt/E2\ --max-steps\ 312\ --eval-steps\ 104 

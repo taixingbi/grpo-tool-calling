@@ -1,0 +1,151 @@
+split,reference,experiment,group,measure,count
+dev,E0,E1,ALL,C->I,57
+dev,E0,E1,ALL,I->I,71
+dev,E0,E1,ALL,C->C,156
+dev,E0,E1,ALL,I->C,16
+dev,E0,E1,unnecessary_tool_call,new_errors,80
+dev,E0,E1,unnecessary_tool_call,introduced (C->I),47
+dev,E0,E1,unnecessary_tool_call,ref_errors,33
+dev,E0,E1,unnecessary_tool_call,fixed (I->C),0
+dev,E0,E1,unnecessary_tool_call,persisted same type (I->I),33
+dev,E0,E1,unnecessary_tool_call,changed type (I->I),0
+dev,E0,E1,missing_tool_call,ref_errors,1
+dev,E0,E1,missing_tool_call,fixed (I->C),0
+dev,E0,E1,missing_tool_call,persisted same type (I->I),0
+dev,E0,E1,missing_tool_call,changed type (I->I),1
+dev,E0,E1,wrong_tool_selection,ref_errors,5
+dev,E0,E1,wrong_tool_selection,fixed (I->C),1
+dev,E0,E1,wrong_tool_selection,persisted same type (I->I),4
+dev,E0,E1,wrong_tool_selection,changed type (I->I),0
+dev,E0,E1,wrong_tool_selection,new_errors,6
+dev,E0,E1,wrong_tool_selection,introduced (C->I),0
+dev,E0,E1,wrong_argument_value,ref_errors,41
+dev,E0,E1,wrong_argument_value,fixed (I->C),13
+dev,E0,E1,wrong_argument_value,persisted same type (I->I),27
+dev,E0,E1,wrong_argument_value,changed type (I->I),1
+dev,E0,E1,wrong_argument_value,new_errors,38
+dev,E0,E1,wrong_argument_value,introduced (C->I),10
+dev,E0,E1,parallel_call_error,new_errors,4
+dev,E0,E1,parallel_call_error,introduced (C->I),0
+dev,E0,E1,parallel_call_error,ref_errors,6
+dev,E0,E1,parallel_call_error,fixed (I->C),2
+dev,E0,E1,parallel_call_error,persisted same type (I->I),3
+dev,E0,E1,parallel_call_error,changed type (I->I),1
+dev,E0,E1,formatting_error,ref_errors,1
+dev,E0,E1,formatting_error,fixed (I->C),0
+dev,E0,E1,formatting_error,persisted same type (I->I),0
+dev,E0,E1,formatting_error,changed type (I->I),1
+dev,E0,E2,ALL,C->C,201
+dev,E0,E2,ALL,I->I,58
+dev,E0,E2,ALL,I->C,29
+dev,E0,E2,ALL,C->I,12
+dev,E0,E2,unnecessary_tool_call,ref_errors,33
+dev,E0,E2,unnecessary_tool_call,fixed (I->C),12
+dev,E0,E2,unnecessary_tool_call,persisted same type (I->I),21
+dev,E0,E2,unnecessary_tool_call,changed type (I->I),0
+dev,E0,E2,unnecessary_tool_call,new_errors,23
+dev,E0,E2,unnecessary_tool_call,introduced (C->I),2
+dev,E0,E2,missing_tool_call,new_errors,4
+dev,E0,E2,missing_tool_call,introduced (C->I),2
+dev,E0,E2,missing_tool_call,ref_errors,1
+dev,E0,E2,missing_tool_call,fixed (I->C),0
+dev,E0,E2,missing_tool_call,persisted same type (I->I),1
+dev,E0,E2,missing_tool_call,changed type (I->I),0
+dev,E0,E2,wrong_tool_selection,ref_errors,5
+dev,E0,E2,wrong_tool_selection,fixed (I->C),1
+dev,E0,E2,wrong_tool_selection,persisted same type (I->I),4
+dev,E0,E2,wrong_tool_selection,changed type (I->I),0
+dev,E0,E2,wrong_tool_selection,new_errors,6
+dev,E0,E2,wrong_tool_selection,introduced (C->I),0
+dev,E0,E2,wrong_argument_value,ref_errors,41
+dev,E0,E2,wrong_argument_value,fixed (I->C),14
+dev,E0,E2,wrong_argument_value,persisted same type (I->I),25
+dev,E0,E2,wrong_argument_value,changed type (I->I),2
+dev,E0,E2,wrong_argument_value,new_errors,33
+dev,E0,E2,wrong_argument_value,introduced (C->I),8
+dev,E0,E2,parallel_call_error,new_errors,4
+dev,E0,E2,parallel_call_error,introduced (C->I),0
+dev,E0,E2,parallel_call_error,ref_errors,6
+dev,E0,E2,parallel_call_error,fixed (I->C),2
+dev,E0,E2,parallel_call_error,persisted same type (I->I),3
+dev,E0,E2,parallel_call_error,changed type (I->I),1
+dev,E0,E2,formatting_error,ref_errors,1
+dev,E0,E2,formatting_error,fixed (I->C),0
+dev,E0,E2,formatting_error,persisted same type (I->I),0
+dev,E0,E2,formatting_error,changed type (I->I),1
+dev,E0,E3,ALL,C->C,197
+dev,E0,E3,ALL,I->C,34
+dev,E0,E3,ALL,I->I,53
+dev,E0,E3,ALL,C->I,16
+dev,E0,E3,unnecessary_tool_call,ref_errors,33
+dev,E0,E3,unnecessary_tool_call,fixed (I->C),21
+dev,E0,E3,unnecessary_tool_call,persisted same type (I->I),12
+dev,E0,E3,unnecessary_tool_call,changed type (I->I),0
+dev,E0,E3,unnecessary_tool_call,new_errors,12
+dev,E0,E3,unnecessary_tool_call,introduced (C->I),0
+dev,E0,E3,missing_tool_call,new_errors,7
+dev,E0,E3,missing_tool_call,introduced (C->I),5
+dev,E0,E3,missing_tool_call,ref_errors,1
+dev,E0,E3,missing_tool_call,fixed (I->C),0
+dev,E0,E3,missing_tool_call,persisted same type (I->I),1
+dev,E0,E3,missing_tool_call,changed type (I->I),0
+dev,E0,E3,wrong_tool_selection,ref_errors,5
+dev,E0,E3,wrong_tool_selection,fixed (I->C),0
+dev,E0,E3,wrong_tool_selection,persisted same type (I->I),4
+dev,E0,E3,wrong_tool_selection,changed type (I->I),1
+dev,E0,E3,wrong_tool_selection,new_errors,6
+dev,E0,E3,wrong_tool_selection,introduced (C->I),0
+dev,E0,E3,wrong_argument_value,ref_errors,41
+dev,E0,E3,wrong_argument_value,fixed (I->C),11
+dev,E0,E3,wrong_argument_value,persisted same type (I->I),27
+dev,E0,E3,wrong_argument_value,changed type (I->I),3
+dev,E0,E3,wrong_argument_value,new_errors,38
+dev,E0,E3,wrong_argument_value,introduced (C->I),10
+dev,E0,E3,parallel_call_error,new_errors,6
+dev,E0,E3,parallel_call_error,introduced (C->I),1
+dev,E0,E3,parallel_call_error,ref_errors,6
+dev,E0,E3,parallel_call_error,fixed (I->C),2
+dev,E0,E3,parallel_call_error,persisted same type (I->I),3
+dev,E0,E3,parallel_call_error,changed type (I->I),1
+dev,E0,E3,formatting_error,ref_errors,1
+dev,E0,E3,formatting_error,fixed (I->C),0
+dev,E0,E3,formatting_error,persisted same type (I->I),0
+dev,E0,E3,formatting_error,changed type (I->I),1
+dev,E0,E4,ALL,C->C,189
+dev,E0,E4,ALL,I->C,32
+dev,E0,E4,ALL,I->I,55
+dev,E0,E4,ALL,C->I,24
+dev,E0,E4,unnecessary_tool_call,ref_errors,33
+dev,E0,E4,unnecessary_tool_call,fixed (I->C),21
+dev,E0,E4,unnecessary_tool_call,persisted same type (I->I),12
+dev,E0,E4,unnecessary_tool_call,changed type (I->I),0
+dev,E0,E4,unnecessary_tool_call,new_errors,12
+dev,E0,E4,unnecessary_tool_call,introduced (C->I),0
+dev,E0,E4,missing_tool_call,new_errors,18
+dev,E0,E4,missing_tool_call,introduced (C->I),12
+dev,E0,E4,missing_tool_call,ref_errors,1
+dev,E0,E4,missing_tool_call,fixed (I->C),0
+dev,E0,E4,missing_tool_call,persisted same type (I->I),1
+dev,E0,E4,missing_tool_call,changed type (I->I),0
+dev,E0,E4,wrong_tool_selection,ref_errors,5
+dev,E0,E4,wrong_tool_selection,fixed (I->C),1
+dev,E0,E4,wrong_tool_selection,persisted same type (I->I),4
+dev,E0,E4,wrong_tool_selection,changed type (I->I),0
+dev,E0,E4,wrong_tool_selection,new_errors,5
+dev,E0,E4,wrong_tool_selection,introduced (C->I),1
+dev,E0,E4,wrong_argument_value,ref_errors,41
+dev,E0,E4,wrong_argument_value,fixed (I->C),8
+dev,E0,E4,wrong_argument_value,persisted same type (I->I),29
+dev,E0,E4,wrong_argument_value,changed type (I->I),4
+dev,E0,E4,wrong_argument_value,new_errors,40
+dev,E0,E4,wrong_argument_value,introduced (C->I),11
+dev,E0,E4,parallel_call_error,new_errors,4
+dev,E0,E4,parallel_call_error,introduced (C->I),0
+dev,E0,E4,parallel_call_error,ref_errors,6
+dev,E0,E4,parallel_call_error,fixed (I->C),2
+dev,E0,E4,parallel_call_error,persisted same type (I->I),3
+dev,E0,E4,parallel_call_error,changed type (I->I),1
+dev,E0,E4,formatting_error,ref_errors,1
+dev,E0,E4,formatting_error,fixed (I->C),0
+dev,E0,E4,formatting_error,persisted same type (I->I),0
+dev,E0,E4,formatting_error,changed type (I->I),1

@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ scripts/gpu/generate_vllm.py\ --prompts\ prompts/p1_prompts_native.jsonl\ --out\ runs/p2_E3_dev.jsonl\ --select\ dev\ --model\ ckpt/E3/merged 

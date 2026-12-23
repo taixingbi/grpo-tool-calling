@@ -1,0 +1,69 @@
+[2026-12-22T20:38:19-05:00] orch: start plan scripts/gpu/plans/p2_w2_pilot.plan (watchdog 160 min)
+[2026-12-22T20:38:19-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 382529, engine pids [ 382586 382587 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:38:19-05:00] open: watchdog pid 383561 armed; forced restore at 2026-12-22T23:18:19-05:00
+[2026-12-22T20:38:19-05:00] open: stopping service: SIGTERM to verified listener pid 382529
+[2026-12-22T20:38:33-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T20:38:33-05:00] orch: job p2_E0_dev start (max 900s)
+started p2_E0_dev pid 383610
+p2_E0_dev rc=0 wall=32s
+INFO 12-22 20:38:49 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 14.59, "output_tokens": 18230, "truncated": 0, "output_tokens_per_s": 1249.8}
+[2026-12-22T20:39:08-05:00] orch: job p2_E0_dev rc=0
+[2026-12-22T20:39:08-05:00] orch: job p2_E1_train start (max 2700s)
+started p2_E1_train pid 383775
+p2_E1_train rc=0 wall=1094s
+{'train_runtime': 1077.7551, 'train_samples_per_second': 4.632, 'train_steps_per_second': 0.289, 'train_loss': 0.037903244130295485, 'epoch': 1.0, 'gpu_max_alloc_gb': 6.442, 'gpu_max_reserved_gb': 13.537}
+{"train_s": 1077.9, "s_per_step": 3.455, "train_loss_mean": 0.037903244130295485, "gpu_max_reserved_gb": 13.572, "reload_check": {"adapter_tensors_keys": 392, "adapter_tensors_max_abs_diff": 0.0, "adapter_dtypes": {"in_memory": "torch.float32", "reloaded": "torch.float32"}, "max_abs_logit_diff": 1.921875, "argmax_agreement": 0.9780876636505127}}
+[2026-12-22T20:57:24-05:00] orch: job p2_E1_train rc=0
+[2026-12-22T20:57:24-05:00] orch: job p2_E1_dev start (max 900s)
+started p2_E1_dev pid 385364
+p2_E1_dev rc=0 wall=35s
+INFO 12-22 20:57:42 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 13.6, "output_tokens": 16344, "truncated": 0, "output_tokens_per_s": 1201.5}
+[2026-12-22T20:57:59-05:00] orch: job p2_E1_dev rc=0
+[2026-12-22T20:57:59-05:00] orch: job p2_E2_train start (max 2700s)
+started p2_E2_train pid 385526
+p2_E2_train rc=0 wall=1090s
+{'train_runtime': 1074.1573, 'train_samples_per_second': 4.647, 'train_steps_per_second': 0.29, 'train_loss': 0.057281908562006906, 'epoch': 1.0, 'gpu_max_alloc_gb': 6.442, 'gpu_max_reserved_gb': 13.537}
+{"train_s": 1074.3, "s_per_step": 3.443, "train_loss_mean": 0.057281908562006906, "gpu_max_reserved_gb": 13.572, "reload_check": {"adapter_tensors_keys": 392, "adapter_tensors_max_abs_diff": 0.0, "adapter_dtypes": {"in_memory": "torch.float32", "reloaded": "torch.float32"}, "max_abs_logit_diff": 1.0, "argmax_agreement": 0.980079710483551}}
+[2026-12-22T21:16:09-05:00] orch: job p2_E2_train rc=0
+[2026-12-22T21:16:09-05:00] orch: job p2_E2_dev start (max 900s)
+started p2_E2_dev pid 387659
+p2_E2_dev rc=0 wall=29s
+INFO 12-22 21:16:22 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 12.4, "output_tokens": 14323, "truncated": 0, "output_tokens_per_s": 1155.3}
+[2026-12-22T21:16:39-05:00] orch: job p2_E2_dev rc=0
+[2026-12-22T21:16:39-05:00] orch: job p2_E3_train start (max 2700s)
+started p2_E3_train pid 387877
+p2_E3_train rc=0 wall=1085s
+{'train_runtime': 1074.8346, 'train_samples_per_second': 4.644, 'train_steps_per_second': 0.29, 'train_loss': 0.07313442224105342, 'epoch': 1.0, 'gpu_max_alloc_gb': 6.442, 'gpu_max_reserved_gb': 18.486}
+{"train_s": 1075.0, "s_per_step": 3.445, "train_loss_mean": 0.07313442224105342, "gpu_max_reserved_gb": 18.523, "reload_check": {"adapter_tensors_keys": 392, "adapter_tensors_max_abs_diff": 0.0, "adapter_dtypes": {"in_memory": "torch.float32", "reloaded": "torch.float32"}, "max_abs_logit_diff": 1.015625, "argmax_agreement": 0.9820717573165894}}
+[2026-12-22T21:34:45-05:00] orch: job p2_E3_train rc=0
+[2026-12-22T21:34:45-05:00] orch: job p2_E3_dev start (max 900s)
+started p2_E3_dev pid 389556
+p2_E3_dev rc=0 wall=31s
+INFO 12-22 21:35:00 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 12.42, "output_tokens": 14305, "truncated": 0, "output_tokens_per_s": 1151.5}
+[2026-12-22T21:35:20-05:00] orch: job p2_E3_dev rc=0
+[2026-12-22T21:35:20-05:00] orch: job p2_E4_train start (max 2700s)
+started p2_E4_train pid 389723
+p2_E4_train rc=0 wall=1069s
+{'train_runtime': 1057.3136, 'train_samples_per_second': 4.721, 'train_steps_per_second': 0.295, 'train_loss': 0.10508479189593345, 'epoch': 1.0, 'gpu_max_alloc_gb': 6.442, 'gpu_max_reserved_gb': 16.115}
+{"train_s": 1057.4, "s_per_step": 3.389, "train_loss_mean": 0.10508479189593345, "gpu_max_reserved_gb": 16.15, "reload_check": {"adapter_tensors_keys": 392, "adapter_tensors_max_abs_diff": 0.0, "adapter_dtypes": {"in_memory": "torch.float32", "reloaded": "torch.float32"}, "max_abs_logit_diff": 1.1875, "argmax_agreement": 0.9780876636505127}}
+[2026-12-22T21:53:10-05:00] orch: job p2_E4_train rc=0
+[2026-12-22T21:53:10-05:00] orch: job p2_E4_dev start (max 900s)
+started p2_E4_dev pid 391403
+p2_E4_dev rc=0 wall=28s
+INFO 12-22 21:53:23 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 12.37, "output_tokens": 13936, "truncated": 0, "output_tokens_per_s": 1126.5}
+[2026-12-22T21:53:40-05:00] orch: job p2_E4_dev rc=0
+[2026-12-22T21:53:40-05:00] orch: plan complete
+[2026-12-22T21:53:40-05:00] orch: closing window (trap)
+[2026-12-22T21:53:40-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T21:53:40-05:00] close: launching original service
+[2026-12-22T21:54:40-05:00] close: health 200 after 60 s
+[2026-12-22T21:54:40-05:00] close: downtime 4581 s (SIGTERM -> health 200)
+[2026-12-22T21:54:40-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T21:54:41-05:00] close: verified: test inference answered 4
+[2026-12-22T21:54:41-05:00] close: watchdog stopped
+[2026-12-22T21:54:41-05:00] orch: close rc=0

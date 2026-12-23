@@ -1,0 +1,25 @@
+{
+  "name": "S20k_r00",
+  "seed": 42,
+  "max_len": 2048,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "rows": 20000,
+  "xlam_rows": 20000,
+  "notool_rows": 0,
+  "notool_pool": null,
+  "notool_fraction": 0.0,
+  "decision_types": {
+    "tool_call_required": 20000
+  },
+  "tokens": 10858190,
+  "supervised_tokens": 1069280,
+  "tokens_tool_rows": 10858190,
+  "tokens_notool_rows": 0,
+  "max_row_tokens": 1927,
+  "dropped_too_long_in_candidates": 5,
+  "boundary_inconsistent_rows": 0,
+  "sample_ids_sha256": "cbd76a1afa0f84133d1941b936e0b8c12141370e75b2d4a8f570354e28fb2220",
+  "file": "data/processed/p2/mix/S20k_r00.train.jsonl.gz",
+  "content_sha256": "4d3f239d517f8ef80c5c2d415e424fe3f3ff64963f25d4b79f0a6f414eb0d752",
+  "pool_manifest_sha256": "b2f7eac44b918ddd6cf18451fae15d928324ba828d7e1033bf1259214d9d4dac"
+}

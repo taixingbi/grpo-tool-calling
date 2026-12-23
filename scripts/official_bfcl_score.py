@@ -45,7 +45,9 @@ def verify_data(categories: set[str]) -> dict:
     out = {}
     for cat in sorted(categories):
         for rel in (f"BFCL_v4_{cat}.json", f"possible_answer/BFCL_v4_{cat}.json"):
-            a, b = PKG_DATA / rel, ROOT / "data/raw/bfcl_v4" / rel
+            a = PKG_DATA / rel
+            b = next((d / rel for d in (ROOT / "data/raw/bfcl_v4", ROOT / "data/raw/bfcl_v4_confirm")
+                      if (d / rel).exists()), ROOT / "data/raw/bfcl_v4" / rel)
             if not a.exists() and not b.exists():
                 continue
             ha, hb = (hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in (a, b))
@@ -80,9 +82,13 @@ def main() -> int:
                 res = eval_runner._evaluate_single_relevance_entry(
                     dec, rid, r["completion"], entries[rid], MODEL_NAME, cat)
             else:
+                # same language selection as eval_runner.ast_file_runner (Phase 2: confirmatory java/js)
+                lang, fmt = ((Language.JAVA, ReturnFormat.JAVA) if cat.endswith("_java") else
+                             (Language.JAVASCRIPT, ReturnFormat.JAVASCRIPT) if cat.endswith("_javascript") else
+                             (Language.PYTHON, ReturnFormat.PYTHON))
                 res = eval_runner._evaluate_single_ast_entry(
                     dec, rid, r["completion"], answers[rid], entries[rid], MODEL_NAME, cat,
-                    Language.PYTHON, ReturnFormat.PYTHON, False)
+                    lang, fmt, False)
             f.write(json.dumps({"id": rid, "category": cat, "valid": bool(res["valid"]),
                                 "error_type": res.get("error_type"),
                                 "error": str(res.get("error"))[:300] if not res["valid"] else None}) + "\n")

@@ -32,6 +32,16 @@
       "tokens": 57109,
       "supervised_tokens": 6096,
       "rows_notool": 200
+    },
+    "val_glaive_general": {
+      "rows": 198,
+      "sha256": "064e876f972d67553be5a7bd887b18130c57992cf5c29a1b22cf6b58b447a237",
+      "boundary_inconsistent": 0,
+      "tokens": 82310,
+      "supervised_tokens": 54272,
+      "rows_general": 198,
+      "dropped_too_long": 2,
+      "note": "forgetting probe: Glaive first-turn general answers with NO tools offered (never trained on)"
     }
   }
 }

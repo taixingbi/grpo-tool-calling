@@ -77,6 +77,7 @@ def main() -> int:
     ap.add_argument("--max-steps", type=int, default=None)
     ap.add_argument("--eval-steps", type=int, default=None)
     ap.add_argument("--no-merge", action="store_true")
+    ap.add_argument("--eval-before", action="store_true", help="evaluate val losses before training (base model)")
     ap.add_argument("--cpu-dry-run", action="store_true",
                     help="pre-window code check on CPU: 2 steps, accumulation 2, 4 val rows per set, fp32")
     args = ap.parse_args()
@@ -154,6 +155,7 @@ def main() -> int:
                       data_collator=make_collator(tok.pad_token_id), callbacks=[Mem()])
     if cuda:
         torch.cuda.reset_peak_memory_stats()
+    eval_before = trainer.evaluate() if args.eval_before else None
     t1 = time.time()
     res = trainer.train()
     train_s = time.time() - t1
@@ -231,7 +233,7 @@ def main() -> int:
         "first_losses": [h["loss"] for h in train_log[:5]], "last_losses": [h["loss"] for h in train_log[-5:]],
         "grad_norm": {"first": gn[:5], "last": gn[-5:], "max": max(gn) if gn else None,
                       "any_nonfinite": any(not math.isfinite(g) for g in gn)},
-        "eval_log": eval_log, "train_log": train_log,
+        "eval_before_training": eval_before, "eval_log": eval_log, "train_log": train_log,
         "gpu_max_alloc_gb": round(torch.cuda.max_memory_allocated() / 2**30, 3) if cuda else None,
         "gpu_max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 3) if cuda else None,
         "mem_trace": mem_trace[-3:],

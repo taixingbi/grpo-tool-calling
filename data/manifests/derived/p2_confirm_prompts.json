@@ -1,0 +1,7 @@
+{
+  "file": "p2_confirm_prompts_native.jsonl",
+  "rows": 166,
+  "sha256": "fae78cc71f9a34e48745b2d7ad82a4c7ad94e71c500af3992b42ea51fafb694a",
+  "max_prompt_tokens": 1681,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+}
