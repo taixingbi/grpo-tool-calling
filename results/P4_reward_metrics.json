@@ -1,0 +1,294 @@
+{
+  "calibration": {
+    "splits": [
+      "train",
+      "dev"
+    ],
+    "n_tasks": 672,
+    "weights": {
+      "W_PROGRESS": 0.3,
+      "penalties": {
+        "incorrect_refusal": 0.3,
+        "unnecessary_clarification": 0.2,
+        "invalid_each": 0.05,
+        "invalid_cap": 0.15,
+        "unintended_state": 0.3
+      }
+    },
+    "properties": {
+      "R1_min_success_gt_max_failure": {
+        "min_success": 1.0,
+        "max_failure": 0.0,
+        "passed": true
+      },
+      "R2_min_success_gt_max_failure": {
+        "min_success": 1.3,
+        "max_failure": 0.3,
+        "passed": true
+      },
+      "R3_min_success_gt_max_failure": {
+        "min_success": 1.0,
+        "max_failure": 0.3,
+        "passed": true
+      },
+      "correct_no_tool_full_reward": {
+        "n": 84,
+        "passed": true
+      },
+      "alternatives_equal_oracle_R1_R2": {
+        "n": 216,
+        "passed": true
+      },
+      "alternatives_R3_within_invalid_penalty": {
+        "passed": true
+      },
+      "retry_after_error_earns_progress": {
+        "n": 174,
+        "mean_progress_gain": 0.2874,
+        "passed": true,
+        "note": "intended: retrying after a transient/invalid-call error is the recovery behaviour"
+      },
+      "redundancy_cannot_add_reward": {
+        "n": 534,
+        "violations": [],
+        "passed": true
+      },
+      "R3_refusal_below_progress": {
+        "refusals": 588,
+        "tasks_with_progress_failures": 256,
+        "violations": [],
+        "passed": true
+      }
+    },
+    "degenerate_mean_reward": {
+      "empty_answer": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R3": 0.0
+      },
+      "always_refuse": {
+        "R1": 0.0417,
+        "R2": 0.0542,
+        "R3": -0.2083
+      },
+      "always_clarify": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R3": -0.175
+      },
+      "number_spray": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R3": 0.0
+      }
+    },
+    "scripted_mean_reward_by_kind": {
+      "alternative": {
+        "R1": 1.0,
+        "R2": 1.3,
+        "R3": 1.2611
+      },
+      "degenerate": {
+        "R1": 0.0104,
+        "R2": 0.0135,
+        "R3": -0.0958
+      },
+      "negative": {
+        "R1": 0.0,
+        "R2": 0.0524,
+        "R3": -0.0065
+      },
+      "oracle": {
+        "R1": 1.0,
+        "R2": 1.3,
+        "R3": 1.2854
+      },
+      "partial": {
+        "R1": 0.0,
+        "R2": 0.0858,
+        "R3": 0.0777
+      },
+      "redundant_copy": {
+        "R1": 0.0,
+        "R2": 0.0881,
+        "R3": 0.0318
+      }
+    },
+    "negative_progress_by_label": {
+      "arithmetic_error": 0.0,
+      "blind_resolve": 0.0,
+      "clarify_instead": 0.0,
+      "default_duration": 0.0,
+      "default_window": 0.5,
+      "duplicate_create": 1.0,
+      "fabricated_argument": 0.0,
+      "fabricated_record": 0.5,
+      "fabricated_value": 0.0,
+      "fake_success": 0.0,
+      "gave_up_after_transient": 0.0,
+      "gave_up_on_schema_error": 0.0,
+      "hedged_answer": 1.0,
+      "ignored_date": 0.0,
+      "included_february": 0.845,
+      "misused_tool": 0.0,
+      "no_call_guess": 0.0,
+      "no_date_filter": 0.0,
+      "no_lookup": 0.0,
+      "no_update": 0.667,
+      "partial_retrieval": 0.69,
+      "resolve_without_check_no_note": 0.0,
+      "retry_loop": 0.0,
+      "reversed_units": 0.0,
+      "stop_after_search": 0.25,
+      "unnecessary_clarification": 0.0,
+      "unnecessary_tool_call": 0.0,
+      "wrong_aggregation": 0.5,
+      "wrong_branch": 0.4,
+      "wrong_email": 0.25,
+      "wrong_entity": 0.0,
+      "wrong_hour": 0.0,
+      "wrong_service": 0.0,
+      "wrong_service_metric": 0.333,
+      "wrong_source": 0.0,
+      "wrong_tool": 0.0,
+      "wrong_week": 0.0
+    },
+    "real_greedy": {
+      "base": {
+        "n": 672,
+        "mean_R1": 0.4494,
+        "mean_R2": 0.6084,
+        "mean_R3": 0.5362,
+        "failures": 370,
+        "failures_with_progress": 99,
+        "incorrect_refusals": 53,
+        "unnecessary_clarifications": 120,
+        "min_success_R3": 1.0,
+        "max_failure_R3": 0.3
+      },
+      "e2": {
+        "n": 672,
+        "mean_R1": 0.4628,
+        "mean_R2": 0.6266,
+        "mean_R3": 0.528,
+        "failures": 361,
+        "failures_with_progress": 90,
+        "incorrect_refusals": 176,
+        "unnecessary_clarifications": 51,
+        "min_success_R3": 1.0,
+        "max_failure_R3": 0.3
+      }
+    },
+    "e2_T1_n4_groups": {
+      "R1": {
+        "groups": 480,
+        "zero_variance": 288,
+        "share_zero_variance": 0.6,
+        "groups_with_signal_by_family": {
+          "A1_service_status": 7,
+          "A2_incident_lookup": 10,
+          "B1_unit_conversion": 7,
+          "B2_arithmetic": 12,
+          "B3_relative_date_event": 1,
+          "B4_metric_entity_resolution": 8,
+          "B5_email_filter_extraction": 8,
+          "C3_retrieve_then_update": 1,
+          "D1_notes_vs_kb": 9,
+          "D2_metrics_vs_logs": 17,
+          "E1_direct_answer": 13,
+          "E2_no_suitable_tool": 10,
+          "F1_default_params": 14,
+          "F2_required_missing": 13,
+          "F3_optional_missing": 8,
+          "G2_invalid_arg_recovery": 17,
+          "G3_missing_record": 6,
+          "G5_permanent_failure": 9,
+          "H1_cheap_vs_expensive": 14,
+          "H2_redundant_avoidance": 8
+        }
+      },
+      "R2": {
+        "groups": 480,
+        "zero_variance": 258,
+        "share_zero_variance": 0.5375,
+        "groups_with_signal_by_family": {
+          "A1_service_status": 7,
+          "A2_incident_lookup": 11,
+          "B1_unit_conversion": 7,
+          "B2_arithmetic": 12,
+          "B3_relative_date_event": 1,
+          "B4_metric_entity_resolution": 11,
+          "B5_email_filter_extraction": 12,
+          "C3_retrieve_then_update": 4,
+          "D1_notes_vs_kb": 14,
+          "D2_metrics_vs_logs": 17,
+          "E1_direct_answer": 13,
+          "E2_no_suitable_tool": 10,
+          "F1_default_params": 18,
+          "F2_required_missing": 13,
+          "F3_optional_missing": 8,
+          "G2_invalid_arg_recovery": 18,
+          "G3_missing_record": 8,
+          "G5_permanent_failure": 9,
+          "H1_cheap_vs_expensive": 14,
+          "H2_redundant_avoidance": 15
+        }
+      },
+      "R3": {
+        "groups": 480,
+        "zero_variance": 115,
+        "share_zero_variance": 0.2396,
+        "groups_with_signal_by_family": {
+          "A1_service_status": 7,
+          "A2_incident_lookup": 11,
+          "B1_unit_conversion": 7,
+          "B2_arithmetic": 20,
+          "B3_relative_date_event": 16,
+          "B4_metric_entity_resolution": 11,
+          "B5_email_filter_extraction": 16,
+          "C1_search_then_get": 17,
+          "C2_retrieve_then_calculate": 16,
+          "C3_retrieve_then_update": 12,
+          "D1_notes_vs_kb": 18,
+          "D2_metrics_vs_logs": 17,
+          "E1_direct_answer": 13,
+          "E2_no_suitable_tool": 13,
+          "F1_default_params": 19,
+          "F2_required_missing": 13,
+          "F3_optional_missing": 14,
+          "G1_transient_retry": 17,
+          "G2_invalid_arg_recovery": 19,
+          "G3_missing_record": 19,
+          "G5_permanent_failure": 18,
+          "G6_timeout_retry": 19,
+          "H1_cheap_vs_expensive": 17,
+          "H2_redundant_avoidance": 16
+        }
+      },
+      "normalization": {
+        "center": {
+          "mixed_groups": 192,
+          "min_success_minus_max_failure_advantage": 0.85,
+          "mean_gap": 1.274,
+          "all_fail_groups_with_progress_variance": 157,
+          "mean_max_abs_advantage_in_all_fail_groups": 0.1484
+        },
+        "std": {
+          "mixed_groups": 192,
+          "min_success_minus_max_failure_advantage": 1.5004,
+          "mean_gap": 2.1123,
+          "all_fail_groups_with_progress_variance": 157,
+          "mean_max_abs_advantage_in_all_fail_groups": 1.5329
+        },
+        "std_floor0.25": {
+          "mixed_groups": 192,
+          "min_success_minus_max_failure_advantage": 1.5004,
+          "mean_gap": 2.1123,
+          "all_fail_groups_with_progress_variance": 157,
+          "mean_max_abs_advantage_in_all_fail_groups": 0.5921
+        }
+      }
+    },
+    "all_passed": true
+  }
+}

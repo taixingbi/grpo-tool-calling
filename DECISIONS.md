@@ -351,3 +351,61 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not started:** GRPO.
 
 *Proposed; needs approval.*
+
+## Phase 4
+
+**D-042 update · 2026-12-23 · Approved.** Phase 4 started; Base and E2 stay frozen. All Phase 3 negative results are preserved: E2 is below base on the holdouts, the GSM8K regression stands, and C1, C2, G1, G6 have no learning signal.
+
+**D-043 · 2026-12-23 · Redistribution review of published samples; artifact policy.**
+- **What is public:** the 90 rows in `results/P2_manual_review_sample.jsonl` and the 4 generations per Phase 2 run summary. They come from xLAM-60k (CC BY 4.0; the gate asks users to follow the license and cite APIGen; research release), xlam-irrelevance (CC BY 4.0), When2Call (CC BY 4.0) and Glaive v2 (Apache 2.0).
+- **Assessment:** all four licenses permit redistribution with attribution. What was missing was the notice.
+- **Fix:** `THIRD_PARTY_NOTICES.md` now gives attribution, license and the changes made. History is not rewritten (no force-push).
+- **From now on:** no new raw third-party training rows are committed. `scripts/check_artifacts.py` blocks credentials, weights, raw-data paths, files > 10 MB and third-party rows in staged files; it runs before every push. Phase 2's published excerpts are allowlisted by name.
+
+*Accepted.*
+
+**D-044 · 2026-12-23 · Reward configurations and calibration (train + dev only).**
+- **R1** = success.
+- **R2** = 1.3·success + 0.3·(1 − success)·progress.
+  - **Progress items** are derived from the hidden checks: evidence retrievals, expected writes, result-grounded answers, oracle-argument matches without invented optional filters, and use of a value from an earlier tool result.
+  - **Items are sets:** a repeated call can satisfy an item at most once.
+  - **Success always counts as progress 1,** so alternative valid paths are not penalized.
+- **R3** = R2 − 0.3 incorrect refusal − 0.2 unnecessary clarification − 0.05 per invalid call (cap 0.15) − 0.3 unintended state change.
+- **Ordering guarantee:** min success 1.15 > max failure 0.3.
+- **Calibration, all properties pass** (`results/P4_reward_metrics.json`):
+  - success > failure for all three;
+  - correct no-tool responses get the full reward;
+  - 216 alternative paths are rewarded like the oracle;
+  - 534 redundant copies add nothing; 174 retries after an error earn progress (intended);
+  - incorrect refusals rank below every failure with progress.
+- **Bug found and fixed in calibration:** a repeated call earned the "used a previous result" item. The service id appeared in an earlier result only because the policy had passed it in itself.
+- **Signal on E2 T = 1, n = 4 train groups:**
+
+  | | R1 | R2 | R3 |
+  |---|---|---|---|
+  | Zero-variance groups | 60.0% | 53.8% | 24.0% |
+
+  R3's extra variance in C1/C2/G1/G6 comes from the refusal penalty (some samples refuse, others try and fail), not from chaining or retrying.
+- **Training reward:** **R3** (task success dominates; the most complete error signal).
+- **Advantage:** **mean-centred, without division by the group std.** Std division inflates all-fail progress differences to ±1.5, as large as a success gap; centring keeps them ≈ 0.15 while the success/failure gap stays ≥ 0.85.
+- **No cost or latency** in the reward in Phase 4.
+
+*Accepted.*
+
+**D-045 · 2026-12-23 · Pre-registered pilot criteria and regression thresholds (before any training).**
+- **Selection:** dev only. Each arm's checkpoint is selected by dev task success (R1) among its saved steps. Ties go to the earlier step. The pooled holdouts are evaluated once, for the selected checkpoint of each arm.
+- **Pilot success, per arm vs its own starting checkpoint, on dev:**
+  1. task success ≥ +5 pp;
+  2. incorrect refusals reduced;
+  3. semantic argument accuracy not lower, and the invented-optional-filter rate not higher;
+  4. unnecessary-tool-call rate on no-tool tasks rises by at most 5 pp;
+  5. at least one of C1, C2, G1, G6 above 0% on dev (learning in previously unreachable families).
+- **Material regression** (selected checkpoint vs its starting checkpoint, same window, paired), any of:
+  - GSM8K −3 pp with McNemar p < 0.05;
+  - IFEval or NQ-Open −5 pp;
+  - BFCL single-turn dev (official scorer, 300) −3 pp;
+  - BFCL multi-turn −2 pp.
+- **Not evidence of improvement:** rising training reward alone.
+- **If the pilot fails:** investigate and report. The reward is not re-tuned against holdout results.
+
+*Accepted.*
