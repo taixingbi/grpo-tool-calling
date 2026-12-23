@@ -1,0 +1,44 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "stage": 1, "success": 0.9062, "R3": 1.1859, "zero_variance_groups": 2, "kl_per_token": 0.000553, "grad_norm": 0.1454, "t_step_s": 99.6, "gpu_max_reserved_gb": 11.95}
+{"step": 2, "stage": 1, "success": 0.7812, "R3": 1.0609, "zero_variance_groups": 1, "kl_per_token": 0.000461, "grad_norm": 0.115, "t_step_s": 112.3, "gpu_max_reserved_gb": 12.56}
+{"step": 3, "stage": 1, "success": 0.875, "R3": 1.1203, "zero_variance_groups": 3, "kl_per_token": 0.000422, "grad_norm": 0.255, "t_step_s": 101.1, "gpu_max_reserved_gb": 12.56}
+{"step": 4, "stage": 1, "success": 0.2188, "R3": 0.3344, "zero_variance_groups": 1, "kl_per_token": 0.000462, "grad_norm": 0.1203, "t_step_s": 122.6, "gpu_max_reserved_gb": 13.44}
+{"step": 5, "stage": 1, "success": 0.4688, "R3": 0.5703, "zero_variance_groups": 1, "kl_per_token": 0.000673, "grad_norm": 0.0558, "t_step_s": 118.1, "gpu_max_reserved_gb": 13.44}
+{"step": 6, "stage": 1, "success": 0.625, "R3": 0.875, "zero_variance_groups": 1, "kl_per_token": 0.00045, "grad_norm": 0.1395, "t_step_s": 113.4, "gpu_max_reserved_gb": 13.44}
+{"step": 7, "stage": 1, "success": 0.5312, "R3": 0.7078, "zero_variance_groups": 1, "kl_per_token": 0.000749, "grad_norm": 0.1399, "t_step_s": 112.0, "gpu_max_reserved_gb": 13.44}
+{"step": 8, "stage": 1, "success": 0.4688, "R3": 0.5969, "zero_variance_groups": 1, "kl_per_token": 0.000946, "grad_norm": 0.0435, "t_step_s": 99.3, "gpu_max_reserved_gb": 13.44}
+{"step": 9, "stage": 2, "success": 0.1875, "R3": 0.2297, "zero_variance_groups": 0, "kl_per_token": 0.000593, "grad_norm": 0.1212, "t_step_s": 127.3, "gpu_max_reserved_gb": 13.44}
+{"step": 10, "stage": 2, "success": 0.6562, "R3": 0.8359, "zero_variance_groups": 0, "kl_per_token": 0.000824, "grad_norm": 0.1542, "t_step_s": 129.5, "gpu_max_reserved_gb": 13.44}
+/home/tb/grpo-tool-calling/.venv-gpu/lib/python3.12/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"step": 11, "stage": 2, "success": 0.1875, "R3": 0.2125, "zero_variance_groups": 0, "kl_per_token": 0.000469, "grad_norm": 0.0892, "t_step_s": 113.4, "gpu_max_reserved_gb": 13.44}
+{"step": 12, "stage": 2, "success": 0.375, "R3": 0.4313, "zero_variance_groups": 2, "kl_per_token": 0.000669, "grad_norm": 0.1325, "t_step_s": 116.5, "gpu_max_reserved_gb": 13.44}
+{"step": 13, "stage": 2, "success": 0.4062, "R3": 0.5594, "zero_variance_groups": 0, "kl_per_token": 0.000541, "grad_norm": 0.1641, "t_step_s": 120.8, "gpu_max_reserved_gb": 13.44}
+{"step": 14, "stage": 2, "success": 0.3125, "R3": 0.4156, "zero_variance_groups": 0, "kl_per_token": 0.000751, "grad_norm": 0.1595, "t_step_s": 123.3, "gpu_max_reserved_gb": 13.44}
+{"step": 15, "stage": 2, "success": 0.1562, "R3": 0.1672, "zero_variance_groups": 0, "kl_per_token": 0.000852, "grad_norm": 0.1185, "t_step_s": 99.6, "gpu_max_reserved_gb": 13.44}
+{"step": 16, "stage": 2, "success": 0.375, "R3": 0.4219, "zero_variance_groups": 0, "kl_per_token": 0.000837, "grad_norm": 0.1286, "t_step_s": 138.1, "gpu_max_reserved_gb": 13.44}
+{"step": 17, "stage": 3, "success": 0.5, "R3": 0.6063, "zero_variance_groups": 0, "kl_per_token": 0.001232, "grad_norm": 0.1909, "t_step_s": 102.8, "gpu_max_reserved_gb": 13.44}
+{"step": 18, "stage": 3, "success": 0.75, "R3": 0.9375, "zero_variance_groups": 1, "kl_per_token": 0.000944, "grad_norm": 0.1887, "t_step_s": 111.6, "gpu_max_reserved_gb": 13.44}
+{"step": 19, "stage": 3, "success": 0.5312, "R3": 0.7063, "zero_variance_groups": 1, "kl_per_token": 0.00082, "grad_norm": 0.1658, "t_step_s": 114.1, "gpu_max_reserved_gb": 13.44}
+{"step": 20, "stage": 3, "success": 0.2812, "R3": 0.3122, "zero_variance_groups": 1, "kl_per_token": 0.001501, "grad_norm": 0.0763, "t_step_s": 102.4, "gpu_max_reserved_gb": 13.44}
+{"step": 21, "stage": 3, "success": 0.4062, "R3": 0.5238, "zero_variance_groups": 3, "kl_per_token": 0.000918, "grad_norm": 0.1279, "t_step_s": 101.8, "gpu_max_reserved_gb": 13.44}
+{"step": 22, "stage": 3, "success": 0.4375, "R3": 0.6063, "zero_variance_groups": 0, "kl_per_token": 0.001842, "grad_norm": 0.1524, "t_step_s": 119.0, "gpu_max_reserved_gb": 13.44}
+{"step": 23, "stage": 3, "success": 0.2188, "R3": 0.3109, "zero_variance_groups": 0, "kl_per_token": 0.001068, "grad_norm": 0.1024, "t_step_s": 130.1, "gpu_max_reserved_gb": 13.44}
+{"step": 24, "stage": 3, "success": 0.2188, "R3": 0.2881, "zero_variance_groups": 0, "kl_per_token": 0.000953, "grad_norm": 0.0717, "t_step_s": 132.8, "gpu_max_reserved_gb": 13.44}
+{"step": 25, "stage": 4, "success": 0.4375, "R3": 0.4219, "zero_variance_groups": 0, "kl_per_token": 0.001986, "grad_norm": 0.1342, "t_step_s": 127.5, "gpu_max_reserved_gb": 13.44}
+{"step": 26, "stage": 4, "success": 0.2188, "R3": 0.2172, "zero_variance_groups": 1, "kl_per_token": 0.002317, "grad_norm": 0.1271, "t_step_s": 120.4, "gpu_max_reserved_gb": 13.44}
+{"step": 27, "stage": 4, "success": 0.2812, "R3": 0.3203, "zero_variance_groups": 0, "kl_per_token": 0.001753, "grad_norm": 0.1143, "t_step_s": 135.0, "gpu_max_reserved_gb": 13.44}
+{"step": 28, "stage": 4, "success": 0.625, "R3": 0.7438, "zero_variance_groups": 0, "kl_per_token": 0.001973, "grad_norm": 0.2235, "t_step_s": 105.0, "gpu_max_reserved_gb": 13.44}
+{"step": 29, "stage": 4, "success": 0.25, "R3": 0.2422, "zero_variance_groups": 1, "kl_per_token": 0.00267, "grad_norm": 0.0368, "t_step_s": 99.8, "gpu_max_reserved_gb": 13.44}
+{"step": 30, "stage": 4, "success": 0.625, "R3": 0.7516, "zero_variance_groups": 1, "kl_per_token": 0.002017, "grad_norm": 0.1478, "t_step_s": 111.1, "gpu_max_reserved_gb": 13.44}
+{"step": 31, "stage": 4, "success": 0.5, "R3": 0.6109, "zero_variance_groups": 1, "kl_per_token": 0.003062, "grad_norm": 0.0291, "t_step_s": 102.0, "gpu_max_reserved_gb": 13.44}
+{"step": 32, "stage": 4, "success": 0.0938, "R3": 0.1156, "zero_variance_groups": 1, "kl_per_token": 0.002813, "grad_norm": 0.1421, "t_step_s": 103.3, "gpu_max_reserved_gb": 13.44}
+{"step": 33, "stage": 5, "success": 0.2812, "R3": 0.2734, "zero_variance_groups": 0, "kl_per_token": 0.002133, "grad_norm": 0.1512, "t_step_s": 107.5, "gpu_max_reserved_gb": 13.44}
+{"step": 34, "stage": 5, "success": 0.3438, "R3": 0.3859, "zero_variance_groups": 0, "kl_per_token": 0.002696, "grad_norm": 0.0985, "t_step_s": 128.7, "gpu_max_reserved_gb": 13.44}
+{"step": 35, "stage": 5, "success": 0.1875, "R3": 0.0984, "zero_variance_groups": 0, "kl_per_token": 0.00402, "grad_norm": 0.1707, "t_step_s": 92.5, "gpu_max_reserved_gb": 13.44}
+{"step": 36, "stage": 5, "success": 0.375, "R3": 0.3859, "zero_variance_groups": 0, "kl_per_token": 0.002955, "grad_norm": 0.0987, "t_step_s": 115.4, "gpu_max_reserved_gb": 13.44}
+{"step": 37, "stage": 5, "success": 0.2188, "R3": 0.1734, "zero_variance_groups": 0, "kl_per_token": 0.003082, "grad_norm": 0.1026, "t_step_s": 98.4, "gpu_max_reserved_gb": 13.44}
+{"step": 38, "stage": 5, "success": 0.1562, "R3": 0.1675, "zero_variance_groups": 1, "kl_per_token": 0.004745, "grad_norm": 0.0516, "t_step_s": 124.4, "gpu_max_reserved_gb": 13.44}
+{"step": 39, "stage": 5, "success": 0.0, "R3": -0.0844, "zero_variance_groups": 0, "kl_per_token": 0.004535, "grad_norm": 0.0675, "t_step_s": 108.0, "gpu_max_reserved_gb": 13.44}
+{"step": 40, "stage": 5, "success": 0.4375, "R3": 0.4609, "zero_variance_groups": 1, "kl_per_token": 0.002962, "grad_norm": 0.1022, "t_step_s": 100.0, "gpu_max_reserved_gb": 13.44}

@@ -1,0 +1,35 @@
+[2026-12-23T16:59:00Z] preflight (read-only)
+[2026-12-23T11:59:01-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 419178, engine pids [ 419289 419290 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:59:01-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T16:59:01Z] starting window w3 plan scripts/gpu/plans/p4_w3_armC.plan watchdog 170 min
+[2026-12-23T16:59:01Z] waiting for model c010
+[2026-12-23T18:16:11Z] model c010 is up
+[2026-12-23T18:16:11Z] job[c010]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model c010 --out results/p4_runs/w3/c010_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "c010", "n_tasks": 192, "samples": 1, "wall_s": 7.2, "success_rate": 0.4427, "errors": 0}
+[2026-12-23T18:16:20Z] job[c010] rc=0 (9 s)
+[2026-12-23T18:16:21Z] released c010
+[2026-12-23T18:16:21Z] waiting for model c020
+[2026-12-23T18:16:51Z] model c020 is up
+[2026-12-23T18:16:51Z] job[c020]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model c020 --out results/p4_runs/w3/c020_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "c020", "n_tasks": 192, "samples": 1, "wall_s": 7.1, "success_rate": 0.4323, "errors": 0}
+[2026-12-23T18:16:59Z] job[c020] rc=0 (8 s)
+[2026-12-23T18:17:00Z] released c020
+[2026-12-23T18:17:00Z] waiting for model c030
+[2026-12-23T18:17:31Z] model c030 is up
+[2026-12-23T18:17:31Z] job[c030]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model c030 --out results/p4_runs/w3/c030_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "c030", "n_tasks": 192, "samples": 1, "wall_s": 6.9, "success_rate": 0.5052, "errors": 0}
+[2026-12-23T18:17:38Z] job[c030] rc=0 (7 s)
+[2026-12-23T18:17:39Z] released c030
+[2026-12-23T18:17:39Z] waiting for model c040
+[2026-12-23T18:18:09Z] model c040 is up
+[2026-12-23T18:18:09Z] job[c040]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model c040 --out results/p4_runs/w3/c040_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "c040", "n_tasks": 192, "samples": 1, "wall_s": 6.8, "success_rate": 0.5469, "errors": 0}
+[2026-12-23T18:18:17Z] job[c040] rc=0 (7 s)
+[2026-12-23T18:18:18Z] released c040
+[2026-12-23T18:18:18Z] waiting for the window to close and the shared service to come back
+[2026-12-23T18:19:21Z] service health after window: 200 (local wall 4820 s)
+[2026-12-23T18:19:25Z] window w3 complete
