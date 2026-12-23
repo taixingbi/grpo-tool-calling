@@ -1,0 +1,9 @@
+# model|command (workstation, while that model is served). Window 1: smoke then pilot.
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 16 --model base --out results/p3_runs/w1/base_env_smoke.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --model base --out results/p3_runs/w1/base_env_pilot.jsonl
+base|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w1/base_general_smoke.jsonl --model base --limit 40
+base|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model base --limit 3 --out results/p3_runs/w1/base_bfcl_mt_smoke.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 16 --model e2 --out results/p3_runs/w1/e2_env_smoke.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --model e2 --out results/p3_runs/w1/e2_env_pilot.jsonl
+e2|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w1/e2_general_smoke.jsonl --model e2 --limit 40
+e2|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --limit 3 --out results/p3_runs/w1/e2_bfcl_mt_smoke.jsonl

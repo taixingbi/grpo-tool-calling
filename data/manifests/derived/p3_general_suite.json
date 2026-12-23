@@ -1,0 +1,20 @@
+{
+  "file": "data/processed/p3/general_prompts.jsonl",
+  "sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f",
+  "seed": 3201,
+  "counts": {
+    "gsm8k": 200,
+    "ifeval": 150,
+    "nq_open": 200,
+    "tools_gsm": 50,
+    "tools_nq": 100
+  },
+  "ifeval_supported_prompts": 446,
+  "ifeval_total_prompts": 541,
+  "sources": [
+    "data/manifests/gsm8k.json",
+    "data/manifests/nq_open.json",
+    "data/manifests/ifeval.json"
+  ],
+  "use": "evaluation only; never training data"
+}

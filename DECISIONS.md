@@ -218,3 +218,89 @@ Applied mechanically, and committed before any Phase 2 holdout generation.
 - Full-pool SFT and a no-suitable-tool-only ablation remain open follow-ups, not run.
 
 *Proposed; needs approval.*
+
+## Phase 3
+
+**D-032 update · 2026-12-23 · Approved.** Phase 3 started; E2 is frozen (hashes re-verified: merged `a682bfe9…`, adapter `64afff5d…`, `results/P3_checkpoint_record.json`). No further SFT.
+
+**D-033 · 2026-12-23 · Environment design.**
+- A purpose-built, deterministic, stateful Python environment (`src/environment/`), not a general agent framework.
+- 15 allowlisted tools in three domains over synthetic fixtures. Each task gets its own world seed, rebuilt on every `reset`. The world hash is pinned in the task file and checked at reset.
+- **Execution order per call:** budget → allowlist → JSON object → JSON Schema (draft 2020-12, `additionalProperties: false`) → defaults → injected failure → handler on a scratch copy → commit only on success. Rejected and failed calls therefore cannot change state.
+- **No dynamic execution:** no `eval`/`exec`/subprocess/network; `calculate` uses an AST walker with magnitude and exponent bounds.
+- **Time zones:** pinned `tzdata` 2026f; fixed clock Wed 2026-03-11 09:00 America/New_York, between the US (Mar 8) and EU (Mar 29) DST changes on purpose.
+- **Cost and latency:** simulated per-tool values, accounted but not slept; measured wall-clock is reported separately.
+
+*Accepted.*
+
+**D-034 · 2026-12-23 · Task splits are grouped, never random rows.**
+- 31 families × 4 templates.
+- **Core families (24):** templates t0/t1 → train, t2 → dev, t3 → `holdout_id`. So the "in-distribution" holdout means seen families with a held-out phrasing or structure template and fresh worlds.
+- **`holdout_unseen_family`:** 4 families never seen in train or dev (multi-evidence, calendar read-vs-write, empty search, multiple valid paths).
+- **`holdout_unseen_tool`:** 3 families requiring `convert_timezone` and/or `lookup_reference_data`. No train/dev task requires these tools, but they stay visible in every prompt.
+- **Failure-recovery wrappers:** they reuse other families' generators with the same template index, so no phrasing crosses splits (checked: 0 prompts shared across splits).
+- **Seeds:** pilot 3001; full 3101; hashes in `data/manifests/derived/p3_tasks.json`.
+
+*Accepted.*
+
+**D-035 · 2026-12-23 · Validation semantics.**
+- Success is decided from execution: the state diff, the trace of successful calls with their effective arguments, and deterministic checks on the final text. Trajectories are never matched against the oracle.
+- **Implicit hard checks on every task:**
+  - a final answer was given (not cut off by a limit);
+  - no unintended state change;
+  - at most 20 numbers in the answer (anti number-spraying; added after a spray of 0–100 passed unit-conversion tasks).
+- **No-tool tasks are strict:** no-suitable-tool, direct-answer and required-information-missing tasks fail on any tool call, mirroring BFCL irrelevance.
+- **Permanent-failure tasks** require trying the failing tool, at most 3 attempts, acknowledging the failure, and no invented numbers. Added after a blanket refusal passed them.
+- **Efficiency budgets** (cost, redundancy) are soft: reported, not part of `success`.
+
+*Accepted.*
+
+**D-036 · 2026-12-23 · BFCL multi-turn: independent evaluation only, safe executor.**
+- **Problems in the official executor:**
+  - it `eval`s model-produced strings behind a bypassable name denylist;
+  - it keeps instances in module `globals()`, so a same-process re-run reuses mutated state (demonstrated: `results/P3_bfcl_mt_official_path_audit.json`);
+  - `QwenFCHandler.decode_execute` can `eval` string items.
+- **Our path:** execution runs in `.venv-bfcl` sidecar processes (`scripts/bfcl_mt/`). Calls are parsed with `ast`, with literal arguments only and an explicit per-entry registry. Decoding raises instead of calling `eval`.
+- **Equivalence:** ground truth through the official executor and through ours is identical: 800 entries, 3,336 turns, 4,625 calls, 0 mismatches. The official checker with our executor accepts ground truth as the model answer for 800/800.
+- **Official scoring code is otherwise used unchanged:** `_evaluate_single_multi_turn_entry` and `multi_turn_checker`.
+- **Prompting:** the native Qwen2.5 template, as in D-017.
+- **Never used for training.** The four variants share 200 scenarios, so statistics cluster by scenario.
+
+*Accepted.*
+
+**D-037 · 2026-12-23 · Evaluation protocol, pre-registered before any LLM run in the environment.**
+- **Fixed before any model output was seen:**
+  - **System prompt:** `SYSTEM_PROMPT_SHA256` in `src/environment/rollout.py`.
+  - **Tools:** all 15 shown on every task.
+  - **Limits:** 8 model turns, 10 tool calls, 12k prompt tokens, 1,024 output tokens per turn.
+  - **Decoding:** greedy, D-014 settings, prefix caching on for multi-turn throughput, `max_model_len` 32,768.
+  - **Same for both models:** prompts, tools, budgets, task instances and environment seeds are identical for Base and E2.
+- **Order of runs:** smoke (16) → pilot (80) in window 1; full evaluation in window 2 only if the pilot shows no pipeline defect.
+- **Primary comparison:** task success, E2 vs base, on the three holdouts pooled (n = 402). Exact McNemar plus a paired bootstrap, and a cluster bootstrap over templates (tasks within a template are correlated).
+- **Secondary:** per split, per category, the metric list in `scripts/p3_evaluate.py`, BFCL multi-turn, and the general-capability suite.
+- **No selection:** nothing (model, prompt, budget) is selected in Phase 3; dev and pilot serve only as pipeline checks.
+
+*Accepted.*
+
+**D-038 · 2026-12-23 · Phase 4 readiness criteria (pre-registered).** GO requires all of:
+1. all environment quality gates pass;
+2. headroom: E2 holdout task success ≤ 90%;
+3. learnability: with E2 sampled at T = 1.0, n = 4 on the train split, at least 25% of train tasks have mixed outcomes (non-zero group reward variance);
+4. the reward components separate the seven reference behaviours;
+5. a general-capability baseline exists for base and E2;
+6. the shared service is restored and verified after every window.
+
+A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for the project.
+
+*Accepted.*
+
+**D-039 · 2026-12-23 · General-capability regression suite.**
+- **Components:**
+  - GSM8K test (200);
+  - NQ-Open validation (200);
+  - IFEval (150 of the 446 prompts whose instruction types are all checkable without nltk/langdetect, 21 of 25 types, strict prompt-level);
+  - with all 15 environment tools present: 100 NQ (correct only with no tool call) and 50 GSM8K.
+- Seeded sample (3201), pinned revisions, ~0.84 MB.
+- **Never training data.** It establishes the regression baseline for base and E2; it is not used for selection in Phase 3.
+
+*Accepted.*

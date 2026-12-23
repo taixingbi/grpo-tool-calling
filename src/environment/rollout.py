@@ -4,7 +4,8 @@ The policy sees exactly: SYSTEM_PROMPT, the task's user prompt, the 15 tool defi
 chat template, Hermes <tool_call> format), its own previous turns and the tool observations.
 It never sees validators, expected values, oracle trajectories, failure plans or costs.
 
-Per model turn: render -> generate -> parse <tool_call> blocks (src/evaluation/parser.py, lenient)
+Per model turn: render -> generate -> parse <tool_call> blocks (src/evaluation/parser.py, lenient);
+the raw completion is appended as the assistant message (what the model emitted, verbatim)
   * no blocks            -> final answer, episode ends
   * blocks               -> each parsed call is executed; each unparseable block is recorded as
                             MALFORMED_TOOL_CALL; observations go back as `tool` messages
@@ -75,9 +76,8 @@ def run_episode(store: TaskStore, task_id: str, generate: Generate, tok, config:
         if parsed.n_blocks == 0:
             env.terminate(g.text.strip(), "final_answer")
             break
-        messages.append({"role": "assistant", "content": parsed.text,
-                         "tool_calls": [{"type": "function", "function": {"name": c["name"], "arguments": c["arguments"]}}
-                                        for c in parsed.calls]})
+        # the model's own text (tool-call blocks included) is the assistant turn it is shown next time
+        messages.append({"role": "assistant", "content": g.text})
         t_tools = time.perf_counter()
         for err in parsed.errors:
             obs = env.record_malformed(g.text, err)

@@ -1,0 +1,15 @@
+{
+  "entries": 800,
+  "turns": 3336,
+  "gt_calls": 4625,
+  "exec_mismatches": [],
+  "gt_as_model_rejected": [],
+  "passed": true,
+  "safe_exec_stats": {
+    "calls": 13875,
+    "rejected_non_literal": 0,
+    "unknown_name": 0,
+    "denied": 0,
+    "errors": 0
+  }
+}

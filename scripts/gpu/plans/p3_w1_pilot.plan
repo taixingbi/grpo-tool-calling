@@ -1,0 +1,4 @@
+# Phase 3 window 1 (smoke + pilot): serve base, then E2, each until the workstation driver releases it.
+# The workstation runs env smoke/pilot rollouts, a general-suite smoke and a BFCL multi-turn smoke.
+p3_w1_serve_base|1800|bash scripts/gpu/serve_model.sh base base
+p3_w1_serve_e2|1800|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged

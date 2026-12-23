@@ -1,0 +1,5 @@
+# Phase 3 window 2 (full evaluation): base then E2; the workstation runs all environment splits,
+# E2 train-split sampling (n=4, T=1.0), the general-capability suite, BFCL multi-turn (800 entries),
+# and a sequential latency run.
+p3_w2_serve_base|5400|bash scripts/gpu/serve_model.sh base base
+p3_w2_serve_e2|6600|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged

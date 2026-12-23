@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Workstation side of one Phase 3 GPU window.
+#   scripts/p3_window_local.sh <window-name> <plan-file> <watchdog-minutes> <jobs-file>
+# jobs-file lines:  model|command      (model = base or e2; run in order while that model is served)
+# Steps: read-only preflight -> start the detached window on gpu-node-1 (p2_window.sh: stop shared
+# service, run plan, EXIT trap restores it; watchdog as backup) -> SSH tunnel 18100 -> 127.0.0.1:8100
+# -> for each model: wait for it to be served, run its jobs, release it -> close tunnel -> wait for the
+# window to close and the shared service to be healthy again -> fetch GPU logs.
+# Any local failure releases every model immediately so the window closes early.
+set -uo pipefail
+NAME="$1"; PLAN="$2"; MIN="$3"; JOBS="$4"
+HOST=gpu-node-1; RR='$HOME/grpo-tool-calling'
+OUT="results/p3_runs/$NAME"; mkdir -p "$OUT"; LOG="$OUT/local.log"
+log(){ echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
+release(){ ssh -o ConnectTimeout=15 "$HOST" "touch $RR/window/release_$1" && log "released $1"; }
+TUN=""
+cleanup(){ [[ -n "$TUN" ]] && kill "$TUN" 2>/dev/null; }
+trap cleanup EXIT
+
+log "preflight (read-only)"
+ssh -o ConnectTimeout=15 "$HOST" "CHECK_ONLY=1 bash $RR/scripts/gpu/window_open.sh 1" >> "$LOG" 2>&1 || { log "preflight failed"; exit 1; }
+log "starting window $NAME plan $PLAN watchdog ${MIN} min"
+T0=$(date +%s)
+ssh "$HOST" "cd $RR && rm -f window/release_* && (setsid nohup bash scripts/gpu/p2_window.sh $MIN $PLAN >/dev/null 2>&1 </dev/null &)"
+ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 18100:127.0.0.1:8100 "$HOST" &
+TUN=$!
+fail=0
+for M in base e2; do
+  log "waiting for model $M"
+  ok=0
+  for _ in $(seq 1 180); do
+    curl -s -m5 http://127.0.0.1:18100/v1/models 2>/dev/null | grep -q "\"id\":\"$M\"" && { ok=1; break; }
+    sleep 5
+  done
+  [[ $ok == 1 ]] || { log "model $M not served within 15 min"; fail=1; release base; release e2; break; }
+  log "model $M is up"
+  while IFS='|' read -r m cmd; do
+    [[ -z "${m// }" || "$m" == \#* || "$m" != "$M" ]] && continue
+    log "job[$M]: $cmd"
+    s=$(date +%s)
+    bash -c "$cmd" >> "$LOG" 2>&1; rc=$?
+    log "job[$M] rc=$rc ($(( $(date +%s) - s )) s)"
+    [[ $rc == 0 ]] || { fail=1; break; }
+  done < "$JOBS"
+  release "$M"
+  [[ $fail == 0 ]] || { release base; release e2; break; }
+done
+cleanup; TUN=""
+log "waiting for the window to close and the shared service to come back"
+for _ in $(seq 1 120); do
+  st=$(ssh -o ConnectTimeout=15 "$HOST" "test -f $RR/window/state/closed && curl -s -m5 -o /dev/null -w '%{http_code}' localhost:8000/health" 2>/dev/null)
+  [[ "$st" == "200" ]] && break
+  sleep 10
+done
+log "service health after window: ${st:-unknown} (local wall $(( $(date +%s) - T0 )) s)"
+scp -q "$HOST:~/grpo-tool-calling/runs/p3_*" "$OUT/" 2>/dev/null
+scp -q "$HOST:~/grpo-tool-calling/runs/serve_*" "$OUT/" 2>/dev/null
+scp -q "$HOST:~/grpo-tool-calling/window/orchestrator.log" "$OUT/orchestrator.log" 2>/dev/null
+scp -q "$HOST:~/grpo-tool-calling/window/window.log" "$OUT/window.log" 2>/dev/null
+[[ $fail == 0 && "$st" == "200" ]] && { log "window $NAME complete"; exit 0; }
+log "window $NAME finished with problems (fail=$fail health=$st)"; exit 1

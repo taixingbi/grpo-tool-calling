@@ -1,0 +1,40 @@
+{
+  "checkpoint": "E2 (frozen; Phase 2 D-030)",
+  "host_path": "gpu-node-1:~/grpo-tool-calling/ckpt/E2",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "mixture": "E2: 4,750 xLAM + 250 When2Call (5% no-tool)",
+    "steps": 312,
+    "lr": 0.0001,
+    "seq_len": 2048,
+    "batch": "1 x grad-accum 16",
+    "seed": 42
+  },
+  "evaluated_artifact": "merged bf16 (model.safetensors)",
+  "sha256": {
+    "merged/model.safetensors": "a682bfe98c0e3f0bd080ddbc751671bf35870e95554ac519470b60b97a1d44a9",
+    "merged/config.json": "7cbf73d06ebae82aa66c46be28cf66749261ccbf38c90e87c8108d989803d94d",
+    "merged/generation_config.json": "da7d43d773bb1c2606bbd062d9af2e8aa2b73de104b1f8f0a93e31bf3b1426a3",
+    "merged/chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "merged/tokenizer_config.json": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+    "adapter/adapter_model.safetensors": "64afff5db2dbdf0319d04e1c36e24b081aad5903f3504676f2e1898b7df1cde8",
+    "adapter/adapter_config.json": "ed44ea1cefc6ad17171e35dc9f7a18cf41a760df9c44fd3c8534e423757d962a"
+  },
+  "matches_phase2_record": true,
+  "decoding": "greedy (temperature 0, top_p 1, top_k -1, repetition_penalty 1); model generation_config.json defaults NOT applied (--generation-config vllm)",
+  "note": "no additional SFT in Phase 3; the checkpoint is read-only"
+}

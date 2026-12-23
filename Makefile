@@ -12,7 +12,7 @@ REMOTE = ~/grpo-tool-calling
         splits-freeze prompts-render scorer-validate gpu-deploy gpu-window-open gpu-window-close \
         baseline-smoke baseline-pilot baseline-full baseline-fetch baseline-score \
         dataset-prepare p2-deploy sft-smoke sft-pilot sft-20k sft-eval \
-        p3-tasks environment-test grpo-smoke grpo-pilot grpo-eval feedback-simulation report
+        p3-tasks environment-test p3-prepare p3-deploy p3-window-pilot p3-window-full p3-eval grpo-smoke grpo-pilot grpo-eval feedback-simulation report
 
 help:
 	@grep -E "^[a-z0-9-]+:" Makefile | cut -d: -f1 | tr "\n" " "; echo
@@ -129,6 +129,25 @@ p3-tasks:           ## deterministic task datasets: pilot (80) + full (1,074) ->
 environment-test:   ## environment unit tests + all 12 quality gates on pilot and full sets
 	$(PY) -m pytest -q tests/test_env.py
 	$(PYI) scripts/p3_validate_env.py
+
+p3-prepare:         ## general-capability suite prompts + BFCL multi-turn entries + executor equivalence audit
+	$(PYI) scripts/p3_general_suite.py build
+	$(BFCL_PY) -I scripts/bfcl_mt/export_entries.py data/processed/p3/bfcl_mt_entries.jsonl
+	$(BFCL_PY) -I scripts/bfcl_mt/score.py equivalence data/processed/p3/bfcl_mt_entries.jsonl results/P3_bfcl_mt_equivalence.json
+
+p3-deploy:          ## copy the P3 serving job and plans to the GPU host (no GPU use)
+	scp scripts/gpu/*.sh $(GPU_HOST):$(REMOTE)/scripts/gpu/
+	scp scripts/gpu/plans/p3_*.plan $(GPU_HOST):$(REMOTE)/scripts/gpu/plans/
+
+# ---- Phase 3 (GPU windows; NEED APPROVAL: each stops and restores the shared vLLM service) ----
+p3-window-pilot:    ## smoke + pilot for base and E2 (workstation drives rollouts through an SSH tunnel)
+	bash scripts/p3_window_local.sh w1 scripts/gpu/plans/p3_w1_pilot.plan 75 scripts/gpu/plans/p3_w1_jobs.txt
+
+p3-window-full:     ## full evaluation: all splits, E2 train sampling, general suite, BFCL multi-turn, latency
+	bash scripts/p3_window_local.sh w2 scripts/gpu/plans/p3_w2_full.plan 230 scripts/gpu/plans/p3_w2_jobs.txt
+
+p3-eval:            ## metrics, transitions, BFCL multi-turn scoring, general-capability comparison
+	$(PYI) scripts/p3_report_all.py
 
 # ---- later phases: not implemented yet (each needs explicit approval to start) ----
 grpo-smoke grpo-pilot grpo-eval feedback-simulation report:

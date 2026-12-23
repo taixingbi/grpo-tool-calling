@@ -1,0 +1,16 @@
+{
+  "same_process_rerun": {
+    "first": [
+      "{\"current_working_directory\": \"document\"}",
+      "None"
+    ],
+    "second": [
+      "{\"error\": \"cd: 'document': No such file or directory\"}",
+      "{\"error\": \"mkdir: cannot create directory 'temp': File exists\"}"
+    ],
+    "state_reused": true
+  },
+  "non_call_expression_evaluated_by_official": [
+    "6931"
+  ]
+}
