@@ -1,0 +1,1 @@
+bash -c for\ s\ in\ 010\ 020\ 030\ 040\;\ do\ .venv-gpu/bin/python\ scripts/gpu/merge_lora.py\ --init\ ckpt/E2/merged\ --adapter\ ckpt/p4/D/step\$s\ --out\ ckpt/p4/D/step\$s/merged\ \|\|\ exit\ 1\;\ done 

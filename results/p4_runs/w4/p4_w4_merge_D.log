@@ -1,0 +1,8 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/D/step010/merged", "sha256": "b7311c635a4e959612d795f9076ad0c380bc6b6ec2ff2484446c1e245fa5046f"}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/D/step020/merged", "sha256": "c0de09c0e67de2131277842366b7820cab0e85815de847dafdc37fbacfb0db6e"}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/D/step030/merged", "sha256": "dcb71787f5e8399df9d2767c87d3a4ae2b1f03cfd5e347a9d7f0a6fc54d54f45"}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/D/step040/merged", "sha256": "405c485cd97e169e8cf0b2a0203a82f41275eafc1b97446b56dada7661730201"}
