@@ -166,7 +166,24 @@ def transitions(ref: list[dict], new: list[dict]):
         if gy:
             by_group[gy]["new_errors"] += 1
             by_group[gy]["introduced (C->I)"] += x["official_valid"]
-    return {"n_paired": len(ids), "overall": dict(overall), "by_group": {g: dict(c) for g, c in by_group.items()}}
+    # Decision vs execution: (1) was the invoke/no-invoke decision right, before -> after;
+    # (2) on tool-required samples where BOTH models invoked, did correctness change? (2) isolates
+    # tool-selection/argument quality from any shift in the tendency to call.
+    decision = collections.Counter()
+    for i in ids:
+        x, y = a[i], b[i]
+        need = x["needs_call"]
+        dx, dy = (x["n_calls"] > 0) == need, (y["n_calls"] > 0) == need
+        decision[("tool_required" if need else "no_tool") + " decision " + ("R" if dx else "W") + "->" + ("R" if dy else "W")] += 1
+    both = [i for i in ids if a[i]["needs_call"] and a[i]["n_calls"] > 0 and b[i]["n_calls"] > 0]
+    n01 = sum((not a[i]["official_valid"]) and b[i]["official_valid"] for i in both)
+    n10 = sum(a[i]["official_valid"] and not b[i]["official_valid"] for i in both)
+    execution = {"n_both_invoked_tool_required": len(both),
+                 "ref_accuracy": sum(a[i]["official_valid"] for i in both) / len(both) if both else None,
+                 "new_accuracy": sum(b[i]["official_valid"] for i in both) / len(both) if both else None,
+                 "fixed": n01, "broken": n10, "mcnemar_exact_p": mcnemar_exact(n01, n10)}
+    return {"n_paired": len(ids), "overall": dict(overall), "by_group": {g: dict(c) for g, c in by_group.items()},
+            "decision": dict(sorted(decision.items())), "execution_given_both_invoked": execution}
 
 
 def main() -> int:
@@ -219,6 +236,11 @@ def main() -> int:
                 for g in list(GROUPS) + ["other"]:
                     for k, v in t["by_group"].get(g, {}).items():
                         w.writerow([args.split, ref_name, name, g, k, v])
+                for k, v in t["decision"].items():
+                    w.writerow([args.split, ref_name, name, "invoke_decision", k, v])
+                ex = t["execution_given_both_invoked"]
+                for k in ("n_both_invoked_tool_required", "fixed", "broken"):
+                    w.writerow([args.split, ref_name, name, "execution_given_both_invoked", k, ex[k]])
     for name, m in res["runs"].items():
         inv = m["invocation"]
         print(f"{name:6s} acc {m['official_accuracy']:.4f} {m['official_accuracy_ci95']} req {m['tool_required_accuracy']:.3f} "

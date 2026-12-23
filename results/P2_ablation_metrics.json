@@ -625,6 +625,21 @@
           "persisted same type (I->I)": 0,
           "changed type (I->I)": 1
         }
+      },
+      "decision": {
+        "no_tool decision R->R": 15,
+        "no_tool decision R->W": 47,
+        "no_tool decision W->W": 33,
+        "tool_required decision R->R": 203,
+        "tool_required decision W->R": 2
+      },
+      "execution_given_both_invoked": {
+        "n_both_invoked_tool_required": 203,
+        "ref_accuracy": 0.7438423645320197,
+        "new_accuracy": 0.7733990147783252,
+        "fixed": 16,
+        "broken": 10,
+        "mcnemar_exact_p": 0.32693958282470703
       }
     },
     "E2": {
@@ -682,6 +697,24 @@
           "persisted same type (I->I)": 3,
           "changed type (I->I)": 1
         }
+      },
+      "decision": {
+        "no_tool decision R->R": 60,
+        "no_tool decision R->W": 2,
+        "no_tool decision W->R": 12,
+        "no_tool decision W->W": 21,
+        "tool_required decision R->R": 200,
+        "tool_required decision R->W": 3,
+        "tool_required decision W->R": 1,
+        "tool_required decision W->W": 1
+      },
+      "execution_given_both_invoked": {
+        "n_both_invoked_tool_required": 200,
+        "ref_accuracy": 0.745,
+        "new_accuracy": 0.79,
+        "fixed": 17,
+        "broken": 8,
+        "mcnemar_exact_p": 0.10775214433670044
       }
     },
     "E3": {
@@ -739,6 +772,23 @@
           "persisted same type (I->I)": 3,
           "changed type (I->I)": 1
         }
+      },
+      "decision": {
+        "no_tool decision R->R": 62,
+        "no_tool decision W->R": 21,
+        "no_tool decision W->W": 12,
+        "tool_required decision R->R": 197,
+        "tool_required decision R->W": 6,
+        "tool_required decision W->R": 1,
+        "tool_required decision W->W": 1
+      },
+      "execution_given_both_invoked": {
+        "n_both_invoked_tool_required": 197,
+        "ref_accuracy": 0.7411167512690355,
+        "new_accuracy": 0.751269035532995,
+        "fixed": 13,
+        "broken": 11,
+        "mcnemar_exact_p": 0.8388197422027588
       }
     },
     "E4": {
@@ -796,6 +846,22 @@
           "persisted same type (I->I)": 3,
           "changed type (I->I)": 1
         }
+      },
+      "decision": {
+        "no_tool decision R->R": 62,
+        "no_tool decision W->R": 21,
+        "no_tool decision W->W": 12,
+        "tool_required decision R->R": 187,
+        "tool_required decision R->W": 16,
+        "tool_required decision W->W": 2
+      },
+      "execution_given_both_invoked": {
+        "n_both_invoked_tool_required": 187,
+        "ref_accuracy": 0.7433155080213903,
+        "new_accuracy": 0.7379679144385026,
+        "fixed": 11,
+        "broken": 12,
+        "mcnemar_exact_p": 1.0
       }
     }
   }

@@ -175,3 +175,11 @@ Result: **55,234 kept** (54,834 train / 400 val). Every removal is written with 
 - **Success targets (brief §10):** +3 pp overall; lower unnecessary-call rate; tool-required accuracy within −2 pp; higher argument-value accuracy; JSON validity ≥ 99%.
 
 *Accepted.*
+
+**D-029 · 2026-12-22 22:2x EST · Pre-registered final-model rule across scale stages.**
+Written while the 20k run was still training, before any 20k dev result existed; it fills a gap in D-028.
+- The model taken to the holdout is the scale-stage model with the highest official dev accuracy: E2 (5k), S20k, and Sfull if it is run. The D-028 constraints apply (tool-required ≥ same-window E0 − 2 pp; JSON validity ≥ 99%).
+- Candidates within 1 pp count as tied; the tie goes to higher tool-required accuracy, then to the smaller run.
+- All stages are compared against an E0 rerun in their own window, with E2 re-scored in the same window when available (D-027).
+
+*Accepted.*

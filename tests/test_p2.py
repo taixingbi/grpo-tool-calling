@@ -115,16 +115,20 @@ def test_mcnemar_exact():
     assert abs(mcnemar_exact(28, 10) - mcnemar_exact(10, 28)) < 1e-15
 
 
-def _r(sid, valid, cat=None):
-    return {"sample_id": sid, "official_valid": valid, "error_category": cat}
+def _r(sid, valid, cat=None, need=True, calls=1):
+    return {"sample_id": sid, "official_valid": valid, "error_category": cat, "needs_call": need, "n_calls": calls}
 
 
 def test_transitions_counts():
-    ref = [_r("a", False, "unnecessary_tool_call"), _r("b", True), _r("c", False, "incorrect_argument_value"),
-           _r("d", True)]
-    new = [_r("a", True), _r("b", False, "missing_tool_call"), _r("c", False, "incorrect_argument_value"),
-           _r("d", True)]
+    ref = [_r("a", False, "unnecessary_tool_call", need=False, calls=1), _r("b", True),
+           _r("c", False, "incorrect_argument_value"), _r("d", True)]
+    new = [_r("a", True, need=False, calls=0), _r("b", False, "missing_tool_call", calls=0),
+           _r("c", False, "incorrect_argument_value"), _r("d", True)]
     t = transitions(ref, new)
+    assert t["decision"] == {"no_tool decision W->R": 1, "tool_required decision R->W": 1,
+                             "tool_required decision R->R": 2}
+    ex = t["execution_given_both_invoked"]          # c and d: both models invoked
+    assert ex["n_both_invoked_tool_required"] == 2 and ex["fixed"] == 0 and ex["broken"] == 0
     assert t["overall"] == {"I->C": 1, "C->I": 1, "I->I": 1, "C->C": 1}
     assert t["by_group"]["unnecessary_tool_call"]["fixed (I->C)"] == 1
     assert t["by_group"]["missing_tool_call"]["introduced (C->I)"] == 1

@@ -1,0 +1,27 @@
+{
+  "name": "Sfull_r05",
+  "seed": 42,
+  "max_len": 2048,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "rows": 57700,
+  "xlam_rows": 54815,
+  "notool_rows": 2885,
+  "notool_pool": "when2call",
+  "notool_fraction": 0.05,
+  "decision_types": {
+    "tool_call_required": 54815,
+    "no_suitable_tool": 1433,
+    "clarification": 1452
+  },
+  "tokens": 31038883,
+  "supervised_tokens": 2996567,
+  "tokens_tool_rows": 29702761,
+  "tokens_notool_rows": 1336122,
+  "max_row_tokens": 1927,
+  "dropped_too_long_in_candidates": 15,
+  "boundary_inconsistent_rows": 0,
+  "sample_ids_sha256": "f19887641c442730dabd621084ef2d5ac71f0ad19aa67367e6c826af7f2a061e",
+  "file": "data/processed/p2/mix/Sfull_r05.train.jsonl.gz",
+  "content_sha256": "651bf46aeb4d8c1d244d68cd79e1ff9e1a9a57821767e78d69d5779a4c6d77a8",
+  "pool_manifest_sha256": "b2f7eac44b918ddd6cf18451fae15d928324ba828d7e1033bf1259214d9d4dac"
+}

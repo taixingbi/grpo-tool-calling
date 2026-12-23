@@ -11,7 +11,7 @@ REMOTE = ~/grpo-tool-calling
 .PHONY: help setup setup-bfcl test test-unit dataset-download dataset-audit docker-cpu docker-test \
         splits-freeze prompts-render scorer-validate gpu-deploy gpu-window-open gpu-window-close \
         baseline-smoke baseline-pilot baseline-full baseline-fetch baseline-score \
-        dataset-prepare sft-smoke sft-pilot sft-eval \
+        dataset-prepare p2-deploy sft-smoke sft-pilot sft-20k sft-eval \
         environment-test grpo-smoke grpo-pilot grpo-eval feedback-simulation report
 
 help:
@@ -84,7 +84,44 @@ baseline-full:
 	ssh $(GPU_HOST) "bash $(REMOTE)/scripts/gpu/wait_stage.sh p1d_full_holdout_native --prompts prompts/p1_prompts_native.jsonl --select holdout"
 	ssh $(GPU_HOST) "bash $(REMOTE)/scripts/gpu/wait_stage.sh p1d_full_all_bfclprompt --prompts prompts/p1_prompts_bfcl.jsonl --select all"
 
+# ---- Phase 2 (CPU) ------------------------------------------------------------------------
+dataset-prepare:    ## P2 pools (audit, cleaning, decontamination) + tokenized mixtures + confirm prompts
+	HF_HUB_DISABLE_TELEMETRY=1 $(PYI) scripts/download_data.py --only xlam_irrelevance when2call bfcl_v4_confirm
+	$(PYI) scripts/p2_build_data.py
+	$(PYI) scripts/p2_make_mixtures.py --val
+	$(PYI) scripts/p2_make_mixtures.py smoke --n 400 --notool-frac 0.10
+	for spec in "E1 0" "E2 0.05" "E3 0.10" "E4 0.20"; do set -- $$spec; \
+	  $(PYI) scripts/p2_make_mixtures.py $$1 --n 5000 --notool-frac $$2; done
+	$(PYI) scripts/p2_make_mixtures.py S20k_r05 --n 20000 --notool-frac 0.05
+	$(PYI) scripts/p2_make_mixtures.py Sfull_r05 --n 57700 --notool-frac 0.05
+	$(PYI) scripts/render_confirm_prompts.py
+
+p2-deploy:          ## copy P2 code, config, plans and mixtures to the GPU host (no GPU use)
+	ssh $(GPU_HOST) "mkdir -p $(REMOTE)/scripts/gpu/plans $(REMOTE)/src/training $(REMOTE)/configs $(REMOTE)/data/mix $(REMOTE)/prompts"
+	scp scripts/gpu/*.sh scripts/gpu/*.py $(GPU_HOST):$(REMOTE)/scripts/gpu/
+	scp scripts/gpu/plans/*.plan $(GPU_HOST):$(REMOTE)/scripts/gpu/plans/
+	scp src/training/sft_train.py $(GPU_HOST):$(REMOTE)/src/training/
+	scp configs/sft.yaml $(GPU_HOST):$(REMOTE)/configs/
+	scp data/processed/p2/mix/*.jsonl.gz $(GPU_HOST):$(REMOTE)/data/mix/
+	scp data/processed/p2_confirm_prompts_native.jsonl $(GPU_HOST):$(REMOTE)/prompts/
+
+# ---- Phase 2 (GPU host): each target opens ONE consolidated window (NEEDS APPROVAL), runs the
+# plan detached on the host, and always restores + verifies the shared vLLM service (trap + watchdog).
+sft-smoke:
+	ssh $(GPU_HOST) "cd $(REMOTE) && (setsid nohup bash scripts/gpu/p2_window.sh 40 scripts/gpu/plans/p2_w1_smoke.plan >/dev/null 2>&1 </dev/null &)"
+
+sft-pilot:
+	ssh $(GPU_HOST) "cd $(REMOTE) && (setsid nohup bash scripts/gpu/p2_window.sh 160 scripts/gpu/plans/p2_w2_pilot.plan >/dev/null 2>&1 </dev/null &)"
+
+sft-20k:
+	ssh $(GPU_HOST) "cd $(REMOTE) && (setsid nohup bash scripts/gpu/p2_window.sh 130 scripts/gpu/plans/p2_w3_20k.plan >/dev/null 2>&1 </dev/null &)"
+
+sft-eval:           ## score the pilot ablation on dev -> results/P2_ablation_metrics.json + transitions CSV
+	$(PYI) scripts/p2_evaluate.py --split dev --out results/P2_ablation_metrics.json \
+	  --transitions results/P2_failure_transitions.csv \
+	  E0=results/p2_runs/w2/p2_E0_dev.jsonl E1=results/p2_runs/w2/p2_E1_dev.jsonl \
+	  E2=results/p2_runs/w2/p2_E2_dev.jsonl E3=results/p2_runs/w2/p2_E3_dev.jsonl E4=results/p2_runs/w2/p2_E4_dev.jsonl
+
 # ---- later phases: not implemented yet (each needs explicit approval to start) ----
-dataset-prepare sft-smoke sft-pilot sft-eval \
 environment-test grpo-smoke grpo-pilot grpo-eval feedback-simulation report:
 	@echo "'$@' is not implemented yet (see ROADMAP.md)"; exit 1

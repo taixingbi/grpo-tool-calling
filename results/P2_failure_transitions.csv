@@ -35,6 +35,14 @@ dev,E0,E1,formatting_error,ref_errors,1
 dev,E0,E1,formatting_error,fixed (I->C),0
 dev,E0,E1,formatting_error,persisted same type (I->I),0
 dev,E0,E1,formatting_error,changed type (I->I),1
+dev,E0,E1,invoke_decision,no_tool decision R->R,15
+dev,E0,E1,invoke_decision,no_tool decision R->W,47
+dev,E0,E1,invoke_decision,no_tool decision W->W,33
+dev,E0,E1,invoke_decision,tool_required decision R->R,203
+dev,E0,E1,invoke_decision,tool_required decision W->R,2
+dev,E0,E1,execution_given_both_invoked,n_both_invoked_tool_required,203
+dev,E0,E1,execution_given_both_invoked,fixed,16
+dev,E0,E1,execution_given_both_invoked,broken,10
 dev,E0,E2,ALL,C->C,201
 dev,E0,E2,ALL,I->I,58
 dev,E0,E2,ALL,I->C,29
@@ -73,6 +81,17 @@ dev,E0,E2,formatting_error,ref_errors,1
 dev,E0,E2,formatting_error,fixed (I->C),0
 dev,E0,E2,formatting_error,persisted same type (I->I),0
 dev,E0,E2,formatting_error,changed type (I->I),1
+dev,E0,E2,invoke_decision,no_tool decision R->R,60
+dev,E0,E2,invoke_decision,no_tool decision R->W,2
+dev,E0,E2,invoke_decision,no_tool decision W->R,12
+dev,E0,E2,invoke_decision,no_tool decision W->W,21
+dev,E0,E2,invoke_decision,tool_required decision R->R,200
+dev,E0,E2,invoke_decision,tool_required decision R->W,3
+dev,E0,E2,invoke_decision,tool_required decision W->R,1
+dev,E0,E2,invoke_decision,tool_required decision W->W,1
+dev,E0,E2,execution_given_both_invoked,n_both_invoked_tool_required,200
+dev,E0,E2,execution_given_both_invoked,fixed,17
+dev,E0,E2,execution_given_both_invoked,broken,8
 dev,E0,E3,ALL,C->C,197
 dev,E0,E3,ALL,I->C,34
 dev,E0,E3,ALL,I->I,53
@@ -111,6 +130,16 @@ dev,E0,E3,formatting_error,ref_errors,1
 dev,E0,E3,formatting_error,fixed (I->C),0
 dev,E0,E3,formatting_error,persisted same type (I->I),0
 dev,E0,E3,formatting_error,changed type (I->I),1
+dev,E0,E3,invoke_decision,no_tool decision R->R,62
+dev,E0,E3,invoke_decision,no_tool decision W->R,21
+dev,E0,E3,invoke_decision,no_tool decision W->W,12
+dev,E0,E3,invoke_decision,tool_required decision R->R,197
+dev,E0,E3,invoke_decision,tool_required decision R->W,6
+dev,E0,E3,invoke_decision,tool_required decision W->R,1
+dev,E0,E3,invoke_decision,tool_required decision W->W,1
+dev,E0,E3,execution_given_both_invoked,n_both_invoked_tool_required,197
+dev,E0,E3,execution_given_both_invoked,fixed,13
+dev,E0,E3,execution_given_both_invoked,broken,11
 dev,E0,E4,ALL,C->C,189
 dev,E0,E4,ALL,I->C,32
 dev,E0,E4,ALL,I->I,55
@@ -149,3 +178,12 @@ dev,E0,E4,formatting_error,ref_errors,1
 dev,E0,E4,formatting_error,fixed (I->C),0
 dev,E0,E4,formatting_error,persisted same type (I->I),0
 dev,E0,E4,formatting_error,changed type (I->I),1
+dev,E0,E4,invoke_decision,no_tool decision R->R,62
+dev,E0,E4,invoke_decision,no_tool decision W->R,21
+dev,E0,E4,invoke_decision,no_tool decision W->W,12
+dev,E0,E4,invoke_decision,tool_required decision R->R,187
+dev,E0,E4,invoke_decision,tool_required decision R->W,16
+dev,E0,E4,invoke_decision,tool_required decision W->W,2
+dev,E0,E4,execution_given_both_invoked,n_both_invoked_tool_required,187
+dev,E0,E4,execution_given_both_invoked,fixed,11
+dev,E0,E4,execution_given_both_invoked,broken,12
