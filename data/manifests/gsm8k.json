@@ -1,0 +1,23 @@
+{
+  "name": "gsm8k",
+  "kind": "hf_dataset",
+  "repo": "openai/gsm8k",
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "license": "mit",
+  "gated": false,
+  "downloaded_at": "2026-12-23T12:37:36+00:00",
+  "files": [
+    {
+      "path": "data/raw/gsm8k/main/test-00000-of-00001.parquet",
+      "source_path": "main/test-00000-of-00001.parquet",
+      "bytes": 419088,
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    {
+      "path": "data/raw/gsm8k/README.md",
+      "source_path": "README.md",
+      "bytes": 7935,
+      "sha256": "a17e882503578c9e324560630e31017617714ee025c87cf4fea6fd916895f3c1"
+    }
+  ]
+}

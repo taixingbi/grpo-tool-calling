@@ -1,6 +1,12 @@
-# Placeholder for the Phase 3 executable environment (synthetic, deterministic tools only).
-seed: 42
-max_tool_calls: 10
-failure_injection: {enabled: false, rate: 0.0}
-latency_ms: {default: 0}
-cost: {default: 1.0}
+# Phase 3 executable environment (src/environment/env.py: EnvConfig). Synthetic, deterministic tools only.
+seed: 0                         # episode seed (failure-injection RNG); task worlds are seeded per task
+max_tool_calls: 10              # every attempted call counts (rejected and malformed included)
+max_turns: 8                    # model turns per episode
+max_prompt_tokens: 12000        # conversation length limit
+max_output_tokens_per_turn: 1024
+random_failure_rate: 0.0        # extra transient failures (scripted per-task failure plans are separate)
+timeout_ms: 5000                # simulated latency charged for a TIMEOUT
+real_sleep: false               # simulated latency is accounted, not slept
+cost: per-tool defaults in src/environment/tools.py (0.1 utility ... 5.0 query_metrics); overridable
+latency_ms: per-tool defaults in src/environment/tools.py (5 ... 900); overridable
+clock: {now_local: "2026-03-11T09:00", user_tz: America/New_York}

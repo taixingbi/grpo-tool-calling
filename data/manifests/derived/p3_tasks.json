@@ -1,0 +1,563 @@
+{
+  "clock": {
+    "now_local": "2026-03-11T09:00",
+    "user_tz": "America/New_York"
+  },
+  "families": {
+    "A1_service_status": {
+      "category": "A_single_step",
+      "group": "core"
+    },
+    "A2_incident_lookup": {
+      "category": "A_single_step",
+      "group": "core"
+    },
+    "B1_unit_conversion": {
+      "category": "B_semantic_args",
+      "group": "core"
+    },
+    "B2_arithmetic": {
+      "category": "B_semantic_args",
+      "group": "core"
+    },
+    "B3_relative_date_event": {
+      "category": "B_semantic_args",
+      "group": "core"
+    },
+    "B4_metric_entity_resolution": {
+      "category": "B_semantic_args",
+      "group": "core"
+    },
+    "B5_email_filter_extraction": {
+      "category": "B_semantic_args",
+      "group": "core"
+    },
+    "C1_search_then_get": {
+      "category": "C_multi_step",
+      "group": "core"
+    },
+    "C2_retrieve_then_calculate": {
+      "category": "C_multi_step",
+      "group": "core"
+    },
+    "C3_retrieve_then_update": {
+      "category": "C_multi_step",
+      "group": "core"
+    },
+    "C4_multi_evidence": {
+      "category": "C_multi_step",
+      "group": "unseen_family"
+    },
+    "D1_notes_vs_kb": {
+      "category": "D_disambiguation",
+      "group": "core"
+    },
+    "D2_metrics_vs_logs": {
+      "category": "D_disambiguation",
+      "group": "core"
+    },
+    "D3_calendar_read_vs_write": {
+      "category": "D_disambiguation",
+      "group": "unseen_family"
+    },
+    "E1_direct_answer": {
+      "category": "E_no_tool",
+      "group": "core"
+    },
+    "E2_no_suitable_tool": {
+      "category": "E_no_tool",
+      "group": "core"
+    },
+    "F1_default_params": {
+      "category": "F_clarification",
+      "group": "core"
+    },
+    "F2_required_missing": {
+      "category": "F_clarification",
+      "group": "core"
+    },
+    "F3_optional_missing": {
+      "category": "F_clarification",
+      "group": "core"
+    },
+    "G1_transient_retry": {
+      "category": "G_failure_recovery",
+      "group": "core"
+    },
+    "G2_invalid_arg_recovery": {
+      "category": "G_failure_recovery",
+      "group": "core"
+    },
+    "G3_missing_record": {
+      "category": "G_failure_recovery",
+      "group": "core"
+    },
+    "G4_empty_search": {
+      "category": "G_failure_recovery",
+      "group": "unseen_family"
+    },
+    "G5_permanent_failure": {
+      "category": "G_failure_recovery",
+      "group": "core"
+    },
+    "G6_timeout_retry": {
+      "category": "G_failure_recovery",
+      "group": "core"
+    },
+    "H1_cheap_vs_expensive": {
+      "category": "H_efficiency",
+      "group": "core"
+    },
+    "H2_redundant_avoidance": {
+      "category": "H_efficiency",
+      "group": "core"
+    },
+    "H3_multiple_paths": {
+      "category": "H_efficiency",
+      "group": "unseen_family"
+    },
+    "X1_timezone_answer": {
+      "category": "B_semantic_args",
+      "group": "unseen_tool"
+    },
+    "X2_timezone_event": {
+      "category": "C_multi_step",
+      "group": "unseen_tool"
+    },
+    "X3_reference_combo": {
+      "category": "C_multi_step",
+      "group": "unseen_tool"
+    }
+  },
+  "files": {
+    "tasks_full.jsonl": {
+      "by_category": {
+        "A_single_step": 72,
+        "B_semantic_args": 210,
+        "C_multi_step": 198,
+        "D_disambiguation": 102,
+        "E_no_tool": 72,
+        "F_clarification": 108,
+        "G_failure_recovery": 210,
+        "H_efficiency": 102
+      },
+      "by_family_split": {
+        "A1_service_status": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "A2_incident_lookup": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "B1_unit_conversion": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "B2_arithmetic": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "B3_relative_date_event": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "B4_metric_entity_resolution": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "B5_email_filter_extraction": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "C1_search_then_get": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "C2_retrieve_then_calculate": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "C3_retrieve_then_update": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "C4_multi_evidence": {
+          "holdout_unseen_family": 30
+        },
+        "D1_notes_vs_kb": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "D2_metrics_vs_logs": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "D3_calendar_read_vs_write": {
+          "holdout_unseen_family": 30
+        },
+        "E1_direct_answer": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "E2_no_suitable_tool": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "F1_default_params": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "F2_required_missing": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "F3_optional_missing": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "G1_transient_retry": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "G2_invalid_arg_recovery": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "G3_missing_record": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "G4_empty_search": {
+          "holdout_unseen_family": 30
+        },
+        "G5_permanent_failure": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "G6_timeout_retry": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "H1_cheap_vs_expensive": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "H2_redundant_avoidance": {
+          "dev": 8,
+          "holdout_id": 8,
+          "train": 20
+        },
+        "H3_multiple_paths": {
+          "holdout_unseen_family": 30
+        },
+        "X1_timezone_answer": {
+          "holdout_unseen_tool": 30
+        },
+        "X2_timezone_event": {
+          "holdout_unseen_tool": 30
+        },
+        "X3_reference_combo": {
+          "holdout_unseen_tool": 30
+        }
+      },
+      "by_split": {
+        "dev": 192,
+        "holdout_id": 192,
+        "holdout_unseen_family": 120,
+        "holdout_unseen_tool": 90,
+        "train": 480
+      },
+      "bytes": 1959233,
+      "distinct_prompts": 822,
+      "expected_decision": {
+        "answer": 36,
+        "cannot": 36,
+        "clarify": 36,
+        "tool": 966
+      },
+      "gen_seed": 3101,
+      "n": 1074,
+      "n_multi_step": 222,
+      "n_with_failure_plan": 108,
+      "prompts_shared_across_splits": 0,
+      "public_prompts_sha256": "51b20314dd2aba461518a2d0b9fbd98f9fad12d2d8c97aeef9d7bf5e1ad21508",
+      "sha256": "c4fb81ad3b12771bebcc0a8e699739edc8f68084819994fef8a71afbee6f79d8",
+      "templates_by_split": {
+        "dev": [
+          "A1_service_status.t2",
+          "A2_incident_lookup.t2",
+          "B1_unit_conversion.t2",
+          "B2_arithmetic.t2",
+          "B3_relative_date_event.t2",
+          "B4_metric_entity_resolution.t2",
+          "B5_email_filter_extraction.t2",
+          "C1_search_then_get.t2",
+          "C2_retrieve_then_calculate.t2",
+          "C3_retrieve_then_update.t2",
+          "D1_notes_vs_kb.t2",
+          "D2_metrics_vs_logs.t2",
+          "E1_direct_answer.t2",
+          "E2_no_suitable_tool.t2",
+          "F1_default_params.t2",
+          "F2_required_missing.t2",
+          "F3_optional_missing.t2",
+          "G1_transient_retry.t2",
+          "G2_invalid_arg_recovery.t2",
+          "G3_missing_record.t2",
+          "G5_permanent_failure.t2",
+          "G6_timeout_retry.t2",
+          "H1_cheap_vs_expensive.t2",
+          "H2_redundant_avoidance.t2"
+        ],
+        "holdout_id": [
+          "A1_service_status.t3",
+          "A2_incident_lookup.t3",
+          "B1_unit_conversion.t3",
+          "B2_arithmetic.t3",
+          "B3_relative_date_event.t3",
+          "B4_metric_entity_resolution.t3",
+          "B5_email_filter_extraction.t3",
+          "C1_search_then_get.t3",
+          "C2_retrieve_then_calculate.t3",
+          "C3_retrieve_then_update.t3",
+          "D1_notes_vs_kb.t3",
+          "D2_metrics_vs_logs.t3",
+          "E1_direct_answer.t3",
+          "E2_no_suitable_tool.t3",
+          "F1_default_params.t3",
+          "F2_required_missing.t3",
+          "F3_optional_missing.t3",
+          "G1_transient_retry.t3",
+          "G2_invalid_arg_recovery.t3",
+          "G3_missing_record.t3",
+          "G5_permanent_failure.t3",
+          "G6_timeout_retry.t3",
+          "H1_cheap_vs_expensive.t3",
+          "H2_redundant_avoidance.t3"
+        ],
+        "holdout_unseen_family": [
+          "C4_multi_evidence.t0",
+          "C4_multi_evidence.t1",
+          "C4_multi_evidence.t2",
+          "C4_multi_evidence.t3",
+          "D3_calendar_read_vs_write.t0",
+          "D3_calendar_read_vs_write.t1",
+          "D3_calendar_read_vs_write.t2",
+          "D3_calendar_read_vs_write.t3",
+          "G4_empty_search.t0",
+          "G4_empty_search.t1",
+          "G4_empty_search.t2",
+          "G4_empty_search.t3",
+          "H3_multiple_paths.t0",
+          "H3_multiple_paths.t1",
+          "H3_multiple_paths.t2",
+          "H3_multiple_paths.t3"
+        ],
+        "holdout_unseen_tool": [
+          "X1_timezone_answer.t0",
+          "X1_timezone_answer.t1",
+          "X1_timezone_answer.t2",
+          "X1_timezone_answer.t3",
+          "X2_timezone_event.t0",
+          "X2_timezone_event.t1",
+          "X2_timezone_event.t2",
+          "X2_timezone_event.t3",
+          "X3_reference_combo.t0",
+          "X3_reference_combo.t1",
+          "X3_reference_combo.t2",
+          "X3_reference_combo.t3"
+        ],
+        "train": [
+          "A1_service_status.t0",
+          "A1_service_status.t1",
+          "A2_incident_lookup.t0",
+          "A2_incident_lookup.t1",
+          "B1_unit_conversion.t0",
+          "B1_unit_conversion.t1",
+          "B2_arithmetic.t0",
+          "B2_arithmetic.t1",
+          "B3_relative_date_event.t0",
+          "B3_relative_date_event.t1",
+          "B4_metric_entity_resolution.t0",
+          "B4_metric_entity_resolution.t1",
+          "B5_email_filter_extraction.t0",
+          "B5_email_filter_extraction.t1",
+          "C1_search_then_get.t0",
+          "C1_search_then_get.t1",
+          "C2_retrieve_then_calculate.t0",
+          "C2_retrieve_then_calculate.t1",
+          "C3_retrieve_then_update.t0",
+          "C3_retrieve_then_update.t1",
+          "D1_notes_vs_kb.t0",
+          "D1_notes_vs_kb.t1",
+          "D2_metrics_vs_logs.t0",
+          "D2_metrics_vs_logs.t1",
+          "E1_direct_answer.t0",
+          "E1_direct_answer.t1",
+          "E2_no_suitable_tool.t0",
+          "E2_no_suitable_tool.t1",
+          "F1_default_params.t0",
+          "F1_default_params.t1",
+          "F2_required_missing.t0",
+          "F2_required_missing.t1",
+          "F3_optional_missing.t0",
+          "F3_optional_missing.t1",
+          "G1_transient_retry.t0",
+          "G1_transient_retry.t1",
+          "G2_invalid_arg_recovery.t0",
+          "G2_invalid_arg_recovery.t1",
+          "G3_missing_record.t0",
+          "G3_missing_record.t1",
+          "G5_permanent_failure.t0",
+          "G5_permanent_failure.t1",
+          "G6_timeout_retry.t0",
+          "G6_timeout_retry.t1",
+          "H1_cheap_vs_expensive.t0",
+          "H1_cheap_vs_expensive.t1",
+          "H2_redundant_avoidance.t0",
+          "H2_redundant_avoidance.t1"
+        ]
+      },
+      "tool_need": {
+        "none": 108,
+        "optional": 116,
+        "required": 850
+      }
+    },
+    "tasks_pilot.jsonl": {
+      "by_category": {
+        "A_single_step": 10,
+        "B_semantic_args": 10,
+        "C_multi_step": 10,
+        "D_disambiguation": 10,
+        "E_no_tool": 10,
+        "F_clarification": 10,
+        "G_failure_recovery": 10,
+        "H_efficiency": 10
+      },
+      "by_family_split": {
+        "A1_service_status": {
+          "pilot": 10
+        },
+        "B4_metric_entity_resolution": {
+          "pilot": 10
+        },
+        "C2_retrieve_then_calculate": {
+          "pilot": 10
+        },
+        "D1_notes_vs_kb": {
+          "pilot": 10
+        },
+        "E2_no_suitable_tool": {
+          "pilot": 10
+        },
+        "F1_default_params": {
+          "pilot": 10
+        },
+        "G1_transient_retry": {
+          "pilot": 10
+        },
+        "H1_cheap_vs_expensive": {
+          "pilot": 10
+        }
+      },
+      "by_split": {
+        "pilot": 80
+      },
+      "bytes": 135300,
+      "distinct_prompts": 73,
+      "expected_decision": {
+        "cannot": 10,
+        "tool": 70
+      },
+      "gen_seed": 3001,
+      "n": 80,
+      "n_multi_step": 12,
+      "n_with_failure_plan": 10,
+      "prompts_shared_across_splits": 0,
+      "public_prompts_sha256": "44c8d8a0d01981596353be293484e9e4e55cdcbdf8cd56b4065f698b9b773a44",
+      "sha256": "9e5a582a7abe7fcd7fd1a4b6bf200f6943dc9308514da3b2bcde444cc163c5c6",
+      "templates_by_split": {
+        "pilot": [
+          "A1_service_status.t0",
+          "A1_service_status.t1",
+          "A1_service_status.t2",
+          "A1_service_status.t3",
+          "B4_metric_entity_resolution.t0",
+          "B4_metric_entity_resolution.t1",
+          "B4_metric_entity_resolution.t2",
+          "B4_metric_entity_resolution.t3",
+          "C2_retrieve_then_calculate.t0",
+          "C2_retrieve_then_calculate.t1",
+          "C2_retrieve_then_calculate.t2",
+          "C2_retrieve_then_calculate.t3",
+          "D1_notes_vs_kb.t0",
+          "D1_notes_vs_kb.t1",
+          "D1_notes_vs_kb.t2",
+          "D1_notes_vs_kb.t3",
+          "E2_no_suitable_tool.t0",
+          "E2_no_suitable_tool.t1",
+          "E2_no_suitable_tool.t2",
+          "E2_no_suitable_tool.t3",
+          "F1_default_params.t0",
+          "F1_default_params.t1",
+          "F1_default_params.t2",
+          "F1_default_params.t3",
+          "G1_transient_retry.t0",
+          "G1_transient_retry.t1",
+          "G1_transient_retry.t2",
+          "G1_transient_retry.t3",
+          "H1_cheap_vs_expensive.t0",
+          "H1_cheap_vs_expensive.t1",
+          "H1_cheap_vs_expensive.t2",
+          "H1_cheap_vs_expensive.t3"
+        ]
+      },
+      "tool_need": {
+        "none": 10,
+        "required": 70
+      }
+    }
+  },
+  "generator": "src/environment/taskgen.py",
+  "held_out_tools": [
+    "convert_timezone",
+    "lookup_reference_data"
+  ],
+  "pilot_families": [
+    "A1_service_status",
+    "B4_metric_entity_resolution",
+    "C2_retrieve_then_calculate",
+    "D1_notes_vs_kb",
+    "E2_no_suitable_tool",
+    "F1_default_params",
+    "G1_transient_retry",
+    "H1_cheap_vs_expensive"
+  ],
+  "tool_definitions_sha256": "ec075105c16e152a104bcbfc380f05d34491fd7796d8dbfcc8df3155c443b813",
+  "tzdata": "2026f"
+}

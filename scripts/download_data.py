@@ -72,6 +72,19 @@ SOURCES = {
         + [f"{BFCL_PREFIX}/possible_answer/BFCL_v4_{c}.json" for c in ("simple_java", "simple_javascript")],
         "license": "apache-2.0", "gated": False,
     },
+    # Phase 3: general-capability regression suite (evaluation only; never training data). ~0.84 MB.
+    "gsm8k": {
+        "kind": "hf_dataset", "repo": "openai/gsm8k", "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "files": ["main/test-00000-of-00001.parquet", "README.md"], "license": "mit", "gated": False,
+    },
+    "nq_open": {
+        "kind": "hf_dataset", "repo": "google-research-datasets/nq_open", "revision": "5dd9790a83002ad084ddeb7c420dc716852c6f28",
+        "files": ["nq_open/validation-00000-of-00001.parquet", "README.md"], "license": "cc-by-sa-3.0", "gated": False,
+    },
+    "ifeval": {
+        "kind": "hf_dataset", "repo": "google/IFEval", "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+        "files": ["ifeval_input_data.jsonl", "README.md"], "license": "apache-2.0", "gated": False,
+    },
     "qwen25_1p5b_tokenizer": {
         "kind": "hf_model", "repo": "Qwen/Qwen2.5-1.5B-Instruct",
         "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",

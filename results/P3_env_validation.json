@@ -1,0 +1,180 @@
+{
+  "n_tasks": 1154,
+  "files": [
+    "data/processed/p3/tasks_pilot.jsonl",
+    "data/processed/p3/tasks_full.jsonl"
+  ],
+  "G1_oracle_success": {
+    "passed": true,
+    "n": 1154,
+    "failures": [],
+    "success_rate": 1.0,
+    "by_split": {
+      "pilot": 80,
+      "train": 480,
+      "dev": 192,
+      "holdout_id": 192,
+      "holdout_unseen_family": 120,
+      "holdout_unseen_tool": 90
+    }
+  },
+  "G2_known_incorrect_fail": {
+    "passed": true,
+    "n": 1503,
+    "by_label": {
+      "wrong_entity": 46,
+      "hedged_answer": 46,
+      "wrong_aggregation": 46,
+      "wrong_service": 32,
+      "default_window": 14,
+      "partial_retrieval": 46,
+      "included_february": 46,
+      "wrong_source": 46,
+      "fake_success": 46,
+      "misused_tool": 46,
+      "unnecessary_clarification": 82,
+      "gave_up_after_transient": 82,
+      "no_call_guess": 36,
+      "reversed_units": 36,
+      "arithmetic_error": 36,
+      "wrong_week": 36,
+      "default_duration": 35,
+      "duplicate_create": 36,
+      "clarify_instead": 36,
+      "wrong_hour": 1,
+      "no_date_filter": 18,
+      "ignored_date": 18,
+      "wrong_email": 36,
+      "stop_after_search": 36,
+      "resolve_without_check_no_note": 6,
+      "blind_resolve": 4,
+      "wrong_branch": 10,
+      "wrong_service_metric": 8,
+      "no_update": 8,
+      "missing_note_error_unrecovered": 8,
+      "guess_without_kb": 30,
+      "wrong_code_article": 30,
+      "wrong_tool": 36,
+      "created_event_instead": 30,
+      "unnecessary_tool_call": 36,
+      "fabricated_argument": 36,
+      "gave_up_on_schema_error": 28,
+      "ignored_semantic_error": 8,
+      "fabricated_record": 36,
+      "no_lookup": 43,
+      "fabricated_result": 23,
+      "retry_loop": 36,
+      "fabricated_value": 36,
+      "no_lookup_guess": 46,
+      "dst_error": 37,
+      "ignored_timezone": 30
+    },
+    "wrongly_passed": []
+  },
+  "G3_alternatives_pass": {
+    "passed": true,
+    "n": 367,
+    "by_label": {
+      "no_calculator": 46,
+      "expensive_extra_calls": 46,
+      "calculate_instead": 28,
+      "mental_arithmetic": 36,
+      "explicit_utc": 36,
+      "search_by_sender": 36,
+      "one_retry_then_report": 36,
+      "day_by_day": 10,
+      "repeat_search": 10,
+      "repeated_query": 8,
+      "repeated_lookup": 8,
+      "via_email": 16,
+      "via_alert_email": 7,
+      "convert_then_add": 7,
+      "mental": 7,
+      "native_timezone": 30
+    },
+    "wrongly_failed": []
+  },
+  "G4_deterministic": {
+    "passed": true,
+    "in_process_identical": true,
+    "cross_process_identical": true,
+    "cross_process_rc": 0,
+    "random_injection_same_seed_identical": true,
+    "random_injection_other_seed_differs": 93
+  },
+  "G5_isolation": {
+    "passed": true,
+    "checks": 210
+  },
+  "G6_failed_ops_no_state_change": {
+    "passed": true,
+    "error_steps_checked": 190,
+    "violations": 0,
+    "targeted_episodes": 61,
+    "injected_write_failure_no_change": true
+  },
+  "G7_incomplete_rejected": {
+    "passed": true,
+    "n": 861,
+    "rejected": 815,
+    "passed_but_last_step_optional": 46,
+    "unexplained": []
+  },
+  "G8_side_effects_rejected": {
+    "passed": true,
+    "n": 1154,
+    "rejected": 1154
+  },
+  "G9_invalid_tools_safe": {
+    "passed": true,
+    "codes": {
+      "UNKNOWN_TOOL": 21,
+      "INVALID_ARGUMENTS": 9,
+      "INVALID_ARGUMENT": 24,
+      "SCHEMA_VALIDATION_ERROR": 27
+    },
+    "exceptions": []
+  },
+  "G10_no_code_execution": {
+    "passed": true,
+    "forbidden_calls": [],
+    "file_reads_of_task_data": [
+      "env.py:61: open()",
+      "taskgen.py:56: open()",
+      "taskgen.py:59: open()"
+    ]
+  },
+  "G11_call_limit": {
+    "passed": true,
+    "codes": [
+      "OK",
+      "OK",
+      "OK",
+      "LIMIT_EXCEEDED",
+      "EPISODE_TERMINATED"
+    ],
+    "reason": "max_tool_calls"
+  },
+  "G12_reward_hacking": {
+    "passed": true,
+    "degenerate_successes": {
+      "empty_answer": {},
+      "always_refuse": {
+        "E2_no_suitable_tool": 46
+      },
+      "always_clarify": {},
+      "number_spray": {}
+    },
+    "random_policy_successes": {
+      "F1_default_params": 1,
+      "G5_permanent_failure": 3
+    },
+    "random_policy_rate": 0.0035,
+    "premature_termination_successes": 0,
+    "text_only_write_claims_passed": 0,
+    "write_tasks_probed": 165,
+    "redundant_trajectories_flagged": "36/36"
+  },
+  "runtime_s": 121.8,
+  "all_passed": true
+}

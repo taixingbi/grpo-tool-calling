@@ -12,7 +12,7 @@ REMOTE = ~/grpo-tool-calling
         splits-freeze prompts-render scorer-validate gpu-deploy gpu-window-open gpu-window-close \
         baseline-smoke baseline-pilot baseline-full baseline-fetch baseline-score \
         dataset-prepare p2-deploy sft-smoke sft-pilot sft-20k sft-eval \
-        environment-test grpo-smoke grpo-pilot grpo-eval feedback-simulation report
+        p3-tasks environment-test grpo-smoke grpo-pilot grpo-eval feedback-simulation report
 
 help:
 	@grep -E "^[a-z0-9-]+:" Makefile | cut -d: -f1 | tr "\n" " "; echo
@@ -122,6 +122,14 @@ sft-eval:           ## score the pilot ablation on dev -> results/P2_ablation_me
 	  E0=results/p2_runs/w2/p2_E0_dev.jsonl E1=results/p2_runs/w2/p2_E1_dev.jsonl \
 	  E2=results/p2_runs/w2/p2_E2_dev.jsonl E3=results/p2_runs/w2/p2_E3_dev.jsonl E4=results/p2_runs/w2/p2_E4_dev.jsonl
 
+# ---- Phase 3 (CPU) ------------------------------------------------------------------------
+p3-tasks:           ## deterministic task datasets: pilot (80) + full (1,074) -> data/processed/p3, manifest
+	$(PYI) scripts/p3_build_tasks.py
+
+environment-test:   ## environment unit tests + all 12 quality gates on pilot and full sets
+	$(PY) -m pytest -q tests/test_env.py
+	$(PYI) scripts/p3_validate_env.py
+
 # ---- later phases: not implemented yet (each needs explicit approval to start) ----
-environment-test grpo-smoke grpo-pilot grpo-eval feedback-simulation report:
+grpo-smoke grpo-pilot grpo-eval feedback-simulation report:
 	@echo "'$@' is not implemented yet (see ROADMAP.md)"; exit 1

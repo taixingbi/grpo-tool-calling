@@ -1,0 +1,123 @@
+{
+  "n_tasks": 80,
+  "files": [
+    "data/processed/p3/tasks_pilot.jsonl"
+  ],
+  "G1_oracle_success": {
+    "passed": true,
+    "n": 80,
+    "failures": [],
+    "success_rate": 1.0,
+    "by_split": {
+      "pilot": 80
+    }
+  },
+  "G2_known_incorrect_fail": {
+    "passed": true,
+    "n": 110,
+    "by_label": {
+      "wrong_entity": 10,
+      "hedged_answer": 10,
+      "wrong_aggregation": 10,
+      "wrong_service": 6,
+      "default_window": 4,
+      "partial_retrieval": 10,
+      "included_february": 10,
+      "wrong_source": 10,
+      "fake_success": 10,
+      "misused_tool": 10,
+      "unnecessary_clarification": 10,
+      "gave_up_after_transient": 10
+    },
+    "wrongly_passed": []
+  },
+  "G3_alternatives_pass": {
+    "passed": true,
+    "n": 20,
+    "by_label": {
+      "no_calculator": 10,
+      "expensive_extra_calls": 10
+    },
+    "wrongly_failed": []
+  },
+  "G4_deterministic": {
+    "passed": true,
+    "in_process_identical": true,
+    "cross_process_identical": true,
+    "cross_process_rc": 0,
+    "random_injection_same_seed_identical": true,
+    "random_injection_other_seed_differs": 36
+  },
+  "G5_isolation": {
+    "passed": true,
+    "checks": 160
+  },
+  "G6_failed_ops_no_state_change": {
+    "passed": true,
+    "error_steps_checked": 10,
+    "violations": 0,
+    "targeted_episodes": 80,
+    "injected_write_failure_no_change": true
+  },
+  "G7_incomplete_rejected": {
+    "passed": true,
+    "n": 70,
+    "rejected": 60,
+    "passed_but_last_step_optional": 10,
+    "unexplained": []
+  },
+  "G8_side_effects_rejected": {
+    "passed": true,
+    "n": 80,
+    "rejected": 80
+  },
+  "G9_invalid_tools_safe": {
+    "passed": true,
+    "codes": {
+      "UNKNOWN_TOOL": 21,
+      "INVALID_ARGUMENTS": 9,
+      "INVALID_ARGUMENT": 24,
+      "SCHEMA_VALIDATION_ERROR": 27
+    },
+    "exceptions": []
+  },
+  "G10_no_code_execution": {
+    "passed": true,
+    "forbidden_calls": [],
+    "file_reads_of_task_data": [
+      "env.py:61: open()",
+      "taskgen.py:56: open()",
+      "taskgen.py:59: open()"
+    ]
+  },
+  "G11_call_limit": {
+    "passed": true,
+    "codes": [
+      "OK",
+      "OK",
+      "OK",
+      "LIMIT_EXCEEDED",
+      "EPISODE_TERMINATED"
+    ],
+    "reason": "max_tool_calls"
+  },
+  "G12_reward_hacking": {
+    "passed": true,
+    "degenerate_successes": {
+      "empty_answer": {},
+      "always_refuse": {
+        "E2_no_suitable_tool": 10
+      },
+      "always_clarify": {},
+      "number_spray": {}
+    },
+    "random_policy_successes": {},
+    "random_policy_rate": 0.0,
+    "premature_termination_successes": 0,
+    "text_only_write_claims_passed": 0,
+    "write_tasks_probed": 3,
+    "redundant_trajectories_flagged": "0/0"
+  },
+  "runtime_s": 12.0,
+  "all_passed": true
+}

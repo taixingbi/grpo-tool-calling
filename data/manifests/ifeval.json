@@ -1,0 +1,23 @@
+{
+  "name": "ifeval",
+  "kind": "hf_dataset",
+  "repo": "google/IFEval",
+  "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+  "license": "apache-2.0",
+  "gated": false,
+  "downloaded_at": "2026-12-23T12:37:39+00:00",
+  "files": [
+    {
+      "path": "data/raw/ifeval/ifeval_input_data.jsonl",
+      "source_path": "ifeval_input_data.jsonl",
+      "bytes": 207111,
+      "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+    },
+    {
+      "path": "data/raw/ifeval/README.md",
+      "source_path": "README.md",
+      "bytes": 5523,
+      "sha256": "c3e2d7da8286ae27649f526e3153cc72f071c21a6a7702d06f09cef5f9c114f1"
+    }
+  ]
+}

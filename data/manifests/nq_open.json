@@ -1,0 +1,23 @@
+{
+  "name": "nq_open",
+  "kind": "hf_dataset",
+  "repo": "google-research-datasets/nq_open",
+  "revision": "5dd9790a83002ad084ddeb7c420dc716852c6f28",
+  "license": "cc-by-sa-3.0",
+  "gated": false,
+  "downloaded_at": "2026-12-23T12:37:39+00:00",
+  "files": [
+    {
+      "path": "data/raw/nq_open/nq_open/validation-00000-of-00001.parquet",
+      "source_path": "nq_open/validation-00000-of-00001.parquet",
+      "bytes": 213603,
+      "sha256": "b074bed0bccb56fa1551a8ac1c9c51ce89bc11c7fbb6a9c713b2c33a98531e12"
+    },
+    {
+      "path": "data/raw/nq_open/README.md",
+      "source_path": "README.md",
+      "bytes": 8766,
+      "sha256": "69ad8d732582d29dbffb09fe9bc414087c337955b733a78c64fefdaee94556f1"
+    }
+  ]
+}
