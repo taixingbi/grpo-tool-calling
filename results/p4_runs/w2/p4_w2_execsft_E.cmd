@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ src/training/sft_train.py\ --config\ configs/p4_execsft.yaml\ --train\ data/processed/p4/execsft_train.jsonl.gz\ --val-dir\ data/processed/p4/execsft_valdir\ --out\ ckpt/p4/E_execsft\ --base-model\ ckpt/E2/merged\ --eval-steps\ 5\ --eval-before 

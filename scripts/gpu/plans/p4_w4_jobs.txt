@@ -1,0 +1,5 @@
+# model|command (workstation): dev evaluation of arm D checkpoints
+d010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model d010 --out results/p4_runs/w4/d010_dev.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model d020 --out results/p4_runs/w4/d020_dev.jsonl
+d030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model d030 --out results/p4_runs/w4/d030_dev.jsonl
+d040|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model d040 --out results/p4_runs/w4/d040_dev.jsonl

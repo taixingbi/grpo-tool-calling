@@ -177,14 +177,19 @@ def main() -> int:
         opt.zero_grad(set_to_none=True)
         t2 = time.time()
         kl_sum = clipped = 0.0
-        ratio_dev = 0.0
+        ratio_dev = dev_sum = 0.0
         loss_total = 0.0
         for e, lo, lr_, A in zip(eps, lp_old, lp_ref, adv):
             if e.n_policy_tokens == 0:
                 continue
             lp = seq_logprobs(clm, e.ids, e.mask, device)
-            ratio_dev = max(ratio_dev, (lp.detach() - lo).abs().max().item())
-            loss, st = episode_loss(lp, lo, lr_, A, n_tok, cfg["clip_eps"], cfg["kl_beta"])
+            d = (lp.detach() - lo).abs()
+            ratio_dev = max(ratio_dev, d.max().item())
+            dev_sum += d.sum().item()
+            # One optimisation pass per batch (on-policy): the old policy IS the current policy, so its
+            # log-prob is this forward detached (ratio exactly 1). The separate no-grad pass `lo` differs
+            # only by bf16 kernel numerics (grad vs no-grad SDPA path) and is kept as a diagnostic (D-046).
+            loss, st = episode_loss(lp, lp.detach(), lr_, A, n_tok, cfg["clip_eps"], cfg["kl_beta"])
             loss.backward()
             loss_total += loss.item()
             kl_sum += st["kl_sum"]
@@ -201,7 +206,7 @@ def main() -> int:
                "refusals": sum(r["penalties"]["incorrect_refusal"] > 0 for _, r in rw),
                "loss": round(loss_total, 6), "kl_per_token": round(kl_sum / max(1, n_tok), 6),
                "clip_frac": round(clipped / max(1, n_tok), 4), "grad_norm": round(gnorm, 4),
-               "max_abs_ratio_logdev": ratio_dev, "terminations": {},
+               "max_abs_ratio_logdev": ratio_dev, "mean_abs_ratio_logdev": round(dev_sum / max(1, n_tok), 6), "terminations": {},
                "t_rollout_s": round(t_roll, 1), "t_ref_s": round(t_ref, 1), "t_train_s": round(t_train, 1),
                "t_step_s": round(time.time() - ts, 1), "max_len": max(len(e.ids) for e in eps),
                "gpu_max_alloc_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2) if cuda else None,

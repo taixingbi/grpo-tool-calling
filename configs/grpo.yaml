@@ -4,7 +4,7 @@ method: grpo
 lora_rank: 16
 lora_alpha: 32
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
-learning_rate: 0.000005
+learning_rate: 0.00002     # raised from the brief's 5e-6 after the smoke (KL at noise floor for 5 steps; D-046)
 group_size: 8              # P4-B: G=8 halves zero-variance groups vs G=4 under R3
 tasks_per_step: 4          # 32 episodes per optimizer step
 max_steps: 40              # pilot; smoke uses --steps 5
@@ -19,6 +19,6 @@ max_new_tokens: 384
 max_turns: 8
 max_tool_calls: 10
 max_prompt_tokens: 12000
-gen_chunk: 32
+gen_chunk: 16              # smoke peaked at 22.2 GB reserved with 32
 gradient_checkpointing: true
 seed: 42

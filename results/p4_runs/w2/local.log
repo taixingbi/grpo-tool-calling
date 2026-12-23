@@ -1,0 +1,4 @@
+[2026-12-23T11:26:47-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 408015, engine pids [ 408123 408124 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:26:47-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T16:26:47Z] starting window w2 (scripts/gpu/plans/p4_w2_smoke.plan, watchdog 120 min)
+[2026-12-23T16:56:08Z] service health after window: 200

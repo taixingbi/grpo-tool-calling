@@ -1,0 +1,6 @@
+# model|command (workstation): dev evaluation of arm F checkpoints
+e|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model e --out results/p4_runs/w5/e_dev.jsonl
+f010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model f010 --out results/p4_runs/w5/f010_dev.jsonl
+f020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model f020 --out results/p4_runs/w5/f020_dev.jsonl
+f030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model f030 --out results/p4_runs/w5/f030_dev.jsonl
+f040|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model f040 --out results/p4_runs/w5/f040_dev.jsonl

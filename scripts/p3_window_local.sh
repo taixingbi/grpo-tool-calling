@@ -28,11 +28,11 @@ fail=0
 for M in ${MODELS:-base e2}; do
   log "waiting for model $M"
   ok=0
-  for _ in $(seq 1 180); do
+  for _ in $(seq 1 ${WAIT_LOOPS:-180}); do
     curl -s -m5 http://127.0.0.1:18100/v1/models 2>/dev/null | grep -q "\"id\":\"$M\"" && { ok=1; break; }
     sleep 5
   done
-  [[ $ok == 1 ]] || { log "model $M not served within 15 min"; fail=1; for X in ${MODELS:-base e2}; do release $X; done; break; }
+  [[ $ok == 1 ]] || { log "model $M not served in time"; fail=1; for X in ${MODELS:-base e2}; do release $X; done; break; }
   log "model $M is up"
   while IFS='|' read -r m cmd; do
     [[ -z "${m// }" || "$m" == \#* || "$m" != "$M" ]] && continue

@@ -1,0 +1,7 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "stage": 1, "success": 0.8125, "R3": 1.0469, "zero_variance_groups": 2, "kl_per_token": 0.000355, "grad_norm": 0.2345, "t_step_s": 94.8, "gpu_max_reserved_gb": 21.09}
+{"step": 2, "stage": 2, "success": 0.6875, "R3": 0.8969, "zero_variance_groups": 1, "kl_per_token": 0.000205, "grad_norm": 0.1567, "t_step_s": 127.5, "gpu_max_reserved_gb": 21.31}
+{"step": 3, "stage": 3, "success": 0.4062, "R3": 0.4622, "zero_variance_groups": 1, "kl_per_token": 0.000681, "grad_norm": 0.1936, "t_step_s": 122.8, "gpu_max_reserved_gb": 21.31}
+{"step": 4, "stage": 4, "success": 0.0625, "R3": -0.0547, "zero_variance_groups": 0, "kl_per_token": 0.000436, "grad_norm": 0.1253, "t_step_s": 100.9, "gpu_max_reserved_gb": 21.32}
+{"step": 5, "stage": 5, "success": 0.1562, "R3": 0.0719, "zero_variance_groups": 0, "kl_per_token": 0.000457, "grad_norm": 0.1444, "t_step_s": 87.1, "gpu_max_reserved_gb": 21.33}

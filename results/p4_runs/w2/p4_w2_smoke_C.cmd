@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ -m\ src.training.grpo_train\ --config\ configs/grpo.yaml\ --init\ base\ --pool\ data/processed/p4/grpo_pool.jsonl\ --out\ ckpt/p4/smoke_C\ --steps\ 5\ --save-every\ 5 

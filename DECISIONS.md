@@ -409,3 +409,16 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **If the pilot fails:** investigate and report. The reward is not re-tuned against holdout results.
 
 *Accepted.*
+
+**D-046 · 2026-12-23 · GRPO smoke findings and pilot adjustments.**
+- **Smoke (window 2, 5 steps each), arms C (Base) and D (E2):** runs end to end. 32 episodes per step; 1.5–2.4 min per step (rollout 22–76 s, reference pass 17 s, update 48–53 s); peak reserved 21.3–22.2 GB of 24 GB; KL ≈ 2–7e-4 per token; finite gradients (norm 0.10–0.24); 1 truncated episode in 320.
+- **Old-policy log-probs:** the separate no-grad pass differs from the training forward by up to 0.45 nats on single tokens. The cause is bf16 numerics (a different SDPA path with and without grad), not logic: the mean is small, and the tiny-model fp32 CPU test is exact.
+  - **Fix:** with one optimisation pass per batch, the old policy is the current policy, so the loss now uses the training forward, detached, as `lp_old` (ratio exactly 1, as TRL does with one iteration).
+  - **Logging:** the no-grad pass is kept as a diagnostic (max and mean deviation).
+  - **Still affected:** the reference pass has the same noise floor, so KL ≈ 5e-4 is partly numerical.
+- **Learning rate 5e-6 → 2e-5:** at 5e-6, KL stayed at that noise floor for 5 steps, and 40 steps would barely move a LoRA. Recorded as the first deviation from the brief's provisional settings.
+- **Generation chunk 32 → 16, `expandable_segments`:** peak memory left only ~1.4 GB of headroom.
+- **Arm E (execution SFT, 25 steps, 2 epochs over 200 demos):** validation loss 0.60 → 0.39. The trainer's post-training reload probe (a second model copy with full-vocabulary logits on 4k-token rows) ran out of memory *after* the adapter was saved. The merge was redone on CPU with `scripts/gpu/merge_lora.py` (E merged `1fd963ee…`). Noncritical; logged.
+- **Pilot plan:** one window per arm (C, D, F); 40 steps each, checkpoints every 10, each served and evaluated on dev (192 tasks, greedy, the Phase 3 pipeline). The selection rule is D-045.
+
+*Accepted.*

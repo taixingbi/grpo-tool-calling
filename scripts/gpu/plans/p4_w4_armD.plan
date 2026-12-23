@@ -1,0 +1,7 @@
+# Phase 4 window 4: arm D GRPO pilot (40 steps from ckpt/E2/merged), merge checkpoints, serve each for dev evaluation.
+p4_w4_train_D|6600|PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python -m src.training.grpo_train --config configs/grpo.yaml --init ckpt/E2/merged --pool data/processed/p4/grpo_pool.jsonl --out ckpt/p4/D --steps 40 --save-every 10
+p4_w4_merge_D|2400|for s in 010 020 030 040; do .venv-gpu/bin/python scripts/gpu/merge_lora.py --init ckpt/E2/merged --adapter ckpt/p4/D/step$s --out ckpt/p4/D/step$s/merged || exit 1; done
+p4_w4_serve_d010|900|bash scripts/gpu/serve_model.sh d010 ckpt/p4/D/step010/merged
+p4_w4_serve_d020|900|bash scripts/gpu/serve_model.sh d020 ckpt/p4/D/step020/merged
+p4_w4_serve_d030|900|bash scripts/gpu/serve_model.sh d030 ckpt/p4/D/step030/merged
+p4_w4_serve_d040|900|bash scripts/gpu/serve_model.sh d040 ckpt/p4/D/step040/merged
