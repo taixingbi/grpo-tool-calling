@@ -422,3 +422,20 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Pilot plan:** one window per arm (C, D, F); 40 steps each, checkpoints every 10, each served and evaluated on dev (192 tasks, greedy, the Phase 3 pipeline). The selection rule is D-045.
 
 *Accepted.*
+
+**D-047 · 2026-12-23 · Pilot checkpoint selection on dev (before any holdout evaluation).**
+- **Rule (D-045):** highest dev task success among steps 10/20/30/40; ties go to the earlier step. Dev: 192 tasks, greedy, Phase 3 pipeline. References are the Phase 3 window 2 Base/E2 dev runs; same-window references are rerun in window 6.
+- **Selected:** C → c040 (54.7%), D → d020 (58.9%), E → E (44.8%, a single checkpoint), F → f030 (52.1%).
+- **Dev criteria vs each arm's own start:**
+
+  | arm | start | Δ success (pp) | refusals | semantic args / filter halluc. | unnecessary calls | C1/C2/G1/G6 > 0 |
+  |---|---|---|---|---|---|---|
+  | C c040 | Base | +10.9 (p 5e-5, cluster CI [3.1, 21.4]) | 3.6 → 6.5% ✗ | 90.5 → 93.8 ✓ / 22.0 → 26.4 ✗ | 66.7 → 66.7 ✓ | ✗ |
+  | D d020 | E2 | +7.8 (p 3e-4, [0.5, 18.2]) | 34.5 → 28.6% ✓ | 90.1 → 88.8 ✗ / 19.5 → 23.7 ✗ | 16.7 → 20.8 ✓ | ✗ |
+  | E | E2 | −6.3 (p 0.11, [−23.4, 9.4]) | 34.5 → 0% ✓ | 90.1 → 88.7 ✗ / 19.5 → 16.4 ✓ | 16.7 → 83.3 ✗ | G6 2/8 ✓ |
+  | F f030 | E | +7.3 (p 0.001, [0.5, 15.1]) | 0 → 1.8% ✗ | 88.7 → 89.5 ✓ / 16.4 → 13.8 ✓ | 83.3 → 70.8 ✓ | C2 1/8 ✓ |
+
+- **Pilot verdict:** no arm meets all five pre-registered criteria. The closest are F (4/5, failing only the refusal criterion because its start already refuses 0%) and C/D (2–3/5).
+- **Caveat:** dev also chose among 4 checkpoints, so the selected dev deltas are optimistic. The holdouts are evaluated once (window 6) for these four checkpoints and are not used for any further choice.
+
+*Accepted.*

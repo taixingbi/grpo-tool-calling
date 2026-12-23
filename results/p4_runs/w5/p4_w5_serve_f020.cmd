@@ -1,0 +1,1 @@
+bash -c bash\ scripts/gpu/serve_model.sh\ f020\ ckpt/p4/F/step020/merged 

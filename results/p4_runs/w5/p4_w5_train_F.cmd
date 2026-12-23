@@ -1,0 +1,1 @@
+bash -c PYTORCH_ALLOC_CONF=expandable_segments:True\ .venv-gpu/bin/python\ -m\ src.training.grpo_train\ --config\ configs/grpo.yaml\ --init\ ckpt/p4/E_execsft/merged\ --pool\ data/processed/p4/grpo_pool.jsonl\ --out\ ckpt/p4/F\ --steps\ 40\ --save-every\ 10 

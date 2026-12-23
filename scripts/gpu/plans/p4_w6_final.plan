@@ -1,0 +1,15 @@
+# Phase 4 window 6 (final, run once, D-045): same-window Base/E2 references and the selected checkpoint of each arm
+# (C c040, D d020, E, F f030). Offline BFCL single-turn dev (300, official scorer) first, then each model served for
+# environment dev + holdouts, the general-capability suite and BFCL multi-turn.
+p4_w6_bfclst_base|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4_w6_bfclst_base.jsonl --select dev
+p4_w6_bfclst_e2|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4_w6_bfclst_e2.jsonl --select dev --model ckpt/E2/merged
+p4_w6_bfclst_c040|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4_w6_bfclst_c040.jsonl --select dev --model ckpt/p4/C/step040/merged
+p4_w6_bfclst_d020|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4_w6_bfclst_d020.jsonl --select dev --model ckpt/p4/D/step020/merged
+p4_w6_bfclst_e|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4_w6_bfclst_e.jsonl --select dev --model ckpt/p4/E_execsft/merged
+p4_w6_bfclst_f030|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4_w6_bfclst_f030.jsonl --select dev --model ckpt/p4/F/step030/merged
+p4_w6_serve_base|3600|bash scripts/gpu/serve_model.sh base base
+p4_w6_serve_e2|3600|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged
+p4_w6_serve_c040|3600|bash scripts/gpu/serve_model.sh c040 ckpt/p4/C/step040/merged
+p4_w6_serve_d020|3600|bash scripts/gpu/serve_model.sh d020 ckpt/p4/D/step020/merged
+p4_w6_serve_e|3600|bash scripts/gpu/serve_model.sh e ckpt/p4/E_execsft/merged
+p4_w6_serve_f030|3600|bash scripts/gpu/serve_model.sh f030 ckpt/p4/F/step030/merged

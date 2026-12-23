@@ -1,0 +1,19 @@
+# model|command (workstation): final evaluation, once per selected checkpoint (D-045)
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model base --out results/p4_runs/w6/base_env.jsonl
+base|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/base_general.jsonl --model base
+base|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model base --out results/p4_runs/w6/base_bfcl_mt.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model e2 --out results/p4_runs/w6/e2_env.jsonl
+e2|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/e2_general.jsonl --model e2
+e2|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --out results/p4_runs/w6/e2_bfcl_mt.jsonl
+c040|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model c040 --out results/p4_runs/w6/c040_env.jsonl
+c040|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/c040_general.jsonl --model c040
+c040|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model c040 --out results/p4_runs/w6/c040_bfcl_mt.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model d020 --out results/p4_runs/w6/d020_env.jsonl
+d020|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/d020_general.jsonl --model d020
+d020|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model d020 --out results/p4_runs/w6/d020_bfcl_mt.jsonl
+e|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model e --out results/p4_runs/w6/e_env.jsonl
+e|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/e_general.jsonl --model e
+e|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e --out results/p4_runs/w6/e_bfcl_mt.jsonl
+f030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model f030 --out results/p4_runs/w6/f030_env.jsonl
+f030|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/f030_general.jsonl --model f030
+f030|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model f030 --out results/p4_runs/w6/f030_bfcl_mt.jsonl
