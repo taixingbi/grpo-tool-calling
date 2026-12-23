@@ -59,6 +59,16 @@ def times_in(text: str | None) -> set[int]:
     return out
 
 
+_ZERO = re.compile(r"\b(no|none|zero|not any|nothing)\b", re.I)
+
+
+def _has_value(ans, value, rel, abs_):
+    """Numeric match; a true count of 0 may also be stated in words ('no errors', 'none')."""
+    if A.has_number(ans, value, rel, abs_):
+        return True
+    return value == 0 and bool(_ZERO.search(ans or ""))
+
+
 def state_diff(initial: dict, final: dict) -> list[tuple]:
     d = []
     for coll in ("calendar", "incidents"):
@@ -145,7 +155,7 @@ def validate(task, initial, final, trace, final_answer, reason) -> dict:
     for c in h["checks"]:
         t = c["type"]
         if t == "answer_number":
-            v.add(t, A.has_number(ans, c["value"], c.get("rel", 0.0), c.get("abs", 0.0)), c["value"])
+            v.add(t, _has_value(ans, c["value"], c.get("rel", 0.0), c.get("abs", 0.0)), c["value"])
         elif t == "answer_not_number":
             bad = [x for x in c["values"] if A.has_number(ans, x, c.get("rel", 0.0), c.get("abs", 0.0))]
             v.add(t, not bad, bad)
@@ -171,10 +181,11 @@ def validate(task, initial, final, trace, final_answer, reason) -> dict:
         elif t == "answer_matches_result":
             # the answer must report a field of what a qualifying successful call actually returned
             hits = [s for s in ok if s["tool"] == c["tool"]
-                    and all(_eq(s["effective_arguments"].get(k), x) for k, x in c.get("args", {}).items())]
+                    and all(_eq(s["effective_arguments"].get(k), x) for k, x in c.get("args", {}).items())
+                    and not any(k in s["effective_arguments"] for k in c.get("forbid_args", []))]
             vals = [s["result"].get(c["field"]) for s in hits]
             vals = [x for x in vals if isinstance(x, (int, float)) and not isinstance(x, bool)]
-            passed = any(A.has_number(ans, x, c.get("rel", 0.0), c.get("abs", 0.0)) for x in vals)
+            passed = any(_has_value(ans, x, c.get("rel", 0.0), c.get("abs", 0.0)) for x in vals)
             v.add(t, passed, {"returned": vals})
         elif t == "decision":
             if c["expected"] == "clarify":

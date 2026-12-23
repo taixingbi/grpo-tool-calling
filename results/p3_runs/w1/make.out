@@ -1,0 +1,35 @@
+[2026-12-23T12:51:12Z] preflight (read-only)
+[2026-12-23T12:51:12Z] starting window w1 plan scripts/gpu/plans/p3_w1_pilot.plan watchdog 75 min
+[2026-12-23T12:51:13Z] waiting for model base
+channel 2: open failed: connect failed: Connection refused
+channel 2: open failed: connect failed: Connection refused
+channel 2: open failed: connect failed: Connection refused
+channel 2: open failed: connect failed: Connection refused
+[2026-12-23T12:51:39Z] model base is up
+[2026-12-23T12:51:39Z] job[base]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 16 --model base --out results/p3_runs/w1/base_env_smoke.jsonl
+[2026-12-23T12:51:41Z] job[base] rc=0 (2 s)
+[2026-12-23T12:51:41Z] job[base]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --model base --out results/p3_runs/w1/base_env_pilot.jsonl
+[2026-12-23T12:51:45Z] job[base] rc=0 (4 s)
+[2026-12-23T12:51:45Z] job[base]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w1/base_general_smoke.jsonl --model base --limit 40
+[2026-12-23T12:51:51Z] job[base] rc=0 (6 s)
+[2026-12-23T12:51:51Z] job[base]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model base --limit 3 --out results/p3_runs/w1/base_bfcl_mt_smoke.jsonl
+[2026-12-23T12:51:59Z] job[base] rc=0 (8 s)
+[2026-12-23T12:51:59Z] released base
+[2026-12-23T12:51:59Z] waiting for model e2
+channel 2: open failed: connect failed: Connection refused
+channel 2: open failed: connect failed: Connection refused
+channel 2: open failed: connect failed: Connection refused
+channel 2: open failed: connect failed: Connection refused
+[2026-12-23T12:52:25Z] model e2 is up
+[2026-12-23T12:52:25Z] job[e2]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 16 --model e2 --out results/p3_runs/w1/e2_env_smoke.jsonl
+[2026-12-23T12:52:27Z] job[e2] rc=0 (2 s)
+[2026-12-23T12:52:27Z] job[e2]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --model e2 --out results/p3_runs/w1/e2_env_pilot.jsonl
+[2026-12-23T12:52:30Z] job[e2] rc=0 (3 s)
+[2026-12-23T12:52:30Z] job[e2]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w1/e2_general_smoke.jsonl --model e2 --limit 40
+[2026-12-23T12:52:34Z] job[e2] rc=0 (4 s)
+[2026-12-23T12:52:34Z] job[e2]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --limit 3 --out results/p3_runs/w1/e2_bfcl_mt_smoke.jsonl
+[2026-12-23T12:52:40Z] job[e2] rc=0 (6 s)
+[2026-12-23T12:52:40Z] released e2
+[2026-12-23T12:52:40Z] waiting for the window to close and the shared service to come back
+[2026-12-23T12:53:12Z] service health after window: 200 (local wall 120 s)
+[2026-12-23T12:53:15Z] window w1 complete

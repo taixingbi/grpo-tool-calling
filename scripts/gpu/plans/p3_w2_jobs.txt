@@ -1,0 +1,10 @@
+# model|command (workstation, while that model is served). Window 2: full evaluation (D-037).
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --model base --out results/p3_runs/w2/base_env_full.jsonl
+base|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w2/base_general.jsonl --model base
+base|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model base --out results/p3_runs/w2/base_bfcl_mt.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 40 --sequential --model base --out results/p3_runs/w2/base_env_latency.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --model e2 --out results/p3_runs/w2/e2_env_full.jsonl
+e2|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w2/e2_general.jsonl --model e2
+e2|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --out results/p3_runs/w2/e2_bfcl_mt.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 40 --sequential --model e2 --out results/p3_runs/w2/e2_env_latency.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits train --samples 4 --temperature 1.0 --model e2 --out results/p3_runs/w2/e2_env_train_T1_n4.jsonl

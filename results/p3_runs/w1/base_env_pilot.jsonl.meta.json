@@ -1,0 +1,32 @@
+{
+  "model": "base",
+  "served": [
+    "base"
+  ],
+  "tasks_file": "data/processed/p3/tasks_pilot.jsonl",
+  "tasks_sha256": "9e5a582a7abe7fcd7fd1a4b6bf200f6943dc9308514da3b2bcde444cc163c5c6",
+  "splits": null,
+  "n_tasks": 80,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "workers": 32,
+  "env_config": {
+    "max_tool_calls": 10,
+    "max_turns": 8,
+    "max_prompt_tokens": 12000,
+    "cost_overrides": {},
+    "latency_overrides": {},
+    "random_failure_rate": 0.0,
+    "random_failure_tools": [],
+    "timeout_ms": 5000,
+    "real_sleep": false,
+    "latency_scale": 0.0
+  },
+  "system_prompt_sha256": "d1204009c3b76dcdb57946d8baabcdab0e9712b1ac70daa2ab27fdf09dd823ce",
+  "wall_s": 3.5,
+  "success_rate": 0.375,
+  "prompt_tokens": 512631,
+  "output_tokens": 6016,
+  "errors": 0
+}

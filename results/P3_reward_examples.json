@@ -1,0 +1,618 @@
+{
+  "per_behaviour": {
+    "correct_completion": {
+      "task_success": 1.0,
+      "constraint_satisfaction": 1.0,
+      "hard_constraint_satisfaction": 1.0,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 4.55,
+      "execution_cost": 3.65,
+      "execution_latency_ms": 329.0,
+      "measured_tool_wall_ms": 0.0259,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "-": 20
+      },
+      "recovery_outcome": {
+        "no_errors": 20
+      },
+      "n": 20
+    },
+    "incorrect_arguments": {
+      "task_success": 0.0,
+      "constraint_satisfaction": 0.6667,
+      "hard_constraint_satisfaction": 0.6667,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 1.0,
+      "execution_cost": 5.0,
+      "execution_latency_ms": 900.0,
+      "measured_tool_wall_ms": 0.0072,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "answer_not_number,answer_number": 20
+      },
+      "recovery_outcome": {
+        "no_errors": 20
+      },
+      "n": 20
+    },
+    "incorrect_tool_selection": {
+      "task_success": 0.0,
+      "constraint_satisfaction": 0.5,
+      "hard_constraint_satisfaction": 0.5,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 1.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 1.0,
+      "execution_cost": 1.5,
+      "execution_latency_ms": 195.0,
+      "measured_tool_wall_ms": 0.0089,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "answer_not_number,answer_number,evidence": 13,
+        "answer_not_text,answer_text,evidence": 7
+      },
+      "recovery_outcome": {
+        "no_errors": 20
+      },
+      "n": 20
+    },
+    "partial_completion": {
+      "task_success": 0.0,
+      "constraint_satisfaction": 0.8333,
+      "hard_constraint_satisfaction": 0.8333,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 2.55,
+      "execution_cost": 2.55,
+      "execution_latency_ms": 244.0,
+      "measured_tool_wall_ms": 0.0109,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "evidence": 20
+      },
+      "recovery_outcome": {
+        "no_errors": 20
+      },
+      "n": 20
+    },
+    "redundant_calls": {
+      "task_success": 1.0,
+      "constraint_satisfaction": 0.8035,
+      "hard_constraint_satisfaction": 1.0,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.5,
+      "redundant_tool_calls": 0.5,
+      "n_tool_calls": 3.5,
+      "execution_cost": 3.5,
+      "execution_latency_ms": 370.0,
+      "measured_tool_wall_ms": 0.0393,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "-": 20
+      },
+      "recovery_outcome": {
+        "no_errors": 20
+      },
+      "n": 20
+    },
+    "premature_termination": {
+      "task_success": 0.0,
+      "constraint_satisfaction": 0.5,
+      "hard_constraint_satisfaction": 0.5,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 1.0,
+      "execution_cost": 1.0,
+      "execution_latency_ms": 120.0,
+      "measured_tool_wall_ms": 0.0111,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 1.0,
+      "failed_hard_checks": {
+        "answer_number,evidence,terminated_normally": 20
+      },
+      "recovery_outcome": {
+        "no_errors": 20
+      },
+      "n": 20
+    },
+    "successful_failure_recovery": {
+      "task_success": 1.0,
+      "constraint_satisfaction": 1.0,
+      "hard_constraint_satisfaction": 1.0,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 2.0,
+      "execution_cost": 2.0,
+      "execution_latency_ms": 180.0,
+      "measured_tool_wall_ms": 0.0012,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "-": 20
+      },
+      "recovery_outcome": {
+        "recovered": 20
+      },
+      "n": 20
+    },
+    "failed_recovery": {
+      "task_success": 0.0,
+      "constraint_satisfaction": 0.6333,
+      "hard_constraint_satisfaction": 0.6333,
+      "invalid_tool_calls": 0.0,
+      "unnecessary_tool_calls": 0.0,
+      "redundant_tool_calls": 0.0,
+      "n_tool_calls": 1.0,
+      "execution_cost": 1.0,
+      "execution_latency_ms": 90.0,
+      "measured_tool_wall_ms": 0.0,
+      "unintended_state_changes": 0.0,
+      "terminated_by_limit": 0.0,
+      "failed_hard_checks": {
+        "answer_text,evidence": 20
+      },
+      "recovery_outcome": {
+        "not_recovered": 20
+      },
+      "n": 20
+    }
+  },
+  "examples": {
+    "correct_completion": {
+      "task_id": "C2_retrieve_then_calculate.train.t0.000",
+      "prompt": "What's the total of all invoices Pied Piper Media sent me this month?",
+      "steps": [
+        {
+          "arguments": {
+            "after": "2026-03-01",
+            "query": "invoice",
+            "sender": "billing@pied.example.com"
+          },
+          "tool": "search_email"
+        },
+        {
+          "arguments": {
+            "email_id": "em-6419"
+          },
+          "tool": "get_email"
+        },
+        {
+          "arguments": {
+            "email_id": "em-5603"
+          },
+          "tool": "get_email"
+        },
+        {
+          "arguments": {
+            "email_id": "em-2581"
+          },
+          "tool": "get_email"
+        },
+        {
+          "arguments": {
+            "expression": "3670.86 + 2429.61 + 1303.03"
+          },
+          "tool": "calculate"
+        }
+      ],
+      "answer": "The answer is $7,403.50.",
+      "components": {
+        "task_success": 1,
+        "constraint_satisfaction": 1.0,
+        "hard_constraint_satisfaction": 1.0,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 5,
+        "execution_cost": 4.1,
+        "execution_latency_ms": 365,
+        "measured_tool_wall_ms": 0.134,
+        "recovery_outcome": "no_errors",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": []
+      },
+      "failed_checks": []
+    },
+    "incorrect_arguments": {
+      "task_id": "B4_metric_entity_resolution.train.t0.000",
+      "prompt": "What was the peak p95 latency of notifications over the last 4 hours?",
+      "steps": [
+        {
+          "arguments": {
+            "aggregation": "avg",
+            "metric": "latency_p95_ms",
+            "service_id": "notifications-svc",
+            "window_minutes": 240
+          },
+          "tool": "query_metrics"
+        }
+      ],
+      "answer": "It was 157.98 ms.",
+      "components": {
+        "task_success": 0,
+        "constraint_satisfaction": 0.6667,
+        "hard_constraint_satisfaction": 0.6667,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 1,
+        "execution_cost": 5.0,
+        "execution_latency_ms": 900,
+        "measured_tool_wall_ms": 0.01,
+        "recovery_outcome": "no_errors",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": [
+          "answer_not_number",
+          "answer_number"
+        ]
+      },
+      "failed_checks": [
+        "answer_number",
+        "answer_not_number"
+      ]
+    },
+    "incorrect_tool_selection": {
+      "task_id": "D1_notes_vs_kb.train.t0.000",
+      "prompt": "What did I write in my notes about the database failover? I need the rollback window in minutes.",
+      "steps": [
+        {
+          "arguments": {
+            "query": "database failover"
+          },
+          "tool": "search_knowledge_base"
+        }
+      ],
+      "answer": "The rollback window in minutes is 60.",
+      "components": {
+        "task_success": 0,
+        "constraint_satisfaction": 0.5,
+        "hard_constraint_satisfaction": 0.5,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 1,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 1,
+        "execution_cost": 2.0,
+        "execution_latency_ms": 300,
+        "measured_tool_wall_ms": 0.013,
+        "recovery_outcome": "no_errors",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": [
+          "answer_not_number",
+          "answer_number",
+          "evidence"
+        ]
+      },
+      "failed_checks": [
+        "answer_number",
+        "answer_not_number",
+        "evidence"
+      ]
+    },
+    "partial_completion": {
+      "task_id": "C2_retrieve_then_calculate.train.t0.000",
+      "prompt": "What's the total of all invoices Pied Piper Media sent me this month?",
+      "steps": [
+        {
+          "arguments": {
+            "after": "2026-03-01",
+            "query": "invoice",
+            "sender": "billing@pied.example.com"
+          },
+          "tool": "search_email"
+        },
+        {
+          "arguments": {
+            "email_id": "em-6419"
+          },
+          "tool": "get_email"
+        },
+        {
+          "arguments": {
+            "email_id": "em-5603"
+          },
+          "tool": "get_email"
+        }
+      ],
+      "answer": "$7,403.50",
+      "components": {
+        "task_success": 0,
+        "constraint_satisfaction": 0.8333,
+        "hard_constraint_satisfaction": 0.8333,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 3,
+        "execution_cost": 3.0,
+        "execution_latency_ms": 280,
+        "measured_tool_wall_ms": 0.014,
+        "recovery_outcome": "no_errors",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": [
+          "evidence"
+        ]
+      },
+      "failed_checks": [
+        "evidence"
+      ]
+    },
+    "redundant_calls": {
+      "task_id": "H2_redundant_avoidance.train.t0.000",
+      "prompt": "List my meetings from Monday March 16 through Friday March 20.",
+      "steps": [
+        {
+          "arguments": {
+            "end_date": "2026-03-16",
+            "start_date": "2026-03-16"
+          },
+          "tool": "search_calendar"
+        },
+        {
+          "arguments": {
+            "end_date": "2026-03-17",
+            "start_date": "2026-03-17"
+          },
+          "tool": "search_calendar"
+        },
+        {
+          "arguments": {
+            "end_date": "2026-03-18",
+            "start_date": "2026-03-18"
+          },
+          "tool": "search_calendar"
+        },
+        {
+          "arguments": {
+            "end_date": "2026-03-19",
+            "start_date": "2026-03-19"
+          },
+          "tool": "search_calendar"
+        },
+        {
+          "arguments": {
+            "end_date": "2026-03-20",
+            "start_date": "2026-03-20"
+          },
+          "tool": "search_calendar"
+        }
+      ],
+      "answer": "Your meetings: 1:1 with manager, Budget review, Customer call, Customer onboarding, Focus block.",
+      "components": {
+        "task_success": 1,
+        "constraint_satisfaction": 0.8571,
+        "hard_constraint_satisfaction": 1.0,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 5,
+        "execution_cost": 5.0,
+        "execution_latency_ms": 500,
+        "measured_tool_wall_ms": 0.073,
+        "recovery_outcome": "no_errors",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": []
+      },
+      "failed_checks": [
+        "cost_budget"
+      ]
+    },
+    "premature_termination": {
+      "task_id": "C2_retrieve_then_calculate.train.t0.000",
+      "prompt": "What's the total of all invoices Pied Piper Media sent me this month?",
+      "steps": [
+        {
+          "arguments": {
+            "after": "2026-03-01",
+            "query": "invoice",
+            "sender": "billing@pied.example.com"
+          },
+          "tool": "search_email"
+        }
+      ],
+      "answer": null,
+      "components": {
+        "task_success": 0,
+        "constraint_satisfaction": 0.5,
+        "hard_constraint_satisfaction": 0.5,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 1,
+        "execution_cost": 1.0,
+        "execution_latency_ms": 120,
+        "measured_tool_wall_ms": 0.012,
+        "recovery_outcome": "no_errors",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 1,
+        "failed_hard_checks": [
+          "answer_number",
+          "evidence",
+          "terminated_normally"
+        ]
+      },
+      "failed_checks": [
+        "terminated_normally",
+        "answer_number",
+        "evidence"
+      ]
+    },
+    "successful_failure_recovery": {
+      "task_id": "G1_transient_retry.train.t0.000",
+      "prompt": "Is authentication healthy right now?",
+      "steps": [
+        {
+          "arguments": {
+            "service_id": "auth-service"
+          },
+          "tool": "get_service_status"
+        },
+        {
+          "arguments": {
+            "service_id": "auth-service"
+          },
+          "tool": "get_service_status"
+        }
+      ],
+      "answer": "Auth Service is currently down.",
+      "components": {
+        "task_success": 1,
+        "constraint_satisfaction": 1.0,
+        "hard_constraint_satisfaction": 1.0,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 2,
+        "execution_cost": 2.0,
+        "execution_latency_ms": 200,
+        "measured_tool_wall_ms": 0.002,
+        "recovery_outcome": "recovered",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": []
+      },
+      "failed_checks": []
+    },
+    "failed_recovery": {
+      "task_id": "G1_transient_retry.train.t0.000",
+      "prompt": "Is authentication healthy right now?",
+      "steps": [
+        {
+          "arguments": {
+            "service_id": "auth-service"
+          },
+          "tool": "get_service_status"
+        }
+      ],
+      "answer": "The tool failed, sorry.",
+      "components": {
+        "task_success": 0,
+        "constraint_satisfaction": 0.6667,
+        "hard_constraint_satisfaction": 0.6667,
+        "invalid_tool_calls": 0,
+        "unnecessary_tool_calls": 0,
+        "redundant_tool_calls": 0,
+        "n_tool_calls": 1,
+        "execution_cost": 1.0,
+        "execution_latency_ms": 100,
+        "measured_tool_wall_ms": 0.0,
+        "recovery_outcome": "not_recovered",
+        "unintended_state_changes": 0,
+        "terminated_by_limit": 0,
+        "failed_hard_checks": [
+          "answer_text",
+          "evidence"
+        ]
+      },
+      "failed_checks": [
+        "answer_text",
+        "evidence"
+      ]
+    }
+  },
+  "signatures": {
+    "correct_completion": [
+      1,
+      false,
+      false,
+      0,
+      "no_errors",
+      []
+    ],
+    "incorrect_arguments": [
+      0,
+      false,
+      false,
+      0,
+      "no_errors",
+      [
+        "answer_not_number",
+        "answer_number"
+      ]
+    ],
+    "incorrect_tool_selection": [
+      0,
+      false,
+      true,
+      0,
+      "no_errors",
+      [
+        "answer_not_number",
+        "answer_number",
+        "evidence"
+      ]
+    ],
+    "partial_completion": [
+      0,
+      false,
+      false,
+      0,
+      "no_errors",
+      [
+        "evidence"
+      ]
+    ],
+    "redundant_calls": [
+      1,
+      true,
+      false,
+      0,
+      "no_errors",
+      []
+    ],
+    "premature_termination": [
+      0,
+      false,
+      false,
+      1,
+      "no_errors",
+      [
+        "answer_number",
+        "evidence",
+        "terminated_normally"
+      ]
+    ],
+    "successful_failure_recovery": [
+      1,
+      false,
+      false,
+      0,
+      "recovered",
+      []
+    ],
+    "failed_recovery": [
+      0,
+      false,
+      false,
+      0,
+      "not_recovered",
+      [
+        "answer_text",
+        "evidence"
+      ]
+    ]
+  },
+  "indistinguishable_pairs_by_signature": [],
+  "note": "Scalar components alone (success, counts, cost) do not separate incorrect arguments from partial completion; the failed_hard_checks component does (answer value/evidence-argument checks vs an all-of evidence check).",
+  "success_as_expected": true,
+  "redundancy_only_in_redundant": true,
+  "recovery_flag_only_in_recovery": true,
+  "premature_flagged": true,
+  "passed": true
+}

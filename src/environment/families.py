@@ -723,7 +723,8 @@ def f_default_params(c: Ctx, tpl: int):
         sid = c.svc()
         n = r.choice(SVC_PHRASES[sid][:2])
         q = f"How many recent errors has {n} logged?"
-        checks = [{"type": "answer_matches_result", "tool": "query_logs", "args": {"service_id": sid, "min_level": "ERROR"}, "field": "total_matched"}]
+        checks = [{"type": "answer_matches_result", "tool": "query_logs", "args": {"service_id": sid, "min_level": "ERROR"},
+                   "forbid_args": ["contains"], "field": "total_matched"}]
         k = c.run("query_logs", service_id=sid)["total_matched"]
         steps, ans, tool = [S("query_logs", service_id=sid)], f"{k} errors in the last hour.", "query_logs"
     elif tpl == 2:

@@ -1,0 +1,43 @@
+[2026-12-23T12:51:12Z] preflight (read-only)
+[2026-12-23T07:51:12-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 397817, engine pids [ 397873 397874 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:51:12-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T12:51:12Z] starting window w1 plan scripts/gpu/plans/p3_w1_pilot.plan watchdog 75 min
+[2026-12-23T12:51:13Z] waiting for model base
+[2026-12-23T12:51:39Z] model base is up
+[2026-12-23T12:51:39Z] job[base]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 16 --model base --out results/p3_runs/w1/base_env_smoke.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "base", "n_tasks": 16, "samples": 1, "wall_s": 1.2, "success_rate": 0.625, "errors": 0}
+[2026-12-23T12:51:41Z] job[base] rc=0 (2 s)
+[2026-12-23T12:51:41Z] job[base]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --model base --out results/p3_runs/w1/base_env_pilot.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "base", "n_tasks": 80, "samples": 1, "wall_s": 3.5, "success_rate": 0.375, "errors": 0}
+[2026-12-23T12:51:45Z] job[base] rc=0 (4 s)
+[2026-12-23T12:51:45Z] job[base]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w1/base_general_smoke.jsonl --model base --limit 40
+{"model": "base", "endpoint_models": ["base"], "n": 40, "wall_s": 6.0, "output_tokens": 11459, "truncated": 1, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-23T12:51:51Z] job[base] rc=0 (6 s)
+[2026-12-23T12:51:51Z] job[base]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model base --limit 3 --out results/p3_runs/w1/base_bfcl_mt_smoke.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "base", "n": 12, "wall_s": 7.0, "force_quit": 0, "inference_errors": 0, "generations": 113, "live_instances_after": 0}
+[2026-12-23T12:51:59Z] job[base] rc=0 (8 s)
+[2026-12-23T12:51:59Z] released base
+[2026-12-23T12:51:59Z] waiting for model e2
+[2026-12-23T12:52:25Z] model e2 is up
+[2026-12-23T12:52:25Z] job[e2]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --limit 16 --model e2 --out results/p3_runs/w1/e2_env_smoke.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e2", "n_tasks": 16, "samples": 1, "wall_s": 1.2, "success_rate": 0.75, "errors": 0}
+[2026-12-23T12:52:27Z] job[e2] rc=0 (2 s)
+[2026-12-23T12:52:27Z] job[e2]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_pilot.jsonl --model e2 --out results/p3_runs/w1/e2_env_pilot.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e2", "n_tasks": 80, "samples": 1, "wall_s": 2.6, "success_rate": 0.425, "errors": 0}
+[2026-12-23T12:52:30Z] job[e2] rc=0 (3 s)
+[2026-12-23T12:52:30Z] job[e2]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p3_runs/w1/e2_general_smoke.jsonl --model e2 --limit 40
+{"model": "e2", "endpoint_models": ["e2"], "n": 40, "wall_s": 3.2, "output_tokens": 9735, "truncated": 0, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-23T12:52:34Z] job[e2] rc=0 (4 s)
+[2026-12-23T12:52:34Z] job[e2]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --limit 3 --out results/p3_runs/w1/e2_bfcl_mt_smoke.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e2", "n": 12, "wall_s": 5.3, "force_quit": 0, "inference_errors": 0, "generations": 114, "live_instances_after": 0}
+[2026-12-23T12:52:40Z] job[e2] rc=0 (6 s)
+[2026-12-23T12:52:40Z] released e2
+[2026-12-23T12:52:40Z] waiting for the window to close and the shared service to come back
+[2026-12-23T12:53:12Z] service health after window: 200 (local wall 120 s)
+[2026-12-23T12:53:15Z] window w1 complete

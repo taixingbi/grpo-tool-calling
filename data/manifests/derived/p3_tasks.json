@@ -291,7 +291,7 @@
         "holdout_unseen_tool": 90,
         "train": 480
       },
-      "bytes": 1959233,
+      "bytes": 1959523,
       "distinct_prompts": 822,
       "expected_decision": {
         "answer": 36,
@@ -305,7 +305,7 @@
       "n_with_failure_plan": 108,
       "prompts_shared_across_splits": 0,
       "public_prompts_sha256": "51b20314dd2aba461518a2d0b9fbd98f9fad12d2d8c97aeef9d7bf5e1ad21508",
-      "sha256": "c4fb81ad3b12771bebcc0a8e699739edc8f68084819994fef8a71afbee6f79d8",
+      "sha256": "c344d0cb2336d19223d03446b4d136d5b59b7d9efcb2d0ac9b73e4f8661a851a",
       "templates_by_split": {
         "dev": [
           "A1_service_status.t2",
@@ -488,7 +488,7 @@
       "by_split": {
         "pilot": 80
       },
-      "bytes": 135300,
+      "bytes": 135387,
       "distinct_prompts": 73,
       "expected_decision": {
         "cannot": 10,
@@ -500,7 +500,7 @@
       "n_with_failure_plan": 10,
       "prompts_shared_across_splits": 0,
       "public_prompts_sha256": "44c8d8a0d01981596353be293484e9e4e55cdcbdf8cd56b4065f698b9b773a44",
-      "sha256": "9e5a582a7abe7fcd7fd1a4b6bf200f6943dc9308514da3b2bcde444cc163c5c6",
+      "sha256": "f929d25631c2ac741c2e24eabeddc644a1c4cd94c27fbf0c8e33160a86f884ad",
       "templates_by_split": {
         "pilot": [
           "A1_service_status.t0",

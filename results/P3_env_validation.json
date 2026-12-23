@@ -175,6 +175,6 @@
     "write_tasks_probed": 165,
     "redundant_trajectories_flagged": "36/36"
   },
-  "runtime_s": 121.8,
+  "runtime_s": 121.2,
   "all_passed": true
 }

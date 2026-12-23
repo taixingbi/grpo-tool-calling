@@ -26,3 +26,8 @@ results/P1_scorer_suite.official.jsonl
 results/P1_scorer_suite.disagreements.jsonl
 # second virtualenv for the official BFCL scorer
 .venv-bfcl/
+# Phase 3 raw run dumps (per-episode conversations, BFCL multi-turn results, GPU traces, vLLM metrics);
+# aggregates, compact traces and *.meta.json are tracked
+results/p3_runs/**/*.jsonl
+results/p3_runs/**/*.gpu.csv
+results/p3_runs/**/*.metrics.txt

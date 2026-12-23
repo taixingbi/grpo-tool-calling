@@ -102,11 +102,36 @@ def failure_reason(task, ep) -> str:
         return "permanent_failure_mishandled"
     if failed & {"acknowledge_not_found"}:
         return "missing_record_mishandled"
-    if failed & ARG_CHECKS:
+    if failed & ARG_CHECKS or oracle_arg_diff(task, ep):
         return "wrong_arguments"
     if failed & {"answer_number_count"}:
         return "answer_hedging"
     return "wrong_answer_given_correct_calls"
+
+
+def oracle_arg_diff(task, ep) -> list[str]:
+    """Diagnosis only (never used for success): for each tool the oracle calls, the argument keys whose
+    value no successful call of that tool matched, and keys the model added that the oracle never set."""
+    out = []
+    okc = [s for s in attempts(ep) if s["status"] == "ok"]
+    for st in task["hidden"]["oracle"]["steps"]:
+        calls = [s for s in okc if s["tool"] == st["tool"]]
+        if not calls:
+            continue
+        from src.environment.tools import TOOLS
+        defaults = {k for k, sp in TOOLS[st["tool"]].parameters["properties"].items() if "default" in sp}
+
+        def mismatch(eff):
+            eff = eff or {}
+            diff = [k for k, x in st["arguments"].items() if str(eff.get(k)).lower() != str(x).lower()]
+            return diff + [f"+{k}" for k in eff if k not in st["arguments"] and k not in defaults]
+        if any(not mismatch(s["effective_arguments"]) for s in calls):
+            continue
+        d = mismatch(calls[-1]["effective_arguments"])
+        diff, extra = [x for x in d if not x.startswith("+")], [x for x in d if x.startswith("+")]
+        if diff or extra:
+            out.append(f"{st['tool']}:{','.join(diff + extra)}")
+    return sorted(set(out))
 
 
 def arg_failure_detail(task, ep) -> list[str]:
@@ -155,7 +180,7 @@ def arg_failure_detail(task, ep) -> list[str]:
                        if not any(str((s["effective_arguments"] or {}).get(k)).lower() == str(x).lower() for s in okc)]
                 if bad:
                     out.append(f"{alt['tool']}:{'+'.join(bad)}")
-    return out or ["unclassified"]
+    return out or oracle_arg_diff(task, ep) or ["unclassified"]
 
 
 def episode_metrics(task, ep) -> dict:

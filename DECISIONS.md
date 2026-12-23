@@ -304,3 +304,16 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Never training data.** It establishes the regression baseline for base and E2; it is not used for selection in Phase 3.
 
 *Accepted.*
+
+**D-040 · 2026-12-23 · Window 1 (smoke + pilot) findings; validator fixes before the full run.**
+- **Window 1:** 118 s of downtime, restore verified. Smoke 16/16 and pilot 80/80 episodes ran with no pipeline error, for both models.
+- **Pilot task success:** base 37.5%, E2 42.5%. This is a pipeline check, not a result (D-037).
+- **Pilot failures, read by hand:** the validators judged real model behaviour correctly. Failures were wrong tools, invented filters (e.g. a `tag` that empties `search_notes`), wrong aggregation ("latest" for "peak"), giving up after a transient error, tool calls on no-tool requests, and misreported values (0.78 → "7.8%").
+- **Fixes found by the pilot,** applied before any full-set or holdout run:
+  1. **F1 log count:** the check now rejects calls with extra filters (`contains`); before, a bogus filter that returned 0 could be reported "correctly" and pass.
+  2. **Zero counts in words:** a true count of 0 may be stated as "no / none / zero".
+  3. **Diagnosis only:** wrong-argument labelling now diffs each call against the oracle's arguments, including invented optional filters. This never affects success.
+- **Replay:** re-executing every recorded pilot call in a fresh environment reproduced all 160 traces exactly (0 result mismatches). Re-scoring under the fixed validators changed no pilot outcome.
+- **Task files** were regenerated with identical worlds and ids (new hashes in the manifest), and all 12 quality gates pass again.
+
+*Accepted.*
