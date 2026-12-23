@@ -176,10 +176,19 @@ Result: **55,234 kept** (54,834 train / 400 val). Every removal is written with 
 
 *Accepted.*
 
-**D-029 · 2026-12-22 22:2x EST · Pre-registered final-model rule across scale stages.**
+**D-029 · 2026-12-22 22:16 EST (commit 7df8203) · Pre-registered final-model rule across scale stages.**
 Written while the 20k run was still training, before any 20k dev result existed; it fills a gap in D-028.
 - The model taken to the holdout is the scale-stage model with the highest official dev accuracy: E2 (5k), S20k, and Sfull if it is run. The D-028 constraints apply (tool-required ≥ same-window E0 − 2 pp; JSON validity ≥ 99%).
 - Candidates within 1 pp count as tied; the tie goes to higher tool-required accuracy, then to the smaller run.
 - All stages are compared against an E0 rerun in their own window, with E2 re-scored in the same window when available (D-027).
+
+*Accepted.*
+
+**D-030 · 2026-12-22 23:15 EST · Final model is E2 (5k rows, 5% When2Call); no full-pool run.**
+Applied mechanically, and committed before any Phase 2 holdout generation.
+- **S20k** (20,000 rows, 1,250 steps, same mixture) scores 76.7% on dev, the same as E2's 76.7% in the same window. The gain is 0.0 pp, below the D-028 threshold of +1 pp, so the full-pool run (57,700 rows, ~3 h) is not justified.
+- **D-029:** E2 and S20k are tied, and E2 has the higher tool-required accuracy (77.1 vs 76.6). **E2 goes to the holdout.**
+- **What the extra data did:** in-distribution loss kept falling (xLAM val 0.032 → 0.027; When2Call 0.606 → 0.501), but dev accuracy did not move. The forgetting probe drifted slightly (general-answer loss 0.654 → 0.695).
+- **Final comparison, as pre-registered in D-028:** in one window, base and E2 on the frozen holdout and the confirmatory set, plus single-stream latency on the 50-sample smoke subset. The primary reference is a same-window base-model run; P1's holdout run is reported as well.
 
 *Accepted.*
