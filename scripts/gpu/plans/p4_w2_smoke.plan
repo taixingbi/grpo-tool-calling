@@ -1,0 +1,5 @@
+# Phase 4 window 2: GRPO smoke (5 optimizer steps each, memory/runtime) for arms C (Base) and D (E2),
+# and the full Execution-SFT run for arm E (E2 + 200 demos, 25 steps, merged).
+p4_w2_smoke_C|2400|.venv-gpu/bin/python -m src.training.grpo_train --config configs/grpo.yaml --init base --pool data/processed/p4/grpo_pool.jsonl --out ckpt/p4/smoke_C --steps 5 --save-every 5
+p4_w2_smoke_D|2400|.venv-gpu/bin/python -m src.training.grpo_train --config configs/grpo.yaml --init ckpt/E2/merged --pool data/processed/p4/grpo_pool.jsonl --out ckpt/p4/smoke_D --steps 5 --save-every 5
+p4_w2_execsft_E|2400|.venv-gpu/bin/python src/training/sft_train.py --config configs/p4_execsft.yaml --train data/processed/p4/execsft_train.jsonl.gz --val-dir data/processed/p4/execsft_valdir --out ckpt/p4/E_execsft --base-model ckpt/E2/merged --eval-steps 5 --eval-before

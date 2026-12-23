@@ -31,3 +31,6 @@ results/P1_scorer_suite.disagreements.jsonl
 results/p3_runs/**/*.jsonl
 results/p3_runs/**/*.gpu.csv
 results/p3_runs/**/*.metrics.txt
+results/p4_runs/**/*.jsonl
+results/p4_runs/**/*.gpu.csv
+results/p4_runs/**/*.metrics.txt

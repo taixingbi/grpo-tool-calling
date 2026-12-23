@@ -77,6 +77,8 @@ def main() -> int:
     ap.add_argument("--max-steps", type=int, default=None)
     ap.add_argument("--eval-steps", type=int, default=None)
     ap.add_argument("--no-merge", action="store_true")
+    ap.add_argument("--base-model", default=None,
+                    help="local merged checkpoint to fine-tune (Phase 4 execution SFT from E2); default: pinned base")
     ap.add_argument("--eval-before", action="store_true", help="evaluate val losses before training (base model)")
     ap.add_argument("--cpu-dry-run", action="store_true",
                     help="pre-window code check on CPU: 2 steps, accumulation 2, 4 val rows per set, fp32")
@@ -107,8 +109,9 @@ def main() -> int:
         sup = [i for i, l in zip(r["input_ids"], r["labels"]) if l != IGNORE]
         assert sup and sup[-1] == tok.convert_tokens_to_ids("<|im_end|>") and len(r["input_ids"]) <= cfg["max_seq_length"]
 
-    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, torch_dtype=dtype,
-                                                 attn_implementation="sdpa")
+    src_kw = {"pretrained_model_name_or_path": args.base_model} if args.base_model else \
+        {"pretrained_model_name_or_path": MODEL, "revision": REVISION}
+    model = AutoModelForCausalLM.from_pretrained(**src_kw, torch_dtype=dtype, attn_implementation="sdpa")
     model.config.use_cache = False
     lcfg = LoraConfig(r=cfg["lora_rank"], lora_alpha=cfg["lora_alpha"], lora_dropout=cfg["lora_dropout"],
                       target_modules=cfg["lora_target_modules"], bias="none", task_type="CAUSAL_LM")
@@ -168,8 +171,7 @@ def main() -> int:
     probe = {k: v.to(model.device) for k, v in probe.items()}
     with torch.no_grad():
         ref = model(input_ids=probe["input_ids"], attention_mask=probe["attention_mask"]).logits.float()
-    base = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, torch_dtype=dtype,
-                                                attn_implementation="sdpa").to(model.device)
+    base = AutoModelForCausalLM.from_pretrained(**src_kw, torch_dtype=dtype, attn_implementation="sdpa").to(model.device)
     re_m = PeftModel.from_pretrained(base, str(out / "adapter")).eval()
     with torch.no_grad():
         got = re_m(input_ids=probe["input_ids"], attention_mask=probe["attention_mask"]).logits.float()
@@ -222,7 +224,7 @@ def main() -> int:
     summary = {
         "host": platform.node(), "gpu": torch.cuda.get_device_name(0) if cuda else "cpu (dry run)",
         "torch": torch.__version__, "cpu_dry_run": dry,
-        "model": MODEL, "revision": REVISION, "config": cfg, "train_file": Path(args.train).name,
+        "model": args.base_model or MODEL, "revision": None if args.base_model else REVISION, "config": cfg, "train_file": Path(args.train).name,
         "train_content_sha256": content_sha(Path(args.train)), "train_rows": len(train_rows),
         "val_sets": {k: len(v) for k, v in vals.items()},
         "trainable_params": n_train, "all_params": n_all, "trainable_frac": n_train / n_all,

@@ -10,7 +10,7 @@
 set -uo pipefail
 NAME="$1"; PLAN="$2"; MIN="$3"; JOBS="$4"
 HOST=gpu-node-1; RR='$HOME/grpo-tool-calling'
-OUT="results/p3_runs/$NAME"; mkdir -p "$OUT"; LOG="$OUT/local.log"
+OUT="${OUT_ROOT:-results/p3_runs}/$NAME"; mkdir -p "$OUT"; LOG="$OUT/local.log"
 log(){ echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
 release(){ ssh -o ConnectTimeout=15 "$HOST" "touch $RR/window/release_$1" && log "released $1"; }
 TUN=""
@@ -25,14 +25,14 @@ ssh "$HOST" "cd $RR && rm -f window/release_* && (setsid nohup bash scripts/gpu/
 ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 18100:127.0.0.1:8100 "$HOST" &
 TUN=$!
 fail=0
-for M in base e2; do
+for M in ${MODELS:-base e2}; do
   log "waiting for model $M"
   ok=0
   for _ in $(seq 1 180); do
     curl -s -m5 http://127.0.0.1:18100/v1/models 2>/dev/null | grep -q "\"id\":\"$M\"" && { ok=1; break; }
     sleep 5
   done
-  [[ $ok == 1 ]] || { log "model $M not served within 15 min"; fail=1; release base; release e2; break; }
+  [[ $ok == 1 ]] || { log "model $M not served within 15 min"; fail=1; for X in ${MODELS:-base e2}; do release $X; done; break; }
   log "model $M is up"
   while IFS='|' read -r m cmd; do
     [[ -z "${m// }" || "$m" == \#* || "$m" != "$M" ]] && continue
@@ -43,7 +43,7 @@ for M in base e2; do
     [[ $rc == 0 ]] || { fail=1; break; }
   done < "$JOBS"
   release "$M"
-  [[ $fail == 0 ]] || { release base; release e2; break; }
+  [[ $fail == 0 ]] || { for X in ${MODELS:-base e2}; do release $X; done; break; }
 done
 cleanup; TUN=""
 log "waiting for the window to close and the shared service to come back"
@@ -53,7 +53,7 @@ for _ in $(seq 1 120); do
   sleep 10
 done
 log "service health after window: ${st:-unknown} (local wall $(( $(date +%s) - T0 )) s)"
-scp -q "$HOST:~/grpo-tool-calling/runs/p3_*" "$OUT/" 2>/dev/null
+scp -q "$HOST:~/grpo-tool-calling/runs/${RUNPREFIX:-p3}_*" "$OUT/" 2>/dev/null
 scp -q "$HOST:~/grpo-tool-calling/runs/serve_*" "$OUT/" 2>/dev/null
 scp -q "$HOST:~/grpo-tool-calling/window/orchestrator.log" "$OUT/orchestrator.log" 2>/dev/null
 scp -q "$HOST:~/grpo-tool-calling/window/window.log" "$OUT/window.log" 2>/dev/null

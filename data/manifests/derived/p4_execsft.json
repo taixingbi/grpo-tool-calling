@@ -1,0 +1,41 @@
+{
+  "source": "data/processed/p4/demo_pool.jsonl (train templates, gen seed 4201)",
+  "demos_valid": 218,
+  "failed_validation": [],
+  "train": 200,
+  "val": 18,
+  "content_sha256": {
+    "execsft_train": "675b86f8cff0412c1a4a3092e35261a81d2aa98d632bd6a22cf0120a2d571244",
+    "execsft_val": "99fbeddd00281b33e523cf5ee6f0f1c85561d0a3175994a38ae42fa0e1d706f6"
+  },
+  "max_tokens": 4303,
+  "mean_tokens": 3667.3,
+  "mean_supervised_tokens": 64.5,
+  "by_family_train": {
+    "A1_service_status": 3,
+    "A2_incident_lookup": 6,
+    "B1_unit_conversion": 6,
+    "B2_arithmetic": 5,
+    "B3_relative_date_event": 10,
+    "B4_metric_entity_resolution": 6,
+    "B5_email_filter_extraction": 5,
+    "C1_search_then_get": 19,
+    "C2_retrieve_then_calculate": 19,
+    "C3_retrieve_then_update": 11,
+    "D1_notes_vs_kb": 6,
+    "D2_metrics_vs_logs": 6,
+    "E1_direct_answer": 6,
+    "E2_no_suitable_tool": 6,
+    "F1_default_params": 4,
+    "F2_required_missing": 5,
+    "F3_optional_missing": 10,
+    "G1_transient_retry": 18,
+    "G2_invalid_arg_recovery": 7,
+    "G3_missing_record": 6,
+    "G5_permanent_failure": 6,
+    "G6_timeout_retry": 18,
+    "H1_cheap_vs_expensive": 6,
+    "H2_redundant_avoidance": 6
+  },
+  "multi_turn_demos": 97
+}

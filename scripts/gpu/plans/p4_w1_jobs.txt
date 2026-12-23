@@ -1,0 +1,2 @@
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits train --samples 8 --temperature 1.0 --model base --out results/p4_runs/w1/base_train_T1_n8.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits train --samples 8 --temperature 1.0 --model e2 --out results/p4_runs/w1/e2_train_T1_n8.jsonl

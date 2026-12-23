@@ -1,0 +1,21 @@
+[2026-12-23T16:01:43Z] preflight (read-only)
+[2026-12-23T11:01:44-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 405053, engine pids [ 405105 405106 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:01:44-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T16:01:44Z] starting window w1 plan scripts/gpu/plans/p4_w1_signal.plan watchdog 45 min
+[2026-12-23T16:01:44Z] waiting for model base
+[2026-12-23T16:02:05Z] model base is up
+[2026-12-23T16:02:05Z] job[base]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits train --samples 8 --temperature 1.0 --model base --out results/p4_runs/w1/base_train_T1_n8.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "base", "n_tasks": 480, "samples": 8, "wall_s": 156.2, "success_rate": 0.4, "errors": 0}
+[2026-12-23T16:04:42Z] job[base] rc=0 (157 s)
+[2026-12-23T16:04:42Z] released base
+[2026-12-23T16:04:42Z] waiting for model e2
+[2026-12-23T16:05:08Z] model e2 is up
+[2026-12-23T16:05:08Z] job[e2]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits train --samples 8 --temperature 1.0 --model e2 --out results/p4_runs/w1/e2_train_T1_n8.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e2", "n_tasks": 480, "samples": 8, "wall_s": 105.0, "success_rate": 0.3635, "errors": 0}
+[2026-12-23T16:06:54Z] job[e2] rc=0 (106 s)
+[2026-12-23T16:06:54Z] released e2
+[2026-12-23T16:06:54Z] waiting for the window to close and the shared service to come back
+[2026-12-23T16:07:36Z] service health after window: 200 (local wall 352 s)
+[2026-12-23T16:07:40Z] window w1 complete

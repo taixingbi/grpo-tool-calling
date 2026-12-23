@@ -1,8 +1,24 @@
-# DRAFT candidates from the project brief (Phase 4). Not final.
+# Phase 4 execution-grounded GRPO (src/training/grpo_train.py). Provisional values from the Phase 4 brief;
+# changes after the smoke test are recorded in DECISIONS.md.
 method: grpo
-initial_checkpoint: sft_checkpoint
-num_generations: 4
+lora_rank: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 learning_rate: 0.000005
-max_steps: 20
-max_completion_length: 512
+group_size: 8              # P4-B: G=8 halves zero-variance groups vs G=4 under R3
+tasks_per_step: 4          # 32 episodes per optimizer step
+max_steps: 40              # pilot; smoke uses --steps 5
+save_every: 10
+clip_eps: 0.2
+kl_beta: 0.04              # k3 estimator against the starting checkpoint (adapter disabled)
+max_grad_norm: 1.0
+reward: R3                 # D-044
+advantage: center          # reward minus group mean, no std division (D-044)
+curriculum: true           # STAGES in grpo_train.py
+max_new_tokens: 384
+max_turns: 8
+max_tool_calls: 10
+max_prompt_tokens: 12000
+gen_chunk: 32
+gradient_checkpointing: true
 seed: 42

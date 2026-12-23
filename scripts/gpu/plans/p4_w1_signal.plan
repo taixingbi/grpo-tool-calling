@@ -1,0 +1,3 @@
+# Phase 4 window 1 (P4-B learning signal): serve base, then E2; workstation samples train tasks (T=1.0, n=8).
+p4_w1_serve_base|1200|bash scripts/gpu/serve_model.sh base base
+p4_w1_serve_e2|1200|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged

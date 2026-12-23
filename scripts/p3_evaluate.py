@@ -214,6 +214,9 @@ def episode_metrics(task, ep) -> dict:
         "inference_s": ep.get("inference_latency_s", 0.0), "tool_wall_ms": ep.get("tool_wall_ms", 0.0),
         "n_turns": len(ep.get("turns", [])),
         "efficient": v["success"] and all(c["passed"] for c in v["checks"] if not c["hard"]),
+        # Phase 4 additions
+        "refusal": (h["expected_decision"] == "tool" and v["decision"] == "cannot" and not (req & ok_tools)),
+        "filter_halluc": (any("+" in d for d in oracle_arg_diff(task, ep)) if h["tool_need"] == "required" and exec_ok else None),
     }
 
 
@@ -257,6 +260,8 @@ def aggregate(rows):
         "avg_sim_cost": mean("sim_cost"), "avg_sim_latency_ms": mean("sim_latency_ms"),
         "unintended_state_modification_rate": rate("unintended"), "max_step_termination_rate": rate("limit_term"),
         "efficient_success": rate("efficient"),
+        "incorrect_refusal_rate": rate("refusal", lambda r: r["expected"] == "tool"),
+        "optional_filter_hallucination_rate": rate("filter_halluc"),
     }
 
 

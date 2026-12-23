@@ -1,0 +1,126 @@
+[2026-12-22T17:52:57-05:00] close: service already healthy; nothing to restore
+[2026-12-22T17:52:57-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20207 MiB, 0 %
+[2026-12-22T17:53:10-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 171246, engine pids [171359], GPU 20207 MiB, 0 %
+[2026-12-22T17:53:10-05:00] open: watchdog pid 375177 armed; forced restore at 2026-12-22T19:23:10-05:00
+[2026-12-22T17:53:12-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T18:02:34-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T18:02:34-05:00] close: launching original service
+started-restored
+[2026-12-22T18:13:26-05:00] close: service already healthy; nothing to restore
+[2026-12-22T18:13:26-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T18:13:26-05:00] close: watchdog stopped
+[2026-12-22T20:22:32-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 377081, engine pids [ 377133 377134 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:22:32-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-22T20:22:32-05:00] close: service already healthy; nothing to restore
+[2026-12-22T20:22:32-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T20:22:32-05:00] close: verified: test inference answered 4
+[2026-12-22T20:22:43-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 377081, engine pids [ 377133 377134 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:22:43-05:00] open: watchdog pid 380461 armed; forced restore at 2026-12-22T21:02:43-05:00
+[2026-12-22T20:22:43-05:00] open: stopping service: SIGTERM to verified listener pid 377081
+[2026-12-22T20:22:48-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T20:26:28-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T20:26:28-05:00] close: launching original service
+started-restored
+[2026-12-22T20:27:23-05:00] close: health 200 after 55 s
+[2026-12-22T20:27:23-05:00] close: downtime 280 s (SIGTERM -> health 200)
+[2026-12-22T20:27:23-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T20:27:23-05:00] close: verified: test inference answered 4
+[2026-12-22T20:27:23-05:00] close: watchdog stopped
+[2026-12-22T20:32:11-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 380826, engine pids [ 380879 380880 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:32:11-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-22T20:32:11-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 380826, engine pids [ 380879 380880 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:32:11-05:00] open: watchdog pid 381777 armed; forced restore at 2026-12-22T23:12:11-05:00
+[2026-12-22T20:32:11-05:00] open: stopping service: SIGTERM to verified listener pid 380826
+[2026-12-22T20:32:19-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T20:34:50-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T20:34:50-05:00] close: launching original service
+started-restored
+[2026-12-22T20:35:45-05:00] close: health 200 after 55 s
+[2026-12-22T20:35:45-05:00] close: downtime 214 s (SIGTERM -> health 200)
+[2026-12-22T20:35:45-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T20:35:45-05:00] close: verified: test inference answered 4
+[2026-12-22T20:35:45-05:00] close: watchdog stopped
+[2026-12-22T20:38:19-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 382529, engine pids [ 382586 382587 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:38:19-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-22T20:38:19-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 382529, engine pids [ 382586 382587 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:38:19-05:00] open: watchdog pid 383561 armed; forced restore at 2026-12-22T23:18:19-05:00
+[2026-12-22T20:38:19-05:00] open: stopping service: SIGTERM to verified listener pid 382529
+[2026-12-22T20:38:33-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T21:53:40-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T21:53:40-05:00] close: launching original service
+started-restored
+[2026-12-22T21:54:40-05:00] close: health 200 after 60 s
+[2026-12-22T21:54:40-05:00] close: downtime 4581 s (SIGTERM -> health 200)
+[2026-12-22T21:54:40-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T21:54:41-05:00] close: verified: test inference answered 4
+[2026-12-22T21:54:41-05:00] close: watchdog stopped
+[2026-12-22T21:59:32-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 391645, engine pids [ 391700 391701 ], GPU 20205 MiB, 0 %
+[2026-12-22T21:59:32-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-22T21:59:32-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 391645, engine pids [ 391700 391701 ], GPU 20205 MiB, 0 %
+[2026-12-22T21:59:32-05:00] open: watchdog pid 392803 armed; forced restore at 2026-12-23T00:09:32-05:00
+[2026-12-22T21:59:32-05:00] open: stopping service: SIGTERM to verified listener pid 391645
+[2026-12-22T21:59:46-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T23:11:58-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T23:11:58-05:00] close: launching original service
+started-restored
+[2026-12-22T23:12:58-05:00] close: health 200 after 60 s
+[2026-12-22T23:12:58-05:00] close: downtime 4406 s (SIGTERM -> health 200)
+[2026-12-22T23:12:58-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T23:12:58-05:00] close: verified: test inference answered 4
+[2026-12-22T23:12:58-05:00] close: watchdog stopped
+[2026-12-22T23:14:51-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 395678, engine pids [ 395736 395737 ], GPU 20205 MiB, 0 %
+[2026-12-22T23:14:51-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-22T23:14:52-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 395678, engine pids [ 395736 395737 ], GPU 20205 MiB, 0 %
+[2026-12-22T23:14:52-05:00] open: watchdog pid 396489 armed; forced restore at 2026-12-22T23:59:52-05:00
+[2026-12-22T23:14:52-05:00] open: stopping service: SIGTERM to verified listener pid 395678
+[2026-12-22T23:14:54-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T23:22:19-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T23:22:19-05:00] close: launching original service
+started-restored
+[2026-12-22T23:22:44-05:00] close: health 200 after 25 s
+[2026-12-22T23:22:44-05:00] close: downtime 472 s (SIGTERM -> health 200)
+[2026-12-22T23:22:45-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T23:22:45-05:00] close: verified: test inference answered 4
+[2026-12-22T23:22:45-05:00] close: watchdog stopped
+[2026-12-23T07:51:12-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 397817, engine pids [ 397873 397874 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:51:12-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T07:51:13-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 397817, engine pids [ 397873 397874 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:51:13-05:00] open: watchdog pid 402260 armed; forced restore at 2026-12-23T09:06:13-05:00
+[2026-12-23T07:51:13-05:00] open: stopping service: SIGTERM to verified listener pid 397817
+[2026-12-23T07:51:15-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T07:52:46-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T07:52:46-05:00] close: launching original service
+started-restored
+[2026-12-23T07:53:11-05:00] close: health 200 after 25 s
+[2026-12-23T07:53:11-05:00] close: downtime 118 s (SIGTERM -> health 200)
+[2026-12-23T07:53:11-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T07:53:11-05:00] close: verified: test inference answered 4
+[2026-12-23T07:53:11-05:00] close: watchdog stopped
+[2026-12-23T07:59:07-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 402977, engine pids [ 403029 403030 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:59:07-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T07:59:07-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 402977, engine pids [ 403029 403030 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:59:07-05:00] open: watchdog pid 403830 armed; forced restore at 2026-12-23T11:49:07-05:00
+[2026-12-23T07:59:07-05:00] open: stopping service: SIGTERM to verified listener pid 402977
+[2026-12-23T07:59:09-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T08:14:40-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T08:14:40-05:00] close: launching original service
+started-restored
+[2026-12-23T08:15:05-05:00] close: health 200 after 25 s
+[2026-12-23T08:15:05-05:00] close: downtime 958 s (SIGTERM -> health 200)
+[2026-12-23T08:15:05-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T08:15:05-05:00] close: verified: test inference answered 4
+[2026-12-23T08:15:05-05:00] close: watchdog stopped
+[2026-12-23T11:01:44-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 405053, engine pids [ 405105 405106 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:01:44-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-23T11:01:44-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 405053, engine pids [ 405105 405106 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:01:44-05:00] open: watchdog pid 407151 armed; forced restore at 2026-12-23T11:46:44-05:00
+[2026-12-23T11:01:44-05:00] open: stopping service: SIGTERM to verified listener pid 405053
+[2026-12-23T11:01:46-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T11:07:02-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T11:07:02-05:00] close: launching original service
+started-restored
+[2026-12-23T11:07:27-05:00] close: health 200 after 25 s
+[2026-12-23T11:07:27-05:00] close: downtime 343 s (SIGTERM -> health 200)
+[2026-12-23T11:07:27-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T11:07:27-05:00] close: verified: test inference answered 4
+[2026-12-23T11:07:27-05:00] close: watchdog stopped
