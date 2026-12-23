@@ -1,0 +1,147 @@
+{
+  "n_entries": 800,
+  "models": {
+    "base": {
+      "overall": 0.035,
+      "multi_turn_base": 0.06,
+      "multi_turn_long_context": 0.03,
+      "multi_turn_miss_func": 0.01,
+      "multi_turn_miss_param": 0.04,
+      "error_types": {
+        "multi_turn:instance_state_mismatch": 348,
+        "multi_turn:execution_response_mismatch": 237,
+        "multi_turn:empty_turn_model_response": 168,
+        "valid": 28,
+        "multi_turn:inference_error": 17,
+        "multi_turn:force_terminated": 2
+      },
+      "force_quit": 2,
+      "inference_errors": 17,
+      "generations": 6126,
+      "wall_s": 273.4,
+      "sidecar_stats": [
+        {
+          "calls": 573,
+          "rejected_non_literal": 0,
+          "unknown_name": 1,
+          "denied": 0,
+          "errors": 16
+        },
+        {
+          "calls": 525,
+          "rejected_non_literal": 0,
+          "unknown_name": 7,
+          "denied": 0,
+          "errors": 21
+        },
+        {
+          "calls": 534,
+          "rejected_non_literal": 0,
+          "unknown_name": 0,
+          "denied": 0,
+          "errors": 14
+        },
+        {
+          "calls": 543,
+          "rejected_non_literal": 0,
+          "unknown_name": 10,
+          "denied": 0,
+          "errors": 17
+        },
+        {
+          "calls": 520,
+          "rejected_non_literal": 0,
+          "unknown_name": 4,
+          "denied": 0,
+          "errors": 13
+        },
+        {
+          "calls": 513,
+          "rejected_non_literal": 0,
+          "unknown_name": 10,
+          "denied": 0,
+          "errors": 16
+        }
+      ]
+    },
+    "e2": {
+      "overall": 0.0488,
+      "multi_turn_base": 0.07,
+      "multi_turn_long_context": 0.045,
+      "multi_turn_miss_func": 0.035,
+      "multi_turn_miss_param": 0.045,
+      "error_types": {
+        "multi_turn:instance_state_mismatch": 409,
+        "multi_turn:execution_response_mismatch": 239,
+        "multi_turn:empty_turn_model_response": 60,
+        "multi_turn:inference_error": 41,
+        "valid": 39,
+        "multi_turn:force_terminated": 12
+      },
+      "force_quit": 15,
+      "inference_errors": 41,
+      "generations": 6703,
+      "wall_s": 366.2,
+      "sidecar_stats": [
+        {
+          "calls": 792,
+          "rejected_non_literal": 0,
+          "unknown_name": 5,
+          "denied": 0,
+          "errors": 15
+        },
+        {
+          "calls": 821,
+          "rejected_non_literal": 0,
+          "unknown_name": 6,
+          "denied": 0,
+          "errors": 36
+        },
+        {
+          "calls": 713,
+          "rejected_non_literal": 0,
+          "unknown_name": 2,
+          "denied": 0,
+          "errors": 14
+        },
+        {
+          "calls": 804,
+          "rejected_non_literal": 0,
+          "unknown_name": 27,
+          "denied": 0,
+          "errors": 24
+        },
+        {
+          "calls": 800,
+          "rejected_non_literal": 0,
+          "unknown_name": 23,
+          "denied": 0,
+          "errors": 17
+        },
+        {
+          "calls": 660,
+          "rejected_non_literal": 0,
+          "unknown_name": 14,
+          "denied": 0,
+          "errors": 19
+        }
+      ]
+    }
+  },
+  "paired": {
+    "delta_pp": 1.38,
+    "scenario_cluster_ci95_pp": [
+      0.38,
+      2.62
+    ],
+    "fixed": 12,
+    "broken": 1,
+    "mcnemar_p_entries_naive": 0.00341796875,
+    "scenario_sign_test": {
+      "better": 9,
+      "worse": 1,
+      "p": 0.021484375
+    },
+    "note": "entries within a scenario are correlated (4 variants); use the cluster CI / scenario sign test"
+  }
+}

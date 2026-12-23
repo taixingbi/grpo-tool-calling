@@ -86,3 +86,24 @@ def test_rollout_to_metrics_with_scripted_policy():
     mal = lambda p, turn, s: GenResult('<tool_call>\n{"name": "get_email", "arguments": \n</tool_call>' if turn == 0 else "ok", 1, 1, 0.0, "stop")  # noqa: E731
     r = run_episode(st, tasks[0]["task_id"], mal, tok)
     assert r["trace"][0]["error"]["code"] == "MALFORMED_TOOL_CALL" and r["validation"]["n_invalid_calls"] == 1
+
+
+def test_reward_components_and_explicit_weights():
+    from src.environment import taskgen
+    from src.environment.env import TaskStore
+    from src.environment.policies import oracle, run_script
+    from src.rewards.env_reward import NUMERIC, combine, components
+    t = taskgen.make_task("G1_transient_retry", 0, "x", 0, 5)
+    st = TaskStore([t])
+    good = oracle(st, t["task_id"])
+    c = components(good, good["trace"])
+    assert c.task_success == 1 and c.recovery_outcome == "recovered" and c.failed_hard_checks == ()
+    bad = run_script(st, t["task_id"], t["hidden"]["oracle"]["steps"][:1], "It failed.")
+    cb = components(bad, bad["trace"])
+    assert cb.task_success == 0 and cb.recovery_outcome == "not_recovered" and "evidence" in cb.failed_hard_checks
+    with pytest.raises(ValueError):
+        combine(c, {"task_success": 1.0})  # weights must be explicit and complete
+    w = {k: 0.0 for k in NUMERIC}
+    w["task_success"] = 1.0
+    assert combine(c, w) == 1.0 and combine(cb, w) == 0.0
+    assert combine(cb, w, {"not_recovered": -0.5}) == -0.5

@@ -317,3 +317,37 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Task files** were regenerated with identical worlds and ids (new hashes in the manifest), and all 12 quality gates pass again.
 
 *Accepted.*
+
+**D-019 update · 2026-12-23 · Phase 3 windows.**
+- **Same procedure as Phase 2.** The only change: the window's jobs are vLLM OpenAI servers bound to 127.0.0.1:8100, released by a flag file. Each is `MAX_S`-bounded.
+- **The workstation** drives every rollout through an SSH tunnel; the environment, validation and scoring stay on the CPU.
+- **Two windows:** 118 s and 958 s of shared-service downtime. Both restores were verified: health, model list, test inference "4", 20,205 MiB.
+
+*Accepted.*
+
+**D-041 · 2026-12-23 · Phase 3 results (pre-registered comparison, D-037).**
+- **Primary:** pooled holdouts (n = 402): base 37.3%, E2 32.1%, −5.2 pp [−9.2, −1.5], McNemar p = 0.011. The template-cluster CI [−13.6, +2.8] includes 0. Dev showed +7.3 pp, so the sign varies by template.
+- **Mechanism:** E2 declines more readily. Unnecessary calls on no-tool tasks fall from 33% to 8%, and F2 (ask when information is missing) rises from 11 to 24 of 36. But incorrect refusals on tool tasks rise from 27 to 163 of 966 (F3 27 → 13, E1 33 → 20, B3/D1 holdout templates).
+- **Both models:** no dependent-call chaining (C1/C2/C4 0%); 0 recoveries from transient failures; invented optional filters are the main argument error.
+- **BFCL v4 multi-turn:** 3.5% vs 4.9% (+1.4 pp, scenario-cluster CI [+0.4, +2.6]); both at the floor.
+- **General capability:** GSM8K −7.0 pp (p = 0.016), a real regression from SFT; IFEval and NQ not significant.
+- **Negative result for Phase 2's model:** SFT's BFCL gain (+5.4 pp) does not transfer to execution-grounded tasks. There it trades acting for declining.
+
+*Accepted.*
+
+**D-042 · 2026-12-23 · Phase 4 recommendation: conditional GO.**
+- **The readiness criteria (D-038) are all met:**
+  - 12/12 gates;
+  - E2 holdout 32% (≤ 90%);
+  - 40% of train tasks mixed under E2 sampling (≥ 25%);
+  - 8/8 behaviours separable;
+  - general baseline established;
+  - 2/2 restores verified.
+- **Conditions:**
+  1. **Starting checkpoint.** The criteria do not settle it. E2 is not better than base here. Keep E2 as the pre-registered starting point (D-032), and add a base-start control arm with the same reward and budget, so we know whether SFT helps or hurts RL. This needs the user's decision.
+  2. **Zero-variance families.** C1, C2, G1 and G6 fail in all 4 samples of every train task, with no variance even in partial-credit components. GRPO will not learn them without a curriculum, more samples per group, or format-level demonstrations. Plan this before training rather than discovering it from a flat curve.
+  3. **Regression guard.** Every selected GRPO checkpoint is re-run on the general suite. GSM8K/IFEval below the E2 level is a regression to report.
+  4. **Weights.** Reward weights are calibrated on train/dev only. The reward-hacking probes are rerun for every new weighting.
+- **Not started:** GRPO.
+
+*Proposed; needs approval.*

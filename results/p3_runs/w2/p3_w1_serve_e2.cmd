@@ -1,0 +1,1 @@
+bash -c bash\ scripts/gpu/serve_model.sh\ e2\ ckpt/E2/merged 

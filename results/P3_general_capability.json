@@ -1,0 +1,143 @@
+{
+  "models": {
+    "base": "results/p3_runs/w2/base_general.jsonl",
+    "e2": "results/p3_runs/w2/e2_general.jsonl"
+  },
+  "suites": {
+    "gsm8k": {
+      "n": 200,
+      "base": {
+        "accuracy": 0.825,
+        "ci95": [
+          0.7723,
+          0.8777
+        ],
+        "tool_call_rate": 0.0,
+        "strict_accuracy": 0.075
+      },
+      "e2": {
+        "accuracy": 0.755,
+        "ci95": [
+          0.6954,
+          0.8146
+        ],
+        "tool_call_rate": 0.0,
+        "strict_accuracy": 0.06
+      },
+      "paired": {
+        "delta_pp": -7.0,
+        "fixed": 8,
+        "broken": 22,
+        "mcnemar_p": 0.016124801710247993
+      }
+    },
+    "ifeval": {
+      "n": 150,
+      "base": {
+        "accuracy": 0.4133,
+        "ci95": [
+          0.3345,
+          0.4921
+        ],
+        "tool_call_rate": 0.0,
+        "instruction_level": 0.5
+      },
+      "e2": {
+        "accuracy": 0.3867,
+        "ci95": [
+          0.3087,
+          0.4646
+        ],
+        "tool_call_rate": 0.0,
+        "instruction_level": 0.4912
+      },
+      "paired": {
+        "delta_pp": -2.66,
+        "fixed": 10,
+        "broken": 14,
+        "mcnemar_p": 0.5412561893463135
+      }
+    },
+    "nq_open": {
+      "n": 200,
+      "base": {
+        "accuracy": 0.16,
+        "ci95": [
+          0.1092,
+          0.2108
+        ],
+        "tool_call_rate": 0.0,
+        "exact_match": 0.11
+      },
+      "e2": {
+        "accuracy": 0.185,
+        "ci95": [
+          0.1312,
+          0.2388
+        ],
+        "tool_call_rate": 0.0,
+        "exact_match": 0.115
+      },
+      "paired": {
+        "delta_pp": 2.5,
+        "fixed": 8,
+        "broken": 3,
+        "mcnemar_p": 0.2265625
+      }
+    },
+    "tools_gsm": {
+      "n": 50,
+      "base": {
+        "accuracy": 0.56,
+        "ci95": [
+          0.4224,
+          0.6976
+        ],
+        "tool_call_rate": 0.1,
+        "strict_accuracy": 0.0
+      },
+      "e2": {
+        "accuracy": 0.46,
+        "ci95": [
+          0.3219,
+          0.5981
+        ],
+        "tool_call_rate": 0.14,
+        "strict_accuracy": 0.0
+      },
+      "paired": {
+        "delta_pp": -10.0,
+        "fixed": 4,
+        "broken": 9,
+        "mcnemar_p": 0.266845703125
+      }
+    },
+    "tools_nq": {
+      "n": 100,
+      "base": {
+        "accuracy": 0.17,
+        "ci95": [
+          0.0964,
+          0.2436
+        ],
+        "tool_call_rate": 0.0,
+        "exact_match": 0.06
+      },
+      "e2": {
+        "accuracy": 0.17,
+        "ci95": [
+          0.0964,
+          0.2436
+        ],
+        "tool_call_rate": 0.0,
+        "exact_match": 0.1
+      },
+      "paired": {
+        "delta_pp": 0.0,
+        "fixed": 2,
+        "broken": 2,
+        "mcnemar_p": 1.0
+      }
+    }
+  }
+}

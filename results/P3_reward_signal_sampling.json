@@ -1,0 +1,59 @@
+{
+  "tasks": 480,
+  "all_fail": 207,
+  "all_fail_groups_varying_hard_constraint_satisfaction": 55,
+  "all_fail_groups_varying_constraint_satisfaction": 55,
+  "all_fail_groups_varying_n_tool_calls": 59,
+  "all_fail_groups_varying_invalid_tool_calls": 68,
+  "all_fail_groups_varying_unnecessary_tool_calls": 32,
+  "all_fail_groups_varying_execution_cost": 77,
+  "all_fail_groups_varying_failed_hard_checks": 57,
+  "all_fail_varying_hcs_by_family": {
+    "H2_redundant_avoidance": 11,
+    "B5_email_filter_extraction": 8,
+    "C3_retrieve_then_update": 7,
+    "B3_relative_date_event": 6,
+    "D1_notes_vs_kb": 5,
+    "E2_no_suitable_tool": 4,
+    "F1_default_params": 4,
+    "B4_metric_entity_resolution": 3,
+    "F3_optional_missing": 2,
+    "G3_missing_record": 2,
+    "A2_incident_lookup": 1,
+    "E1_direct_answer": 1,
+    "G2_invalid_arg_recovery": 1
+  },
+  "success": {
+    "constraint_satisfaction": 0.999,
+    "hard_constraint_satisfaction": 1.0,
+    "n_tool_calls": 0.875,
+    "invalid_tool_calls": 0.029,
+    "unnecessary_tool_calls": 0.032,
+    "execution_cost": 1.518,
+    "execution_latency_ms": 233.617,
+    "terminated_by_limit": 0,
+    "n": 694,
+    "recovery": {
+      "no_errors": 569,
+      "recovered": 20,
+      "handled": 38,
+      "correctly_stopped": 67
+    }
+  },
+  "failure": {
+    "constraint_satisfaction": 0.7,
+    "hard_constraint_satisfaction": 0.693,
+    "n_tool_calls": 0.597,
+    "invalid_tool_calls": 0.159,
+    "unnecessary_tool_calls": 0.091,
+    "execution_cost": 0.91,
+    "execution_latency_ms": 364.441,
+    "terminated_by_limit": 0,
+    "n": 1226,
+    "recovery": {
+      "no_errors": 872,
+      "not_recovered": 339,
+      "not_handled": 15
+    }
+  }
+}

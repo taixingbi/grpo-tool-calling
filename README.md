@@ -14,7 +14,7 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 2 (SFT) is complete and awaiting review. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status:** Phase 3 (executable environment) is complete and awaiting review. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -23,6 +23,14 @@ The focus is training and evaluation, not a new agent framework.
 - **xLAM alone:** without no-tool data, SFT drops dev accuracy by 13.7 pp.
 
 Details: [P2_sft_evaluation.md](reports/P2_sft_evaluation.md).
+
+**Environment result (P3):** a deterministic executable environment (15 synthetic tools, 31 task families, 1,074 tasks with family/template-grouped splits) passes all 12 quality gates. The oracle solves 100% of tasks and a random valid-tool policy 0.5%.
+- **Base vs E2:** on the pooled holdouts (n = 402), base succeeds on **37.3%** and the frozen SFT model E2 on **32.1%** (−5.2 pp [−9.2, −1.5], McNemar p = 0.011; the template-cluster CI [−13.6, +2.8] includes 0). E2 declines more readily: fewer unnecessary calls, but spurious refusals on 163 of 966 tool tasks.
+- **Shared weaknesses:** neither model chains dependent calls (search→get and retrieve→calculate: 0%) or retries after a transient failure (0 recoveries).
+- **BFCL v4 multi-turn** (run with a safe executor that is equivalent to the official one): 3.5% vs 4.9%.
+- **General capability:** E2 regresses on GSM8K (−7.0 pp, p = 0.016).
+
+Details: [P3_execution_baseline.md](reports/P3_execution_baseline.md), [P3_failure_analysis.md](reports/P3_failure_analysis.md).
 
 **Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
@@ -61,20 +69,36 @@ make sft-eval           # dev ablation metrics + failure transitions
 .venv/bin/python -I scripts/p2_final_compare.py   # pre-registered holdout + confirmatory comparison
 ```
 
+## Phase 3 environment
+
+```bash
+make p3-tasks           # deterministic task datasets (pilot 80, full 1,074) + manifest
+make environment-test   # environment unit tests + the 12 quality gates (oracle, negatives, determinism, isolation, ...)
+make p3-prepare         # general-capability prompts, BFCL multi-turn export, executor-equivalence audit
+make p3-deploy          # serving job + plans -> gpu-node-1 (no GPU use)
+# GPU windows (each stops the shared vLLM service, NEEDS APPROVAL; restored by trap + watchdog):
+make p3-window-pilot p3-window-full
+make p3-eval            # metrics, transitions, BFCL multi-turn scoring, general-capability comparison
+```
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `src/datasets/` | canonical schema and validator (`schema.py`), type normalization, source adapters (xLAM, Glaive, BFCL) |
 | `src/training/` | assistant-only loss masking for the Qwen native template (`masking.py`); LoRA SFT trainer run on the GPU host (`sft_train.py`) |
-| `src/evaluation/` | native Qwen tool-call parser (`parser.py`, lenient and BFCL-exact modes); scorer, metrics and error taxonomy (`scorer.py`) |
+| `src/evaluation/` | native Qwen tool-call parser (`parser.py`, lenient and BFCL-exact modes); scorer, metrics and error taxonomy (`scorer.py`); IFEval strict checks (`ifeval_lite.py`) |
+| `src/environment/` | Phase 3 executable environment: `ToolEnv`, tool registry, synthetic world, task families, validators, rollout, replay |
+| `src/rewards/` | raw reward components for Phase 4 (`env_reward.py`; no default weights) |
+| `src/inference/` | OpenAI-compatible completion client used by the Phase 3 drivers |
+| `scripts/bfcl_mt/` | BFCL multi-turn: safe executor sidecar, entry export, official scoring with the safe executor |
 | `scripts/` | downloads, audit, split freezing, prompt rendering, official-scorer bridge, scorer-validation suite, P1 evaluation |
 | `scripts/gpu/` | vLLM generation and the GPU window procedure (open, watchdog, close, job runner, detached window orchestrator `p2_window.sh`, job plans) |
 | `tests/` | schema, adapter, parser and scorer tests, plus real-data checks |
 | `configs/` | `sft.yaml` (Phase 2, used); draft configs for later phases |
 | `data/manifests/` | tracked provenance: repo, revision, license, sha256 per file; `derived/` holds the hashes of every training pool and tokenized mixture |
 | `data/raw`, `data/processed`, `checkpoints/` | git-ignored |
-| `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md). P2: [dataset audit](reports/P2_dataset_audit.md), [loss masking](reports/P2_loss_masking.md), [SFT smoke](reports/P2_sft_smoke.md), [data ablation](reports/P2_data_ablation.md), [training](reports/P2_sft_training.md), [evaluation](reports/P2_sft_evaluation.md), [failure transitions](reports/P2_failure_transitions.md), [GPU execution](reports/P2_gpu_execution.md) |
+| `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md). P2: [dataset audit](reports/P2_dataset_audit.md), [loss masking](reports/P2_loss_masking.md), [SFT smoke](reports/P2_sft_smoke.md), [data ablation](reports/P2_data_ablation.md), [training](reports/P2_sft_training.md), [evaluation](reports/P2_sft_evaluation.md), [failure transitions](reports/P2_failure_transitions.md), [GPU execution](reports/P2_gpu_execution.md). P3: [environment design](reports/P3_environment_design.md), [task dataset audit](reports/P3_task_dataset_audit.md), [environment validation](reports/P3_environment_validation.md), [execution baseline](reports/P3_execution_baseline.md), [failure analysis](reports/P3_failure_analysis.md), [reward interface](reports/P3_reward_interface.md), [general-capability regression](reports/P3_general_capability_regression.md) |
 | `results/` | tracked metrics |
 
 ## Canonical sample
@@ -107,4 +131,4 @@ make sft-eval           # dev ablation metrics + failure transitions
 - Only `gpu-node-1` is used, and existing services are stopped only with approval.
 - No private data, paid APIs or real external tool actions.
 - Benchmark answers are never used for training. Holdouts are frozen before training.
-- Negative results are reported. Nothing is pushed automatically.
+- Negative results are reported. Pushes happen only when authorized.

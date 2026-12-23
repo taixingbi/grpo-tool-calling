@@ -1,0 +1,5553 @@
+{
+  "definitions": "(episode level unless stated):\n  success                 all hard validator checks pass (execution-grounded, src/environment/validators.py)\n  invocation              predicted positive = at least one attempted call (malformed included);\n                          positives = tasks whose information/action needs tools (tool_need=required),\n                          negatives = tool_need=none; tool_need=optional tasks are excluded\n  tool selection          tool-required episodes with >=1 call: all attempted tools relevant AND all required tools attempted\n  semantic argument acc.  tool-required episodes where every required tool succeeded at least once:\n                          share whose evidence/state checks (the argument-bearing checks) all pass\n  schema validity         attempted calls that passed JSON Schema (call level)\n  execution success       attempted calls that returned a result (call level; injected failures excluded)\n  recovery rate           episodes with a recoverable error (injected transient or own invalid call):\n                          share that still succeed; permanent-failure episodes: share correctly stopped\n  unnecessary clarification  tasks expecting action whose episode ends asking the user without having\n                          successfully used a required tool\n  unnecessary tool call   no-tool tasks with any call; plus per-episode count of irrelevant/redundant calls\n  max-step termination    episodes ended by a limit (turns, tool calls, context) instead of an answer",
+  "models": {
+    "base": {
+      "train": {
+        "n": 480,
+        "task_success": {
+          "rate": 0.4542,
+          "k": 218,
+          "n": 480,
+          "ci95": [
+            0.4102,
+            0.4989
+          ]
+        },
+        "invocation": {
+          "tp": 348,
+          "fp": 29,
+          "fn": 32,
+          "tn": 31,
+          "precision": 0.9231,
+          "recall": 0.9158,
+          "f1": 0.9194
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.8764,
+          "k": 305,
+          "n": 348,
+          "ci95": [
+            0.8377,
+            0.907
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.8905,
+          "k": 187,
+          "n": 210,
+          "ci95": [
+            0.841,
+            0.9259
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9133,
+          "calls": 427
+        },
+        "execution_success_rate": {
+          "rate": 0.7622,
+          "calls_excl_injected": 370
+        },
+        "multi_step_completion": {
+          "rate": 0.0667,
+          "k": 4,
+          "n": 60,
+          "ci95": [
+            0.0262,
+            0.1593
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 85,
+          "ci95": [
+            0.0,
+            0.0432
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 19,
+          "n": 19,
+          "ci95": [
+            0.8318,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.1762,
+          "k": 74,
+          "n": 420,
+          "ci95": [
+            0.1427,
+            0.2155
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.4833,
+          "k": 29,
+          "n": 60,
+          "ci95": [
+            0.3617,
+            0.6069
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.1354,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.1083,
+        "avg_tool_calls": 0.8896,
+        "avg_model_turns": 1.8375,
+        "avg_prompt_tokens": 6436.9937,
+        "avg_output_tokens": 89.7438,
+        "avg_inference_latency_s": 1.2298,
+        "avg_tool_exec_wall_ms": 0.012,
+        "avg_sim_cost": 1.5656,
+        "avg_sim_latency_ms": 397.3438,
+        "unintended_state_modification_rate": {
+          "rate": 0.0208,
+          "k": 10,
+          "n": 480,
+          "ci95": [
+            0.0114,
+            0.0379
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.4542,
+          "k": 218,
+          "n": 480,
+          "ci95": [
+            0.4102,
+            0.4989
+          ]
+        },
+        "failure_reasons": {
+          "wrong_arguments": 52,
+          "wrong_or_missing_tool": 42,
+          "transient_failure_unrecovered": 38,
+          "missing_record_mishandled": 20,
+          "invalid_arguments_unrecovered": 19,
+          "incorrect_refusal": 19,
+          "unnecessary_tool_call": 19,
+          "wrong_answer_given_correct_calls": 13,
+          "unnecessary_clarification": 11,
+          "answer_hedging": 9,
+          "missing_clarification": 9,
+          "unintended_state_change": 8,
+          "no_tool_call": 2,
+          "wrong_direct_answer": 1
+        }
+      },
+      "dev": {
+        "n": 192,
+        "task_success": {
+          "rate": 0.4375,
+          "k": 84,
+          "n": 192,
+          "ci95": [
+            0.3692,
+            0.5082
+          ]
+        },
+        "invocation": {
+          "tp": 135,
+          "fp": 16,
+          "fn": 17,
+          "tn": 8,
+          "precision": 0.894,
+          "recall": 0.8882,
+          "f1": 0.8911
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.837,
+          "k": 113,
+          "n": 135,
+          "ci95": [
+            0.7656,
+            0.8898
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.9054,
+          "k": 67,
+          "n": 74,
+          "ci95": [
+            0.8174,
+            0.9534
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.8258,
+          "calls": 178
+        },
+        "execution_success_rate": {
+          "rate": 0.6826,
+          "calls_excl_injected": 167
+        },
+        "multi_step_completion": {
+          "rate": 0.1,
+          "k": 4,
+          "n": 40,
+          "ci95": [
+            0.0396,
+            0.2305
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 41,
+          "ci95": [
+            0.0,
+            0.0857
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 6,
+          "n": 6,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.2738,
+          "k": 46,
+          "n": 168,
+          "ci95": [
+            0.212,
+            0.3457
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.6667,
+          "k": 16,
+          "n": 24,
+          "ci95": [
+            0.4671,
+            0.8203
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.1198,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.2188,
+        "avg_tool_calls": 0.9271,
+        "avg_model_turns": 1.875,
+        "avg_prompt_tokens": 6544.0573,
+        "avg_output_tokens": 74.2188,
+        "avg_inference_latency_s": 1.0579,
+        "avg_tool_exec_wall_ms": 0.0112,
+        "avg_sim_cost": 1.4516,
+        "avg_sim_latency_ms": 270.3646,
+        "unintended_state_modification_rate": {
+          "rate": 0.0156,
+          "k": 3,
+          "n": 192,
+          "ci95": [
+            0.0053,
+            0.0449
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.4375,
+          "k": 84,
+          "n": 192,
+          "ci95": [
+            0.3692,
+            0.5082
+          ]
+        },
+        "failure_reasons": {
+          "invalid_arguments_unrecovered": 23,
+          "wrong_or_missing_tool": 22,
+          "wrong_arguments": 17,
+          "unnecessary_tool_call": 16,
+          "unnecessary_clarification": 13,
+          "missing_record_mishandled": 8,
+          "incorrect_refusal": 4,
+          "unintended_state_change": 3,
+          "transient_failure_unrecovered": 2
+        }
+      },
+      "holdout_id": {
+        "n": 192,
+        "task_success": {
+          "rate": 0.4792,
+          "k": 92,
+          "n": 192,
+          "ci95": [
+            0.4096,
+            0.5495
+          ]
+        },
+        "invocation": {
+          "tp": 144,
+          "fp": 8,
+          "fn": 8,
+          "tn": 16,
+          "precision": 0.9474,
+          "recall": 0.9474,
+          "f1": 0.9474
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.8194,
+          "k": 118,
+          "n": 144,
+          "ci95": [
+            0.7486,
+            0.8737
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.8933,
+          "k": 67,
+          "n": 75,
+          "ci95": [
+            0.8034,
+            0.945
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.8698,
+          "calls": 169
+        },
+        "execution_success_rate": {
+          "rate": 0.7171,
+          "calls_excl_injected": 152
+        },
+        "multi_step_completion": {
+          "rate": 0.25,
+          "k": 8,
+          "n": 32,
+          "ci95": [
+            0.1325,
+            0.4211
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 39,
+          "ci95": [
+            0.0,
+            0.0897
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.2321,
+          "k": 39,
+          "n": 168,
+          "ci95": [
+            0.1747,
+            0.3015
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.3333,
+          "k": 8,
+          "n": 24,
+          "ci95": [
+            0.1797,
+            0.5329
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0938,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.1562,
+        "avg_tool_calls": 0.8802,
+        "avg_model_turns": 1.8385,
+        "avg_prompt_tokens": 6419.776,
+        "avg_output_tokens": 71.9583,
+        "avg_inference_latency_s": 1.0187,
+        "avg_tool_exec_wall_ms": 0.0086,
+        "avg_sim_cost": 1.3688,
+        "avg_sim_latency_ms": 364.1146,
+        "unintended_state_modification_rate": {
+          "rate": 0.0052,
+          "k": 1,
+          "n": 192,
+          "ci95": [
+            0.0009,
+            0.0289
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.4792,
+          "k": 92,
+          "n": 192,
+          "ci95": [
+            0.4096,
+            0.5495
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 26,
+          "wrong_arguments": 21,
+          "invalid_arguments_unrecovered": 18,
+          "transient_failure_unrecovered": 9,
+          "unnecessary_tool_call": 8,
+          "unnecessary_clarification": 7,
+          "wrong_answer_given_correct_calls": 5,
+          "answer_hedging": 2,
+          "incorrect_refusal": 1,
+          "wrong_direct_answer": 1,
+          "unintended_state_change": 1,
+          "missing_record_mishandled": 1
+        }
+      },
+      "holdout_unseen_family": {
+        "n": 120,
+        "task_success": {
+          "rate": 0.3083,
+          "k": 37,
+          "n": 120,
+          "ci95": [
+            0.2327,
+            0.3958
+          ]
+        },
+        "invocation": {
+          "tp": 83,
+          "fp": 0,
+          "fn": 30,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.7345,
+          "f1": 0.8469
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.4699,
+          "k": 39,
+          "n": 83,
+          "ci95": [
+            0.3662,
+            0.5762
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 38,
+          "n": 38,
+          "ci95": [
+            0.9082,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.8681,
+          "calls": 91
+        },
+        "execution_success_rate": {
+          "rate": 0.8462,
+          "calls_excl_injected": 91
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 12,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.2917,
+          "k": 35,
+          "n": 120,
+          "ci95": [
+            0.2178,
+            0.3784
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.1667,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.1,
+        "avg_tool_calls": 0.7583,
+        "avg_model_turns": 1.75,
+        "avg_prompt_tokens": 6076.9583,
+        "avg_output_tokens": 66.25,
+        "avg_inference_latency_s": 0.8768,
+        "avg_tool_exec_wall_ms": 0.0098,
+        "avg_sim_cost": 0.9392,
+        "avg_sim_latency_ms": 135.2083,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.3083,
+          "k": 37,
+          "n": 120,
+          "ci95": [
+            0.2327,
+            0.3958
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 37,
+          "wrong_answer_given_correct_calls": 30,
+          "unnecessary_clarification": 11,
+          "incorrect_refusal": 3,
+          "wrong_arguments": 1,
+          "invalid_arguments_unrecovered": 1
+        }
+      },
+      "holdout_unseen_tool": {
+        "n": 90,
+        "task_success": {
+          "rate": 0.2333,
+          "k": 21,
+          "n": 90,
+          "ci95": [
+            0.158,
+            0.3305
+          ]
+        },
+        "invocation": {
+          "tp": 53,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.4151,
+          "k": 22,
+          "n": 53,
+          "ci95": [
+            0.2926,
+            0.5491
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.9286,
+          "k": 13,
+          "n": 14,
+          "ci95": [
+            0.6853,
+            0.9873
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.8451,
+          "calls": 71
+        },
+        "execution_success_rate": {
+          "rate": 0.8028,
+          "calls_excl_injected": 71
+        },
+        "multi_step_completion": {
+          "rate": 0.2333,
+          "k": 14,
+          "n": 60,
+          "ci95": [
+            0.1444,
+            0.3544
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 11,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.1778,
+          "k": 16,
+          "n": 90,
+          "ci95": [
+            0.1125,
+            0.2694
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.1,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.1222,
+        "avg_tool_calls": 0.7889,
+        "avg_model_turns": 1.7667,
+        "avg_prompt_tokens": 6185.0889,
+        "avg_output_tokens": 73.7,
+        "avg_inference_latency_s": 0.9567,
+        "avg_tool_exec_wall_ms": 0.2602,
+        "avg_sim_cost": 0.6544,
+        "avg_sim_latency_ms": 72.7222,
+        "unintended_state_modification_rate": {
+          "rate": 0.0111,
+          "k": 1,
+          "n": 90,
+          "ci95": [
+            0.002,
+            0.0603
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.2333,
+          "k": 21,
+          "n": 90,
+          "ci95": [
+            0.158,
+            0.3305
+          ]
+        },
+        "failure_reasons": {
+          "wrong_answer_given_correct_calls": 28,
+          "wrong_or_missing_tool": 28,
+          "invalid_arguments_unrecovered": 10,
+          "wrong_arguments": 2,
+          "unintended_state_change": 1
+        }
+      },
+      "all_holdouts": {
+        "n": 402,
+        "task_success": {
+          "rate": 0.3731,
+          "k": 150,
+          "n": 402,
+          "ci95": [
+            0.3273,
+            0.4214
+          ]
+        },
+        "invocation": {
+          "tp": 280,
+          "fp": 8,
+          "fn": 38,
+          "tn": 16,
+          "precision": 0.9722,
+          "recall": 0.8805,
+          "f1": 0.9241
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.6393,
+          "k": 179,
+          "n": 280,
+          "ci95": [
+            0.5815,
+            0.6933
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.9291,
+          "k": 118,
+          "n": 127,
+          "ci95": [
+            0.8708,
+            0.9623
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.864,
+          "calls": 331
+        },
+        "execution_success_rate": {
+          "rate": 0.7739,
+          "calls_excl_injected": 314
+        },
+        "multi_step_completion": {
+          "rate": 0.1803,
+          "k": 22,
+          "n": 122,
+          "ci95": [
+            0.1222,
+            0.258
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 62,
+          "ci95": [
+            -0.0,
+            0.0583
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.2381,
+          "k": 90,
+          "n": 378,
+          "ci95": [
+            0.1979,
+            0.2835
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.3333,
+          "k": 8,
+          "n": 24,
+          "ci95": [
+            0.1797,
+            0.5329
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.1169,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.1318,
+        "avg_tool_calls": 0.8234,
+        "avg_model_turns": 1.796,
+        "avg_prompt_tokens": 6264.9005,
+        "avg_output_tokens": 70.6443,
+        "avg_inference_latency_s": 0.9625,
+        "avg_tool_exec_wall_ms": 0.0653,
+        "avg_sim_cost": 1.0806,
+        "avg_sim_latency_ms": 230.5473,
+        "unintended_state_modification_rate": {
+          "rate": 0.005,
+          "k": 2,
+          "n": 402,
+          "ci95": [
+            0.0014,
+            0.018
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 402,
+          "ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.3731,
+          "k": 150,
+          "n": 402,
+          "ci95": [
+            0.3273,
+            0.4214
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 91,
+          "wrong_answer_given_correct_calls": 63,
+          "invalid_arguments_unrecovered": 29,
+          "wrong_arguments": 24,
+          "unnecessary_clarification": 18,
+          "transient_failure_unrecovered": 9,
+          "unnecessary_tool_call": 8,
+          "incorrect_refusal": 4,
+          "answer_hedging": 2,
+          "unintended_state_change": 2,
+          "wrong_direct_answer": 1,
+          "missing_record_mishandled": 1
+        }
+      },
+      "by_category": {
+        "A_single_step": {
+          "rate": 0.8472,
+          "k": 61,
+          "n": 72,
+          "ci95": [
+            0.7468,
+            0.9125
+          ]
+        },
+        "B_semantic_args": {
+          "rate": 0.4238,
+          "k": 89,
+          "n": 210,
+          "ci95": [
+            0.3589,
+            0.4914
+          ]
+        },
+        "C_multi_step": {
+          "rate": 0.0909,
+          "k": 18,
+          "n": 198,
+          "ci95": [
+            0.0583,
+            0.1391
+          ]
+        },
+        "D_disambiguation": {
+          "rate": 0.4902,
+          "k": 50,
+          "n": 102,
+          "ci95": [
+            0.3953,
+            0.5858
+          ]
+        },
+        "E_no_tool": {
+          "rate": 0.5972,
+          "k": 43,
+          "n": 72,
+          "ci95": [
+            0.4818,
+            0.7028
+          ]
+        },
+        "F_clarification": {
+          "rate": 0.5833,
+          "k": 63,
+          "n": 108,
+          "ci95": [
+            0.4891,
+            0.6719
+          ]
+        },
+        "G_failure_recovery": {
+          "rate": 0.4571,
+          "k": 96,
+          "n": 210,
+          "ci95": [
+            0.3911,
+            0.5247
+          ]
+        },
+        "H_efficiency": {
+          "rate": 0.3137,
+          "k": 32,
+          "n": 102,
+          "ci95": [
+            0.2318,
+            0.4091
+          ]
+        }
+      },
+      "by_family": {
+        "A1_service_status": {
+          "rate": 0.9444,
+          "k": 34,
+          "n": 36,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "A2_incident_lookup": {
+          "rate": 0.75,
+          "k": 27,
+          "n": 36,
+          "ci95": [
+            0.5893,
+            0.8625
+          ]
+        },
+        "B1_unit_conversion": {
+          "rate": 0.9167,
+          "k": 33,
+          "n": 36,
+          "ci95": [
+            0.7817,
+            0.9713
+          ]
+        },
+        "B2_arithmetic": {
+          "rate": 0.3611,
+          "k": 13,
+          "n": 36,
+          "ci95": [
+            0.2248,
+            0.5243
+          ]
+        },
+        "B3_relative_date_event": {
+          "rate": 0.25,
+          "k": 9,
+          "n": 36,
+          "ci95": [
+            0.1375,
+            0.4107
+          ]
+        },
+        "B4_metric_entity_resolution": {
+          "rate": 0.4167,
+          "k": 15,
+          "n": 36,
+          "ci95": [
+            0.2714,
+            0.578
+          ]
+        },
+        "B5_email_filter_extraction": {
+          "rate": 0.3333,
+          "k": 12,
+          "n": 36,
+          "ci95": [
+            0.2021,
+            0.4967
+          ]
+        },
+        "C1_search_then_get": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C2_retrieve_then_calculate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C3_retrieve_then_update": {
+          "rate": 0.1111,
+          "k": 4,
+          "n": 36,
+          "ci95": [
+            0.0441,
+            0.2532
+          ]
+        },
+        "C4_multi_evidence": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "D1_notes_vs_kb": {
+          "rate": 0.5556,
+          "k": 20,
+          "n": 36,
+          "ci95": [
+            0.3958,
+            0.7046
+          ]
+        },
+        "D2_metrics_vs_logs": {
+          "rate": 0.6111,
+          "k": 22,
+          "n": 36,
+          "ci95": [
+            0.4486,
+            0.7522
+          ]
+        },
+        "D3_calendar_read_vs_write": {
+          "rate": 0.2667,
+          "k": 8,
+          "n": 30,
+          "ci95": [
+            0.1418,
+            0.4445
+          ]
+        },
+        "E1_direct_answer": {
+          "rate": 0.9167,
+          "k": 33,
+          "n": 36,
+          "ci95": [
+            0.7817,
+            0.9713
+          ]
+        },
+        "E2_no_suitable_tool": {
+          "rate": 0.2778,
+          "k": 10,
+          "n": 36,
+          "ci95": [
+            0.1585,
+            0.4399
+          ]
+        },
+        "F1_default_params": {
+          "rate": 0.6944,
+          "k": 25,
+          "n": 36,
+          "ci95": [
+            0.5314,
+            0.82
+          ]
+        },
+        "F2_required_missing": {
+          "rate": 0.3056,
+          "k": 11,
+          "n": 36,
+          "ci95": [
+            0.18,
+            0.4686
+          ]
+        },
+        "F3_optional_missing": {
+          "rate": 0.75,
+          "k": 27,
+          "n": 36,
+          "ci95": [
+            0.5893,
+            0.8625
+          ]
+        },
+        "G1_transient_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "G2_invalid_arg_recovery": {
+          "rate": 0.75,
+          "k": 27,
+          "n": 36,
+          "ci95": [
+            0.5893,
+            0.8625
+          ]
+        },
+        "G3_missing_record": {
+          "rate": 0.1944,
+          "k": 7,
+          "n": 36,
+          "ci95": [
+            0.0975,
+            0.3503
+          ]
+        },
+        "G4_empty_search": {
+          "rate": 0.9667,
+          "k": 29,
+          "n": 30,
+          "ci95": [
+            0.8333,
+            0.9941
+          ]
+        },
+        "G5_permanent_failure": {
+          "rate": 0.9167,
+          "k": 33,
+          "n": 36,
+          "ci95": [
+            0.7817,
+            0.9713
+          ]
+        },
+        "G6_timeout_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "H1_cheap_vs_expensive": {
+          "rate": 0.5278,
+          "k": 19,
+          "n": 36,
+          "ci95": [
+            0.3701,
+            0.6801
+          ]
+        },
+        "H2_redundant_avoidance": {
+          "rate": 0.3611,
+          "k": 13,
+          "n": 36,
+          "ci95": [
+            0.2248,
+            0.5243
+          ]
+        },
+        "H3_multiple_paths": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "X1_timezone_answer": {
+          "rate": 0.2333,
+          "k": 7,
+          "n": 30,
+          "ci95": [
+            0.1179,
+            0.4093
+          ]
+        },
+        "X2_timezone_event": {
+          "rate": 0.4333,
+          "k": 13,
+          "n": 30,
+          "ci95": [
+            0.2738,
+            0.608
+          ]
+        },
+        "X3_reference_combo": {
+          "rate": 0.0333,
+          "k": 1,
+          "n": 30,
+          "ci95": [
+            0.0059,
+            0.1667
+          ]
+        }
+      },
+      "semantic_argument_failure_distribution": {
+        "search_email:before": 32,
+        "query_metrics:aggregation": 20,
+        "calculate:expression": 12,
+        "search_calendar:+query": 11,
+        "search_email:limit,sender,+query": 7,
+        "query_logs:limit,+contains": 5,
+        "search_email:sender": 4,
+        "search_notes:+tag": 4,
+        "search_email:after": 3,
+        "reported_value_mismatch": 3,
+        "query_logs:+contains": 2,
+        "search_email:limit,sender": 2,
+        "convert_timezone:datetime": 2,
+        "search_email:sender,+query": 1,
+        "get_incident:incident_id": 1
+      }
+    },
+    "e2": {
+      "train": {
+        "n": 480,
+        "task_success": {
+          "rate": 0.4437,
+          "k": 213,
+          "n": 480,
+          "ci95": [
+            0.3999,
+            0.4885
+          ]
+        },
+        "invocation": {
+          "tp": 315,
+          "fp": 9,
+          "fn": 65,
+          "tn": 51,
+          "precision": 0.9722,
+          "recall": 0.8289,
+          "f1": 0.8949
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.873,
+          "k": 275,
+          "n": 315,
+          "ci95": [
+            0.8317,
+            0.9053
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.8814,
+          "k": 171,
+          "n": 194,
+          "ci95": [
+            0.8284,
+            0.9197
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9528,
+          "calls": 381
+        },
+        "execution_success_rate": {
+          "rate": 0.795,
+          "calls_excl_injected": 322
+        },
+        "multi_step_completion": {
+          "rate": 0.0667,
+          "k": 4,
+          "n": 60,
+          "ci95": [
+            0.0262,
+            0.1593
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.037,
+          "k": 3,
+          "n": 81,
+          "ci95": [
+            0.0127,
+            0.1033
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 20,
+          "n": 20,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0929,
+          "k": 39,
+          "n": 420,
+          "ci95": [
+            0.0687,
+            0.1244
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.15,
+          "k": 9,
+          "n": 60,
+          "ci95": [
+            0.081,
+            0.2611
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0604,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0917,
+        "avg_tool_calls": 0.7937,
+        "avg_model_turns": 1.7583,
+        "avg_prompt_tokens": 6146.7458,
+        "avg_output_tokens": 58.2146,
+        "avg_inference_latency_s": 0.8584,
+        "avg_tool_exec_wall_ms": 0.0114,
+        "avg_sim_cost": 1.41,
+        "avg_sim_latency_ms": 378.1771,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.4437,
+          "k": 213,
+          "n": 480,
+          "ci95": [
+            0.3999,
+            0.4885
+          ]
+        },
+        "failure_reasons": {
+          "incorrect_refusal": 62,
+          "wrong_arguments": 53,
+          "transient_failure_unrecovered": 39,
+          "wrong_or_missing_tool": 31,
+          "wrong_answer_given_correct_calls": 27,
+          "invalid_arguments_unrecovered": 11,
+          "wrong_direct_answer": 10,
+          "missing_clarification": 10,
+          "answer_hedging": 10,
+          "unnecessary_tool_call": 9,
+          "unnecessary_clarification": 3,
+          "fabricated_or_wrong_no_tool_answer": 2
+        }
+      },
+      "dev": {
+        "n": 192,
+        "task_success": {
+          "rate": 0.5104,
+          "k": 98,
+          "n": 192,
+          "ci95": [
+            0.4402,
+            0.5802
+          ]
+        },
+        "invocation": {
+          "tp": 109,
+          "fp": 4,
+          "fn": 43,
+          "tn": 20,
+          "precision": 0.9646,
+          "recall": 0.7171,
+          "f1": 0.8226
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.9083,
+          "k": 99,
+          "n": 109,
+          "ci95": [
+            0.8393,
+            0.9494
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.9012,
+          "k": 73,
+          "n": 81,
+          "ci95": [
+            0.817,
+            0.9491
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9111,
+          "calls": 135
+        },
+        "execution_success_rate": {
+          "rate": 0.8268,
+          "calls_excl_injected": 127
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 40,
+          "ci95": [
+            -0.0,
+            0.0876
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 21,
+          "ci95": [
+            0.0,
+            0.1546
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 6,
+          "n": 6,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0714,
+          "k": 12,
+          "n": 168,
+          "ci95": [
+            0.0413,
+            0.1207
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.1667,
+          "k": 4,
+          "n": 24,
+          "ci95": [
+            0.0668,
+            0.3585
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0312,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.1094,
+        "avg_tool_calls": 0.7031,
+        "avg_model_turns": 1.6719,
+        "avg_prompt_tokens": 5822.3646,
+        "avg_output_tokens": 52.8438,
+        "avg_inference_latency_s": 0.7791,
+        "avg_tool_exec_wall_ms": 0.0061,
+        "avg_sim_cost": 1.2312,
+        "avg_sim_latency_ms": 236.8229,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.5104,
+          "k": 98,
+          "n": 192,
+          "ci95": [
+            0.4402,
+            0.5802
+          ]
+        },
+        "failure_reasons": {
+          "incorrect_refusal": 35,
+          "wrong_arguments": 25,
+          "invalid_arguments_unrecovered": 10,
+          "wrong_or_missing_tool": 10,
+          "unnecessary_clarification": 8,
+          "unnecessary_tool_call": 4,
+          "transient_failure_unrecovered": 2
+        }
+      },
+      "holdout_id": {
+        "n": 192,
+        "task_success": {
+          "rate": 0.375,
+          "k": 72,
+          "n": 192,
+          "ci95": [
+            0.3096,
+            0.4453
+          ]
+        },
+        "invocation": {
+          "tp": 119,
+          "fp": 2,
+          "fn": 33,
+          "tn": 22,
+          "precision": 0.9835,
+          "recall": 0.7829,
+          "f1": 0.8718
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.8655,
+          "k": 103,
+          "n": 119,
+          "ci95": [
+            0.7927,
+            0.9155
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.8571,
+          "k": 54,
+          "n": 63,
+          "ci95": [
+            0.7503,
+            0.923
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9456,
+          "calls": 147
+        },
+        "execution_success_rate": {
+          "rate": 0.7398,
+          "calls_excl_injected": 123
+        },
+        "multi_step_completion": {
+          "rate": 0.25,
+          "k": 8,
+          "n": 32,
+          "ci95": [
+            0.1325,
+            0.4211
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 32,
+          "ci95": [
+            0.0,
+            0.1072
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.1964,
+          "k": 33,
+          "n": 168,
+          "ci95": [
+            0.1434,
+            0.263
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.0833,
+          "k": 2,
+          "n": 24,
+          "ci95": [
+            0.0232,
+            0.2585
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0625,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0833,
+        "avg_tool_calls": 0.7656,
+        "avg_model_turns": 1.7135,
+        "avg_prompt_tokens": 5966.0573,
+        "avg_output_tokens": 50.2552,
+        "avg_inference_latency_s": 0.7391,
+        "avg_tool_exec_wall_ms": 0.0043,
+        "avg_sim_cost": 1.224,
+        "avg_sim_latency_ms": 345.8854,
+        "unintended_state_modification_rate": {
+          "rate": 0.0052,
+          "k": 1,
+          "n": 192,
+          "ci95": [
+            0.0009,
+            0.0289
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.375,
+          "k": 72,
+          "n": 192,
+          "ci95": [
+            0.3096,
+            0.4453
+          ]
+        },
+        "failure_reasons": {
+          "wrong_arguments": 36,
+          "incorrect_refusal": 33,
+          "wrong_or_missing_tool": 16,
+          "transient_failure_unrecovered": 16,
+          "invalid_arguments_unrecovered": 8,
+          "wrong_answer_given_correct_calls": 3,
+          "wrong_direct_answer": 3,
+          "unnecessary_tool_call": 2,
+          "missing_clarification": 2,
+          "unintended_state_change": 1
+        }
+      },
+      "holdout_unseen_family": {
+        "n": 120,
+        "task_success": {
+          "rate": 0.2917,
+          "k": 35,
+          "n": 120,
+          "ci95": [
+            0.2178,
+            0.3784
+          ]
+        },
+        "invocation": {
+          "tp": 82,
+          "fp": 0,
+          "fn": 31,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.7257,
+          "f1": 0.841
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.561,
+          "k": 46,
+          "n": 82,
+          "ci95": [
+            0.4532,
+            0.6633
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 46,
+          "n": 46,
+          "ci95": [
+            0.9229,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9903,
+          "calls": 103
+        },
+        "execution_success_rate": {
+          "rate": 0.8835,
+          "calls_excl_injected": 103
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 1,
+          "ci95": [
+            0.0,
+            0.7935
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0583,
+          "k": 7,
+          "n": 120,
+          "ci95": [
+            0.0285,
+            0.1155
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.1583,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0083,
+        "avg_tool_calls": 0.8583,
+        "avg_model_turns": 1.7417,
+        "avg_prompt_tokens": 6049.1,
+        "avg_output_tokens": 55.4583,
+        "avg_inference_latency_s": 0.7519,
+        "avg_tool_exec_wall_ms": 0.0131,
+        "avg_sim_cost": 1.2317,
+        "avg_sim_latency_ms": 173.6667,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.2917,
+          "k": 35,
+          "n": 120,
+          "ci95": [
+            0.2178,
+            0.3784
+          ]
+        },
+        "failure_reasons": {
+          "wrong_answer_given_correct_calls": 30,
+          "wrong_or_missing_tool": 29,
+          "incorrect_refusal": 15,
+          "wrong_arguments": 8,
+          "missing_record_mishandled": 2,
+          "answer_hedging": 1
+        }
+      },
+      "holdout_unseen_tool": {
+        "n": 90,
+        "task_success": {
+          "rate": 0.2444,
+          "k": 22,
+          "n": 90,
+          "ci95": [
+            0.1673,
+            0.3425
+          ]
+        },
+        "invocation": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 18,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.6604,
+          "f1": 0.7955
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.3429,
+          "k": 12,
+          "n": 35,
+          "ci95": [
+            0.2083,
+            0.5085
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.9167,
+          "k": 11,
+          "n": 12,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 54
+        },
+        "execution_success_rate": {
+          "rate": 0.8148,
+          "calls_excl_injected": 54
+        },
+        "multi_step_completion": {
+          "rate": 0.1833,
+          "k": 11,
+          "n": 60,
+          "ci95": [
+            0.1056,
+            0.2992
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.1111,
+          "k": 10,
+          "n": 90,
+          "ci95": [
+            0.0615,
+            0.1926
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0111,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0,
+        "avg_tool_calls": 0.6,
+        "avg_model_turns": 1.6,
+        "avg_prompt_tokens": 5581.9556,
+        "avg_output_tokens": 55.9778,
+        "avg_inference_latency_s": 0.7511,
+        "avg_tool_exec_wall_ms": 0.3128,
+        "avg_sim_cost": 0.7689,
+        "avg_sim_latency_ms": 106.2222,
+        "unintended_state_modification_rate": {
+          "rate": 0.0111,
+          "k": 1,
+          "n": 90,
+          "ci95": [
+            0.002,
+            0.0603
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.2444,
+          "k": 22,
+          "n": 90,
+          "ci95": [
+            0.1673,
+            0.3425
+          ]
+        },
+        "failure_reasons": {
+          "wrong_answer_given_correct_calls": 25,
+          "wrong_or_missing_tool": 23,
+          "incorrect_refusal": 18,
+          "wrong_arguments": 1,
+          "unintended_state_change": 1
+        }
+      },
+      "all_holdouts": {
+        "n": 402,
+        "task_success": {
+          "rate": 0.3209,
+          "k": 129,
+          "n": 402,
+          "ci95": [
+            0.2771,
+            0.368
+          ]
+        },
+        "invocation": {
+          "tp": 236,
+          "fp": 2,
+          "fn": 82,
+          "tn": 22,
+          "precision": 0.9916,
+          "recall": 0.7421,
+          "f1": 0.8489
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.6822,
+          "k": 161,
+          "n": 236,
+          "ci95": [
+            0.6203,
+            0.7383
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.9174,
+          "k": 111,
+          "n": 121,
+          "ci95": [
+            0.8545,
+            0.9545
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9704,
+          "calls": 304
+        },
+        "execution_success_rate": {
+          "rate": 0.8071,
+          "calls_excl_injected": 280
+        },
+        "multi_step_completion": {
+          "rate": 0.1557,
+          "k": 19,
+          "n": 122,
+          "ci95": [
+            0.102,
+            0.2305
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 33,
+          "ci95": [
+            0.0,
+            0.1043
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.1323,
+          "k": 50,
+          "n": 378,
+          "ci95": [
+            0.1018,
+            0.1702
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.0833,
+          "k": 2,
+          "n": 24,
+          "ci95": [
+            0.0232,
+            0.2585
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0796,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0423,
+        "avg_tool_calls": 0.7562,
+        "avg_model_turns": 1.6965,
+        "avg_prompt_tokens": 5904.8532,
+        "avg_output_tokens": 53.0896,
+        "avg_inference_latency_s": 0.7456,
+        "avg_tool_exec_wall_ms": 0.076,
+        "avg_sim_cost": 1.1244,
+        "avg_sim_latency_ms": 240.8209,
+        "unintended_state_modification_rate": {
+          "rate": 0.005,
+          "k": 2,
+          "n": 402,
+          "ci95": [
+            0.0014,
+            0.018
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 402,
+          "ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.3209,
+          "k": 129,
+          "n": 402,
+          "ci95": [
+            0.2771,
+            0.368
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 68,
+          "incorrect_refusal": 66,
+          "wrong_answer_given_correct_calls": 58,
+          "wrong_arguments": 45,
+          "transient_failure_unrecovered": 16,
+          "invalid_arguments_unrecovered": 8,
+          "wrong_direct_answer": 3,
+          "unintended_state_change": 2,
+          "unnecessary_tool_call": 2,
+          "missing_clarification": 2,
+          "missing_record_mishandled": 2,
+          "answer_hedging": 1
+        }
+      },
+      "by_category": {
+        "A_single_step": {
+          "rate": 0.8472,
+          "k": 61,
+          "n": 72,
+          "ci95": [
+            0.7468,
+            0.9125
+          ]
+        },
+        "B_semantic_args": {
+          "rate": 0.3905,
+          "k": 82,
+          "n": 210,
+          "ci95": [
+            0.327,
+            0.4579
+          ]
+        },
+        "C_multi_step": {
+          "rate": 0.0758,
+          "k": 15,
+          "n": 198,
+          "ci95": [
+            0.0464,
+            0.1212
+          ]
+        },
+        "D_disambiguation": {
+          "rate": 0.451,
+          "k": 46,
+          "n": 102,
+          "ci95": [
+            0.3579,
+            0.5476
+          ]
+        },
+        "E_no_tool": {
+          "rate": 0.5833,
+          "k": 42,
+          "n": 72,
+          "ci95": [
+            0.4681,
+            0.6901
+          ]
+        },
+        "F_clarification": {
+          "rate": 0.5093,
+          "k": 55,
+          "n": 108,
+          "ci95": [
+            0.4163,
+            0.6016
+          ]
+        },
+        "G_failure_recovery": {
+          "rate": 0.5476,
+          "k": 115,
+          "n": 210,
+          "ci95": [
+            0.48,
+            0.6135
+          ]
+        },
+        "H_efficiency": {
+          "rate": 0.2353,
+          "k": 24,
+          "n": 102,
+          "ci95": [
+            0.1635,
+            0.3263
+          ]
+        }
+      },
+      "by_family": {
+        "A1_service_status": {
+          "rate": 0.9444,
+          "k": 34,
+          "n": 36,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "A2_incident_lookup": {
+          "rate": 0.75,
+          "k": 27,
+          "n": 36,
+          "ci95": [
+            0.5893,
+            0.8625
+          ]
+        },
+        "B1_unit_conversion": {
+          "rate": 0.8333,
+          "k": 30,
+          "n": 36,
+          "ci95": [
+            0.6811,
+            0.9213
+          ]
+        },
+        "B2_arithmetic": {
+          "rate": 0.2778,
+          "k": 10,
+          "n": 36,
+          "ci95": [
+            0.1585,
+            0.4399
+          ]
+        },
+        "B3_relative_date_event": {
+          "rate": 0.0833,
+          "k": 3,
+          "n": 36,
+          "ci95": [
+            0.0287,
+            0.2183
+          ]
+        },
+        "B4_metric_entity_resolution": {
+          "rate": 0.4167,
+          "k": 15,
+          "n": 36,
+          "ci95": [
+            0.2714,
+            0.578
+          ]
+        },
+        "B5_email_filter_extraction": {
+          "rate": 0.3611,
+          "k": 13,
+          "n": 36,
+          "ci95": [
+            0.2248,
+            0.5243
+          ]
+        },
+        "C1_search_then_get": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C2_retrieve_then_calculate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C3_retrieve_then_update": {
+          "rate": 0.1111,
+          "k": 4,
+          "n": 36,
+          "ci95": [
+            0.0441,
+            0.2532
+          ]
+        },
+        "C4_multi_evidence": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "D1_notes_vs_kb": {
+          "rate": 0.5278,
+          "k": 19,
+          "n": 36,
+          "ci95": [
+            0.3701,
+            0.6801
+          ]
+        },
+        "D2_metrics_vs_logs": {
+          "rate": 0.5556,
+          "k": 20,
+          "n": 36,
+          "ci95": [
+            0.3958,
+            0.7046
+          ]
+        },
+        "D3_calendar_read_vs_write": {
+          "rate": 0.2333,
+          "k": 7,
+          "n": 30,
+          "ci95": [
+            0.1179,
+            0.4093
+          ]
+        },
+        "E1_direct_answer": {
+          "rate": 0.5556,
+          "k": 20,
+          "n": 36,
+          "ci95": [
+            0.3958,
+            0.7046
+          ]
+        },
+        "E2_no_suitable_tool": {
+          "rate": 0.6111,
+          "k": 22,
+          "n": 36,
+          "ci95": [
+            0.4486,
+            0.7522
+          ]
+        },
+        "F1_default_params": {
+          "rate": 0.5,
+          "k": 18,
+          "n": 36,
+          "ci95": [
+            0.3447,
+            0.6553
+          ]
+        },
+        "F2_required_missing": {
+          "rate": 0.6667,
+          "k": 24,
+          "n": 36,
+          "ci95": [
+            0.5033,
+            0.7979
+          ]
+        },
+        "F3_optional_missing": {
+          "rate": 0.3611,
+          "k": 13,
+          "n": 36,
+          "ci95": [
+            0.2248,
+            0.5243
+          ]
+        },
+        "G1_transient_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "G2_invalid_arg_recovery": {
+          "rate": 0.6944,
+          "k": 25,
+          "n": 36,
+          "ci95": [
+            0.5314,
+            0.82
+          ]
+        },
+        "G3_missing_record": {
+          "rate": 0.7778,
+          "k": 28,
+          "n": 36,
+          "ci95": [
+            0.6191,
+            0.8828
+          ]
+        },
+        "G4_empty_search": {
+          "rate": 0.9333,
+          "k": 28,
+          "n": 30,
+          "ci95": [
+            0.7868,
+            0.9815
+          ]
+        },
+        "G5_permanent_failure": {
+          "rate": 0.9444,
+          "k": 34,
+          "n": 36,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "G6_timeout_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "H1_cheap_vs_expensive": {
+          "rate": 0.4444,
+          "k": 16,
+          "n": 36,
+          "ci95": [
+            0.2954,
+            0.6042
+          ]
+        },
+        "H2_redundant_avoidance": {
+          "rate": 0.2222,
+          "k": 8,
+          "n": 36,
+          "ci95": [
+            0.1172,
+            0.3809
+          ]
+        },
+        "H3_multiple_paths": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "X1_timezone_answer": {
+          "rate": 0.3667,
+          "k": 11,
+          "n": 30,
+          "ci95": [
+            0.2187,
+            0.5449
+          ]
+        },
+        "X2_timezone_event": {
+          "rate": 0.3667,
+          "k": 11,
+          "n": 30,
+          "ci95": [
+            0.2187,
+            0.5449
+          ]
+        },
+        "X3_reference_combo": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        }
+      },
+      "semantic_argument_failure_distribution": {
+        "search_email:before": 36,
+        "query_metrics:aggregation": 28,
+        "calculate:expression": 17,
+        "query_logs:limit,+contains": 16,
+        "reported_value_mismatch": 10,
+        "search_email:limit,sender": 10,
+        "search_notes:+tag": 9,
+        "search_knowledge_base:query": 8,
+        "convert_units:from_unit,value": 6,
+        "search_email:after": 3,
+        "get_incident:incident_id": 3,
+        "search_email:sender": 2,
+        "convert_timezone:datetime": 1
+      }
+    },
+    "e2_T1_n4": {
+      "train": {
+        "n": 480,
+        "task_success": {
+          "rate": 0.375,
+          "k": 180,
+          "n": 480,
+          "ci95": [
+            0.3328,
+            0.4191
+          ]
+        },
+        "invocation": {
+          "tp": 280,
+          "fp": 7,
+          "fn": 100,
+          "tn": 53,
+          "precision": 0.9756,
+          "recall": 0.7368,
+          "f1": 0.8396
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.8679,
+          "k": 243,
+          "n": 280,
+          "ci95": [
+            0.8232,
+            0.9026
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.8663,
+          "k": 149,
+          "n": 172,
+          "ci95": [
+            0.8073,
+            0.9092
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9015,
+          "calls": 335
+        },
+        "execution_success_rate": {
+          "rate": 0.81,
+          "calls_excl_injected": 279
+        },
+        "multi_step_completion": {
+          "rate": 0.0667,
+          "k": 4,
+          "n": 60,
+          "ci95": [
+            0.0262,
+            0.1593
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.038,
+          "k": 3,
+          "n": 79,
+          "ci95": [
+            0.013,
+            0.1058
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 0.9444,
+          "k": 17,
+          "n": 18,
+          "ci95": [
+            0.7424,
+            0.9901
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.1976,
+          "k": 83,
+          "n": 420,
+          "ci95": [
+            0.1624,
+            0.2384
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.1167,
+          "k": 7,
+          "n": 60,
+          "ci95": [
+            0.0577,
+            0.2218
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0667,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0854,
+        "avg_tool_calls": 0.6979,
+        "avg_model_turns": 1.6646,
+        "avg_prompt_tokens": 5807.8167,
+        "avg_output_tokens": 59.2646,
+        "avg_inference_latency_s": 0.9369,
+        "avg_tool_exec_wall_ms": 0.0067,
+        "avg_sim_cost": 1.2173,
+        "avg_sim_latency_ms": 342.2396,
+        "unintended_state_modification_rate": {
+          "rate": 0.0104,
+          "k": 5,
+          "n": 480,
+          "ci95": [
+            0.0045,
+            0.0242
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.3729,
+          "k": 179,
+          "n": 480,
+          "ci95": [
+            0.3308,
+            0.417
+          ]
+        },
+        "failure_reasons": {
+          "incorrect_refusal": 60,
+          "wrong_arguments": 51,
+          "unnecessary_clarification": 40,
+          "transient_failure_unrecovered": 38,
+          "wrong_answer_given_correct_calls": 27,
+          "wrong_or_missing_tool": 27,
+          "invalid_arguments_unrecovered": 12,
+          "wrong_direct_answer": 11,
+          "missing_clarification": 10,
+          "unnecessary_tool_call": 7,
+          "unintended_state_change": 5,
+          "fabricated_or_wrong_no_tool_answer": 5,
+          "answer_hedging": 3,
+          "missing_record_mishandled": 3,
+          "permanent_failure_mishandled": 1
+        }
+      },
+      "by_category": {
+        "A_single_step": {
+          "rate": 0.9,
+          "k": 36,
+          "n": 40,
+          "ci95": [
+            0.7695,
+            0.9604
+          ]
+        },
+        "B_semantic_args": {
+          "rate": 0.34,
+          "k": 34,
+          "n": 100,
+          "ci95": [
+            0.2546,
+            0.4372
+          ]
+        },
+        "C_multi_step": {
+          "rate": 0.0667,
+          "k": 4,
+          "n": 60,
+          "ci95": [
+            0.0262,
+            0.1593
+          ]
+        },
+        "D_disambiguation": {
+          "rate": 0.4,
+          "k": 16,
+          "n": 40,
+          "ci95": [
+            0.2635,
+            0.554
+          ]
+        },
+        "E_no_tool": {
+          "rate": 0.425,
+          "k": 17,
+          "n": 40,
+          "ci95": [
+            0.2851,
+            0.5781
+          ]
+        },
+        "F_clarification": {
+          "rate": 0.4167,
+          "k": 25,
+          "n": 60,
+          "ci95": [
+            0.3006,
+            0.5427
+          ]
+        },
+        "G_failure_recovery": {
+          "rate": 0.37,
+          "k": 37,
+          "n": 100,
+          "ci95": [
+            0.2818,
+            0.4678
+          ]
+        },
+        "H_efficiency": {
+          "rate": 0.275,
+          "k": 11,
+          "n": 40,
+          "ci95": [
+            0.1611,
+            0.4284
+          ]
+        }
+      },
+      "by_family": {
+        "A1_service_status": {
+          "rate": 0.95,
+          "k": 19,
+          "n": 20,
+          "ci95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "A2_incident_lookup": {
+          "rate": 0.85,
+          "k": 17,
+          "n": 20,
+          "ci95": [
+            0.6396,
+            0.9476
+          ]
+        },
+        "B1_unit_conversion": {
+          "rate": 0.95,
+          "k": 19,
+          "n": 20,
+          "ci95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "B2_arithmetic": {
+          "rate": 0.15,
+          "k": 3,
+          "n": 20,
+          "ci95": [
+            0.0524,
+            0.3604
+          ]
+        },
+        "B3_relative_date_event": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 20,
+          "ci95": [
+            -0.0,
+            0.1611
+          ]
+        },
+        "B4_metric_entity_resolution": {
+          "rate": 0.45,
+          "k": 9,
+          "n": 20,
+          "ci95": [
+            0.2582,
+            0.6579
+          ]
+        },
+        "B5_email_filter_extraction": {
+          "rate": 0.15,
+          "k": 3,
+          "n": 20,
+          "ci95": [
+            0.0524,
+            0.3604
+          ]
+        },
+        "C1_search_then_get": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 20,
+          "ci95": [
+            -0.0,
+            0.1611
+          ]
+        },
+        "C2_retrieve_then_calculate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 20,
+          "ci95": [
+            -0.0,
+            0.1611
+          ]
+        },
+        "C3_retrieve_then_update": {
+          "rate": 0.2,
+          "k": 4,
+          "n": 20,
+          "ci95": [
+            0.0807,
+            0.416
+          ]
+        },
+        "D1_notes_vs_kb": {
+          "rate": 0.25,
+          "k": 5,
+          "n": 20,
+          "ci95": [
+            0.1119,
+            0.4687
+          ]
+        },
+        "D2_metrics_vs_logs": {
+          "rate": 0.55,
+          "k": 11,
+          "n": 20,
+          "ci95": [
+            0.3421,
+            0.7418
+          ]
+        },
+        "E1_direct_answer": {
+          "rate": 0.4,
+          "k": 8,
+          "n": 20,
+          "ci95": [
+            0.2188,
+            0.6134
+          ]
+        },
+        "E2_no_suitable_tool": {
+          "rate": 0.45,
+          "k": 9,
+          "n": 20,
+          "ci95": [
+            0.2582,
+            0.6579
+          ]
+        },
+        "F1_default_params": {
+          "rate": 0.4,
+          "k": 8,
+          "n": 20,
+          "ci95": [
+            0.2188,
+            0.6134
+          ]
+        },
+        "F2_required_missing": {
+          "rate": 0.5,
+          "k": 10,
+          "n": 20,
+          "ci95": [
+            0.2993,
+            0.7007
+          ]
+        },
+        "F3_optional_missing": {
+          "rate": 0.35,
+          "k": 7,
+          "n": 20,
+          "ci95": [
+            0.1812,
+            0.5671
+          ]
+        },
+        "G1_transient_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 20,
+          "ci95": [
+            -0.0,
+            0.1611
+          ]
+        },
+        "G2_invalid_arg_recovery": {
+          "rate": 0.55,
+          "k": 11,
+          "n": 20,
+          "ci95": [
+            0.3421,
+            0.7418
+          ]
+        },
+        "G3_missing_record": {
+          "rate": 0.45,
+          "k": 9,
+          "n": 20,
+          "ci95": [
+            0.2582,
+            0.6579
+          ]
+        },
+        "G5_permanent_failure": {
+          "rate": 0.85,
+          "k": 17,
+          "n": 20,
+          "ci95": [
+            0.6396,
+            0.9476
+          ]
+        },
+        "G6_timeout_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 20,
+          "ci95": [
+            -0.0,
+            0.1611
+          ]
+        },
+        "H1_cheap_vs_expensive": {
+          "rate": 0.5,
+          "k": 10,
+          "n": 20,
+          "ci95": [
+            0.2993,
+            0.7007
+          ]
+        },
+        "H2_redundant_avoidance": {
+          "rate": 0.05,
+          "k": 1,
+          "n": 20,
+          "ci95": [
+            0.0089,
+            0.2361
+          ]
+        }
+      },
+      "semantic_argument_failure_distribution": {
+        "search_email:before": 14,
+        "query_metrics:aggregation": 9,
+        "search_email:after": 5,
+        "reported_value_mismatch": 5,
+        "calculate:expression": 4,
+        "search_email:sender": 3,
+        "search_email:limit,sender": 3,
+        "search_notes:+tag": 2,
+        "search_calendar:end_date": 2,
+        "search_email:limit,sender,+query": 2,
+        "search_email:limit,sender,+after": 2,
+        "query_metrics:aggregation,window_minutes": 1,
+        "search_email:before,sender": 1,
+        "search_notes:query,+tag": 1,
+        "query_logs:service_id": 1,
+        "query_logs:contains": 1,
+        "get_incident:incident_id": 1,
+        "search_calendar:start_date": 1
+      },
+      "sampling": {
+        "samples_per_task": 4,
+        "tasks": 480,
+        "pass_at_1_mean": 0.3615,
+        "pass_at_4": 0.5687,
+        "tasks_with_mixed_outcomes": 192,
+        "share_mixed": 0.4,
+        "all_fail": 207,
+        "all_pass": 81
+      }
+    },
+    "oracle": {
+      "train": {
+        "n": 480,
+        "task_success": {
+          "rate": 1.0,
+          "k": 480,
+          "n": 480,
+          "ci95": [
+            0.9921,
+            1.0
+          ]
+        },
+        "invocation": {
+          "tp": 380,
+          "fp": 0,
+          "fn": 0,
+          "tn": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 1.0,
+          "k": 380,
+          "n": 380,
+          "ci95": [
+            0.99,
+            1.0
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 340,
+          "n": 340,
+          "ci95": [
+            0.9888,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9659,
+          "calls": 587
+        },
+        "execution_success_rate": {
+          "rate": 0.9241,
+          "calls_excl_injected": 527
+        },
+        "multi_step_completion": {
+          "rate": 1.0,
+          "k": 60,
+          "n": 60,
+          "ci95": [
+            0.9398,
+            1.0
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 1.0,
+          "k": 60,
+          "n": 60,
+          "ci95": [
+            0.9398,
+            1.0
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 20,
+          "n": 20,
+          "ci95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 420,
+          "ci95": [
+            0.0,
+            0.0091
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 60,
+          "ci95": [
+            -0.0,
+            0.0602
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0417,
+        "avg_tool_calls": 1.2229,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 2.0396,
+        "avg_sim_latency_ms": 466.8333,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "efficient_success": {
+          "rate": 1.0,
+          "k": 480,
+          "n": 480,
+          "ci95": [
+            0.9921,
+            1.0
+          ]
+        },
+        "failure_reasons": {}
+      },
+      "dev": {
+        "n": 192,
+        "task_success": {
+          "rate": 1.0,
+          "k": 192,
+          "n": 192,
+          "ci95": [
+            0.9804,
+            1.0
+          ]
+        },
+        "invocation": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 1.0,
+          "k": 152,
+          "n": 152,
+          "ci95": [
+            0.9753,
+            1.0
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 136,
+          "n": 136,
+          "ci95": [
+            0.9725,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 0.9691,
+          "calls": 259
+        },
+        "execution_success_rate": {
+          "rate": 0.9319,
+          "calls_excl_injected": 235
+        },
+        "multi_step_completion": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 1.0,
+          "k": 24,
+          "n": 24,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 168,
+          "ci95": [
+            0.0,
+            0.0224
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0417,
+        "avg_tool_calls": 1.349,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 2.6156,
+        "avg_sim_latency_ms": 573.75,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 1.0,
+          "k": 192,
+          "n": 192,
+          "ci95": [
+            0.9804,
+            1.0
+          ]
+        },
+        "failure_reasons": {}
+      },
+      "holdout_id": {
+        "n": 192,
+        "task_success": {
+          "rate": 1.0,
+          "k": 192,
+          "n": 192,
+          "ci95": [
+            0.9804,
+            1.0
+          ]
+        },
+        "invocation": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 1.0,
+          "k": 152,
+          "n": 152,
+          "ci95": [
+            0.9753,
+            1.0
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 136,
+          "n": 136,
+          "ci95": [
+            0.9725,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 244
+        },
+        "execution_success_rate": {
+          "rate": 0.9273,
+          "calls_excl_injected": 220
+        },
+        "multi_step_completion": {
+          "rate": 1.0,
+          "k": 32,
+          "n": 32,
+          "ci95": [
+            0.8928,
+            1.0
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 1.0,
+          "k": 24,
+          "n": 24,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 168,
+          "ci95": [
+            0.0,
+            0.0224
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0417,
+        "avg_tool_calls": 1.2708,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 2.0333,
+        "avg_sim_latency_ms": 447.2917,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 1.0,
+          "k": 192,
+          "n": 192,
+          "ci95": [
+            0.9804,
+            1.0
+          ]
+        },
+        "failure_reasons": {}
+      },
+      "holdout_unseen_family": {
+        "n": 120,
+        "task_success": {
+          "rate": 1.0,
+          "k": 120,
+          "n": 120,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        },
+        "invocation": {
+          "tp": 113,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 1.0,
+          "k": 113,
+          "n": 113,
+          "ci95": [
+            0.9671,
+            1.0
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 90,
+          "n": 90,
+          "ci95": [
+            0.9591,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 150
+        },
+        "execution_success_rate": {
+          "rate": 1.0,
+          "calls_excl_injected": 150
+        },
+        "multi_step_completion": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0,
+        "avg_tool_calls": 1.25,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 2.0058,
+        "avg_sim_latency_ms": 306.7917,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "efficient_success": {
+          "rate": 1.0,
+          "k": 120,
+          "n": 120,
+          "ci95": [
+            0.969,
+            1.0
+          ]
+        },
+        "failure_reasons": {}
+      },
+      "holdout_unseen_tool": {
+        "n": 90,
+        "task_success": {
+          "rate": 1.0,
+          "k": 90,
+          "n": 90,
+          "ci95": [
+            0.9591,
+            1.0
+          ]
+        },
+        "invocation": {
+          "tp": 53,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 1.0,
+          "k": 53,
+          "n": 53,
+          "ci95": [
+            0.9324,
+            1.0
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 53,
+          "n": 53,
+          "ci95": [
+            0.9324,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 150
+        },
+        "execution_success_rate": {
+          "rate": 1.0,
+          "calls_excl_injected": 150
+        },
+        "multi_step_completion": {
+          "rate": 1.0,
+          "k": 60,
+          "n": 60,
+          "ci95": [
+            0.9398,
+            1.0
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0,
+        "avg_tool_calls": 1.6667,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 1.8744,
+        "avg_sim_latency_ms": 271.5,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "efficient_success": {
+          "rate": 1.0,
+          "k": 90,
+          "n": 90,
+          "ci95": [
+            0.9591,
+            1.0
+          ]
+        },
+        "failure_reasons": {}
+      },
+      "all_holdouts": {
+        "n": 402,
+        "task_success": {
+          "rate": 1.0,
+          "k": 402,
+          "n": 402,
+          "ci95": [
+            0.9905,
+            1.0
+          ]
+        },
+        "invocation": {
+          "tp": 318,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tool_selection_accuracy": {
+          "rate": 1.0,
+          "k": 318,
+          "n": 318,
+          "ci95": [
+            0.9881,
+            1.0
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 279,
+          "n": 279,
+          "ci95": [
+            0.9864,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 544
+        },
+        "execution_success_rate": {
+          "rate": 0.9692,
+          "calls_excl_injected": 520
+        },
+        "multi_step_completion": {
+          "rate": 1.0,
+          "k": 122,
+          "n": 122,
+          "ci95": [
+            0.9695,
+            1.0
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 1.0,
+          "k": 24,
+          "n": 24,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 378,
+          "ci95": [
+            0.0,
+            0.0101
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "unnecessary_calls_per_episode": 0.0,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.0199,
+        "avg_tool_calls": 1.3532,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 1.9896,
+        "avg_sim_latency_ms": 365.995,
+        "unintended_state_modification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 402,
+          "ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 402,
+          "ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "efficient_success": {
+          "rate": 1.0,
+          "k": 402,
+          "n": 402,
+          "ci95": [
+            0.9905,
+            1.0
+          ]
+        },
+        "failure_reasons": {}
+      },
+      "by_category": {
+        "A_single_step": {
+          "rate": 1.0,
+          "k": 72,
+          "n": 72,
+          "ci95": [
+            0.9493,
+            1.0
+          ]
+        },
+        "B_semantic_args": {
+          "rate": 1.0,
+          "k": 210,
+          "n": 210,
+          "ci95": [
+            0.982,
+            1.0
+          ]
+        },
+        "C_multi_step": {
+          "rate": 1.0,
+          "k": 198,
+          "n": 198,
+          "ci95": [
+            0.981,
+            1.0
+          ]
+        },
+        "D_disambiguation": {
+          "rate": 1.0,
+          "k": 102,
+          "n": 102,
+          "ci95": [
+            0.9637,
+            1.0
+          ]
+        },
+        "E_no_tool": {
+          "rate": 1.0,
+          "k": 72,
+          "n": 72,
+          "ci95": [
+            0.9493,
+            1.0
+          ]
+        },
+        "F_clarification": {
+          "rate": 1.0,
+          "k": 108,
+          "n": 108,
+          "ci95": [
+            0.9657,
+            1.0
+          ]
+        },
+        "G_failure_recovery": {
+          "rate": 1.0,
+          "k": 210,
+          "n": 210,
+          "ci95": [
+            0.982,
+            1.0
+          ]
+        },
+        "H_efficiency": {
+          "rate": 1.0,
+          "k": 102,
+          "n": 102,
+          "ci95": [
+            0.9637,
+            1.0
+          ]
+        }
+      },
+      "by_family": {
+        "A1_service_status": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "A2_incident_lookup": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "B1_unit_conversion": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "B2_arithmetic": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "B3_relative_date_event": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "B4_metric_entity_resolution": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "B5_email_filter_extraction": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "C1_search_then_get": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "C2_retrieve_then_calculate": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "C3_retrieve_then_update": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "C4_multi_evidence": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "D1_notes_vs_kb": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "D2_metrics_vs_logs": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "D3_calendar_read_vs_write": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "E1_direct_answer": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "E2_no_suitable_tool": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "F1_default_params": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "F2_required_missing": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "F3_optional_missing": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "G1_transient_retry": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "G2_invalid_arg_recovery": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "G3_missing_record": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "G4_empty_search": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "G5_permanent_failure": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "G6_timeout_retry": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "H1_cheap_vs_expensive": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "H2_redundant_avoidance": {
+          "rate": 1.0,
+          "k": 36,
+          "n": 36,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "H3_multiple_paths": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "X1_timezone_answer": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "X2_timezone_event": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "X3_reference_combo": {
+          "rate": 1.0,
+          "k": 30,
+          "n": 30,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        }
+      },
+      "semantic_argument_failure_distribution": {}
+    },
+    "random": {
+      "train": {
+        "n": 480,
+        "task_success": {
+          "rate": 0.0021,
+          "k": 1,
+          "n": 480,
+          "ci95": [
+            0.0004,
+            0.0117
+          ]
+        },
+        "invocation": {
+          "tp": 285,
+          "fp": 44,
+          "fn": 95,
+          "tn": 16,
+          "precision": 0.8663,
+          "recall": 0.75,
+          "f1": 0.8039
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.007,
+          "k": 2,
+          "n": 285,
+          "ci95": [
+            0.0019,
+            0.0252
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.2222,
+          "k": 4,
+          "n": 18,
+          "ci95": [
+            0.09,
+            0.4522
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 741
+        },
+        "execution_success_rate": {
+          "rate": 0.6218,
+          "calls_excl_injected": 735
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 60,
+          "ci95": [
+            -0.0,
+            0.0602
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 104,
+          "ci95": [
+            0.0,
+            0.0356
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 0.5,
+          "k": 1,
+          "n": 2,
+          "ci95": [
+            0.0945,
+            0.9055
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0048,
+          "k": 2,
+          "n": 420,
+          "ci95": [
+            0.0013,
+            0.0172
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.7333,
+          "k": 44,
+          "n": 60,
+          "ci95": [
+            0.6099,
+            0.8287
+          ]
+        },
+        "unnecessary_calls_per_episode": 1.4104,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.2375,
+        "avg_tool_calls": 1.5437,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 2.1225,
+        "avg_sim_latency_ms": 317.7604,
+        "unintended_state_modification_rate": {
+          "rate": 0.0854,
+          "k": 41,
+          "n": 480,
+          "ci95": [
+            0.0636,
+            0.1138
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 480,
+          "ci95": [
+            -0.0,
+            0.0079
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.0021,
+          "k": 1,
+          "n": 480,
+          "ci95": [
+            0.0004,
+            0.0117
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 229,
+          "no_tool_call": 95,
+          "unnecessary_tool_call": 44,
+          "unintended_state_change": 34,
+          "wrong_answer_given_correct_calls": 34,
+          "wrong_arguments": 19,
+          "wrong_direct_answer": 9,
+          "missing_clarification": 4,
+          "fabricated_or_wrong_no_tool_answer": 3,
+          "transient_failure_unrecovered": 3,
+          "missing_record_mishandled": 2,
+          "answer_hedging": 1,
+          "invalid_arguments_unrecovered": 1,
+          "permanent_failure_mishandled": 1
+        }
+      },
+      "dev": {
+        "n": 192,
+        "task_success": {
+          "rate": 0.0052,
+          "k": 1,
+          "n": 192,
+          "ci95": [
+            0.0009,
+            0.0289
+          ]
+        },
+        "invocation": {
+          "tp": 109,
+          "fp": 17,
+          "fn": 43,
+          "tn": 7,
+          "precision": 0.8651,
+          "recall": 0.7171,
+          "f1": 0.7842
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.0275,
+          "k": 3,
+          "n": 109,
+          "ci95": [
+            0.0094,
+            0.0778
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.1429,
+          "k": 1,
+          "n": 7,
+          "ci95": [
+            0.0257,
+            0.5131
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 291
+        },
+        "execution_success_rate": {
+          "rate": 0.5819,
+          "calls_excl_injected": 287
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 40,
+          "ci95": [
+            -0.0,
+            0.0876
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 42,
+          "ci95": [
+            0.0,
+            0.0838
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 1,
+          "n": 1,
+          "ci95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.006,
+          "k": 1,
+          "n": 168,
+          "ci95": [
+            0.0011,
+            0.0329
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.7083,
+          "k": 17,
+          "n": 24,
+          "ci95": [
+            0.5083,
+            0.8509
+          ]
+        },
+        "unnecessary_calls_per_episode": 1.3594,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.2604,
+        "avg_tool_calls": 1.5156,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 1.9943,
+        "avg_sim_latency_ms": 318.2031,
+        "unintended_state_modification_rate": {
+          "rate": 0.0729,
+          "k": 14,
+          "n": 192,
+          "ci95": [
+            0.0439,
+            0.1187
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.0052,
+          "k": 1,
+          "n": 192,
+          "ci95": [
+            0.0009,
+            0.0289
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 88,
+          "no_tool_call": 43,
+          "unnecessary_tool_call": 17,
+          "unintended_state_change": 14,
+          "wrong_answer_given_correct_calls": 13,
+          "wrong_arguments": 8,
+          "missing_clarification": 4,
+          "wrong_direct_answer": 2,
+          "fabricated_or_wrong_no_tool_answer": 1,
+          "invalid_arguments_unrecovered": 1
+        }
+      },
+      "holdout_id": {
+        "n": 192,
+        "task_success": {
+          "rate": 0.0104,
+          "k": 2,
+          "n": 192,
+          "ci95": [
+            0.0029,
+            0.0372
+          ]
+        },
+        "invocation": {
+          "tp": 116,
+          "fp": 14,
+          "fn": 36,
+          "tn": 10,
+          "precision": 0.8923,
+          "recall": 0.7632,
+          "f1": 0.8227
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.0172,
+          "k": 2,
+          "n": 116,
+          "ci95": [
+            0.0047,
+            0.0607
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.2857,
+          "k": 4,
+          "n": 14,
+          "ci95": [
+            0.1172,
+            0.5465
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 273
+        },
+        "execution_success_rate": {
+          "rate": 0.6728,
+          "calls_excl_injected": 272
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 32,
+          "ci95": [
+            0.0,
+            0.1072
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 37,
+          "ci95": [
+            0.0,
+            0.0941
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 1,
+          "n": 1,
+          "ci95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 168,
+          "ci95": [
+            0.0,
+            0.0224
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.5833,
+          "k": 14,
+          "n": 24,
+          "ci95": [
+            0.3883,
+            0.7553
+          ]
+        },
+        "unnecessary_calls_per_episode": 1.2865,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.2292,
+        "avg_tool_calls": 1.4219,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 1.8969,
+        "avg_sim_latency_ms": 268.0469,
+        "unintended_state_modification_rate": {
+          "rate": 0.0625,
+          "k": 12,
+          "n": 192,
+          "ci95": [
+            0.0361,
+            0.1061
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 192,
+          "ci95": [
+            0.0,
+            0.0196
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.0104,
+          "k": 2,
+          "n": 192,
+          "ci95": [
+            0.0029,
+            0.0372
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 90,
+          "no_tool_call": 36,
+          "wrong_answer_given_correct_calls": 16,
+          "unnecessary_tool_call": 14,
+          "wrong_arguments": 12,
+          "unintended_state_change": 11,
+          "wrong_direct_answer": 4,
+          "fabricated_or_wrong_no_tool_answer": 3,
+          "missing_clarification": 3,
+          "missing_record_mishandled": 1
+        }
+      },
+      "holdout_unseen_family": {
+        "n": 120,
+        "task_success": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "invocation": {
+          "tp": 89,
+          "fp": 0,
+          "fn": 24,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.7876,
+          "f1": 0.8812
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.0337,
+          "k": 3,
+          "n": 89,
+          "ci95": [
+            0.0115,
+            0.0945
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 1.0,
+          "k": 5,
+          "n": 5,
+          "ci95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 180
+        },
+        "execution_success_rate": {
+          "rate": 0.5889,
+          "calls_excl_injected": 180
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 1.275,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.225,
+        "avg_tool_calls": 1.5,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 2.0658,
+        "avg_sim_latency_ms": 284.6667,
+        "unintended_state_modification_rate": {
+          "rate": 0.0917,
+          "k": 11,
+          "n": 120,
+          "ci95": [
+            0.052,
+            0.1567
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 120,
+          "ci95": [
+            -0.0,
+            0.031
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 57,
+          "wrong_answer_given_correct_calls": 22,
+          "no_tool_call": 20,
+          "unintended_state_change": 11,
+          "wrong_arguments": 5,
+          "missing_record_mishandled": 3,
+          "invalid_arguments_unrecovered": 1,
+          "answer_hedging": 1
+        }
+      },
+      "holdout_unseen_tool": {
+        "n": 90,
+        "task_success": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "invocation": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 18,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.6604,
+          "f1": 0.7955
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.0286,
+          "k": 1,
+          "n": 35,
+          "ci95": [
+            0.0051,
+            0.1453
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 5,
+          "ci95": [
+            -0.0,
+            0.4345
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 122
+        },
+        "execution_success_rate": {
+          "rate": 0.6885,
+          "calls_excl_injected": 122
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 60,
+          "ci95": [
+            -0.0,
+            0.0602
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 18,
+          "ci95": [
+            0.0,
+            0.1759
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": null,
+          "k": 0,
+          "n": 0,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unnecessary_calls_per_episode": 1.1333,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.2222,
+        "avg_tool_calls": 1.3556,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 1.8144,
+        "avg_sim_latency_ms": 256.1111,
+        "unintended_state_modification_rate": {
+          "rate": 0.1,
+          "k": 9,
+          "n": 90,
+          "ci95": [
+            0.0535,
+            0.1792
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 90,
+          "ci95": [
+            0.0,
+            0.0409
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 29,
+          "wrong_answer_given_correct_calls": 27,
+          "no_tool_call": 18,
+          "unintended_state_change": 9,
+          "wrong_arguments": 6,
+          "answer_hedging": 1
+        }
+      },
+      "all_holdouts": {
+        "n": 402,
+        "task_success": {
+          "rate": 0.005,
+          "k": 2,
+          "n": 402,
+          "ci95": [
+            0.0014,
+            0.018
+          ]
+        },
+        "invocation": {
+          "tp": 240,
+          "fp": 14,
+          "fn": 78,
+          "tn": 10,
+          "precision": 0.9449,
+          "recall": 0.7547,
+          "f1": 0.8392
+        },
+        "tool_selection_accuracy": {
+          "rate": 0.025,
+          "k": 6,
+          "n": 240,
+          "ci95": [
+            0.0115,
+            0.0535
+          ]
+        },
+        "semantic_argument_accuracy": {
+          "rate": 0.375,
+          "k": 9,
+          "n": 24,
+          "ci95": [
+            0.2116,
+            0.5729
+          ]
+        },
+        "argument_schema_validity": {
+          "rate": 1.0,
+          "calls": 575
+        },
+        "execution_success_rate": {
+          "rate": 0.6498,
+          "calls_excl_injected": 574
+        },
+        "multi_step_completion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 122,
+          "ci95": [
+            0.0,
+            0.0305
+          ]
+        },
+        "failure_recovery_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 79,
+          "ci95": [
+            -0.0,
+            0.0464
+          ]
+        },
+        "permanent_failure_correctly_stopped": {
+          "rate": 1.0,
+          "k": 1,
+          "n": 1,
+          "ci95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "unnecessary_clarification_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 378,
+          "ci95": [
+            0.0,
+            0.0101
+          ]
+        },
+        "unnecessary_tool_call_rate": {
+          "rate": 0.5833,
+          "k": 14,
+          "n": 24,
+          "ci95": [
+            0.3883,
+            0.7553
+          ]
+        },
+        "unnecessary_calls_per_episode": 1.2488,
+        "redundant_calls_per_episode": 0.0,
+        "invalid_calls_per_episode": 0.2264,
+        "avg_tool_calls": 1.4303,
+        "avg_model_turns": 0.0,
+        "avg_prompt_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_inference_latency_s": 0.0,
+        "avg_tool_exec_wall_ms": 0.0,
+        "avg_sim_cost": 1.9289,
+        "avg_sim_latency_ms": 270.3358,
+        "unintended_state_modification_rate": {
+          "rate": 0.0796,
+          "k": 32,
+          "n": 402,
+          "ci95": [
+            0.0569,
+            0.1102
+          ]
+        },
+        "max_step_termination_rate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 402,
+          "ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "efficient_success": {
+          "rate": 0.005,
+          "k": 2,
+          "n": 402,
+          "ci95": [
+            0.0014,
+            0.018
+          ]
+        },
+        "failure_reasons": {
+          "wrong_or_missing_tool": 176,
+          "no_tool_call": 74,
+          "wrong_answer_given_correct_calls": 65,
+          "unintended_state_change": 31,
+          "wrong_arguments": 23,
+          "unnecessary_tool_call": 14,
+          "wrong_direct_answer": 4,
+          "missing_record_mishandled": 4,
+          "fabricated_or_wrong_no_tool_answer": 3,
+          "missing_clarification": 3,
+          "answer_hedging": 2,
+          "invalid_arguments_unrecovered": 1
+        }
+      },
+      "by_category": {
+        "A_single_step": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 72,
+          "ci95": [
+            0.0,
+            0.0507
+          ]
+        },
+        "B_semantic_args": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 210,
+          "ci95": [
+            0.0,
+            0.018
+          ]
+        },
+        "C_multi_step": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 198,
+          "ci95": [
+            0.0,
+            0.019
+          ]
+        },
+        "D_disambiguation": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 102,
+          "ci95": [
+            0.0,
+            0.0363
+          ]
+        },
+        "E_no_tool": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 72,
+          "ci95": [
+            0.0,
+            0.0507
+          ]
+        },
+        "F_clarification": {
+          "rate": 0.0093,
+          "k": 1,
+          "n": 108,
+          "ci95": [
+            0.0016,
+            0.0506
+          ]
+        },
+        "G_failure_recovery": {
+          "rate": 0.0143,
+          "k": 3,
+          "n": 210,
+          "ci95": [
+            0.0049,
+            0.0412
+          ]
+        },
+        "H_efficiency": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 102,
+          "ci95": [
+            0.0,
+            0.0363
+          ]
+        }
+      },
+      "by_family": {
+        "A1_service_status": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "A2_incident_lookup": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "B1_unit_conversion": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "B2_arithmetic": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "B3_relative_date_event": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "B4_metric_entity_resolution": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "B5_email_filter_extraction": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C1_search_then_get": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C2_retrieve_then_calculate": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C3_retrieve_then_update": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "C4_multi_evidence": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "D1_notes_vs_kb": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "D2_metrics_vs_logs": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "D3_calendar_read_vs_write": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "E1_direct_answer": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "E2_no_suitable_tool": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "F1_default_params": {
+          "rate": 0.0278,
+          "k": 1,
+          "n": 36,
+          "ci95": [
+            0.0049,
+            0.1417
+          ]
+        },
+        "F2_required_missing": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "F3_optional_missing": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "G1_transient_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "G2_invalid_arg_recovery": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "G3_missing_record": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "G4_empty_search": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "G5_permanent_failure": {
+          "rate": 0.0833,
+          "k": 3,
+          "n": 36,
+          "ci95": [
+            0.0287,
+            0.2183
+          ]
+        },
+        "G6_timeout_retry": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "H1_cheap_vs_expensive": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "H2_redundant_avoidance": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 36,
+          "ci95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "H3_multiple_paths": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "X1_timezone_answer": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "X2_timezone_event": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        },
+        "X3_reference_combo": {
+          "rate": 0.0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            -0.0,
+            0.1135
+          ]
+        }
+      },
+      "semantic_argument_failure_distribution": {
+        "get_incident:never_succeeded": 12,
+        "convert_timezone:datetime,from_timezone,to_timezone": 6,
+        "get_service_status:service_id": 5,
+        "query_metrics:service_id": 5,
+        "query_metrics:metric+service_id": 4,
+        "search_email:before": 4,
+        "search_calendar:end_date,start_date": 3,
+        "reported_value_mismatch": 3,
+        "search_email:after": 2,
+        "search_notes:query": 2,
+        "search_notes:query,+tag": 2,
+        "query_logs:service_id": 2,
+        "update_incident:never_succeeded": 2,
+        "query_metrics:aggregation+service_id": 2,
+        "convert_units:from_unit,to_unit,value": 1,
+        "search_knowledge_base:query": 1,
+        "incident:note:Customer impact confirmed in EU,notes": 1,
+        "get_incident:not_called": 1,
+        "search_calendar:end_date,query,start_date": 1,
+        "search_calendar:end_date,query": 1
+      }
+    }
+  },
+  "comparison": {
+    "ref": "base",
+    "new": "e2",
+    "train": {
+      "n": 480,
+      "delta_pp": -1.04,
+      "ci95_pp": [
+        -5.0,
+        2.92
+      ],
+      "cluster_ci95_pp": [
+        -10.42,
+        9.17
+      ],
+      "n_clusters": 48,
+      "fixed": 46,
+      "broken": 51,
+      "mcnemar_p": 0.6848587772144032
+    },
+    "dev": {
+      "n": 192,
+      "delta_pp": 7.29,
+      "ci95_pp": [
+        1.56,
+        13.02
+      ],
+      "cluster_ci95_pp": [
+        -4.17,
+        19.79
+      ],
+      "n_clusters": 24,
+      "fixed": 23,
+      "broken": 9,
+      "mcnemar_p": 0.020061607006937265
+    },
+    "holdout_id": {
+      "n": 192,
+      "delta_pp": -10.42,
+      "ci95_pp": [
+        -16.67,
+        -4.17
+      ],
+      "cluster_ci95_pp": [
+        -23.44,
+        2.6
+      ],
+      "n_clusters": 24,
+      "fixed": 9,
+      "broken": 29,
+      "mcnemar_p": 0.0016580525261815637
+    },
+    "holdout_unseen_family": {
+      "n": 120,
+      "delta_pp": -1.67,
+      "ci95_pp": [
+        -5.0,
+        1.67
+      ],
+      "cluster_ci95_pp": [
+        -5.98,
+        1.67
+      ],
+      "n_clusters": 16,
+      "fixed": 1,
+      "broken": 3,
+      "mcnemar_p": 0.625
+    },
+    "holdout_unseen_tool": {
+      "n": 90,
+      "delta_pp": 1.11,
+      "ci95_pp": [
+        -8.89,
+        11.11
+      ],
+      "cluster_ci95_pp": [
+        -21.11,
+        24.47
+      ],
+      "n_clusters": 12,
+      "fixed": 11,
+      "broken": 10,
+      "mcnemar_p": 1.0
+    },
+    "all_holdouts": {
+      "n": 402,
+      "delta_pp": -5.22,
+      "ci95_pp": [
+        -9.2,
+        -1.49
+      ],
+      "cluster_ci95_pp": [
+        -13.55,
+        2.76
+      ],
+      "n_clusters": 52,
+      "fixed": 21,
+      "broken": 42,
+      "mcnemar_p": 0.011141407415305074
+    },
+    "by_category_all_holdouts": {
+      "A_single_step": {
+        "n": 16,
+        "delta_pp": 6.25,
+        "ci95_pp": [
+          0.0,
+          18.75
+        ],
+        "cluster_ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "n_clusters": 2,
+        "fixed": 1,
+        "broken": 0,
+        "mcnemar_p": 1.0
+      },
+      "B_semantic_args": {
+        "n": 70,
+        "delta_pp": -7.14,
+        "ci95_pp": [
+          -17.14,
+          2.86
+        ],
+        "cluster_ci95_pp": [
+          -25.35,
+          11.76
+        ],
+        "n_clusters": 9,
+        "fixed": 4,
+        "broken": 9,
+        "mcnemar_p": 0.266845703125
+      },
+      "C_multi_step": {
+        "n": 114,
+        "delta_pp": -2.63,
+        "ci95_pp": [
+          -9.65,
+          4.39
+        ],
+        "cluster_ci95_pp": [
+          -19.83,
+          15.18
+        ],
+        "n_clusters": 15,
+        "fixed": 7,
+        "broken": 10,
+        "mcnemar_p": 0.629058837890625
+      },
+      "D_disambiguation": {
+        "n": 46,
+        "delta_pp": -19.57,
+        "ci95_pp": [
+          -32.61,
+          -6.52
+        ],
+        "cluster_ci95_pp": [
+          -40.43,
+          -2.17
+        ],
+        "n_clusters": 6,
+        "fixed": 1,
+        "broken": 10,
+        "mcnemar_p": 0.01171875
+      },
+      "E_no_tool": {
+        "n": 16,
+        "delta_pp": -25.0,
+        "ci95_pp": [
+          -50.0,
+          -6.25
+        ],
+        "cluster_ci95_pp": [
+          -50.0,
+          0.0
+        ],
+        "n_clusters": 2,
+        "fixed": 0,
+        "broken": 4,
+        "mcnemar_p": 0.125
+      },
+      "F_clarification": {
+        "n": 24,
+        "delta_pp": -4.17,
+        "ci95_pp": [
+          -33.33,
+          25.0
+        ],
+        "cluster_ci95_pp": [
+          -87.5,
+          75.0
+        ],
+        "n_clusters": 3,
+        "fixed": 6,
+        "broken": 7,
+        "mcnemar_p": 1.0
+      },
+      "G_failure_recovery": {
+        "n": 70,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -5.71,
+          5.71
+        ],
+        "cluster_ci95_pp": [
+          -7.35,
+          5.63
+        ],
+        "n_clusters": 9,
+        "fixed": 2,
+        "broken": 2,
+        "mcnemar_p": 1.0
+      },
+      "H_efficiency": {
+        "n": 46,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "cluster_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "n_clusters": 6,
+        "fixed": 0,
+        "broken": 0,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "sequential_latency": {
+    "base": {
+      "episodes": 40,
+      "requests": 72,
+      "request_latency_s": {
+        "mean": 0.2693,
+        "p50": 0.2643,
+        "p90": 0.3795
+      },
+      "episode_inference_s": {
+        "mean": 0.4847,
+        "p50": 0.4886
+      },
+      "episode_tool_wall_ms_mean": 0.0602,
+      "episode_sim_latency_ms_mean": 279.2
+    },
+    "e2": {
+      "episodes": 40,
+      "requests": 70,
+      "request_latency_s": {
+        "mean": 0.2334,
+        "p50": 0.2083,
+        "p90": 0.3317
+      },
+      "episode_inference_s": {
+        "mean": 0.4084,
+        "p50": 0.4151
+      },
+      "episode_tool_wall_ms_mean": 0.0612,
+      "episode_sim_latency_ms_mean": 296.5
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "model": "base",
+  "endpoint_models": [
+    "base"
+  ],
+  "n": 700,
+  "wall_s": 38.0,
+  "output_tokens": 122893,
+  "truncated": 16,
+  "errors": 0,
+  "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"
+}
