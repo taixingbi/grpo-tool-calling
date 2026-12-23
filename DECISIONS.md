@@ -192,3 +192,29 @@ Applied mechanically, and committed before any Phase 2 holdout generation.
 - **Final comparison, as pre-registered in D-028:** in one window, base and E2 on the frozen holdout and the confirmatory set, plus single-stream latency on the 50-sample smoke subset. The primary reference is a same-window base-model run; P1's holdout run is reported as well.
 
 *Accepted.*
+
+**D-019 update · 2026-12-22 · Phase 2 window procedure.**
+- The service PID now comes from the `:8000` listener (`ss`), with an exact argv and owner check; there is no `pgrep`.
+- Windows run detached on the node (`p2_window.sh`); an EXIT trap always restores the service, with the watchdog as backup.
+- Restoration also checks a test inference.
+- Five windows, 9,953 s of downtime in total, every restore verified.
+
+*Accepted.*
+
+**D-031 · 2026-12-22 · Phase 2 result: pre-registered holdout comparison.**
+- **Overall:** E2 75.4% vs same-window base 70.0% on the frozen holdout, +5.4 pp [+4.1, +6.6], McNemar p = 2.4e-16.
+- **Where the gain is:** almost entirely the no-tool decision (+15.7 pp). Tool-required +0.5 pp (not significant); argument-value accuracy flat (83.4 → 83.3), so that target is **not met**. Hallucinated tools 3.4% → 0.9% of calls. Missed calls 42 → 65, mostly clarification questions learned from When2Call.
+- **Confirmatory set:** inconclusive (+1.8 pp [−0.6, +4.8], n = 166).
+- **Official-scorer bridge fix:** entries are now loaded as `evaluate_task` loads them (`include_language_specific_hint=False`). Python-category verdicts are unchanged (3,175/3,175 re-verified); without the fix the Java checker crashed.
+
+*Accepted.*
+
+**D-032 · 2026-12-22 · Phase 3 recommendation: GO (environment build); SFT checkpoint for GRPO = E2.**
+- **Why:** SFT fixed the invocation decision, but not argument values, which are now 47% of failures, nor the clarification side effect. Both need execution feedback rather than more imitation data: 5k → 20k rows gave 0.0 pp on dev.
+- **Carry-over risks:**
+  - bf16 merge precision (evaluate GRPO on the same merged path, or use unmerged LoRA consistently);
+  - mild drift in general answers (+6% loss on the probe); no general-capability benchmark yet;
+  - the clarification over-generalisation (consider when2call no-suitable-tool-only data, or reward on defaults).
+- Full-pool SFT and a no-suitable-tool-only ablation remain open follow-ups, not run.
+
+*Proposed; needs approval.*

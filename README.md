@@ -14,9 +14,17 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 1 (baseline evaluation) is complete and awaiting review. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status:** Phase 2 (SFT) is complete and awaiting review. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
-**Baseline result:** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
+**Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
+
+**SFT result (P2):** LoRA SFT on 5,000 rows (decontaminated xLAM + 5% When2Call no-tool data, chosen on dev by a pre-registered rule) reaches **75.4%** on the same holdout, against 70.0% for the base model in the same window (**+5.4 pp [+4.1, +6.6]**, McNemar p = 2.4e-16).
+- **Where the gain is:** almost all of it in deciding *not* to call (no-tool accuracy +15.7 pp). Tool-required accuracy is flat (+0.5 pp) and argument-value accuracy did not improve.
+- **xLAM alone:** without no-tool data, SFT drops dev accuracy by 13.7 pp.
+
+Details: [P2_sft_evaluation.md](reports/P2_sft_evaluation.md).
+
+**Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
 ## Quick start (CPU)
 
@@ -41,19 +49,32 @@ make gpu-deploy gpu-window-open baseline-smoke baseline-pilot baseline-full gpu-
 make baseline-fetch baseline-score   # -> results/P1_baseline_metrics.json, predictions, error CSV
 ```
 
+## Phase 2 SFT
+
+```bash
+make dataset-prepare    # no-tool sources, cleaned/decontaminated pools, tokenized mixtures, confirm prompts
+make test               # includes 17 token-level masking tests (needs the downloaded tokenizer)
+make p2-deploy          # code, config, plans, mixtures -> gpu-node-1 (no GPU use)
+# GPU windows (each stops the shared vLLM service, NEEDS APPROVAL; restored by trap + watchdog):
+make sft-smoke sft-pilot sft-20k
+make sft-eval           # dev ablation metrics + failure transitions
+.venv/bin/python -I scripts/p2_final_compare.py   # pre-registered holdout + confirmatory comparison
+```
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `src/datasets/` | canonical schema and validator (`schema.py`), type normalization, source adapters (xLAM, Glaive, BFCL) |
+| `src/training/` | assistant-only loss masking for the Qwen native template (`masking.py`); LoRA SFT trainer run on the GPU host (`sft_train.py`) |
 | `src/evaluation/` | native Qwen tool-call parser (`parser.py`, lenient and BFCL-exact modes); scorer, metrics and error taxonomy (`scorer.py`) |
 | `scripts/` | downloads, audit, split freezing, prompt rendering, official-scorer bridge, scorer-validation suite, P1 evaluation |
-| `scripts/gpu/` | vLLM generation and the GPU window procedure (open, watchdog, close, stage runner) |
+| `scripts/gpu/` | vLLM generation and the GPU window procedure (open, watchdog, close, job runner, detached window orchestrator `p2_window.sh`, job plans) |
 | `tests/` | schema, adapter, parser and scorer tests, plus real-data checks |
-| `configs/` | draft configs for later phases |
-| `data/manifests/` | tracked provenance: repo, revision, license, sha256 per file |
+| `configs/` | `sft.yaml` (Phase 2, used); draft configs for later phases |
+| `data/manifests/` | tracked provenance: repo, revision, license, sha256 per file; `derived/` holds the hashes of every training pool and tokenized mixture |
 | `data/raw`, `data/processed`, `checkpoints/` | git-ignored |
-| `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md) |
+| `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md). P2: [dataset audit](reports/P2_dataset_audit.md), [loss masking](reports/P2_loss_masking.md), [SFT smoke](reports/P2_sft_smoke.md), [data ablation](reports/P2_data_ablation.md), [training](reports/P2_sft_training.md), [evaluation](reports/P2_sft_evaluation.md), [failure transitions](reports/P2_failure_transitions.md), [GPU execution](reports/P2_gpu_execution.md) |
 | `results/` | tracked metrics |
 
 ## Canonical sample

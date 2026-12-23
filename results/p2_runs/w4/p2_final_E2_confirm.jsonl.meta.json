@@ -1,0 +1,38 @@
+{
+  "finished_at": "2026-12-23T04:21:14+00:00",
+  "host": "gpu-node-1",
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05",
+  "model": "ckpt/E2/merged",
+  "revision": null,
+  "weights_sha256": "a682bfe98c0e3f0bd080ddbc751671bf35870e95554ac519470b60b97a1d44a9",
+  "vllm": "0.17.1",
+  "torch": "2.10.0+cu128",
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "gpu_memory_utilization": 0.85,
+    "generation_config": "vllm (model generation_config.json defaults NOT applied)",
+    "enable_prefix_caching": false
+  },
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "prompts_file": "p2_confirm_prompts_native.jsonl",
+  "prompts_file_sha256": "fae78cc71f9a34e48745b2d7ad82a4c7ad94e71c500af3992b42ea51fafb694a",
+  "select": "all",
+  "mode": "batch",
+  "n": 166,
+  "model_load_s": 7.9,
+  "generation_wall_s": 3.85,
+  "prompt_tokens": 56605,
+  "output_tokens": 7283,
+  "truncated": 0,
+  "output_tokens_per_s": 1893.9,
+  "requests_per_s": 43.17,
+  "torch_cuda_max_mem_reserved_gb": 0.0
+}

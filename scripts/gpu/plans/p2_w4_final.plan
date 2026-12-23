@@ -1,0 +1,8 @@
+# Window 4: pre-registered final comparison (D-028/D-030): base (E0) vs E2 on the frozen holdout and the
+# untouched confirmatory set, plus single-stream latency on the 50-sample smoke subset. Run once.
+p2_final_E0_holdout|1200|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_final_E0_holdout.jsonl --select holdout
+p2_final_E2_holdout|1200|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_final_E2_holdout.jsonl --select holdout --model ckpt/E2/merged
+p2_final_E0_confirm|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p2_confirm_prompts_native.jsonl --out runs/p2_final_E0_confirm.jsonl --select all
+p2_final_E2_confirm|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p2_confirm_prompts_native.jsonl --out runs/p2_final_E2_confirm.jsonl --select all --model ckpt/E2/merged
+p2_final_E0_latency|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_final_E0_latency.jsonl --select smoke --mode sequential
+p2_final_E2_latency|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_final_E2_latency.jsonl --select smoke --mode sequential --model ckpt/E2/merged

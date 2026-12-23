@@ -1,0 +1,166 @@
+{"id": "simple_java_0", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_1", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'useShortName'. Expected type String, got bool. Parameter value: True.\"]"}
+{"id": "simple_java_2", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:missing_required", "error": "[\"Missing required parameter: 'source'.\"]"}
+{"id": "simple_java_3", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_4", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'db2ViewBase'. Expected type String, got dict. Parameter value: {'viewName': 'EmployeeView', 'schemaName': 'HR'}.\"]"}
+{"id": "simple_java_5", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:unexpected_param", "error": "[\"Unexpected parameter: 'readOnly'.\"]"}
+{"id": "simple_java_6", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'refreshMetadata'. Expected type String, got bool. Parameter value: True.\"]"}
+{"id": "simple_java_7", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'destination'. Expected type String, got dict. Parameter value: {'path': '/backup/data.txt'}.\"]"}
+{"id": "simple_java_8", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'force'. Expected type String, got bool. Parameter value: True.\"]"}
+{"id": "simple_java_9", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_java_10", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_11", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'root': 'WinReg'. Expected one of ['WinReg.HKEY_LOCAL_MACHINE']. Case insensitive.\"]"}
+{"id": "simple_java_12", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_13", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_14", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'success'. Expected type String, got bool. Parameter value: True.\"]"}
+{"id": "simple_java_15", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_16", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_java_17", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'mth'. Expected type String, got dict. Parameter value: {'name': 'initMethod', 'class': 'ClassNode'}.\"]"}
+{"id": "simple_java_18", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'pageNo'. Expected type String, got int. Parameter value: 3.\"]"}
+{"id": "simple_java_19", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'model'. Expected type String, got dict. Parameter value: {'username': 'john_doe'}.\"]"}
+{"id": "simple_java_20", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'config'. Expected type String, got dict. Parameter value: {'newMappingConfig': {}}.\"]"}
+{"id": "simple_java_21", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_22", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'ids'. Expected type String, got list. Parameter value: [101, 202, 303].\"]"}
+{"id": "simple_java_23", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'productName': 'LED TV%'. Expected one of ['LED TV']. Case insensitive.\"]"}
+{"id": "simple_java_24", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'ids'. Expected type String, got list. Parameter value: [101, 102, 103].\"]"}
+{"id": "simple_java_25", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'id'. Expected type String, got int. Parameter value: 42.\"]"}
+{"id": "simple_java_26", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'resultSetType'. Expected type String, got int. Parameter value: 0.\"]"}
+{"id": "simple_java_27", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'nums'. Expected type String, got list. Parameter value: [2, 7, 11, 15].\"]"}
+{"id": "simple_java_28", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'credentialsRefreshInterval'. Expected type String, got int. Parameter value: 30.\"]"}
+{"id": "simple_java_29", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'builderExtractor': 'getActiveMQCollectorBuilder.concurrency'. Expected one of ['ActiveMQCollector.Builder::getConcurrency']. Case insensitive.\"]"}
+{"id": "simple_java_30", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'value'. Expected type String, got int. Parameter value: 42.\"]"}
+{"id": "simple_java_31", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_32", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'waitTime'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_java_33", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_34", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'delay'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_java_35", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'keys'. Expected type String, got list. Parameter value: ['user:online:today', 'user:online:yesterday'].\"]"}
+{"id": "simple_java_36", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'parts'. Expected type String, got list. Parameter value: ['userID', 42, 'username', 'johndoe', 'isActive', True].\"]"}
+{"id": "simple_java_37", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_38", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'filteredSource'. Expected type String, got dict. Parameter value: {'name': 'docFields', 'address': 'docFields'}.\"]"}
+{"id": "simple_java_39", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'event'. Expected type String, got dict. Parameter value: {'id': 'logEvent.id', 'timestamp': 'logEvent.timestamp', 'message': 'logEvent.message'}.\"]"}
+{"id": "simple_java_40", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_41", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_42", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'mapper'. Expected type String, got dict. Parameter value: {'type': 'string', 'index': 'not_analyzed'}.\"]"}
+{"id": "simple_java_43", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_java_44", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_45", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'size'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_java_46", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_47", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_48", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "['Invalid value for parameter \\'sa\\': \\'192.168.1.10:8080\\'. Expected one of [\\'new InetSocketAddress(\"192.168.1.10\", 8080)\\']. Case insensitive.']"}
+{"id": "simple_java_49", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'rCode'. Expected type String, got int. Parameter value: 404.\"]"}
+{"id": "simple_java_50", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'deleteByQueryRequest'. Expected type String, got dict. Parameter value: {'query': {'match_all': {}}}.\"]"}
+{"id": "simple_java_51", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'task': 'your_task_id'. Expected one of ['usageTask']. Case insensitive.\"]"}
+{"id": "simple_java_52", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'node_type': 'Element'. Expected one of ['Element.class']. Case insensitive.\"]"}
+{"id": "simple_java_53", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'localAcceptedTerm'. Expected type String, got int. Parameter value: 42.\"]"}
+{"id": "simple_java_54", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_55", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_56", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_java_57", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'defaultValue'. Expected type String, got bool. Parameter value: False.\"]"}
+{"id": "simple_java_58", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'values'. Expected type String, got dict. Parameter value: {'name': 'John Doe', 'age': 30, 'email': 'john.doe@example.com'}.\"]"}
+{"id": "simple_java_59", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'terminal': 'your_terminal_interface'. Expected one of ['terminalInterface']. Case insensitive.\"]"}
+{"id": "simple_java_60", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:unexpected_param", "error": "[\"Unexpected parameter: 'path'.\"]"}
+{"id": "simple_java_61", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'decay'. Expected type String, got float. Parameter value: 0.5.\"]"}
+{"id": "simple_java_62", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'from'. Expected type String, got float. Parameter value: 20.5.\"]"}
+{"id": "simple_java_63", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'from'. Expected type String, got int. Parameter value: 30.\"]"}
+{"id": "simple_java_64", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'meta'. Expected type String, got dict. Parameter value: {'format': 'epoch_millis'}.\"]"}
+{"id": "simple_java_65", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_java_66", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'onScriptError': 'IGNORE'. Expected one of ['onScriptError.IGNORE']. Case insensitive.\"]"}
+{"id": "simple_java_67", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'params'. Expected type String, got dict. Parameter value: {'appname': 'PhotoEditor', 'imagesroot': '/path/to/images', 'backgroundimagefolder': '/path/to/backgrounds', 'installdir': '/Applications'}.\"]"}
+{"id": "simple_java_68", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'params'. Expected type String, got dict. Parameter value: {'appImagePath': '/Applications/MyApp.app', 'appName': 'MyApp'}.\"]"}
+{"id": "simple_java_69", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'buf'. Expected type String, got list. Parameter value: [1000000000, 2000000000, 3000000000, 4000000000, 5000000000].\"]"}
+{"id": "simple_java_70", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'element'. Expected type String, got dict. Parameter value: {'namespaceURI': 'http://www.example.com', 'localPart': 'item', 'prefix': 'ex'}.\"]"}
+{"id": "simple_java_71", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'arg_object'. Expected type String, got dict. Parameter value: {'resultData': 'someData'}.\"]"}
+{"id": "simple_java_72", "category": "simple_java", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'ch': 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'. Expected one of ['textBuffer'].\"]"}
+{"id": "simple_java_73", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'allowJavaNames'. Expected type String, got bool. Parameter value: True.\"]"}
+{"id": "simple_java_74", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'high'. Expected type String, got int. Parameter value: 55357.\"]"}
+{"id": "simple_java_75", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_76", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'w'. Expected type String, got int. Parameter value: 800.\"]"}
+{"id": "simple_java_77", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_78", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'dependent': 'output-format'. Expected one of ['quiet']. Case insensitive.\"]"}
+{"id": "simple_java_79", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_80", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'ruleIdx'. Expected type String, got int. Parameter value: 42.\"]"}
+{"id": "simple_java_81", "category": "simple_java", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'doGC': 'customGC'. Expected one of ['customGarbageCollector']. Case insensitive.\"]"}
+{"id": "simple_java_82", "category": "simple_java", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_java_83", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'argv'. Expected type String, got list. Parameter value: ['-waitTime', '120', '-iterations', '500'].\"]"}
+{"id": "simple_java_84", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'expValue'. Expected type String, got int. Parameter value: 100.\"]"}
+{"id": "simple_java_85", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "['Incorrect type for parameter \\'argv\\'. Expected type String, got list. Parameter value: [\"\\'/path/to/classes\\'\", \\'60\\'].']"}
+{"id": "simple_java_86", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'argv'. Expected type String, got list. Parameter value: ['-v', '--no-strict'].\"]"}
+{"id": "simple_java_87", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'suspendPolicy'. Expected type String, got int. Parameter value: 1.\"]"}
+{"id": "simple_java_88", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'suspendPolicy'. Expected type String, got int. Parameter value: 1.\"]"}
+{"id": "simple_java_89", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'argv'. Expected type String, got list. Parameter value: ['-waitTime', '120', '-debuggeeName', 'TestDebuggee'].\"]"}
+{"id": "simple_java_90", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'args'. Expected type String, got list. Parameter value: ['-v', '-p'].\"]"}
+{"id": "simple_java_91", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'args'. Expected type String, got list. Parameter value: ['suspend', 'log'].\"]"}
+{"id": "simple_java_92", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_93", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_94", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_95", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_96", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_java_97", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'inlined'. Expected type String, got bool. Parameter value: False.\"]"}
+{"id": "simple_java_98", "category": "simple_java", "valid": false, "error_type": "type_error:java", "error": "[\"Incorrect type for parameter 'trueCountLocal'. Expected type String, got int. Parameter value: 150.\"]"}
+{"id": "simple_java_99", "category": "simple_java", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_0", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'isComplete'. Expected type String, got bool. Parameter value: True.\"]"}
+{"id": "simple_javascript_1", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_2", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'status'. Expected type String, got list. Parameter value: ['completed', 'failed'].\"]"}
+{"id": "simple_javascript_3", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'coordinates'. Expected type String, got list. Parameter value: [30, 60].\"]"}
+{"id": "simple_javascript_4", "category": "simple_javascript", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'domain' not provided and not marked as optional.\"]"}
+{"id": "simple_javascript_5", "category": "simple_javascript", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_javascript_6", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'limit'. Expected type String, got int. Parameter value: 4.\"]"}
+{"id": "simple_javascript_7", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'ctx'. Expected type String, got dict. Parameter value: {'currentKey': 'userId'}.\"]"}
+{"id": "simple_javascript_8", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_9", "category": "simple_javascript", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_javascript_10", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_11", "category": "simple_javascript", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_javascript_12", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'requestConfig'. Expected type String, got dict. Parameter value: {'method': 'GET'}.\"]"}
+{"id": "simple_javascript_13", "category": "simple_javascript", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_javascript_14", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'chart'. Expected type String, got dict. Parameter value: {'nm': 'BarChart', 'mn': 'chartModule'}.\"]"}
+{"id": "simple_javascript_15", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'labels'. Expected type String, got list. Parameter value: ['Label1', 'Label2', 'Label3'].\"]"}
+{"id": "simple_javascript_16", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'vertices'. Expected type String, got list. Parameter value: [[10, 15], [20, 25]].\"]"}
+{"id": "simple_javascript_17", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'priorityLevel'. Expected type String, got int. Parameter value: 3.\"]"}
+{"id": "simple_javascript_18", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'time'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_javascript_19", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'property'. Expected type String, got dict. Parameter value: {'materialProps': 'some material properties'}.\"]"}
+{"id": "simple_javascript_20", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'options'. Expected type String, got dict. Parameter value: {'stopPropagation': True}.\"]"}
+{"id": "simple_javascript_21", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'products'. Expected type String, got list. Parameter value: [{'productId': 123, 'productName': 'Product A'}, {'productId': 456, 'productName': 'Product B'}, {'productId': 789, 'productName': 'Product C'}].\"]"}
+{"id": "simple_javascript_22", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_23", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'validity'. Expected type String, got int. Parameter value: 3600.\"]"}
+{"id": "simple_javascript_24", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'array'. Expected type String, got list. Parameter value: [3, 1, 2, 1, 4, 3].\"]"}
+{"id": "simple_javascript_25", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'validationFlags'. Expected type String, got list. Parameter value: ['isRequired', 'isValidEmail'].\"]"}
+{"id": "simple_javascript_26", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_27", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_28", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'library'. Expected type String, got list. Parameter value: ['bookA', 'bookB', 'bookC'].\"]"}
+{"id": "simple_javascript_29", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'events'. Expected type String, got dict. Parameter value: {'setupStage': {'function': 'setupStageFunction'}, 'cleanupStage': {'function': 'cleanStageFunction', 'prerequisites': ['setupStage']}}.\"]"}
+{"id": "simple_javascript_30", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'start'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_javascript_31", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_32", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'queue'. Expected type String, got list. Parameter value: ['fileWatchQueue'].\"]"}
+{"id": "simple_javascript_33", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'lineMap'. Expected type String, got dict. Parameter value: {'tsLineMap': 42}.\"]"}
+{"id": "simple_javascript_34", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_35", "category": "simple_javascript", "valid": false, "error_type": "simple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "simple_javascript_36", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_37", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'statements'. Expected type String, got list. Parameter value: ['shape.width = 0', 'shape.height = 0'].\"]"}
+{"id": "simple_javascript_38", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_39", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'declaration'. Expected type String, got dict. Parameter value: {'type': 'function', 'name': 'funcDeclaration', 'body': 'function funcDeclaration(...args) { return args; }', 'params': [{'name': 'args', 'type': 'any[]'}]}.\"]"}
+{"id": "simple_javascript_40", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'objectValue'. Expected type String, got int. Parameter value: 12.\"]"}
+{"id": "simple_javascript_41", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'concurrency'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_javascript_42", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 't'. Expected type String, got int. Parameter value: 5.\"]"}
+{"id": "simple_javascript_43", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_44", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_45", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'e'. Expected type String, got dict. Parameter value: {'startingCwd': '/home/user/projects', 'configuration': {}}.\"]"}
+{"id": "simple_javascript_46", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'r'. Expected type String, got dict. Parameter value: {'name': 'packageInfo', 'version': '1.2.3'}.\"]"}
+{"id": "simple_javascript_47", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "simple_javascript_48", "category": "simple_javascript", "valid": false, "error_type": "type_error:js", "error": "[\"Incorrect type for parameter 'oldVnode'. Expected type String, got dict. Parameter value: {'click': 'oldClickHandler'}.\"]"}
+{"id": "simple_javascript_49", "category": "simple_javascript", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_0-0-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_1-1-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_2-2-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_3-3-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_4-4-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_5-5-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_6-6-0", "category": "live_relevance", "valid": false, "error_type": "relevance_error:decoder_failed", "error": "['Invalid syntax. Failed to decode AST when it should have. None']"}
+{"id": "live_relevance_7-7-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_8-8-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_9-9-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_10-10-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_11-11-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_12-12-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_13-13-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_14-14-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_relevance_15-15-0", "category": "live_relevance", "valid": true, "error_type": null, "error": null}

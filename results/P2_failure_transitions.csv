@@ -187,3 +187,54 @@ dev,E0,E4,invoke_decision,tool_required decision W->W,2
 dev,E0,E4,execution_given_both_invoked,n_both_invoked_tool_required,187
 dev,E0,E4,execution_given_both_invoked,fixed,11
 dev,E0,E4,execution_given_both_invoked,broken,12
+holdout,E0,E2,ALL,I->C,306
+holdout,E0,E2,ALL,I->I,647
+holdout,E0,E2,ALL,C->C,2087
+holdout,E0,E2,ALL,C->I,135
+holdout,E0,E2,unnecessary_tool_call,ref_errors,400
+holdout,E0,E2,unnecessary_tool_call,fixed (I->C),186
+holdout,E0,E2,unnecessary_tool_call,persisted same type (I->I),214
+holdout,E0,E2,unnecessary_tool_call,changed type (I->I),0
+holdout,E0,E2,unnecessary_tool_call,new_errors,239
+holdout,E0,E2,unnecessary_tool_call,introduced (C->I),25
+holdout,E0,E2,wrong_argument_value,ref_errors,400
+holdout,E0,E2,wrong_argument_value,fixed (I->C),84
+holdout,E0,E2,wrong_argument_value,persisted same type (I->I),293
+holdout,E0,E2,wrong_argument_value,changed type (I->I),23
+holdout,E0,E2,wrong_argument_value,new_errors,388
+holdout,E0,E2,wrong_argument_value,introduced (C->I),78
+holdout,E0,E2,wrong_tool_selection,ref_errors,60
+holdout,E0,E2,wrong_tool_selection,fixed (I->C),18
+holdout,E0,E2,wrong_tool_selection,persisted same type (I->I),34
+holdout,E0,E2,wrong_tool_selection,changed type (I->I),8
+holdout,E0,E2,wrong_tool_selection,new_errors,44
+holdout,E0,E2,wrong_tool_selection,introduced (C->I),6
+holdout,E0,E2,missing_tool_call,new_errors,60
+holdout,E0,E2,missing_tool_call,introduced (C->I),22
+holdout,E0,E2,missing_tool_call,ref_errors,36
+holdout,E0,E2,missing_tool_call,fixed (I->C),4
+holdout,E0,E2,missing_tool_call,persisted same type (I->I),28
+holdout,E0,E2,missing_tool_call,changed type (I->I),4
+holdout,E0,E2,parallel_call_error,ref_errors,49
+holdout,E0,E2,parallel_call_error,fixed (I->C),14
+holdout,E0,E2,parallel_call_error,persisted same type (I->I),31
+holdout,E0,E2,parallel_call_error,changed type (I->I),4
+holdout,E0,E2,parallel_call_error,new_errors,45
+holdout,E0,E2,parallel_call_error,introduced (C->I),4
+holdout,E0,E2,formatting_error,ref_errors,8
+holdout,E0,E2,formatting_error,fixed (I->C),0
+holdout,E0,E2,formatting_error,persisted same type (I->I),4
+holdout,E0,E2,formatting_error,changed type (I->I),4
+holdout,E0,E2,formatting_error,new_errors,6
+holdout,E0,E2,formatting_error,introduced (C->I),0
+holdout,E0,E2,invoke_decision,no_tool decision R->R,604
+holdout,E0,E2,invoke_decision,no_tool decision R->W,25
+holdout,E0,E2,invoke_decision,no_tool decision W->R,186
+holdout,E0,E2,invoke_decision,no_tool decision W->W,214
+holdout,E0,E2,invoke_decision,tool_required decision R->R,2071
+holdout,E0,E2,invoke_decision,tool_required decision R->W,33
+holdout,E0,E2,invoke_decision,tool_required decision W->R,10
+holdout,E0,E2,invoke_decision,tool_required decision W->W,32
+holdout,E0,E2,execution_given_both_invoked,n_both_invoked_tool_required,2071
+holdout,E0,E2,execution_given_both_invoked,fixed,116
+holdout,E0,E2,execution_given_both_invoked,broken,88

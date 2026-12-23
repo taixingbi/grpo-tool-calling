@@ -1,0 +1,44 @@
+{
+  "finished_at": "2026-12-23T04:21:47+00:00",
+  "host": "gpu-node-1",
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "weights_sha256": null,
+  "vllm": "0.17.1",
+  "torch": "2.10.0+cu128",
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "gpu_memory_utilization": 0.85,
+    "generation_config": "vllm (model generation_config.json defaults NOT applied)",
+    "enable_prefix_caching": false
+  },
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "prompts_file": "p1_prompts_native.jsonl",
+  "prompts_file_sha256": "4ce9f55a010386197f3482d46458bd65f935edf9e3c45fce7a35cbd35394d422",
+  "select": "smoke",
+  "mode": "sequential",
+  "n": 50,
+  "model_load_s": 7.79,
+  "generation_wall_s": 17.59,
+  "prompt_tokens": 32722,
+  "output_tokens": 3063,
+  "truncated": 0,
+  "output_tokens_per_s": 174.2,
+  "requests_per_s": 2.84,
+  "torch_cuda_max_mem_reserved_gb": 0.0,
+  "latency_s": {
+    "mean": 0.352,
+    "p50": 0.25,
+    "p90": 0.646,
+    "max": 1.483
+  }
+}

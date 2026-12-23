@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ scripts/gpu/generate_vllm.py\ --prompts\ prompts/p2_confirm_prompts_native.jsonl\ --out\ runs/p2_final_E0_confirm.jsonl\ --select\ all 

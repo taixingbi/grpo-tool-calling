@@ -60,6 +60,56 @@ Each comparison is split two ways:
    On 200 paired samples the execution gain alone is not significant (p = 0.11). The holdout comparison (§3) has about 15× the power.
 4. **The semantic-vs-tendency answer, on the pilot evidence.** At high ratios, no-tool data mainly moves the model's invocation threshold. At 5% the model gets more selective *and* executes better when it calls. Formatting played no part: JSON validity was already 99.7%, and formatting errors are 0–1 in every model.
 
-## 3. Final comparisons
+## 3. Final comparison on the frozen holdout (E2 vs the same-window base model; n = 3,175)
 
-Filled in after the scale-up and the pre-registered holdout comparison; see `P2_sft_evaluation.md`.
+### Overall
+
+| C→C | I→C (fixed) | C→I (broken) | I→I | Net | McNemar exact p |
+|---|---|---|---|---|---|
+| 2,087 | **306** | **135** | 647 | **+171 (+5.4 pp)** | 2.4e-16 |
+
+### By base-model error type
+
+| Error group | Base errors | Fixed | Same type | Other type | E2 errors (introduced, base correct) | Net change |
+|---|---|---|---|---|---|---|
+| Unnecessary tool call | 400 | **186** | 214 | 0 | 239 (25) | **−161** |
+| Missing tool call | 36 | 4 | 28 | 4 | 60 (22) | **+24** |
+| Wrong tool selection (incl. hallucinated) | 60 | 18 | 34 | 8 | 44 (6) | −16 |
+| Wrong argument value (incl. type, missing required) | 400 | 84 | 293 | 23 | 388 (78) | −12 |
+| Parallel-call error | 49 | 14 | 31 | 4 | 45 (4) | −4 |
+| Formatting / truncation | 8 | 0 | 4 | 4 | 6 (0) | −2 |
+
+### Decision vs execution
+
+| | Right → right | Wrong → right | Right → wrong | Wrong → wrong |
+|---|---|---|---|---|
+| No-tool decision (1,029) | 604 | **186** | 25 | 214 |
+| Tool-required decision (2,146) | 2,071 | 10 | **33** | 32 |
+
+**Execution given invocation** (tool-required samples where both models call, n = 2,071): 75.9% → 77.2%, +1.4 pp (116 fixed, 88 broken, p = 0.058).
+
+### What the newly skipped calls are
+
+These are the 33 tool-required samples where the base model called and E2 did not; 32 contain text.
+- **25 are clarification questions**, mostly about parameters that have defaults or can be inferred: "could you please specify the type of dish and the maximum cooking time", "the cinema hall you're interested in", "the size of the deck".
+- **7 are refusals.**
+
+When2Call's clarification type is applied where BFCL expects a call, even at 5% no-tool data (half of it clarification).
+
+## 4. Conclusion: semantic decision or tendency?
+
+1. **The decision improves for real.**
+   - If SFT only lowered the urge to call, fixed unnecessary calls would be matched by broken needed calls. On the holdout, **186 unnecessary calls are fixed while 33 needed calls are lost** (10 gained).
+   - Invocation precision rises 0.840 → 0.897 while recall moves only 0.980 → 0.970; F1 rises 0.905 → 0.932.
+   - E2 tells "no suitable tool" apart from "call" better, rather than calling uniformly less: its invocation rate falls 5.8 pp, but no-tool accuracy rises 15.7 pp.
+2. **Execution barely improves.**
+   - Argument-value errors fall only from 400 to 388 (84 fixed, 78 introduced: essentially churn). Tool-selection errors fall from 60 to 44.
+   - Hallucinated tool names drop sharply (3.4% → 0.9% of calls).
+   - Given invocation, accuracy gains a marginal +1.4 pp.
+   - **SFT on xLAM did not teach better argument values for BFCL**, and wrong values are now 47% of E2's failures.
+3. **The pilot overstated execution gains** (dev +4.5 pp on 200 pairs vs holdout +1.4 pp on 2,071). Decision gains reproduced: dev no-tool +10.5 pp vs holdout +15.7 pp.
+4. **Formatting played no part**: JSON validity 99.6% → 99.6%; formatting and truncation errors 8 → 6.
+5. **Implications for Phase 3/4.**
+   - The remaining semantic errors are argument values (365 primary errors) and the clarification side effect (≈25 calls lost).
+   - Both suit execution-grounded rewards. A wrong value yields a wrong tool result; a clarification where a default exists yields no result.
+   - They do not suit more xLAM-style SFT data, which did not help from 5k to 20k rows.

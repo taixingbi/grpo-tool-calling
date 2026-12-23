@@ -68,7 +68,9 @@ def main() -> int:
             return 2
     entries, answers = {}, {}
     for cat in cats:
-        for e in load_dataset_entry(cat):
+        # exactly as eval_runner.evaluate_task loads them: without the language-specific hint, which
+        # rewrites Java/JS parameter types to "string" (description-only for Python; verified in P2)
+        for e in load_dataset_entry(cat, include_prereq=False, include_language_specific_hint=False):
             entries[e["id"]] = e
         ap = PKG_DATA / "possible_answer" / f"BFCL_v4_{cat}.json"
         if ap.exists():
