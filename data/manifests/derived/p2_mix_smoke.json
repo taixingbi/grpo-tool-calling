@@ -1,0 +1,27 @@
+{
+  "name": "smoke",
+  "seed": 42,
+  "max_len": 2048,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "rows": 400,
+  "xlam_rows": 360,
+  "notool_rows": 40,
+  "notool_pool": "when2call",
+  "notool_fraction": 0.1,
+  "decision_types": {
+    "tool_call_required": 360,
+    "no_suitable_tool": 19,
+    "clarification": 21
+  },
+  "tokens": 212177,
+  "supervised_tokens": 20576,
+  "tokens_tool_rows": 194402,
+  "tokens_notool_rows": 17775,
+  "max_row_tokens": 1385,
+  "dropped_too_long_in_candidates": 0,
+  "boundary_inconsistent_rows": 0,
+  "sample_ids_sha256": "691a5faa5d41a2b17aad8229a2278018067d941ce3a7f1b8d0028b050e4ed26c",
+  "file": "data/processed/p2/mix/smoke.train.jsonl.gz",
+  "content_sha256": "0dbc0772174ef5dd7bd8cefa8f316752bcf87fa026283226f1f3cf39323c2a42",
+  "pool_manifest_sha256": "b2f7eac44b918ddd6cf18451fae15d928324ba828d7e1033bf1259214d9d4dac"
+}

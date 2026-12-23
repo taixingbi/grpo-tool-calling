@@ -1,0 +1,37 @@
+{
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "files": {
+    "val_xlam": {
+      "rows": 200,
+      "sha256": "485b3dacf948a26e3f70a8df00ae330f576179dde9608f079247fb1b60ca06d3",
+      "boundary_inconsistent": 0,
+      "tokens": 104431,
+      "supervised_tokens": 10218,
+      "rows_tool": 200
+    },
+    "val_when2call": {
+      "rows": 200,
+      "sha256": "f6c585a97aac078dc8cb468429e202ed753185b1cc92914b5114907beb8b3300",
+      "boundary_inconsistent": 0,
+      "tokens": 94607,
+      "supervised_tokens": 5394,
+      "rows_notool": 200
+    },
+    "val_xlam_irrelevance": {
+      "rows": 200,
+      "sha256": "d820cdfe4a6c560964e96c86a35e94bfa790d3a839966559b6023fb5e8d0ccf6",
+      "boundary_inconsistent": 0,
+      "tokens": 76668,
+      "supervised_tokens": 3912,
+      "rows_notool": 200
+    },
+    "val_glaive_notool": {
+      "rows": 200,
+      "sha256": "db5567ba31db97ac359501e9866cf2f2b37737f4c67899115926ebfc73e2151b",
+      "boundary_inconsistent": 0,
+      "tokens": 57109,
+      "supervised_tokens": 6096,
+      "rows_notool": 200
+    }
+  }
+}

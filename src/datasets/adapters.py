@@ -206,3 +206,60 @@ def bfcl_to_sample(rec: dict, answer: dict | None, category: str, source: str = 
                   "bfcl_function": rec["function"],
                   "bfcl_ground_truth": (answer or {}).get("ground_truth")},
     )
+
+
+# ---------------------------------------------------------------- xlam-irrelevance-7.5k (Hammer)
+def xlam_irrelevance_to_sample(rec: dict, index: int, source: str = "xlam_irrelevance") -> dict:
+    """{"query", "tools": json-str (xLAM format, gold tool removed), "answers": "[]"}.
+    The source has NO assistant text: a response target must be supplied by the caller."""
+    try:
+        tools_raw = json.loads(rec["tools"]) if isinstance(rec["tools"], str) else rec["tools"]
+        answers = json.loads(rec["answers"]) if isinstance(rec["answers"], str) else rec["answers"]
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        raise AdapterError(f"xlam_irrelevance {index}: unparsable tools/answers: {e}") from e
+    if answers:
+        raise AdapterError(f"xlam_irrelevance {index}: non-empty answers")
+    tools = [{"name": t["name"], "description": t.get("description", ""),
+              "parameters": xlam_parameters_to_schema(t.get("parameters") or {})} for t in tools_raw]
+    return make_sample(
+        sample_id=f"{source}-{index:05d}", source=source, task_type="no_tool",
+        messages=[{"role": "user", "content": rec["query"]}], tools=tools, expected_tool_calls=[],
+        metadata={"original_index": index, "raw_tools": tools_raw, "gold_text": None,
+                  "no_tool_reason": "no_tools_available" if not tools else "tools_not_relevant"},
+    )
+
+
+# ---------------------------------------------------------------- When2Call (NVIDIA) train_sft
+def when2call_tool(raw: str | dict) -> dict:
+    """When2Call tools: {"name", "description", "parameters": {"type": "dict", "properties":
+    {p: {"type": "<xLAM python type>", ...}}}, "required": [...]} with `required` at the TOP
+    level (31,617 of 34,287 tools) or absent. Types use xLAM strings, so properties go through
+    the xLAM converter; the source's explicit `required` list is kept as the label."""
+    t = json.loads(raw) if isinstance(raw, str) else raw
+    params = t.get("parameters") or {}
+    props = params.get("properties", params if "type" not in params else {}) or {}
+    schema = xlam_parameters_to_schema(props)
+    req = t.get("required", params.get("required"))
+    if isinstance(req, list):
+        schema["required"] = [r for r in req if r in schema["properties"]]
+    return {"name": t["name"], "description": t.get("description", ""), "parameters": schema}
+
+
+def when2call_to_sample(rec: dict, index: int, source: str = "when2call") -> dict:
+    msgs = rec.get("messages") or []
+    if len(msgs) < 2 or msgs[-1]["role"] != "assistant" or msgs[0]["role"] != "user":
+        raise AdapterError(f"when2call {index}: unexpected message structure")
+    text = msgs[-1]["content"]
+    if not isinstance(text, str) or not text.strip() or "<tool_call>" in text or "TOOLCALL" in text:
+        raise AdapterError(f"when2call {index}: target is not a text reply")
+    try:
+        tools = [when2call_tool(t) for t in rec.get("tools") or []]
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        raise AdapterError(f"when2call {index}: unparsable tool: {e}") from e
+    return make_sample(
+        sample_id=f"{source}-{index:05d}", source=source, task_type="no_tool",
+        messages=[{"role": m["role"], "content": m["content"]} for m in msgs[:-1]],
+        tools=tools, expected_tool_calls=[],
+        metadata={"original_index": index, "gold_text": text,
+                  "no_tool_reason": "no_tools_available" if not tools else "text_reply"},
+    )

@@ -1,0 +1,27 @@
+{
+  "name": "E2",
+  "seed": 42,
+  "max_len": 2048,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "rows": 5000,
+  "xlam_rows": 4750,
+  "notool_rows": 250,
+  "notool_pool": "when2call",
+  "notool_fraction": 0.05,
+  "decision_types": {
+    "tool_call_required": 4750,
+    "clarification": 129,
+    "no_suitable_tool": 121
+  },
+  "tokens": 2690143,
+  "supervised_tokens": 263880,
+  "tokens_tool_rows": 2576257,
+  "tokens_notool_rows": 113886,
+  "max_row_tokens": 1833,
+  "dropped_too_long_in_candidates": 3,
+  "boundary_inconsistent_rows": 0,
+  "sample_ids_sha256": "ae80fbd616bdec320dd8085b38e54a9f8fdad7a632fec691ed0622fbb419cf06",
+  "file": "data/processed/p2/mix/E2.train.jsonl.gz",
+  "content_sha256": "9ad4b8f2db5c8b14a9c581151b558a60e9479e53df76481303f98ec97509d9f3",
+  "pool_manifest_sha256": "b2f7eac44b918ddd6cf18451fae15d928324ba828d7e1033bf1259214d9d4dac"
+}

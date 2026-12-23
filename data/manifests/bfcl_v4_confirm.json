@@ -1,0 +1,35 @@
+{
+  "name": "bfcl_v4_confirm",
+  "kind": "github",
+  "repo": "ShishirPatil/gorilla",
+  "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "license": "apache-2.0",
+  "gated": false,
+  "downloaded_at": "2026-12-23T01:07:50+00:00",
+  "files": [
+    {
+      "path": "data/raw/bfcl_v4_confirm/BFCL_v4_simple_java.json",
+      "source_path": "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_java.json",
+      "bytes": 86619,
+      "sha256": "13d2303a125b08754f0e41995b9273b5005fa8ed8ebfaa24ef53b4d83c4b5c6e"
+    },
+    {
+      "path": "data/raw/bfcl_v4_confirm/BFCL_v4_simple_javascript.json",
+      "source_path": "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_javascript.json",
+      "bytes": 47063,
+      "sha256": "329e67fedf79a6243d93dbda4b388d12bd2d31f1f2163d92cb6ef676d1764f44"
+    },
+    {
+      "path": "data/raw/bfcl_v4_confirm/possible_answer/BFCL_v4_simple_java.json",
+      "source_path": "berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_java.json",
+      "bytes": 16407,
+      "sha256": "78f25616084044fa05bbfcee68e03f6ececb222bdd5cb3b7783a675fb3366e35"
+    },
+    {
+      "path": "data/raw/bfcl_v4_confirm/possible_answer/BFCL_v4_simple_javascript.json",
+      "source_path": "berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_javascript.json",
+      "bytes": 7881,
+      "sha256": "e2f9f2e51d88e0c8056ffbf1a3dd3d02eb032532d2b5d98c9cc9003385bdd56b"
+    }
+  ]
+}

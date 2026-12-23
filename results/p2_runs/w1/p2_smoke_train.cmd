@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ src/training/sft_train.py\ --config\ configs/sft.yaml\ --train\ data/mix/smoke.train.jsonl.gz\ --val-dir\ data/mix\ --out\ ckpt/smoke\ --eval-steps\ 10 

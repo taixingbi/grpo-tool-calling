@@ -1,0 +1,3 @@
+# Window 1: SFT smoke (20 steps) + dev evaluation of the smoke checkpoint
+p2_smoke_train|1500|.venv-gpu/bin/python src/training/sft_train.py --config configs/sft.yaml --train data/mix/smoke.train.jsonl.gz --val-dir data/mix --out ckpt/smoke --eval-steps 10
+p2_smoke_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_smoke_dev.jsonl --select dev --model ckpt/smoke/merged

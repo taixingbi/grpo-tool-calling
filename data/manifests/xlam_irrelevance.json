@@ -1,0 +1,23 @@
+{
+  "name": "xlam_irrelevance",
+  "kind": "hf_dataset",
+  "repo": "MadeAgents/xlam-irrelevance-7.5k",
+  "revision": "34323bf09efc7e4a394998a0fa91ff997617c369",
+  "license": "cc-by-4.0",
+  "gated": false,
+  "downloaded_at": "2026-12-23T01:02:41+00:00",
+  "files": [
+    {
+      "path": "data/raw/xlam_irrelevance/xlam-7.5k-irrelevancek.json",
+      "source_path": "xlam-7.5k-irrelevancek.json",
+      "bytes": 7785630,
+      "sha256": "2e6f3d0adbd40248a592ea001e3f3a4f1624a5d50f434fa1e7d019e93e922327"
+    },
+    {
+      "path": "data/raw/xlam_irrelevance/README.md",
+      "source_path": "README.md",
+      "bytes": 937,
+      "sha256": "5ac5b26d3f8e7563691f87c3a4d8f1c97bdda899ecd4095ac9075bce9f59db10"
+    }
+  ]
+}

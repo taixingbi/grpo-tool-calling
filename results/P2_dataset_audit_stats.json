@@ -1,0 +1,112 @@
+{
+  "xlam": {
+    "raw": 60000,
+    "kept": 55234,
+    "removed": 4766,
+    "reason_counts_any": {
+      "contam_tool_schema": 2530,
+      "quarantine_schema_invalid": 2127,
+      "label_error_expression_value": 212,
+      "exact_duplicate": 333,
+      "contam_template": 42,
+      "contam_exact_query": 25
+    },
+    "reason_counts_primary": {
+      "contam_tool_schema": 2257,
+      "quarantine_schema_invalid": 1921,
+      "label_error_expression_value": 212,
+      "exact_duplicate": 333,
+      "contam_template": 18,
+      "contam_exact_query": 25
+    },
+    "train": 54834,
+    "val": 400
+  },
+  "when2call": {
+    "converted": 15000,
+    "kept": 13298,
+    "removed": 1702,
+    "decision_types_before_filter": {
+      "no_suitable_tool": 7533,
+      "clarification": 7461,
+      "direct_answer": 6
+    },
+    "decision_types_kept": {
+      "no_suitable_tool": 6529,
+      "clarification": 6769
+    },
+    "reason_counts_any": {
+      "label_conflict_with_xlam_call": 373,
+      "refusal_on_computable_query": 886,
+      "contam_tool_schema": 233,
+      "type_excluded:direct_answer": 6,
+      "quarantine_schema_invalid": 47,
+      "duplicate_query_and_tools": 248,
+      "contam_template": 3,
+      "contam_exact_query": 1
+    },
+    "tools_offered_zero": 1939,
+    "harm_keyword_flagged_kept": 12,
+    "raw": 15000,
+    "adapter_errors": {},
+    "train": 13098,
+    "val": 200
+  },
+  "xlam_irrelevance": {
+    "converted": 7500,
+    "kept": 5036,
+    "removed": 2464,
+    "decision_types_before_filter": {
+      "no_suitable_tool": 5075,
+      "direct_answer": 2425
+    },
+    "decision_types_kept": {
+      "no_suitable_tool": 5036
+    },
+    "reason_counts_any": {
+      "type_excluded:direct_answer": 2425,
+      "contam_tool_schema": 259,
+      "contam_template": 11,
+      "quarantine_schema_invalid": 20,
+      "contam_exact_query": 6,
+      "equivalent_tool_still_offered": 3,
+      "label_conflict_with_xlam_call": 2,
+      "duplicate_query_and_tools": 13
+    },
+    "tools_offered_zero": 1029,
+    "harm_keyword_flagged_kept": 13,
+    "raw": 7500,
+    "note": "source has no assistant text; targets are 8 fixed templates (seeded choice)",
+    "train": 4836,
+    "val": 200
+  },
+  "glaive_notool": {
+    "converted": 40595,
+    "kept": 6019,
+    "removed": 34576,
+    "decision_types_before_filter": {
+      "no_suitable_tool": 14969,
+      "clarification": 17631,
+      "direct_answer": 7994,
+      "no_tool_necessary": 1
+    },
+    "decision_types_kept": {
+      "clarification": 4399,
+      "no_suitable_tool": 1620
+    },
+    "reason_counts_any": {
+      "contam_tool_schema": 3931,
+      "announces_call_without_call": 4634,
+      "type_excluded:direct_answer": 7994,
+      "refusal_on_computable_query": 3627,
+      "duplicate_query_and_tools": 20799,
+      "quarantine_schema_invalid": 79,
+      "contam_exact_query": 1
+    },
+    "tools_offered_zero": 0,
+    "harm_keyword_flagged_kept": 0,
+    "raw_records": 112960,
+    "train": 5819,
+    "val": 200
+  }
+}

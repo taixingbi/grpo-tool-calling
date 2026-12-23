@@ -1,0 +1,27 @@
+{
+  "name": "E3",
+  "seed": 42,
+  "max_len": 2048,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "rows": 5000,
+  "xlam_rows": 4500,
+  "notool_rows": 500,
+  "notool_pool": "when2call",
+  "notool_fraction": 0.1,
+  "decision_types": {
+    "tool_call_required": 4500,
+    "no_suitable_tool": 237,
+    "clarification": 263
+  },
+  "tokens": 2674295,
+  "supervised_tokens": 257691,
+  "tokens_tool_rows": 2442040,
+  "tokens_notool_rows": 232255,
+  "max_row_tokens": 1833,
+  "dropped_too_long_in_candidates": 3,
+  "boundary_inconsistent_rows": 0,
+  "sample_ids_sha256": "1a96c0e87397aabd866102d70906450b6d39a44d72b026c1c04e6c81fdf5402f",
+  "file": "data/processed/p2/mix/E3.train.jsonl.gz",
+  "content_sha256": "0bad53f7d81dbab7425d602003027fd3ac8f8882239f3178e86b95750d90e17a",
+  "pool_manifest_sha256": "b2f7eac44b918ddd6cf18451fae15d928324ba828d7e1033bf1259214d9d4dac"
+}

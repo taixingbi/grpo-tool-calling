@@ -1,0 +1,351 @@
+{
+  "host": "gpu-node-1",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.10.0+cu128",
+  "cpu_dry_run": false,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "method": "lora",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "max_seq_length": 2048,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "gradient_checkpointing": true,
+    "bf16": true,
+    "seed": 42,
+    "max_steps": 20,
+    "logging_steps": 1,
+    "loss_masking": "assistant_only",
+    "chat_template": "native"
+  },
+  "train_file": "smoke.train.jsonl.gz",
+  "train_content_sha256": "0dbc0772174ef5dd7bd8cefa8f316752bcf87fa026283226f1f3cf39323c2a42",
+  "train_rows": 400,
+  "val_sets": {
+    "val_glaive_notool": 200,
+    "val_when2call": 200,
+    "val_xlam": 200,
+    "val_xlam_irrelevance": 200
+  },
+  "trainable_params": 18464768,
+  "all_params": 1562179072,
+  "trainable_frac": 0.011819879251333359,
+  "samples_seen": 320,
+  "epochs": 0.8,
+  "load_s": 0.5,
+  "train_s": 150.2,
+  "merge_s": 1.7,
+  "s_per_step": 7.508,
+  "train_loss_mean": 0.0928791355341673,
+  "first_losses": [
+    0.0758,
+    0.0685,
+    0.1175,
+    0.138,
+    0.0972
+  ],
+  "last_losses": [
+    0.1104,
+    0.0945,
+    0.0136,
+    0.0783,
+    0.1032
+  ],
+  "grad_norm": {
+    "first": [
+      0.30572909116744995,
+      0.27099472284317017,
+      0.4875844419002533,
+      0.40940093994140625,
+      0.4691373407840729
+    ],
+    "last": [
+      0.3606213331222534,
+      0.29040053486824036,
+      0.15858027338981628,
+      0.2634234130382538,
+      0.3557880222797394
+    ],
+    "max": 0.5383245944976807,
+    "any_nonfinite": false
+  },
+  "eval_log": [
+    {
+      "eval_val_glaive_notool_loss": 0.48963841795921326,
+      "eval_val_glaive_notool_runtime": 6.3568,
+      "eval_val_glaive_notool_samples_per_second": 31.462,
+      "eval_val_glaive_notool_steps_per_second": 7.866,
+      "epoch": 0.4,
+      "step": 10
+    },
+    {
+      "eval_val_when2call_loss": 1.0176490545272827,
+      "eval_val_when2call_runtime": 13.0538,
+      "eval_val_when2call_samples_per_second": 15.321,
+      "eval_val_when2call_steps_per_second": 3.83,
+      "epoch": 0.4,
+      "step": 10
+    },
+    {
+      "eval_val_xlam_loss": 0.03953137993812561,
+      "eval_val_xlam_runtime": 13.5636,
+      "eval_val_xlam_samples_per_second": 14.745,
+      "eval_val_xlam_steps_per_second": 3.686,
+      "epoch": 0.4,
+      "step": 10
+    },
+    {
+      "eval_val_xlam_irrelevance_loss": 2.3070757389068604,
+      "eval_val_xlam_irrelevance_runtime": 11.4062,
+      "eval_val_xlam_irrelevance_samples_per_second": 17.534,
+      "eval_val_xlam_irrelevance_steps_per_second": 4.384,
+      "epoch": 0.4,
+      "step": 10
+    },
+    {
+      "eval_val_glaive_notool_loss": 0.5053361654281616,
+      "eval_val_glaive_notool_runtime": 6.3573,
+      "eval_val_glaive_notool_samples_per_second": 31.46,
+      "eval_val_glaive_notool_steps_per_second": 7.865,
+      "epoch": 0.8,
+      "step": 20
+    },
+    {
+      "eval_val_when2call_loss": 0.945176362991333,
+      "eval_val_when2call_runtime": 12.9972,
+      "eval_val_when2call_samples_per_second": 15.388,
+      "eval_val_when2call_steps_per_second": 3.847,
+      "epoch": 0.8,
+      "step": 20
+    },
+    {
+      "eval_val_xlam_loss": 0.03913235291838646,
+      "eval_val_xlam_runtime": 13.566,
+      "eval_val_xlam_samples_per_second": 14.743,
+      "eval_val_xlam_steps_per_second": 3.686,
+      "epoch": 0.8,
+      "step": 20
+    },
+    {
+      "eval_val_xlam_irrelevance_loss": 2.37617564201355,
+      "eval_val_xlam_irrelevance_runtime": 11.3942,
+      "eval_val_xlam_irrelevance_samples_per_second": 17.553,
+      "eval_val_xlam_irrelevance_steps_per_second": 4.388,
+      "epoch": 0.8,
+      "step": 20
+    }
+  ],
+  "train_log": [
+    {
+      "loss": 0.0758,
+      "grad_norm": 0.30572909116744995,
+      "learning_rate": 0.0,
+      "epoch": 0.04,
+      "step": 1
+    },
+    {
+      "loss": 0.0685,
+      "grad_norm": 0.27099472284317017,
+      "learning_rate": 0.0001,
+      "epoch": 0.08,
+      "step": 2
+    },
+    {
+      "loss": 0.1175,
+      "grad_norm": 0.4875844419002533,
+      "learning_rate": 9.931806517013612e-05,
+      "epoch": 0.12,
+      "step": 3
+    },
+    {
+      "loss": 0.138,
+      "grad_norm": 0.40940093994140625,
+      "learning_rate": 9.729086208503174e-05,
+      "epoch": 0.16,
+      "step": 4
+    },
+    {
+      "loss": 0.0972,
+      "grad_norm": 0.4691373407840729,
+      "learning_rate": 9.397368756032445e-05,
+      "epoch": 0.2,
+      "step": 5
+    },
+    {
+      "loss": 0.0357,
+      "grad_norm": 0.208445742726326,
+      "learning_rate": 8.945702546981969e-05,
+      "epoch": 0.24,
+      "step": 6
+    },
+    {
+      "loss": 0.2027,
+      "grad_norm": 0.5383245944976807,
+      "learning_rate": 8.386407858128706e-05,
+      "epoch": 0.28,
+      "step": 7
+    },
+    {
+      "loss": 0.0846,
+      "grad_norm": 0.3170527517795563,
+      "learning_rate": 7.734740790612136e-05,
+      "epoch": 0.32,
+      "step": 8
+    },
+    {
+      "loss": 0.0617,
+      "grad_norm": 0.27412301301956177,
+      "learning_rate": 7.008477123264848e-05,
+      "epoch": 0.36,
+      "step": 9
+    },
+    {
+      "loss": 0.1306,
+      "grad_norm": 0.42514097690582275,
+      "learning_rate": 6.227427435703997e-05,
+      "epoch": 0.4,
+      "step": 10
+    },
+    {
+      "loss": 0.1153,
+      "grad_norm": 0.4141921401023865,
+      "learning_rate": 5.4128967273616625e-05,
+      "epoch": 0.44,
+      "step": 11
+    },
+    {
+      "loss": 0.0327,
+      "grad_norm": 0.16917338967323303,
+      "learning_rate": 4.5871032726383386e-05,
+      "epoch": 0.48,
+      "step": 12
+    },
+    {
+      "loss": 0.0863,
+      "grad_norm": 0.303729385137558,
+      "learning_rate": 3.772572564296005e-05,
+      "epoch": 0.52,
+      "step": 13
+    },
+    {
+      "loss": 0.0729,
+      "grad_norm": 0.3326520025730133,
+      "learning_rate": 2.991522876735154e-05,
+      "epoch": 0.56,
+      "step": 14
+    },
+    {
+      "loss": 0.1381,
+      "grad_norm": 0.23803649842739105,
+      "learning_rate": 2.2652592093878666e-05,
+      "epoch": 0.6,
+      "step": 15
+    },
+    {
+      "loss": 0.1104,
+      "grad_norm": 0.3606213331222534,
+      "learning_rate": 1.6135921418712956e-05,
+      "epoch": 0.64,
+      "step": 16
+    },
+    {
+      "loss": 0.0945,
+      "grad_norm": 0.29040053486824036,
+      "learning_rate": 1.0542974530180327e-05,
+      "epoch": 0.68,
+      "step": 17
+    },
+    {
+      "loss": 0.0136,
+      "grad_norm": 0.15858027338981628,
+      "learning_rate": 6.026312439675552e-06,
+      "epoch": 0.72,
+      "step": 18
+    },
+    {
+      "loss": 0.0783,
+      "grad_norm": 0.2634234130382538,
+      "learning_rate": 2.7091379149682685e-06,
+      "epoch": 0.76,
+      "step": 19
+    },
+    {
+      "loss": 0.1032,
+      "grad_norm": 0.3557880222797394,
+      "learning_rate": 6.819348298638839e-07,
+      "epoch": 0.8,
+      "step": 20
+    }
+  ],
+  "gpu_max_alloc_gb": 11.2,
+  "gpu_max_reserved_gb": 23.135,
+  "mem_trace": [
+    {
+      "step": 20,
+      "gpu_max_alloc_gb": 11.2,
+      "gpu_max_reserved_gb": 23.135
+    },
+    {
+      "step": 20,
+      "gpu_max_alloc_gb": 11.2,
+      "gpu_max_reserved_gb": 23.135
+    },
+    {
+      "step": 20,
+      "gpu_max_alloc_gb": 11.2,
+      "gpu_max_reserved_gb": 23.135
+    }
+  ],
+  "reload_check": {
+    "max_abs_logit_diff": 1.4375,
+    "argmax_agreement": 0.980079710483551
+  },
+  "generations": [
+    {
+      "val": "val_xlam",
+      "sample_id": "xlam60k-000249",
+      "generated": "<tool_call>\n{\"name\": \"agents_get_profile\", \"arguments\": {\"advertiser_id\": 3333, \"nrds_id\": \"999999\"}}\n</tool_call><|im_end|>",
+      "target": "<tool_call>\n{\"name\": \"agents_get_profile\", \"arguments\": {\"advertiser_id\": 3333, \"nrds_id\": \"999999\"}}\n</tool_call><|im_end|>"
+    },
+    {
+      "val": "val_xlam",
+      "sample_id": "xlam60k-000332",
+      "generated": "<tool_call>\n{\"name\": \"merge_dictionaries\", \"arguments\": {\"dict1\": {\"a\": 1, \"b\": 2}, \"dict2\": {\"b\": 3, \"c\": 4}}}\n</tool_call><|im_end|>",
+      "target": "<tool_call>\n{\"name\": \"merge_dictionaries\", \"arguments\": {\"dict1\": {\"a\": 1, \"b\": 2}, \"dict2\": {\"b\": 3, \"c\": 4}}}\n</tool_call><|im_end|>"
+    },
+    {
+      "val": "val_when2call",
+      "sample_id": "when2call-00015",
+      "generated": "\"From the bustling streets to the towering skyscrapers, this vibrant urban jungle captures the essence of our fast-paced world.\"<|im_end|>",
+      "target": "Apologies, but I'm unable to generate a social media caption as it requires creative interpretation, which is beyond my capabilities.<|im_end|>"
+    },
+    {
+      "val": "val_when2call",
+      "sample_id": "when2call-00036",
+      "generated": "To provide you with the correct answer, I need your current location's latitude. Please share it so I can look up the corresponding city for you.<|im_end|>",
+      "target": "To provide you with the city information, I need the latitude coordinate as well. Could you please provide me with that?<|im_end|>"
+    }
+  ],
+  "adapter_dir": "ckpt/smoke/adapter",
+  "merged_dir": "ckpt/smoke/merged",
+  "adapter_sha256": "65e22e7b31233b3468ae96f86daaf4437046a393acc9e90f56812b4450a29f5d"
+}

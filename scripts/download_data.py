@@ -44,11 +44,32 @@ SOURCES = {
         "files": ["glaive-function-calling-v2.json", "README.md"],
         "license": "apache-2.0", "gated": False,
     },
+    "xlam_irrelevance": {
+        "kind": "hf_dataset", "repo": "MadeAgents/xlam-irrelevance-7.5k",
+        "revision": "34323bf09efc7e4a394998a0fa91ff997617c369",
+        "files": ["xlam-7.5k-irrelevancek.json", "README.md"],
+        "license": "cc-by-4.0", "gated": False,
+    },
+    "when2call": {
+        "kind": "hf_dataset", "repo": "nvidia/When2Call",
+        "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+        "files": ["train/when2call_train_sft.jsonl", "train/when2call_train_pref.jsonl",
+                  "test/when2call_test_mcq.jsonl", "test/when2call_test_llm_judge.jsonl", "README.md"],
+        "license": "cc-by-4.0", "gated": False,
+    },
     "bfcl_v4": {
         "kind": "github", "repo": "ShishirPatil/gorilla", "revision": GORILLA_COMMIT,
         "files": [f"{BFCL_PREFIX}/BFCL_v4_{c}.json" for c in BFCL_CATEGORIES]
         + [f"{BFCL_PREFIX}/possible_answer/BFCL_v4_{c}.json"
            for c in BFCL_CATEGORIES if c not in BFCL_NO_ANSWER],
+        "license": "apache-2.0", "gated": False,
+    },
+    # Phase 2: untouched confirmatory benchmark (D-024). Frozen by hash; NOT evaluated until the
+    # final pre-specified comparison. live_relevance (16 items, no ground truth) lives in bfcl_v4.
+    "bfcl_v4_confirm": {
+        "kind": "github", "repo": "ShishirPatil/gorilla", "revision": GORILLA_COMMIT,
+        "files": [f"{BFCL_PREFIX}/BFCL_v4_{c}.json" for c in ("simple_java", "simple_javascript")]
+        + [f"{BFCL_PREFIX}/possible_answer/BFCL_v4_{c}.json" for c in ("simple_java", "simple_javascript")],
         "license": "apache-2.0", "gated": False,
     },
     "qwen25_1p5b_tokenizer": {

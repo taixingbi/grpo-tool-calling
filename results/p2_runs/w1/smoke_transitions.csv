@@ -1,0 +1,41 @@
+split,reference,experiment,group,measure,count
+dev,E0,SMOKE,ALL,C->C,202
+dev,E0,SMOKE,ALL,I->C,28
+dev,E0,SMOKE,ALL,I->I,60
+dev,E0,SMOKE,ALL,C->I,10
+dev,E0,SMOKE,unnecessary_tool_call,ref_errors,34
+dev,E0,SMOKE,unnecessary_tool_call,fixed (I->C),22
+dev,E0,SMOKE,unnecessary_tool_call,persisted same type (I->I),12
+dev,E0,SMOKE,unnecessary_tool_call,changed type (I->I),0
+dev,E0,SMOKE,unnecessary_tool_call,new_errors,12
+dev,E0,SMOKE,unnecessary_tool_call,introduced (C->I),0
+dev,E0,SMOKE,missing_tool_call,new_errors,15
+dev,E0,SMOKE,missing_tool_call,introduced (C->I),7
+dev,E0,SMOKE,missing_tool_call,ref_errors,1
+dev,E0,SMOKE,missing_tool_call,fixed (I->C),0
+dev,E0,SMOKE,missing_tool_call,persisted same type (I->I),1
+dev,E0,SMOKE,missing_tool_call,changed type (I->I),0
+dev,E0,SMOKE,wrong_tool_selection,ref_errors,5
+dev,E0,SMOKE,wrong_tool_selection,fixed (I->C),0
+dev,E0,SMOKE,wrong_tool_selection,persisted same type (I->I),4
+dev,E0,SMOKE,wrong_tool_selection,changed type (I->I),1
+dev,E0,SMOKE,wrong_tool_selection,new_errors,4
+dev,E0,SMOKE,wrong_tool_selection,introduced (C->I),0
+dev,E0,SMOKE,wrong_argument_value,ref_errors,41
+dev,E0,SMOKE,wrong_argument_value,fixed (I->C),4
+dev,E0,SMOKE,wrong_argument_value,persisted same type (I->I),32
+dev,E0,SMOKE,wrong_argument_value,changed type (I->I),5
+dev,E0,SMOKE,wrong_argument_value,new_errors,34
+dev,E0,SMOKE,wrong_argument_value,introduced (C->I),2
+dev,E0,SMOKE,parallel_call_error,ref_errors,6
+dev,E0,SMOKE,parallel_call_error,fixed (I->C),2
+dev,E0,SMOKE,parallel_call_error,persisted same type (I->I),3
+dev,E0,SMOKE,parallel_call_error,changed type (I->I),1
+dev,E0,SMOKE,parallel_call_error,new_errors,3
+dev,E0,SMOKE,parallel_call_error,introduced (C->I),0
+dev,E0,SMOKE,formatting_error,ref_errors,1
+dev,E0,SMOKE,formatting_error,fixed (I->C),0
+dev,E0,SMOKE,formatting_error,persisted same type (I->I),0
+dev,E0,SMOKE,formatting_error,changed type (I->I),1
+dev,E0,SMOKE,formatting_error,new_errors,2
+dev,E0,SMOKE,formatting_error,introduced (C->I),1

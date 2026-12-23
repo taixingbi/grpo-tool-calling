@@ -1,15 +1,24 @@
-# DRAFT candidates from the project brief (Phase 2). Not final; validated in sft-smoke.
+# Phase 2 SFT configuration (user-specified values from the Phase 2 brief, plus the choices the
+# brief leaves open, recorded in DECISIONS D-025). The smoke test overrides max_steps only.
 model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
 method: lora
 lora_rank: 16
 lora_alpha: 32
 lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]   # all linear
 learning_rate: 0.0001
-max_seq_length: 2048
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 2048          # longest training row 1,833 tokens; over-length rows are dropped, never truncated
 per_device_train_batch_size: 1
-gradient_accumulation_steps: 16
+gradient_accumulation_steps: 16   # effective batch 16
 gradient_checkpointing: true
 bf16: true
 seed: 42
-max_steps: 20
-loss_masking: assistant_only   # Qwen2.5 template lacks {% generation %}; see DECISIONS D-007
+max_steps: 20                 # smoke; pilots use 312 (= one pass over 4,992 of 5,000 rows)
+logging_steps: 1
+loss_masking: assistant_only  # src/training/masking.py; loss = mean over supervised tokens per optimizer step
+chat_template: native         # tokenizer_config @ 989aa79, canonical JSON-Schema tools

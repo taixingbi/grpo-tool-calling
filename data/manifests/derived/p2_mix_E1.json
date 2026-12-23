@@ -1,0 +1,25 @@
+{
+  "name": "E1",
+  "seed": 42,
+  "max_len": 2048,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "rows": 5000,
+  "xlam_rows": 5000,
+  "notool_rows": 0,
+  "notool_pool": null,
+  "notool_fraction": 0.0,
+  "decision_types": {
+    "tool_call_required": 5000
+  },
+  "tokens": 2717570,
+  "supervised_tokens": 270394,
+  "tokens_tool_rows": 2717570,
+  "tokens_notool_rows": 0,
+  "max_row_tokens": 1833,
+  "dropped_too_long_in_candidates": 2,
+  "boundary_inconsistent_rows": 0,
+  "sample_ids_sha256": "01ec28e7d70e842eb93080d3d7d7b944be63af24bf9691581ed4b9a770f0a631",
+  "file": "data/processed/p2/mix/E1.train.jsonl.gz",
+  "content_sha256": "e3e3412aea162f2e7721f0ec80f75fb2b0a1cfd218b7a7eae5ed074f5d5f6833",
+  "pool_manifest_sha256": "b2f7eac44b918ddd6cf18451fae15d928324ba828d7e1033bf1259214d9d4dac"
+}

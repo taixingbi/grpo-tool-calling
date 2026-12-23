@@ -37,6 +37,8 @@ def main() -> int:
     ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.85)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--model", default=None,
+                    help="local merged-checkpoint dir (Phase 2); default: pinned base model")
     args = ap.parse_args()
 
     rows = [json.loads(l) for l in Path(args.prompts).read_text().splitlines() if l.strip()]
@@ -54,7 +56,9 @@ def main() -> int:
     from vllm import LLM, SamplingParams
 
     t_load = time.time()
-    llm = LLM(model=MODEL, revision=REVISION, tokenizer_revision=REVISION, dtype="bfloat16",
+    model_kw = ({"model": args.model} if args.model else
+                {"model": MODEL, "revision": REVISION, "tokenizer_revision": REVISION})
+    llm = LLM(**model_kw, dtype="bfloat16",
               max_model_len=args.max_model_len, gpu_memory_utilization=args.gpu_memory_utilization,
               seed=args.seed, generation_config="vllm", enable_prefix_caching=False)
     load_s = time.time() - t_load
@@ -91,7 +95,10 @@ def main() -> int:
                           "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
     meta = {
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "host": platform.node(), "gpu": smi, "model": MODEL, "revision": REVISION,
+        "host": platform.node(), "gpu": smi, "model": args.model or MODEL,
+        "revision": None if args.model else REVISION,
+        "weights_sha256": (hashlib.sha256((Path(args.model) / "model.safetensors").read_bytes()).hexdigest()
+                           if args.model and (Path(args.model) / "model.safetensors").exists() else None),
         "vllm": vllm.__version__, "torch": torch.__version__,
         "engine": {"dtype": "bfloat16", "max_model_len": args.max_model_len,
                    "gpu_memory_utilization": args.gpu_memory_utilization,

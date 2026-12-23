@@ -1,0 +1,27 @@
+[2026-12-22T20:22:43-05:00] orch: start plan scripts/gpu/plans/p2_w1_smoke.plan (watchdog 40 min)
+[2026-12-22T20:22:43-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 377081, engine pids [ 377133 377134 ], GPU 20205 MiB, 0 %
+[2026-12-22T20:22:43-05:00] open: watchdog pid 380461 armed; forced restore at 2026-12-22T21:02:43-05:00
+[2026-12-22T20:22:43-05:00] open: stopping service: SIGTERM to verified listener pid 377081
+[2026-12-22T20:22:48-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T20:22:48-05:00] orch: job p2_smoke_train start (max 1500s)
+started p2_smoke_train pid 380515
+p2_smoke_train rc=0 wall=164s
+{'train_runtime': 150.0481, 'train_samples_per_second': 2.133, 'train_steps_per_second': 0.133, 'train_loss': 0.0928791355341673, 'epoch': 0.8, 'gpu_max_alloc_gb': 11.2, 'gpu_max_reserved_gb': 23.135}
+{"train_s": 150.2, "s_per_step": 7.508, "train_loss_mean": 0.0928791355341673, "gpu_max_reserved_gb": 23.135, "reload_check": {"max_abs_logit_diff": 1.4375, "argmax_agreement": 0.980079710483551}}
+[2026-12-22T20:25:33-05:00] orch: job p2_smoke_train rc=0
+[2026-12-22T20:25:33-05:00] orch: job p2_smoke_dev start (max 900s)
+started p2_smoke_dev pid 380634
+p2_smoke_dev rc=0 wall=53s
+INFO 12-22 20:25:48 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 33.93, "output_tokens": 22079, "truncated": 2, "output_tokens_per_s": 650.7}
+[2026-12-22T20:26:28-05:00] orch: job p2_smoke_dev rc=0
+[2026-12-22T20:26:28-05:00] orch: plan complete
+[2026-12-22T20:26:28-05:00] orch: closing window (trap)
+[2026-12-22T20:26:28-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T20:26:28-05:00] close: launching original service
+[2026-12-22T20:27:23-05:00] close: health 200 after 55 s
+[2026-12-22T20:27:23-05:00] close: downtime 280 s (SIGTERM -> health 200)
+[2026-12-22T20:27:23-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T20:27:23-05:00] close: verified: test inference answered 4
+[2026-12-22T20:27:23-05:00] close: watchdog stopped
+[2026-12-22T20:27:23-05:00] orch: close rc=0

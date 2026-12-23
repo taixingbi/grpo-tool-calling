@@ -5,6 +5,7 @@ set -uo pipefail
 W="$HOME/grpo-tool-calling/window"; S="$W/state"; mkdir -p "$S"
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 log(){ echo "[$(date -Is)] close: $*" | tee -a "$W/window.log"; }
+ok=0
 health(){ curl -s -m5 -o /dev/null -w "%{http_code}" localhost:8000/health 2>/dev/null; }
 
 if [[ "$(health)" == "200" ]]; then
@@ -38,7 +39,7 @@ else
   ok=0
   for i in $(seq 1 120); do            # up to 10 minutes
     sleep 5
-    if [[ "$(health)" == "200" ]]; then ok=1; log "health 200 after $((i*5)) s"; break; fi
+    if [[ "$(health)" == "200" ]]; then ok=1; date +%s > "$S/healthy_at"; log "health 200 after $((i*5)) s"; break; fi
   done
   [[ $ok == 1 ]] || { log "ERROR: service not healthy after 600 s"; exit 1; }
 fi
@@ -47,12 +48,21 @@ models=$(curl -s -m5 localhost:8000/v1/models)
 echo "$models" > "$S/post_models.json"
 nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader > "$S/post_gpu.txt"
 nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader > "$S/post_apps.txt"
-ps -eo pid,ppid,etime,args | grep -E "vllm serve Qwen/Qwen2.5-7B-Instruct" | grep -v grep > "$S/post_ps.txt"
+lp=$(ss -ltnpH "sport = :8000" | grep -o "pid=[0-9]*" | cut -d= -f2 | sort -u | head -1)
+[[ -n "$lp" ]] && { echo "$lp $(tr '\0' ' ' < /proc/$lp/cmdline)" > "$S/post_ps.txt"; }
+if [[ -f "$S/stopped_at" && $ok == 1 ]]; then
+  log "downtime $(( $(cat "$S/healthy_at") - $(cat "$S/stopped_at") )) s (SIGTERM -> health 200)"; rm -f "$S/stopped_at"
+fi
 if echo "$models" | grep -q '"id":"Qwen/Qwen2.5-7B-Instruct"' && echo "$models" | grep -q '"max_model_len":4096'; then
   log "verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU $(cat "$S/post_gpu.txt")"
 else
   log "ERROR: /v1/models does not match the original service: $models"; exit 1
 fi
+chat=$(curl -s -m60 localhost:8000/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{"model":"Qwen/Qwen2.5-7B-Instruct","messages":[{"role":"user","content":"What is 2+2? Answer with just the number."}],"max_tokens":5,"temperature":0}')
+echo "$chat" > "$S/post_chat.json"
+if echo "$chat" | grep -q '"content":"4'; then log "verified: test inference answered 4"
+else log "ERROR: test inference failed: ${chat:0:300}"; exit 1; fi
 touch "$S/closed"
 if [[ -f "$S/watchdog.pid" ]]; then kill "$(cat "$S/watchdog.pid")" 2>/dev/null; rm -f "$S/watchdog.pid"; log "watchdog stopped"; fi
 exit 0

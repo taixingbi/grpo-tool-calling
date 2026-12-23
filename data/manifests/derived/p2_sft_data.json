@@ -1,0 +1,148 @@
+{
+  "seed": 42,
+  "pools": {
+    "xlam": {
+      "train": {
+        "rows": 54834,
+        "sha256": "73910fd349d3b842253658f36c4f301e493b93b40e96087d85c4b381d7c7c167"
+      },
+      "val": {
+        "rows": 400,
+        "sha256": "796417486439a829216dddecd046b6d36dc4664f2f2758dc2e66aeaf8247d00e"
+      },
+      "removed": {
+        "rows": 4766,
+        "sha256": "c7f4c56a1655d139b6da8bd53ffb97a5dd653a5cafb1ac3d5ceb4eff1b0dee72"
+      },
+      "decision_types_train": {
+        "tool_call_required": 54834
+      }
+    },
+    "when2call": {
+      "train": {
+        "rows": 13098,
+        "sha256": "526e8b2570eddc52515f39867c9218c76eafb81db2e3d86681033414cebfc0c4"
+      },
+      "val": {
+        "rows": 200,
+        "sha256": "24a3c33b4138ce95ed73ba4fcd484c578791afe1cb8e07db896cf59da5d439b2"
+      },
+      "removed": {
+        "rows": 1702,
+        "sha256": "fe0a52eedaa11e0c5100efbd604368d27649bd603b705451f021a4b75497c262"
+      },
+      "decision_types_train": {
+        "no_suitable_tool": 6438,
+        "clarification": 6660
+      }
+    },
+    "xlam_irrelevance": {
+      "train": {
+        "rows": 4836,
+        "sha256": "d1d2ecfcda8349632e09f640b439e832bb96f41873bca51affb983a492c5cde8"
+      },
+      "val": {
+        "rows": 200,
+        "sha256": "4ed6327d1ad12eb47d5735082bf7d2f12039132d6d346f92864e17ddb7f33dd0"
+      },
+      "removed": {
+        "rows": 2464,
+        "sha256": "f282bccbb0ae8f98cd11add3624bb8d57519be8de34b573cddeb6e3fc658cc3e"
+      },
+      "decision_types_train": {
+        "no_suitable_tool": 4836
+      }
+    },
+    "glaive_notool": {
+      "train": {
+        "rows": 5819,
+        "sha256": "f117391b3abad095c5056b6cea5f4b0673efef02291b576181eb91b71a40a6ff"
+      },
+      "val": {
+        "rows": 200,
+        "sha256": "0e9e900208894d33ac2099f2b3ab228e26f814193c5b858c0c70fb20c43c6fe8"
+      },
+      "removed": {
+        "rows": 34576,
+        "sha256": "5d7ec40cc9e09be0e30efea73325afe97cde8d13a5e68a1a9d6994c0fda5d777"
+      },
+      "decision_types_train": {
+        "clarification": 4255,
+        "no_suitable_tool": 1564
+      }
+    }
+  },
+  "inputs": {
+    "xlam60k": {
+      "repo": "Salesforce/xlam-function-calling-60k",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "license": "cc-by-4.0",
+      "files": {
+        "xlam_function_calling_60k.json": "4ef5c6f0dc552f2231f93f5853a9ef431e9e806d7aa514d0f6b615606ce576c6",
+        "README.md": "8564c08b4555289ef4bb488f876ea4d7505d18e9f09edd9ec7869e6d0bbe523f"
+      }
+    },
+    "xlam_irrelevance": {
+      "repo": "MadeAgents/xlam-irrelevance-7.5k",
+      "revision": "34323bf09efc7e4a394998a0fa91ff997617c369",
+      "license": "cc-by-4.0",
+      "files": {
+        "xlam-7.5k-irrelevancek.json": "2e6f3d0adbd40248a592ea001e3f3a4f1624a5d50f434fa1e7d019e93e922327",
+        "README.md": "5ac5b26d3f8e7563691f87c3a4d8f1c97bdda899ecd4095ac9075bce9f59db10"
+      }
+    },
+    "when2call": {
+      "repo": "nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+      "license": "cc-by-4.0",
+      "files": {
+        "when2call_train_sft.jsonl": "3eb20258557513579995ff55c09fcc33fabf2cd2004dea49dc3a0ba9880e631c",
+        "when2call_train_pref.jsonl": "d90637f108fabf1b097493c5818c3692e1d73140259d2f8e490536255e765bc4",
+        "when2call_test_mcq.jsonl": "8c3694e583eeeb8dbc297e6cd90da70efc68efa4b6adb7227523e828c6b7b14c",
+        "when2call_test_llm_judge.jsonl": "0b710578e3b02479e5acf5688140ec5edf71383fa5c093481c7536b57fd13b25",
+        "README.md": "14217217ba73b9421b5c8ac9b35b0c210836212ea007b65ec866513fdb67aa75"
+      }
+    },
+    "glaive_v2": {
+      "repo": "glaiveai/glaive-function-calling-v2",
+      "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+      "license": "apache-2.0",
+      "files": {
+        "glaive-function-calling-v2.json": "e9b5d671812b5ca2fbd7b625a37d5c99a19576c37252cdc806defe256aea6dad",
+        "README.md": "39c78f1f56b86fcd159cadeb8feda8a9333db6ef5ca0ce6830731ac3c666838e"
+      }
+    },
+    "bfcl_v4": {
+      "repo": "ShishirPatil/gorilla",
+      "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+      "license": "apache-2.0",
+      "files": {
+        "BFCL_v4_simple_python.json": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+        "BFCL_v4_multiple.json": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+        "BFCL_v4_parallel.json": "8a6aa19c1adddc6a5a2f7e40f9dbf30cc7e95815e7b830c90589ab318229e0f0",
+        "BFCL_v4_parallel_multiple.json": "5ebf24f458c1f16300c05505d83d6f0a1b68b79be273a033febd0d4f840507e3",
+        "BFCL_v4_irrelevance.json": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+        "BFCL_v4_live_simple.json": "fec9cfa9744a936f9126981e85a2023da1e63e273eafebc81923a1162fad70ce",
+        "BFCL_v4_live_multiple.json": "97e90d59c5bd76c55a2920ce93e5566e9046307d3f558578f085f9d3a56c3084",
+        "BFCL_v4_live_parallel.json": "8a9f189ff0e832ebbbbdade1fd95a7dbcc67406e9177df3f0aad76f59ab00350",
+        "BFCL_v4_live_parallel_multiple.json": "f5b5f360556c5feb51db46fb9f56ee4b304f4b45b161599bbb14161c98a2873f",
+        "BFCL_v4_live_irrelevance.json": "6559fda2beaceb609a2cd2e504c65b4a56cb448e1ef88fddfd199e163d163349",
+        "BFCL_v4_live_relevance.json": "e03f9e241657a137cba48a89ee12f47bf3fcb7e4f6274263e9c699a0c974203a"
+      }
+    },
+    "bfcl_v4_confirm": {
+      "repo": "ShishirPatil/gorilla",
+      "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+      "license": "apache-2.0",
+      "files": {
+        "BFCL_v4_simple_java.json": "78f25616084044fa05bbfcee68e03f6ececb222bdd5cb3b7783a675fb3366e35",
+        "BFCL_v4_simple_javascript.json": "e2f9f2e51d88e0c8056ffbf1a3dd3d02eb032532d2b5d98c9cc9003385bdd56b"
+      }
+    }
+  },
+  "rules": {
+    "xlam": "drop label_error_expression_value; quarantine schema-invalid (no corrections); drop BFCL contamination (exact query, template, tool schema vs all held BFCL single-turn data incl. confirmatory java/javascript and live_relevance); dedup exact",
+    "no_tool": "classify target type (regex taxonomy); drop direct_answer (no faithful target); drop refusal_on_computable_query, label conflicts with xLAM calls, equivalent tool still offered, schema-invalid tools, BFCL contamination; dedup query+tool names",
+    "val": "seeded hold-out per pool (400 xLAM, 200 no-tool), eval loss only"
+  }
+}
