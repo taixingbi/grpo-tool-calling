@@ -103,3 +103,75 @@ Incident fix: never pipe the launcher, and never `pgrep -f` with patterns that m
 - It competes with `xlam-irrelevance-7.5k` and `When2Call`, neither audited yet.
 
 *Open until P2-A.*
+
+## Phase 2
+
+**D-007 update · 2026-12-22 · Masking implemented as option (b), by prefix rendering.**
+`src/training/masking.py` locates each assistant span as the difference between `render(messages[:i], add_generation_prompt=True)` and `render(messages[:i+1])`. It supervises the reply plus `<|im_end|>`, but not the template's trailing newline. Text segments are tokenized separately, so the masked prefix is token-identical to the inference prompt. Over-length rows are dropped, never truncated. 17 token-level tests pass; 0 boundary inconsistencies over 21,200 rows. *Accepted.*
+
+**D-021 update · Superseded by D-023.**
+
+**D-022 · 2026-12-22 · xLAM cleaning: remove label errors, quarantine schema-invalid samples, apply no corrections.**
+- **Removed as label errors:** 212 code expressions given as literal values. Code-taking parameters (`function`, `expression`, `code`, …) are exempt.
+- **Quarantined:** 2,127 schema-invalid samples. A deterministic fix (retyping `int` to `number` for float gold values, ~2,066 calls) is documented but not applied: it would alter the tool schema the model sees, and 54,834 clean samples are plenty.
+- **Decontaminated** against all BFCL single-turn data held, including the confirmatory set.
+- **Deduplicated.**
+
+Result: **55,234 kept** (54,834 train / 400 val). Every removal is written with its reasons; raw records are untouched. *Accepted.*
+
+**D-023 · 2026-12-22 · No-tool decision taxonomy; When2Call is the initial no-tool source, in its natural type mix.**
+- **Taxonomy:** six decision types (tool call / no suitable tool / clarification / direct answer / no tool necessary / safety refusal), assigned by documented regexes and checked by manual review.
+- **Filtering:** refusals of computable tasks, label conflicts with xLAM calls and equivalent-tool leftovers are removed.
+- **When2Call** (13,098 train; 49% no-suitable-tool, 51% clarification) was chosen for natural text, the xLAM tool distribution, and the best post-filter precision (~95% on review).
+- **Reserves:** xlam-irrelevance (4,836, synthetic template text) and filtered Glaive (5,819, templated).
+- **Known gaps:** no source has faithful direct-answer or safety-refusal data. Clarification data may lower BFCL accuracy, since BFCL has no clarification items; this is tracked as missing calls.
+
+*Accepted for the pilot.*
+
+**D-024 · 2026-12-22 · Confirmatory benchmark, plus disclosure of the observed holdout.**
+- **Disclosure:** the P1 holdout results (base model) were observed before Phase 2. The methodology must say so.
+- **Confirmatory set:** BFCL v4 `simple_java` (100), `simple_javascript` (50) and `live_relevance` (16), same commit. They are frozen by hash, never scored, and used only for decontamination.
+- **When2Call test is rejected as a confirmatory benchmark:** it is built from BFCL v2 live items.
+
+*Accepted.*
+
+**D-025 · 2026-12-22 · SFT settings the brief leaves open.**
+- LoRA on all 7 linear projections; cosine schedule with 3% warmup; weight decay 0; grad clip 1.0; AdamW (torch).
+- Loss is the mean over the supervised tokens of each optimizer step, the HF Trainer default.
+- Eval batch 1, for memory.
+- **Pilot sampling is nested and seeded:** one permutation per pool, and each mixture takes a prefix, so E4's xLAM ⊂ E3's ⊂ E2's ⊂ E1's.
+- **Pilot length:** 312 steps × 16 = one pass over 4,992 of the 5,000 rows.
+- **Token budget per pilot:** E1 2.72 M / E2 2.69 M / E3 2.67 M / E4 2.62 M total tokens; 270 k / 264 k / 258 k / 244 k supervised. The difference comes from no-tool replies being short.
+- Merged bf16 checkpoints are evaluated with the P1 vLLM decoding (D-014).
+
+*Accepted.*
+
+**D-026 · 2026-12-22 · Incident: first pilot launch ran with gradient accumulation 1. Aborted, fixed, guarded.**
+- **Cause:** while changing the eval batch size I wrote a comment on the line that held `gradient_accumulation_steps=…`, so the argument fell back to its default of 1. The CPU dry run did not catch it, because it overrides accumulation anyway.
+- **Response:** caught from the logged `epoch` field after ~2 min of training. I stopped my own job by its pidfile process group; the orchestrator trap restored the service (214 s down).
+- **Fix:** `sft_train.py` now asserts that every optimisation-relevant `TrainingArguments` field equals the config, and prints the effective batch.
+- **Smoke run unaffected:** it predates the edit, and its accumulation of 16 is confirmed by epoch 0.8 = 320/400.
+
+*Accepted.*
+
+**D-027 · 2026-12-22 · Decoding is not bitwise reproducible across vLLM processes.**
+- **Measurement:** the base model's dev completions from P1 and from a P2 rerun with identical engine config are 89.3% text-identical, and 299/300 verdicts agree (70.67% vs 71.00%).
+- **Consequence:** dev differences under ~1 pp are within decoding noise.
+- **Policy:** pilot comparisons use the E0 rerun from the same window as the paired reference, and the noise floor is reported.
+
+*Accepted.*
+
+**D-028 · 2026-12-22 · Pre-registered selection and final-comparison rules, written before any pilot result was seen.**
+- **Mixture selection (dev only):**
+  - Pick the E1–E4 mixture with the highest official dev accuracy, subject to: tool-required dev accuracy ≥ that of the same-window E0 minus 2 pp, and JSON validity ≥ 99%.
+  - Candidates within 1 pp of the best count as tied; among them, pick the higher tool-required accuracy.
+- **"Initial source performs poorly"** means either no E2–E4 satisfies the constraint, or the best E2–E4 does not beat E1 on dev no-tool accuracy by ≥ 5 pp. In that case an alternative audited source (xlam-irrelevance, then Glaive) is tried at the best ratio before scaling up.
+- **Scale-up:** about 20,000 rows with the selected mixture (1,250 steps), evaluated on dev. Go to the full audited pool only if dev accuracy improves by ≥ 1 pp over the 5k pilot, with no material regression in tool-required accuracy, no-tool accuracy or JSON validity.
+- **Checkpoint selection:** the final checkpoint of each run. There is no intermediate-checkpoint selection on dev, so no dev multiple-comparison.
+- **Final holdout comparison:** run once, after selection: base vs the selected SFT model on the frozen 3,175-sample holdout.
+  - Statistics: official accuracy with bootstrap CIs, McNemar exact test, paired bootstrap CI of the difference.
+  - Also reported: the per-category table and all Brief §7 metrics.
+  - Then the confirmatory set (D-024), base vs selected, once.
+- **Success targets (brief §10):** +3 pp overall; lower unnecessary-call rate; tool-required accuracy within −2 pp; higher argument-value accuracy; JSON validity ≥ 99%.
+
+*Accepted.*

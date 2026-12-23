@@ -1,0 +1,10 @@
+# Window 2: pilot data-composition ablation (E0 rerun + E1-E4), 312 steps each = one pass over 4,992 rows
+p2_E0_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E0_dev.jsonl --select dev
+p2_E1_train|2700|.venv-gpu/bin/python src/training/sft_train.py --config configs/sft.yaml --train data/mix/E1.train.jsonl.gz --val-dir data/mix --out ckpt/E1 --max-steps 312 --eval-steps 104
+p2_E1_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E1_dev.jsonl --select dev --model ckpt/E1/merged
+p2_E2_train|2700|.venv-gpu/bin/python src/training/sft_train.py --config configs/sft.yaml --train data/mix/E2.train.jsonl.gz --val-dir data/mix --out ckpt/E2 --max-steps 312 --eval-steps 104
+p2_E2_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E2_dev.jsonl --select dev --model ckpt/E2/merged
+p2_E3_train|2700|.venv-gpu/bin/python src/training/sft_train.py --config configs/sft.yaml --train data/mix/E3.train.jsonl.gz --val-dir data/mix --out ckpt/E3 --max-steps 312 --eval-steps 104
+p2_E3_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E3_dev.jsonl --select dev --model ckpt/E3/merged
+p2_E4_train|2700|.venv-gpu/bin/python src/training/sft_train.py --config configs/sft.yaml --train data/mix/E4.train.jsonl.gz --val-dir data/mix --out ckpt/E4 --max-steps 312 --eval-steps 104
+p2_E4_dev|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p2_E4_dev.jsonl --select dev --model ckpt/E4/merged

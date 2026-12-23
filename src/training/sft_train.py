@@ -129,7 +129,9 @@ def main() -> int:
     steps = cfg["max_steps"]
     targs = TrainingArguments(
         output_dir=str(out / "trainer"), per_device_train_batch_size=cfg["per_device_train_batch_size"],
-        per_device_eval_batch_size=1,   # batch 4 peaked at 23.1 GB reserved (fp32 full-vocab logits) gradient_accumulation_steps=cfg["gradient_accumulation_steps"],
+        # eval batch 1: batch 4 peaked at 23.1 GB reserved (fp32 full-vocab logits) in the smoke run
+        per_device_eval_batch_size=1,
+        gradient_accumulation_steps=cfg["gradient_accumulation_steps"],
         learning_rate=cfg["learning_rate"], lr_scheduler_type=cfg["lr_scheduler_type"],
         warmup_ratio=cfg["warmup_ratio"], weight_decay=cfg["weight_decay"], max_grad_norm=cfg["max_grad_norm"],
         max_steps=steps, bf16=cuda, use_cpu=not cuda, gradient_checkpointing=cfg["gradient_checkpointing"],
@@ -139,6 +141,15 @@ def main() -> int:
         seed=cfg["seed"], data_seed=cfg["seed"], report_to=[], remove_unused_columns=False,
         dataloader_num_workers=0, optim="adamw_torch", save_only_model=True,
     )
+    # Guard (P2 incident, D-026): the effective optimisation setup must equal the config.
+    for k in ("per_device_train_batch_size", "gradient_accumulation_steps", "learning_rate", "max_steps",
+              "warmup_ratio", "lr_scheduler_type", "max_grad_norm", "seed"):
+        got = getattr(targs, k)
+        got = got.value if hasattr(got, "value") else got
+        assert got == cfg[k], f"TrainingArguments.{k}={got!r} != config {cfg[k]!r}"
+    print(f"effective batch = {targs.per_device_train_batch_size * targs.gradient_accumulation_steps}, "
+          f"optimizer steps = {targs.max_steps}, samples = {targs.max_steps * targs.per_device_train_batch_size * targs.gradient_accumulation_steps}",
+          flush=True)
     trainer = Trainer(model=model, args=targs, train_dataset=Rows(train_rows), eval_dataset=vals,
                       data_collator=make_collator(tok.pad_token_id), callbacks=[Mem()])
     if cuda:
