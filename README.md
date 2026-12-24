@@ -14,7 +14,7 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 4 (execution-grounded GRPO pilot) is complete and awaiting review. Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status:** Phase 4-E (balanced Execution SFT + execution-grounded GRPO) is complete and awaiting review. Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -39,6 +39,15 @@ Details: [P3_execution_baseline.md](reports/P3_execution_baseline.md), [P3_failu
 - **No arm met all five pre-registered pilot criteria.** Recommendation: **NO-GO** for scaling GRPO as configured (details in [P4D_training_results.md](reports/P4D_training_results.md)).
 
 Details: [P4D_training_results.md](reports/P4D_training_results.md), [P4_failure_analysis.md](reports/P4_failure_analysis.md), [P4_regression_analysis.md](reports/P4_regression_analysis.md).
+
+**Phase 4-E result:** balanced Execution SFT (environment-verified demonstrations from training tasks, 20% direct-answer/unsupported rows, plus a replay of 30% When2Call / 70% xLAM Phase 2 rows; chosen on dev by pre-registered gates), then GRPO with an extended reward (R4: penalties for invented optional filters and for copying intermediate ids).
+- **On a fresh confirmatory set** (402 tasks, frozen before training, used once), task success rises from 30.8% (E2) to **57.0%** (+26.1 pp, template-cluster CI [+14.0, +38.4]). Multi-step completion goes 15 → 35%, failure recovery 0 → 65%, incorrect refusals 33 → 2%.
+- **Against the original Execution SFT (E):** unnecessary calls on no-tool tasks drop from 88% to 38%.
+- **GRPO on top adds nothing** on the confirmatory set (−0.75 pp [−3.0, +1.0]); its +5 pp dev gain did not replicate. From E2 it receives no signal on the multi-step and retry families (0 successes, stopped by rule).
+- **Capability:** GSM8K, IFEval, NQ and BFCL single-turn (−2.3 pp) are within the pre-registered thresholds. **BFCL multi-turn regresses materially** (4.9 → 1.1%) because the model keeps calling tools, and with tools offered it calls one on every GSM8K prompt.
+- **Recommendation:** **NO-GO** for further GRPO or scale-up. The balanced SFT data needs a targeted fix for over-calling outside the environment format first.
+
+Details: [P4E_final_comparison.md](reports/P4E_final_comparison.md), [P4E_execution_sft.md](reports/P4E_execution_sft.md), [P4E_grpo_results.md](reports/P4E_grpo_results.md), [P4E_capability_drift.md](reports/P4E_capability_drift.md), [P4E_reward_calibration.md](reports/P4E_reward_calibration.md), [P4E_dataset_balance.md](reports/P4E_dataset_balance.md), [P4E_gpu_execution.md](reports/P4E_gpu_execution.md).
 
 **Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
@@ -99,6 +108,17 @@ make p4-window-signal grpo-smoke grpo-pilot grpo-final
 make grpo-eval                        # same-window paired comparisons -> results/P4_comparison.json
 ```
 
+## Phase 4-E balanced Execution SFT + GRPO
+
+```bash
+python scripts/p4e_build_demos.py; python scripts/p4e_build_replay.py; python scripts/p4e_build_confirm.py   # data (CPU)
+python scripts/p4e_reward_calibration.py                    # R4 calibration -> results/P4E_reward_metrics.json
+# GPU windows (plans in scripts/gpu/plans/p4e_w*.plan; each stops the shared vLLM service, restored + verified):
+bash scripts/p3_window_local.sh <name> <plan> <watchdog-min> <jobs>
+python scripts/p4e_select_sft.py [--round 2]; python scripts/p4e_select_grpo.py    # dev selection
+python scripts/p4e_make_final_plan.py ...; python scripts/p4e_final_compare.py ...  # final window -> results/P4E_comparison.json
+```
+
 ## Layout
 
 | Path | Contents |
@@ -107,7 +127,7 @@ make grpo-eval                        # same-window paired comparisons -> result
 | `src/training/` | assistant-only loss masking for the Qwen native template (`masking.py`); LoRA SFT trainer run on the GPU host (`sft_train.py`); multi-turn GRPO (`grpo/episode.py` token-level episodes, `grpo/loss.py`, `grpo_train.py`) |
 | `src/evaluation/` | native Qwen tool-call parser (`parser.py`, lenient and BFCL-exact modes); scorer, metrics and error taxonomy (`scorer.py`); IFEval strict checks (`ifeval_lite.py`) |
 | `src/environment/` | Phase 3 executable environment: `ToolEnv`, tool registry, synthetic world, task families, validators, rollout, replay |
-| `src/rewards/` | raw reward components (`env_reward.py`) and the Phase 4 GRPO rewards R1–R3 (`grpo_reward.py`) |
+| `src/rewards/` | raw reward components (`env_reward.py`) and the Phase 4 GRPO rewards R1–R3 and P4-E R4 (`grpo_reward.py`) |
 | `src/inference/` | OpenAI-compatible completion client used by the Phase 3 drivers |
 | `scripts/bfcl_mt/` | BFCL multi-turn: safe executor sidecar, entry export, official scoring with the safe executor |
 | `scripts/` | downloads, audit, split freezing, prompt rendering, official-scorer bridge, scorer-validation suite, P1 evaluation |

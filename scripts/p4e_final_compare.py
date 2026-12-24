@@ -1,6 +1,6 @@
 """Phase 4-E final comparison (CPU, after the final window) -> results/P4E_comparison.json.
   python scripts/p4e_final_compare.py --run-dir results/p4e_runs/w4 --full e2 s20w ge010 --env-only base d020 e f030 \
-      --pairs e2:s20w e2:ge010 s20w:g010 e:s20w
+      --pairs e2:s20w e2:ge010 s20w:gs010 e:s20w
 Environment (dev + confirmatory set, run once after selection): every model, same window, paired McNemar and
 template-cluster CI (scripts/p3_evaluate.py on the confirmatory task file).
 General suite, BFCL single-turn dev (official), BFCL multi-turn: 'full' models from this window; 'env-only' models
@@ -82,7 +82,14 @@ def main() -> int:
     # general / BFCL: this window for full models, Phase 4 window 6 for env-only (cross-window)
     from scripts.p3_general_suite import OUT as GEN, score_row
     prompts = {r["id"]: r for r in map(json.loads, open(GEN))}
-    src = {m: (rd, "p4e_w4_bfclst_") if m in a.full else (W6, "p4_w6_bfclst_") for m in models}
+    W1 = ROOT / "results/p4e_runs/w1"
+
+    def source(m):  # (dir, BFCL-ST prefix): this window for full models; otherwise P4 window 6, else P4-E window 1
+        if m in a.full:
+            return rd, "p4e_w4_bfclst_"
+        return (W6, "p4_w6_bfclst_") if (W6 / f"{m}_general.jsonl").exists() else (W1, "p4e_w1_bfclst_")
+    src = {m: source(m) for m in models}
+    out["aux_sources"] = {m: str(src[m][0].relative_to(ROOT)) for m in models}
     gen, st, mt = {}, {}, {}
     entries = ROOT / "data/processed/p3/bfcl_mt_entries.jsonl"
     for m in models:
@@ -90,6 +97,8 @@ def main() -> int:
         rows = {r["id"]: r for r in map(json.loads, open(d / f"{m}_general.jsonl"))}
         gen[m] = {i: score_row(prompts[i], rows[i]["completion"]) for i in prompts}
         st[m] = {i: bool(r["valid"]) for i, r in official(d / f"{pre}{m}.jsonl").items()}
+        if not (d / f"{m}_bfcl_mt.jsonl").exists():
+            continue  # no BFCL multi-turn run for this model (s20: window 1 had none)
         dst = d / f"{m}_bfcl_mt.scored.jsonl"
         if not dst.exists():
             run(BFCL + ["scripts/bfcl_mt/score.py", "score", str(entries), str(d / f"{m}_bfcl_mt.jsonl"), str(dst)])
@@ -102,7 +111,7 @@ def main() -> int:
                       "pairs": {}}
     out["bfcl_single_turn_dev"] = {"accuracy": {m: round(sum(st[m].values()) / len(st[m]), 4) for m in models}, "pairs": {}}
     scen = {i: r["scenario"] for i, r in mt[a.full[0]].items()}
-    out["bfcl_multi_turn"] = {"accuracy": {m: round(sum(r["valid"] for r in mt[m].values()) / len(mt[m]), 4) for m in models}, "pairs": {}}
+    out["bfcl_multi_turn"] = {"accuracy": {m: round(sum(r["valid"] for r in mt[m].values()) / len(mt[m]), 4) for m in mt}, "pairs": {}}
     for x, y in pairs:
         key = f"{x}->{y}"
         cross = (x in a.env_only) != (y in a.env_only)
@@ -110,8 +119,9 @@ def main() -> int:
             ids = [i for i in prompts if prompts[i]["suite"] == s]
             out["general"]["pairs"].setdefault(key, {"cross_window": cross})[s] = paired({i: gen[x][i]["correct"] for i in ids}, {i: gen[y][i]["correct"] for i in ids})
         out["bfcl_single_turn_dev"]["pairs"][key] = {"cross_window": cross, **paired(st[x], st[y])}
-        out["bfcl_multi_turn"]["pairs"][key] = {"cross_window": cross, **paired({i: bool(mt[x][i]["valid"]) for i in mt[x]},
-                                                                                {i: bool(mt[y][i]["valid"]) for i in mt[y]}, cluster_of=scen.get)}
+        if x in mt and y in mt:
+            out["bfcl_multi_turn"]["pairs"][key] = {"cross_window": cross, **paired({i: bool(mt[x][i]["valid"]) for i in mt[x]},
+                                                                                    {i: bool(mt[y][i]["valid"]) for i in mt[y]}, cluster_of=scen.get)}
     flags = {}
     for p in a.starts:
         new, start = p.split(":")
@@ -130,7 +140,7 @@ def main() -> int:
     (ROOT / a.out).write_text(json.dumps(out, indent=2) + "\n")
     for m in models:
         print(m, "dev", out["dev"]["models"][m]["dev"]["task_success"], "confirm", out["confirm"]["models"][m]["all_holdouts"]["task_success"],
-              "bfcl_st", out["bfcl_single_turn_dev"]["accuracy"][m], "mt", out["bfcl_multi_turn"]["accuracy"][m],
+              "bfcl_st", out["bfcl_single_turn_dev"]["accuracy"][m], "mt", out["bfcl_multi_turn"]["accuracy"].get(m),
               "gsm", out["general"]["accuracy"]["gsm8k"][m])
     for k, v in out["confirm"]["pairs"].items():
         print("confirm", k, {x: v["all_holdouts"][x] for x in ("delta_pp", "cluster_ci95_pp", "mcnemar_p")})

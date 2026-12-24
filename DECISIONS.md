@@ -580,7 +580,7 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Window 3** (`results/p4e_runs/w3/selection.json`):
   - The smoke KL per token at step 5 was 3.0e-4, so the pilot ran at 2e-5.
   - All 30 steps ran. The stop rule did not fire: target families succeeded from stage 2 on.
-  - KL per token stayed at or below 2.0e-3, and peak reserved memory was 13.5 GB.
+  - KL per token peaked at 2.0e-3, and peak reserved memory was 13.5 GB.
 
   | step | dev success | vs s20w (McNemar p, cluster CI) | unnecessary calls | multi-step | C1 / C2 / G1 / G6 | GSM8K |
   |---|---|---|---|---|---|---|
@@ -590,11 +590,28 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   | 30 | **62.5%** | +5.2 pp (0.10, [−7.3, +17.7]) | 63% | 45% | 8 / 1 / 1 / 8 | 79.0% |
 
 - **Selection:** D-052's rule (highest dev success) selects **gs030**.
-  - Its dev unnecessary-call rate (63%, on 12 no-tool dev tasks) exceeds the 40% over-calling line that D-052 set for SFT checkpoints. That line was not registered as a GRPO selection gate, so the rule is applied as written and the over-calling is reported as a regression.
+  - Its dev unnecessary-call rate (63%, 15 of 24 no-tool dev tasks) exceeds the 40% over-calling line that D-052 set for SFT checkpoints. That line was not registered as a GRPO selection gate, so the rule is applied as written and the over-calling is reported as a regression.
   - **gs010** (best success among steps that stay ≤ 40% unnecessary calls) also goes through the final window. It is a *post-hoc, exploratory* comparison and is not the pre-registered selection.
 - **Final window (w4, once):**
   - Full evaluation (dev, confirmatory set, BFCL single-turn dev, BFCL multi-turn, general suite): e2 (start reference), s20w (selected SFT), gs030 (selected GRPO), gs010 (exploratory) and ge010 (fallback GRPO from E2, best saved step on dev).
   - Env-only (dev and confirmatory; general, BFCL ST and BFCL MT from Phase 4 window 6, cross-window): base, s20 (best round-1 SFT, failed the BFCL gate), d020, e and f030.
   - D-045 regression thresholds apply against E2.
+
+*Accepted.*
+
+**D-057 · 2026-12-24 · Phase 4-E outcome and recommendation.**
+- **Final window (w4, confirmatory set used once; `results/P4E_comparison.json`):**
+  - s20w vs E2: **+26.1 pp** (30.8 → 57.0%, template-cluster CI [+14.0, +38.4], p 4e-20); unseen tools +42.2 pp, unseen families +13.3 pp (CI [−1.6, +31.9]).
+  - Multi-step completion 14.8 → 35.2%; failure recovery 0 → 64.9%; incorrect refusals 32.8 → 1.9%; unnecessary calls 0 → 37.5% (original E: 87.5%).
+  - **GRPO adds nothing on the confirmatory set:** gs030 vs s20w −0.75 pp [−3.0, +1.0]. Fallback ge010 vs E2: +2.5 pp.
+- **Capability (D-045 vs E2):** GSM8K, IFEval, NQ and BFCL single-turn (−2.33 pp) are within thresholds. **BFCL multi-turn regresses materially** for s20w, gs030 and gs010 (−3.75 to −4.12 pp, threshold −2): 68–76% of runs are force-terminated by continued calling. GSM8K-with-tools falls 46 → 0% (tool call on 100% of prompts).
+- **Selected checkpoint:** gs030 by the pre-registered rules. s20w is recommended in practice: it is equivalent on every measure and needs one stage fewer, but this preference is post-hoc.
+- **Recommendation:**
+  - **NO-GO** for further GRPO training or any scale-up under this recipe.
+  - Balanced execution SFT is the effective component, but it still over-calls outside the environment format. The next step would be a targeted data fix, *not* more training:
+    - no-tool and stop-calling supervision in tool-available single-turn and multi-turn formats;
+    - an over-calling gate on GRPO checkpoint selection;
+    - more than one seed.
+  - Phase 5 was not started.
 
 *Accepted.*

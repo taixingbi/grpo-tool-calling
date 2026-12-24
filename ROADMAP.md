@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4).
+Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4-E).
 
 | Phase | Scope | Status | Gate to next phase |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | **P2** SFT | no-tool source audit; cleaned/decontaminated pools; assistant-only masking; 20-step smoke; E0–E4 ratio ablation on **dev**; 20k scale-up; pre-registered holdout + confirmatory comparison | **Done** (approved) | n/a |
 | **P3** Executable environment | 15 synthetic tools, 31 task families, 1,074 grouped-split tasks, execution-grounded validators, 12 quality gates; base vs E2; BFCL multi-turn with a safe executor; reward interface; general-capability baseline | **Done** (approved) | n/a |
 | **P4** Execution-grounded GRPO | reward R1–R3 + calibration; learning-signal analysis; multi-turn GRPO with unit tests; arms A–F (Base/E2 ± GRPO, execution SFT ± GRPO) 40-step pilots; dev selection; one same-window holdout + regression evaluation | **Done, awaiting review**: [P4D_training_results.md](reports/P4D_training_results.md) | D-049: NO-GO for scaling as configured; targeted fixes first |
+| **P4-E** Balanced Execution SFT + GRPO | over-calling diagnosis; 600 balanced verified demonstrations (10/20/30% no-tool); frozen confirmatory set; reward R4 + calibration; 2 SFT rounds (Phase 2 replay); GRPO from E2 (fallback) and from the selected SFT; one final window | **Done, awaiting review**: [P4E_final_comparison.md](reports/P4E_final_comparison.md) | D-057: NO-GO for GRPO / scale-up; fix out-of-format over-calling first |
 | **P5** Feedback loop | simulated deployment, feedback validation, iterative SFT/GRPO, regression checks | Not started | n/a |
 | Final | experiment matrix A–G, robustness (5–100 tools), statistics with ≥3 seeds | Not started | n/a |
 
@@ -58,6 +59,18 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | Incorrect refusals (holdouts) | E2 33.1 → D 19.1; E/F ~3–7 |
 | Regression vs start (D-045) | C, D, F none; **E material** (BFCL ST −24.3, MT −4.3 pp) |
 | GPU | 7 windows, 19,693 s downtime in total, all restores verified; GRPO 102–114 s/step, ≤ 14.9 GB reserved |
+
+## Phase 4-E results at a glance
+
+| | |
+|---|---|
+| Confirmatory task success (n = 402, same window) | Base 35.1, E2 30.8, D 37.8, E 33.6, F 36.3, ge010 33.3, s20 48.0, **s20w 57.0**, **gs030 56.2**, gs010 56.5 |
+| Balanced SFT vs E2 (confirm) | **+26.1 pp [+14.0, +38.4]**; unseen tools +42.2, unseen families +13.3 |
+| GRPO vs its start (confirm) | from s20w −0.75 [−3.0, +1.0]; from E2 +2.5 (stopped at step 15, 0 target successes) |
+| Multi-step / recovery / incorrect refusals (confirm) | E2 14.8 / 0 / 32.8 → s20w 35.2 / 64.9 / 1.9 |
+| Unnecessary calls, no-tool tasks (confirm) | E2 0, E 87.5, **s20w 37.5** |
+| Regression vs E2 (D-045) | BFCL ST −2.3 (ok); **BFCL MT −3.75 (material)**; GSM8K/IFEval/NQ ok; GSM8K-with-tools 46 → 0 |
+| GPU | 4 windows, 14,426 s downtime, all restores verified |
 
 ## Make targets by phase
 
