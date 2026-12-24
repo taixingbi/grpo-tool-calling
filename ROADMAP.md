@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4-F).
+Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4-G).
 
 | Phase | Scope | Status | Gate to next phase |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | **P4** Execution-grounded GRPO | reward R1–R3 + calibration; learning-signal analysis; multi-turn GRPO with unit tests; arms A–F (Base/E2 ± GRPO, execution SFT ± GRPO) 40-step pilots; dev selection; one same-window holdout + regression evaluation | **Done, awaiting review**: [P4D_training_results.md](reports/P4D_training_results.md) | D-049: NO-GO for scaling as configured; targeted fixes first |
 | **P4-E** Balanced Execution SFT + GRPO | over-calling diagnosis; 600 balanced verified demonstrations (10/20/30% no-tool); frozen confirmatory set; reward R4 + calibration; 2 SFT rounds (Phase 2 replay); GRPO from E2 (fallback) and from the selected SFT; one final window | **Done, awaiting review**: [P4E_final_comparison.md](reports/P4E_final_comparison.md) | D-057: NO-GO for GRPO / scale-up; fix out-of-format over-calling first |
 | **P4-F** Invocation & termination calibration | CPU root cause (harness ruled out; training-data cause); 786 verified corrective demos in 2 prompt formats; frozen dev/confirm suites (env ×2 formats, GSM8K-with-tools executed, BFCL MT even/odd); T1/T2/T3 ×2 seeds from s20w; pre-registered gates; one final window; no GRPO | **Done, awaiting review**: [P4F_final_comparison.md](reports/P4F_final_comparison.md) | D-060: NO-GO for GRPO from P4-F checkpoints; termination fixed but execution skills and unseen-tool generalization regress |
+| **P4-G** Information-sufficiency controller | CPU trace taxonomy and decision-state analysis; independent P4-G dev/confirm sets (12 new families, 4 new tools) and overlap audit; controllers C0–C4 (guard, frozen judge, hybrid, oracle); offline replay screening; one live window; no training | **Done, awaiting review**: [P4G_final_comparison.md](reports/P4G_final_comparison.md) | D-062: NO-GO for GRPO; guard removes loops but no reliable success gain; judge fails; consolidate for a paper |
 | **P5** Feedback loop | simulated deployment, feedback validation, iterative SFT/GRPO, regression checks | Not started | n/a |
 | Final | experiment matrix A–G, robustness (5–100 tools), statistics with ≥3 seeds | Not started | n/a |
 
@@ -85,6 +86,17 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | Regression (D-045) | vs s20w: **GSM8K −8.5 (material, seed-dependent)**; vs E2: **BFCL ST −5.0 (material)**; IFEval/NQ ok |
 | Confirmatory gates (reported only) | T3s43 3/9, T3 2/9 |
 | GPU | 2 windows, 9,732 s downtime, all restores verified |
+
+## Phase 4-G results at a glance
+
+| | |
+|---|---|
+| Independence (P4-G vs all earlier sets) | 0 exact, 0 shared-template, 0 near-duplicate prompts; 4 new tools. P4-F confirm vs P3 holdouts: 148 exact, 343/402 shared templates |
+| P4-G confirm success (n = 288, env) | s20w C0 20.5, C1 24.3, C2 20.1, C3 26.7, C4 (oracle) 30.2, T3s43 44.8 |
+| C1 guard vs C0 | confirm +3.8 [−4.2, +14.6]; dev −3.6 (p = 0.039); P4-F 0.0; repeats 67.7 → 0 per 100; BFCL MT force-quit 74 → 26%; gates 8/8 |
+| Judge (C2) | stop/continue accuracy 56.7%, objection precision 34%; premature +8.3 pp; latency +240%; gates 5/8 |
+| Policy decision accuracy (stop/continue) | s20w 85% (P4-F templates) → 48% (P4-G); T3s43 85% → 77% |
+| GPU | 1 window, 2,143 s downtime, restore verified |
 
 ## Make targets by phase
 

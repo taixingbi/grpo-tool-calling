@@ -214,7 +214,7 @@ def main() -> int:
             subprocess.run([str(ROOT / ".venv-bfcl/bin/python"), "scripts/bfcl_mt/score.py", "score", MT_ENTRIES, str(p), str(dst)],
                            cwd=ROOT, check=True)
         ro, scd = load(p), load(dst)
-        out["bfcl_mt"][f"{m}:{c}"] = bfcl_mt(ro, scd) | {"guard_blocks": sum(r.get("guard_blocks", 0) for r in ro),
+        out["bfcl_mt"][f"{m}:{c}"] = bfcl_mt(ro, {r["id"]: r for r in scd}) | {"guard_blocks": sum(r.get("guard_blocks", 0) for r in ro),
                                                          "generations_per_entry": round(sum(r["n_generations"] for r in ro) / len(ro), 2)}
         valid = {r["id"]: bool(r["valid"]) for r in scd}
         scen = {r["id"]: r["scenario"] for r in ro}
@@ -231,7 +231,7 @@ def main() -> int:
             if not x:
                 continue
             g = {}
-            d = lambda k: 100 * (x[k]["rate"] - ref[k]["rate"])  # noqa: E731
+            d = lambda k: round(100 * (x[k]["rate"] - ref[k]["rate"]), 6)  # noqa: E731  (rounded: avoids float artefacts at the threshold)
             g["1_success_within_3pp"] = d("task_success") >= GATES["success_pp"]
             g["2_unseen_tool_within_5pp"] = d("unseen_tool_success") >= GATES["unseen_tool_pp"]
             g["3_multi_step_within_5pp"] = d("multi_step_completion") >= GATES["multi_step_pp"]

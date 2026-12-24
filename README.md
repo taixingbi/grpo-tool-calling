@@ -14,7 +14,7 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 4-F (tool invocation and termination calibration, SFT only) is complete and awaiting review. No GRPO was run in P4-F, and Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status:** Phase 4-G (information-sufficiency / tool-invocation controller, inference-time only) is complete and awaiting review. No training was run in P4-G, and Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -66,6 +66,22 @@ Details: [P4E_final_comparison.md](reports/P4E_final_comparison.md), [P4E_execut
 - **Recommendation:** **NO-GO** for GRPO from any P4-F checkpoint. Seed variance in termination behaviour is large (two seeds differ by 22 pp in MT force-quits).
 
 Details: [P4F_final_comparison.md](reports/P4F_final_comparison.md), [P4F_root_cause_analysis.md](reports/P4F_root_cause_analysis.md), [P4F_dataset_design.md](reports/P4F_dataset_design.md), [P4F_sft_results.md](reports/P4F_sft_results.md), [P4F_invocation_calibration.md](reports/P4F_invocation_calibration.md), [P4F_termination_calibration.md](reports/P4F_termination_calibration.md), [P4F_capability_drift.md](reports/P4F_capability_drift.md), [P4F_gpu_execution.md](reports/P4F_gpu_execution.md).
+
+**Phase 4-G result:** an inference-time invocation controller for frozen s20w; no weights were changed. The controllers are a deterministic guard, a frozen-judge prompt controller (base Qwen2.5-1.5B), a hybrid, and an oracle diagnostic. They were evaluated on new P4-G dev and confirm sets with 12 newly written families and 4 new tools, which have zero exact, template or near-duplicate overlap with any earlier set. Gates were pre-registered in D-061.
+- **Deterministic guard (C1):**
+  - passes all 8 gates;
+  - removes repeat loops: executed identical repeats 67.7 → 0 per 100 episodes; BFCL multi-turn force-quits 74% → 26%;
+  - costs nothing (13% less latency);
+  - does **not** reliably improve task success: +3.8 pp on confirm [−4.2, +14.6], but −3.6 pp on dev.
+- **Frozen-judge controller (C2) and hybrid (C3):**
+  - the judge can't infer semantic sufficiency: 57% stop/continue accuracy, 34% objection precision;
+  - it trades over-calling for premature termination (+8.3 pp) and adds up to +240% latency;
+  - C3: +6.3 pp on confirm but −3.7 pp on the P4-F set.
+- **Oracle ceiling (C4):** perfect *decisions* add only about 10 pp, because most failures are wrong arguments or first actions.
+- **Model ranking depends on the evaluation set:** on the independent P4-G sets, T3s43 beats s20w by 24.3 pp [+9.4, +39.9]; on the P4-F set it loses by 4.2.
+- **Recommendation:** NO-GO for GRPO; consolidate for a paper.
+
+Details: [P4G_final_comparison.md](reports/P4G_final_comparison.md), [P4G_root_cause_analysis.md](reports/P4G_root_cause_analysis.md), [P4G_dataset_independence_audit.md](reports/P4G_dataset_independence_audit.md), [P4G_information_sufficiency.md](reports/P4G_information_sufficiency.md), [P4G_controller_design.md](reports/P4G_controller_design.md), [P4G_offline_replay.md](reports/P4G_offline_replay.md), [P4G_live_evaluation.md](reports/P4G_live_evaluation.md).
 
 **Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
@@ -145,6 +161,15 @@ bash scripts/p3_window_local.sh w1 scripts/gpu/plans/p4f_w1.plan 200 scripts/gpu
 python scripts/p4f_select.py                                           # D-058 gates on dev -> results/p4f_runs/w1/selection.json
 python scripts/p4f_make_final_plan.py m=ckpt ...                        # final-window plan
 python scripts/p4f_final_compare.py --models ... --selected ... --pairs ref:new ...   # -> results/P4F_comparison.json
+```
+
+## Phase 4-G information-sufficiency controller (inference only)
+
+```bash
+python scripts/p4g_root_cause.py; python scripts/p4g_build_eval.py; python scripts/p4g_audit.py   # CPU analysis, new eval sets, audit
+python scripts/p4g_offline_replay.py                                     # guard screening on recorded traces
+bash scripts/p4g_window_local.sh w1 scripts/gpu/plans/p4g_w1.plan 150 scripts/gpu/plans/p4g_w1_jobs.txt   # policy + judge pair
+python scripts/p4g_compare.py                                            # D-061 gates -> results/P4G_comparison.json
 ```
 
 ## Layout

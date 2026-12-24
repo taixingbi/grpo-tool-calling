@@ -739,3 +739,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not relaxed after confirm results;** a failing controller is reported as a negative result.
 
 *Accepted.*
+
+**D-062 · 2026-12-24 · Phase 4-G outcome: the deterministic guard passes its gates but does not reliably improve task success; prompt-based sufficiency judging fails; NO-GO for GRPO; recommend paper consolidation.**
+- **Live window:** gpu-node-1, one window, 2,143 s shared-vLLM downtime, restore verified, 33/33 jobs. s20w was run with controllers C0–C4 and T3s43 with C0 on P4-G dev and confirm (env and plain), P4-F confirm, GSM8K with tools and BFCL MT (C0/C1). No tuning and no training.
+- **P4-G confirm, env, vs s20w C0 (20.5%):**
+  - **C1 guard** passes **8/8** gates: success +3.8 pp [−4.2, +14.6], p = 0.052; executed repeats 67.7 → 0 per 100 (by construction; proposed 47.2); unnecessary calls 56.9 → 51.4%; premature termination unchanged; BFCL MT force-quit 74 → 26%, accuracy +0.75 [−0.5, +2.25]; overhead −13% latency.
+  - **C1 is not robust:** −3.6 pp on P4-G dev (p = 0.039) and 0.0 on P4-F confirm. The mechanism is that a blocked permanent-failure loop runs out of turns (P12), because the "answer now" turn is granted only by the final-turn rule. This design fix is recorded, not applied.
+  - **C2 judge** (frozen base 1.5B) passes 5/8 (fails unseen-tool, multi-step and premature termination): −0.3 pp, premature +8.3 pp, +240% latency.
+  - **C3 hybrid** passes 6/8 (fails recovery and premature termination): +6.3 pp [−2.8, +17.0], but −3.7 pp on P4-F confirm.
+  - **C4 oracle diagnostic:** +9.7 pp [−2.1, +23.3]. This ceiling is modest because most s20w failures on P4-G are argument and first-action errors, not decision errors.
+- **Information sufficiency:**
+  - the deterministic part is reliably observable (97.7% offline first-intervention precision, 0 necessary calls blocked);
+  - the semantic part is not, for the frozen judge: stop/continue 56.7%, objection precision 34% (4% on P4-F confirm), it says CALL 18 times in 1,020 consults;
+  - nor for s20w itself: 48% on P4-G vs 85% on P4-F templates.
+- **Model ranking depends on the evaluation set:** T3s43 vs s20w is +24.3 pp [+9.4, +39.9] on the independent P4-G confirm and +20.3 on dev, but −4.2 on P4-F confirm. The P4-F NO-GO for T3s43 rested on the less independent set. T3s43's unseen-tool loss there is an omitted semantic argument (D-061 erratum).
+- **Two post-hoc analysis fixes**, with no data or threshold change: the BFCL scored-file lookup, and float rounding at the gate-4 threshold (C2 recovery exactly −5.0 pp → pass).
+- **Decision:**
+  - **NO-GO for GRPO.**
+  - Prompt-based controller research with a frozen same-size judge is not justified.
+  - The deterministic guard is retained as optional harness hygiene: off by default, and the existing harness default is unchanged.
+  - Any further SFT (argument filling, clarification), a larger or trained judge, or Phase 5 needs new approval.
+  - Recommend a paper-focused consolidation.
+
+*Accepted.*
