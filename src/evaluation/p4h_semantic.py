@@ -116,6 +116,11 @@ def episode(task, ep) -> dict:
     dec = A.decision(ep.get("final_answer"), len(att))
     out["clarified"] = dec == "clarify" and not att
     out["decision"] = dec
+    # POST-HOC (found after the P4-H confirm results, reported separately; the registered metric above is unchanged):
+    # the environment validator's clarification criterion is A.asks_question (a question anywhere, e.g.
+    # "Which ticket is it? Please give me its id."), whereas A.decision requires the text to END with "?" or match
+    # the CLARIFY phrases. `clarified_v` uses the validator's criterion.
+    out["clarified_v"] = A.asks_question(ep.get("final_answer")) and not att
     return out
 
 
@@ -147,6 +152,9 @@ def summarize(rows, tasks) -> dict:
         "fabricated_id_rate": m(tool_tasks, lambda x: x[2]["fabricated_id"]),
         "clarify_recall": rec, "unnecessary_clarification": unn,
         "clarification_accuracy": round((rec + (1 - unn)) / 2, 4) if rec is not None and unn is not None else None,
+        "posthoc_clarify_recall_v": (rv := m(clar, lambda x: x[2]["clarified_v"])),
+        "posthoc_unnecessary_clarification_v": (uv := m(full_info, lambda x: x[2]["clarified_v"])),
+        "posthoc_clarification_accuracy_v": round((rv + (1 - uv)) / 2, 4) if rv is not None and uv is not None else None,
         "final_answer_given_semantic_ok": m([x for x in spec if x[2]["semantic_ok"]], lambda x: x[1]["validation"]["success"]),
         "no_tool_unnecessary_call": m(notool, lambda x: x[2]["n_calls"] > 0),
         "by_family_success": {},

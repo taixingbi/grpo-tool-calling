@@ -1,0 +1,440 @@
+{
+  "sources": {
+    "bfcl_irrelevance": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 240,
+      "categories": {
+        "no_call": 240
+      },
+      "usable_routing": 240,
+      "no_call": 240,
+      "distinct_offered_tools": 238,
+      "distinct_gold_tools": 0,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_live_irrelevance": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 884,
+      "categories": {
+        "no_call": 853,
+        "excl_duplicate_of_when2call": 31
+      },
+      "usable_routing": 853,
+      "no_call": 853,
+      "distinct_offered_tools": 864,
+      "distinct_gold_tools": 0,
+      "candidates_per_item": {
+        "min": 0,
+        "median": 1,
+        "max": 37
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_live_multiple": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 1053,
+      "categories": {
+        "single_tool": 162,
+        "excl_duplicate_of_when2call": 891
+      },
+      "usable_routing": 162,
+      "no_call": 0,
+      "distinct_offered_tools": 956,
+      "distinct_gold_tools": 206,
+      "candidates_per_item": {
+        "min": 2,
+        "median": 4,
+        "max": 37
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_live_parallel": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 16,
+      "categories": {
+        "single_tool": 16
+      },
+      "usable_routing": 16,
+      "no_call": 0,
+      "distinct_offered_tools": 13,
+      "distinct_gold_tools": 7,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 1,
+        "max": 2
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_live_parallel_multiple": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 24,
+      "categories": {
+        "excl_multi_tool": 16,
+        "single_tool": 8
+      },
+      "usable_routing": 8,
+      "no_call": 0,
+      "distinct_offered_tools": 79,
+      "distinct_gold_tools": 6,
+      "candidates_per_item": {
+        "min": 2,
+        "median": 5,
+        "max": 6
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_live_relevance": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 16,
+      "categories": {
+        "excl_ambiguous": 16
+      },
+      "usable_routing": 0,
+      "no_call": 0,
+      "distinct_offered_tools": 41,
+      "distinct_gold_tools": 0,
+      "candidates_per_item": {
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_live_simple": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 258,
+      "categories": {
+        "excl_duplicate_of_when2call": 186,
+        "single_tool": 72
+      },
+      "usable_routing": 72,
+      "no_call": 0,
+      "distinct_offered_tools": 142,
+      "distinct_gold_tools": 85,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_multiple": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 200,
+      "categories": {
+        "single_tool": 200
+      },
+      "usable_routing": 200,
+      "no_call": 0,
+      "distinct_offered_tools": 462,
+      "distinct_gold_tools": 193,
+      "candidates_per_item": {
+        "min": 2,
+        "median": 3,
+        "max": 4
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_parallel": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 200,
+      "categories": {
+        "single_tool": 200
+      },
+      "usable_routing": 200,
+      "no_call": 0,
+      "distinct_offered_tools": 197,
+      "distinct_gold_tools": 186,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_parallel_multiple": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 200,
+      "categories": {
+        "excl_multi_tool": 191,
+        "single_tool": 9
+      },
+      "usable_routing": 9,
+      "no_call": 0,
+      "distinct_offered_tools": 474,
+      "distinct_gold_tools": 9,
+      "candidates_per_item": {
+        "min": 2,
+        "median": 2,
+        "max": 3
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "bfcl_simple_python": {
+      "license": "Apache-2.0",
+      "redistribution": "evaluation benchmark: never used for training (project rule)",
+      "n_rows": 400,
+      "categories": {
+        "single_tool": 400
+      },
+      "usable_routing": 400,
+      "no_call": 0,
+      "distinct_offered_tools": 399,
+      "distinct_gold_tools": 370,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "env_p3": {
+      "license": "project code (this repository)",
+      "redistribution": "regenerated by scripts; no third-party content",
+      "n_rows": 1074,
+      "categories": {
+        "single_tool": 806,
+        "excl_ambiguous": 160,
+        "no_call": 72,
+        "excl_clarification": 36
+      },
+      "usable_routing": 878,
+      "no_call": 72,
+      "distinct_offered_tools": 15,
+      "distinct_gold_tools": 13,
+      "candidates_per_item": {
+        "min": 15,
+        "median": 15,
+        "max": 15
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 480
+    },
+    "env_p4g": {
+      "license": "project code (this repository)",
+      "redistribution": "regenerated by scripts; no third-party content",
+      "n_rows": 480,
+      "categories": {
+        "single_tool": 320,
+        "no_call": 80,
+        "excl_clarification": 40,
+        "excl_ambiguous": 40
+      },
+      "usable_routing": 400,
+      "no_call": 80,
+      "distinct_offered_tools": 19,
+      "distinct_gold_tools": 6,
+      "candidates_per_item": {
+        "min": 19,
+        "median": 19,
+        "max": 19
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "env_p4h_orders": {
+      "license": "project code (this repository)",
+      "redistribution": "regenerated by scripts; no third-party content",
+      "n_rows": 192,
+      "categories": {
+        "single_tool": 156,
+        "excl_ambiguous": 12,
+        "excl_clarification": 12,
+        "no_call": 12
+      },
+      "usable_routing": 168,
+      "no_call": 12,
+      "distinct_offered_tools": 20,
+      "distinct_gold_tools": 6,
+      "candidates_per_item": {
+        "min": 20,
+        "median": 20,
+        "max": 20
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "env_p4h_support": {
+      "license": "project code (this repository)",
+      "redistribution": "regenerated by scripts; no third-party content",
+      "n_rows": 256,
+      "categories": {
+        "single_tool": 208,
+        "excl_ambiguous": 16,
+        "excl_clarification": 16,
+        "no_call": 16
+      },
+      "usable_routing": 224,
+      "no_call": 16,
+      "distinct_offered_tools": 20,
+      "distinct_gold_tools": 6,
+      "candidates_per_item": {
+        "min": 20,
+        "median": 20,
+        "max": 20
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "glaive_v2": {
+      "license": "Apache-2.0",
+      "redistribution": "redistribution allowed; NOT redistributed here",
+      "n_rows": 6019,
+      "categories": {
+        "excl_clarification": 4399,
+        "no_call": 1620
+      },
+      "usable_routing": 1620,
+      "no_call": 1620,
+      "distinct_offered_tools": 2251,
+      "distinct_gold_tools": 0,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "when2call_test": {
+      "license": "CC-BY-4.0",
+      "redistribution": "attribution; NOT redistributed here",
+      "n_rows": 3652,
+      "categories": {
+        "no_call": 1037,
+        "excl_no_tools": 258,
+        "excl_clarification": 1062,
+        "single_tool": 1295
+      },
+      "usable_routing": 2332,
+      "no_call": 1037,
+      "distinct_offered_tools": 1082,
+      "distinct_gold_tools": 269,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 3,
+        "max": 37
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    },
+    "when2call_train": {
+      "license": "CC-BY-4.0",
+      "redistribution": "attribution; NOT redistributed here",
+      "n_rows": 13298,
+      "categories": {
+        "no_call": 4594,
+        "excl_clarification": 6765,
+        "excl_no_tools": 1939
+      },
+      "usable_routing": 4594,
+      "no_call": 4594,
+      "distinct_offered_tools": 3671,
+      "distinct_gold_tools": 0,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 2,
+        "max": 7
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 4000
+    },
+    "xlam60k": {
+      "license": "CC-BY-4.0 (gated; acknowledge license, cite APIGen)",
+      "redistribution": "redistribution allowed with attribution; NOT redistributed here",
+      "n_rows": 55234,
+      "categories": {
+        "single_tool": 36614,
+        "excl_multi_tool": 18620,
+        "excl_contaminated": 4766
+      },
+      "usable_routing": 36614,
+      "no_call": 0,
+      "distinct_offered_tools": 4189,
+      "distinct_gold_tools": 2823,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 2,
+        "max": 8
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 7,
+      "used_in_project_sft": 54815
+    },
+    "xlam_irrelevance": {
+      "license": "CC-BY-4.0 (derived from xLAM)",
+      "redistribution": "attribution; NOT redistributed here",
+      "n_rows": 5036,
+      "categories": {
+        "no_call": 4007,
+        "excl_no_tools": 1029
+      },
+      "usable_routing": 4007,
+      "no_call": 4007,
+      "distinct_offered_tools": 3172,
+      "distinct_gold_tools": 0,
+      "candidates_per_item": {
+        "min": 1,
+        "median": 2,
+        "max": 7
+      },
+      "tool_description_available": 1.0,
+      "gold_name_duplicated_in_offered": 0,
+      "used_in_project_sft": 0
+    }
+  },
+  "registry": {
+    "distinct_tools": 6444,
+    "distinct_names": 4213
+  },
+  "notes": [
+    "xLAM rows removed in Phase 2 for BFCL overlap (tool schema / template) are excluded (excl_contaminated).",
+    "When2Call test (MCQ) is derived from BFCL v2 Live Multiple/Simple; its cannot_answer items remove the gold tool. BFCL live items whose question appears in When2Call test are excluded as duplicates.",
+    "used_in_project_sft: the row (by sample id) was in a Phase 2 / 4-E SFT mixture (E2, s20w and descendants saw it).",
+    "BFCL is evaluation-only (project rule); synthetic environment tasks are first-decision routing only."
+  ]
+}

@@ -826,3 +826,64 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Role:** H3 answers whether the P4-H recipe's effect depends on the starting checkpoint. It does not replace H2 as the primary candidate, and nothing about H2 is re-selected.
 
 *Accepted.*
+
+**D-065 · 2026-12-24 · Research roadmap reset: three papers; Paper 1 = specialized tool routing; Phases 0–4H archived as historical research.**
+- **Approval:** the user approved a revised direction with three papers:
+  1. specialized tool routing (whether to call, NO_CALL, which Tool ID, unseen tools, accuracy, scalability, latency, cost);
+  2. routing post-training (Base vs SFT vs GRPO);
+  3. online continual learning for routing.
+- **Scope now:** only Paper 1 is authorized for new experiments. No new SFT or GRPO training, and no Paper 2 or Paper 3 work without approval.
+- **Archived:** Phases 0–4H (agent execution: argument filling, multi-step execution, retry recovery, termination calibration, controllers).
+  - They are preserved unchanged as historical research outside the Paper 1 scope. No artifact is deleted and Git history is not rewritten.
+  - Their code stays reproducible and their tests keep running.
+- **Phase 4-H at the moment of the reset:**
+  - window 1 was complete (H1, H2 × 3 seeds, references);
+  - window 2 (H3, pre-registered in D-064) was mid-training. It is allowed to finish and restore the shared service rather than being killed mid-write.
+  - Phase 4-H is then concluded with one results record (D-067) and no further work.
+- **Router boundary (Paper 1):**
+  - **Input:** the user request plus the candidate tools (Tool ID, name, description).
+  - **Output:** exactly `NO_CALL` or one candidate Tool ID.
+  - **Excluded from the router and its primary score:** argument filling, prompt generation, execution, answer generation, multi-step execution, retry and online learning.
+- **Workspace:** `paper1-tool-routing/` (`routing/` package, `scripts/`); tests in `tests/test_paper1_*.py`.
+
+*Accepted.*
+
+**D-066 · 2026-12-24 · Paper 1 benchmark frozen; evaluation protocol registered before any configuration selection or confirm evaluation.**
+- **Data** (`paper1-tool-routing/scripts/p1a_convert_audit.py`, `p1b_build.py`):
+  - **Sources:** xLAM-60k, xLAM-irrelevance, When2Call (train and test), Glaive v2 no-tool, BFCL v4 single-turn, and the project's synthetic environment.
+  - **Pool:** standardized single-decision routing records. Multi-tool, clarification, ambiguous and contaminated rows are categorized and excluded.
+  - **Tool groups** by name hash: seen 70% / unseen 15% / **Paper 2 reserved 15%**. Reserved tools never appear in any Paper 1 file and are never embedded.
+  - **Request splits** by entity-normalised skeleton. Eval rows that are near-duplicates (Jaccard ≥ 0.6) of any train-region request are dropped (955).
+  - **Paper 2 reservation:** 10,327 pool rows, recorded by pid (sha `db2bedb1…`).
+- **Frozen files:**
+
+  | File | n | sha256 |
+  |---|---:|---|
+  | train | 8,400 | `5066f16a…` |
+  | dev | 2,400 | `347c98a2…` |
+  | confirm | 5,600 | `46803f49…` |
+
+  - **Tracks:** seen, unseen_tool, unseen_family, hard, and scale (K = 5 / 10 / 20 / 50 / 100, nested).
+  - **Candidates:** Tool IDs randomized per item, order shuffled, and distractors validated against the gold tool.
+- **Audit** (`p1b_audit.py`):
+  - **Overlap:** 0 exact and 0 skeleton overlap train / dev / confirm; 0 duplicate requests; 0 unseen-track tools in train; 0 reserved tools anywhere.
+  - **Known lexical shortcut on the standard tracks:** the gold tool is the top lexical match in 93–96% of items. The hard track (66–69%) and the unseen-family track are the discriminating tracks.
+  - **Contamination for historical checkpoints:** xLAM / When2Call-train eval requests were in earlier SFT data (E2, s20w, T3s43), so those checkpoints are historical references only. The frozen base and 7B models were not trained on any of it.
+- **Protocol:**
+  - **Primary metric:** joint routing accuracy, with the mutually exclusive outcomes reported.
+  - **Dev use:** every tunable choice is fixed on dev only and confirm is scored once:
+    - the NO_CALL thresholds of keyword / BM25 / embedding / supervised routers;
+    - the few-shot demonstrations (3 fixed training items, seed 7);
+    - the prompt (one fixed routing instruction, no prompt search).
+  - **CIs:** Wilson for proportions; paired bootstrap / McNemar between methods on the same items.
+  - **Supervised reference:** pairwise logistic regression trained on the train split (seen tools only), labelled as supervised (not zero-shot).
+  - **Historical references:** Base / E2 / T3s43 in the native tool-calling format, mapped by candidate name. These are references only, with the contamination flag.
+  - **7B model:** frozen Qwen2.5-7B-Instruct is queried through the already-running shared service (read-only use; max context 4,096, so K = 50/100 prompts that do not fit are reported as skipped).
+- **Robustness (confirm seen + unseen_tool items, paired):**
+  - description removed or truncated to 8 words;
+  - semantic / sequential Tool IDs;
+  - gold first or last;
+  - K scaling on the scale track;
+  - BM25 / embedding top-5 / top-10 retrieval filtering of K = 100 items (candidate recall plus final accuracy).
+
+*Accepted.*

@@ -91,8 +91,26 @@ def common(a, b):
 
 
 def pair(a, b, clus=None):
+    """Paired delta (B - A) with a clustered bootstrap CI. Binary inputs: also McNemar (via paired()). Seed-mean
+    inputs (0, 1/3, 2/3, 1) have no McNemar test: delta and CI only."""
+    import collections
+
+    from scripts.p4_final_compare import boot_ci
     A, B = common(a, b)
-    return paired(A, B, cluster_of=clus.get if clus else None) if A else None
+    if not A:
+        return None
+    if all(float(v) in (0.0, 1.0) for v in list(A.values()) + list(B.values())):
+        return paired({i: bool(v) for i, v in A.items()}, {i: bool(v) for i, v in B.items()}, cluster_of=clus.get if clus else None)
+    ids = sorted(A)
+    d = [float(B[i]) - float(A[i]) for i in ids]
+    cl = None
+    if clus:
+        cl = collections.defaultdict(list)
+        for k, i in enumerate(ids):
+            cl[clus.get(i)].append(k)
+    return {"n": len(ids), "ref": round(sum(A[i] for i in ids) / len(ids), 4), "new": round(sum(B[i] for i in ids) / len(ids), 4),
+            "delta_pp": round(100 * sum(d) / len(d), 2), "ci95_pp": boot_ci(d, cl), "mcnemar_p": None,
+            **({"n_clusters": len(cl)} if cl else {})}
 
 
 def general_scores(m):
@@ -195,10 +213,9 @@ def main() -> int:
         h2 = agg(d)
         if h2:
             d["h2"] = h2
-    for suite in ("gsm8k", "ifeval", "nq_open"):
-        h2 = agg({m: gen_pt[m][suite] for m in gen_pt})
-        if h2:
-            gen_pt.setdefault("h2", {})[suite] = h2
+    gen_h2 = {suite: agg({m: gen_pt[m][suite] for m in gen_pt}) for suite in ("gsm8k", "ifeval", "nq_open")}
+    if all(gen_h2.values()):
+        gen_pt["h2"] = gen_h2
     # seed-averaged metric summaries (mean of per-seed metrics) for every set
     for s, S in out["sets"].items():
         seeds = [S[x] for x in SEEDS if x in S]
@@ -270,6 +287,13 @@ def main() -> int:
         thr = 5.0 if headroom else -3.0
         g["2_clarification"] = {"delta_pp": dd("clarification_accuracy"), "ref_dev_clarification_accuracy": h0dev,
                                 "headroom": headroom, "threshold_pp": thr, "pass": (dd("clarification_accuracy") or -99) >= thr}
+        h0dev_v = S["dev"].get(ref, {}).get("posthoc_clarification_accuracy_v")
+        thr_v = 5.0 if (h0dev_v is not None and h0dev_v < 0.85) else -3.0
+        g["2_posthoc_clarification_validator_criterion"] = {
+            "delta_pp": dd("posthoc_clarification_accuracy_v"), "ref_dev": h0dev_v, "threshold_pp": thr_v,
+            "would_pass": (dd("posthoc_clarification_accuracy_v") or -99) >= thr_v,
+            "note": "POST-HOC implementation correction (clarification detected with the validator's criterion); "
+                    "found after the confirm results; NOT the registered gate and not counted in n_passed"}
         g["3_success_ge_+5"] = {"delta_pp": dd("success"), "pass": (dd("success") or -99) >= 5, "ci95_pp": pp.get("confirm:success", {}).get("ci95_pp")}
         g["4_unseen_tool_ge_-5"] = {"delta_pp": dd("unseen_tool_success"), "pass": (dd("unseen_tool_success") or -99) >= -5}
         g["5_multi_step_ge_-5"] = {"delta_pp": dd("multi_step_completion"), "pass": (dd("multi_step_completion") or -99) >= -5}

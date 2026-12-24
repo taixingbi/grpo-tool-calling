@@ -1,0 +1,225 @@
+{
+  "seed": 11001,
+  "counts_target": {
+    "seen": [
+      500,
+      1000
+    ],
+    "unseen_tool": [
+      500,
+      1000
+    ],
+    "hard": [
+      300,
+      600
+    ],
+    "scale": [
+      100,
+      300
+    ],
+    "unseen_family": [
+      600,
+      1500
+    ]
+  },
+  "scale_k": [
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "files": {
+    "train": {
+      "path": "data/processed/paper1/bench/train.jsonl",
+      "sha256": "5066f16a640daf37edef9e3a6493dfadc75e02643a78121810f08bcdd2fb0c86",
+      "n": 8400,
+      "by_track": {
+        "train": 8400
+      },
+      "by_track_label": {
+        "train:tool": 6000,
+        "train:no_call": 2400
+      },
+      "nocall_kind": {
+        "train:dataset_irrelevant": 1600,
+        "train:gold_removed": 800
+      },
+      "by_source": {
+        "xlam60k": 6800,
+        "glaive_v2": 89,
+        "xlam_irrelevance": 728,
+        "when2call_train": 783
+      },
+      "k_distribution": {
+        "10": 8400
+      }
+    },
+    "dev": {
+      "path": "data/processed/paper1/bench/dev.jsonl",
+      "sha256": "347c98a27f93dd4600787e88fbc60b1330e1fb7e55facab1174b765d75a6f1fc",
+      "n": 2400,
+      "by_track": {
+        "seen": 500,
+        "unseen_tool": 500,
+        "hard": 300,
+        "scale": 500,
+        "unseen_family": 600
+      },
+      "by_track_label": {
+        "seen:tool": 350,
+        "seen:no_call": 150,
+        "unseen_tool:tool": 350,
+        "unseen_tool:no_call": 150,
+        "hard:tool": 300,
+        "scale:tool": 350,
+        "scale:no_call": 150,
+        "unseen_family:tool": 392,
+        "unseen_family:no_call": 208
+      },
+      "nocall_kind": {
+        "seen:dataset_irrelevant": 100,
+        "seen:gold_removed": 50,
+        "unseen_tool:dataset_irrelevant": 75,
+        "unseen_tool:gold_removed": 75,
+        "scale:dataset_irrelevant": 150,
+        "unseen_family:dataset_irrelevant": 111,
+        "unseen_family:gold_removed_by_dataset": 88,
+        "unseen_family:env_no_tool": 9
+      },
+      "by_source": {
+        "xlam60k": 1475,
+        "xlam_irrelevance": 179,
+        "when2call_train": 144,
+        "glaive_v2": 2,
+        "bfcl_multiple": 33,
+        "bfcl_parallel": 41,
+        "bfcl_irrelevance": 42,
+        "bfcl_simple_python": 62,
+        "bfcl_parallel_multiple": 2,
+        "bfcl_live_irrelevance": 69,
+        "bfcl_live_multiple": 14,
+        "bfcl_live_simple": 7,
+        "when2call_test": 210,
+        "env_p4h_orders": 23,
+        "env_p4h_support": 13,
+        "env_p3": 63,
+        "env_p4g": 21
+      },
+      "k_distribution": {
+        "10": 1401,
+        "1": 241,
+        "20": 136,
+        "5": 124,
+        "50": 100,
+        "100": 100,
+        "2": 69,
+        "3": 64,
+        "15": 63,
+        "4": 48,
+        "19": 21,
+        "6": 15
+      }
+    },
+    "confirm": {
+      "path": "data/processed/paper1/bench/confirm.jsonl",
+      "sha256": "46803f49b8bc5ef1f8df097727e91e5441a1ba69ec2a542592acdee09d833121",
+      "n": 5600,
+      "by_track": {
+        "seen": 1000,
+        "unseen_tool": 1000,
+        "hard": 600,
+        "scale": 1500,
+        "unseen_family": 1500
+      },
+      "by_track_label": {
+        "seen:tool": 700,
+        "seen:no_call": 300,
+        "unseen_tool:tool": 700,
+        "unseen_tool:no_call": 300,
+        "hard:tool": 600,
+        "scale:tool": 1050,
+        "scale:no_call": 450,
+        "unseen_family:no_call": 548,
+        "unseen_family:tool": 952
+      },
+      "nocall_kind": {
+        "seen:dataset_irrelevant": 200,
+        "seen:gold_removed": 100,
+        "unseen_tool:dataset_irrelevant": 150,
+        "unseen_tool:gold_removed": 150,
+        "scale:dataset_irrelevant": 450,
+        "unseen_family:dataset_irrelevant": 294,
+        "unseen_family:gold_removed_by_dataset": 224,
+        "unseen_family:env_no_tool": 30
+      },
+      "by_source": {
+        "xlam60k": 3300,
+        "xlam_irrelevance": 440,
+        "when2call_train": 347,
+        "glaive_v2": 13,
+        "bfcl_irrelevance": 118,
+        "bfcl_simple_python": 169,
+        "bfcl_parallel": 87,
+        "bfcl_multiple": 71,
+        "bfcl_parallel_multiple": 5,
+        "bfcl_live_irrelevance": 176,
+        "bfcl_live_simple": 18,
+        "bfcl_live_multiple": 24,
+        "bfcl_live_parallel": 5,
+        "bfcl_live_parallel_multiple": 2,
+        "when2call_test": 525,
+        "env_p4g": 62,
+        "env_p4h_support": 44,
+        "env_p4h_orders": 24,
+        "env_p3": 170
+      },
+      "k_distribution": {
+        "10": 2905,
+        "1": 628,
+        "20": 368,
+        "5": 365,
+        "50": 300,
+        "100": 300,
+        "15": 170,
+        "2": 169,
+        "3": 142,
+        "4": 138,
+        "19": 62,
+        "6": 26
+      }
+    }
+  },
+  "build_stats": {
+    "dropped_near_duplicate_of_train": 955
+  },
+  "pool_partition": {
+    "seen:paper2": 1295,
+    "seen:train": 17812,
+    "paper2:paper2": 6420,
+    "unseen:dev": 1306,
+    "unseen:confirm": 1937,
+    "unseen:paper2": 833,
+    "seen:confirm": 3739,
+    "seen:dev": 2549,
+    "unseen:excluded_train_template": 723,
+    "nc:dev": 940,
+    "nc:paper2": 490,
+    "nc:train": 7468,
+    "nc:confirm": 1323,
+    "family:paper2": 1289,
+    "family:dev": 1871,
+    "family:confirm": 3001,
+    "family:excluded_train_template": 1
+  },
+  "paper2_reserved": {
+    "n_pool_rows": 10327,
+    "sha256": "db2bedb1cc50c22ab41cd28cee5544f4c77073b79af056223bb637083ef6c837",
+    "tool_names_reserved": 659
+  },
+  "registry_non_reserved": {
+    "tools": 5513,
+    "seen": 4541,
+    "unseen": 972
+  }
+}
