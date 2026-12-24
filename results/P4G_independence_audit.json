@@ -1,0 +1,470 @@
+{
+  "corpus_sizes": {
+    "P2_sft_xlam_train": 54834,
+    "P2_sft_when2call_train": 13098,
+    "P2_sft_glaive_notool_train": 5819,
+    "BFCL_st_prompts": 3475,
+    "P3_train": 480,
+    "P3_dev": 192,
+    "P3_holdouts": 402,
+    "P4_execsft_train": 200,
+    "P4E_mix20w_train": 950,
+    "P4E_confirm": 402,
+    "P4F_T3_train": 1032,
+    "P4F_confirm": 402,
+    "P4F_gsm_tools": 350,
+    "P4G_dev": 192,
+    "P4G_confirm": 288
+  },
+  "new_vs_old": {
+    "P4G_dev": {
+      "P2_sft_xlam_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.042,
+        "max_jaccard_p95": 0.091
+      },
+      "P2_sft_when2call_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.038,
+        "max_jaccard_p95": 0.091
+      },
+      "P2_sft_glaive_notool_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.061
+      },
+      "BFCL_st_prompts": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.024,
+        "max_jaccard_p95": 0.067
+      },
+      "P3_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.107
+      },
+      "P3_dev": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.1
+      },
+      "P3_holdouts": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.125
+      },
+      "P4_execsft_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.107
+      },
+      "P4E_mix20w_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.107
+      },
+      "P4E_confirm": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.125
+      },
+      "P4F_T3_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.107
+      },
+      "P4F_confirm": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.125
+      },
+      "P4F_gsm_tools": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.016
+      }
+    },
+    "P4G_confirm": {
+      "P2_sft_xlam_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.077
+      },
+      "P2_sft_when2call_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.083
+      },
+      "P2_sft_glaive_notool_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.026
+      },
+      "BFCL_st_prompts": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.048
+      },
+      "P3_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.053
+      },
+      "P3_dev": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.056
+      },
+      "P3_holdouts": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.067
+      },
+      "P4_execsft_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.05
+      },
+      "P4E_mix20w_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.053
+      },
+      "P4E_confirm": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.067
+      },
+      "P4F_T3_train": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.053
+      },
+      "P4F_confirm": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.067
+      },
+      "P4F_gsm_tools": {
+        "n": 288,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.009
+      }
+    }
+  },
+  "old_vs_old": {
+    "P3_dev": {
+      "P3_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.071,
+        "max_jaccard_p95": 0.3
+      },
+      "P4_execsft_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.053,
+        "max_jaccard_p95": 0.3
+      },
+      "P4E_mix20w_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.091,
+        "max_jaccard_p95": 0.3
+      },
+      "P4F_T3_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.083,
+        "max_jaccard_p95": 0.3
+      }
+    },
+    "P3_holdouts": {
+      "P3_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.048,
+        "max_jaccard_p95": 0.333
+      },
+      "P4_execsft_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.045,
+        "max_jaccard_p95": 0.294
+      },
+      "P4E_mix20w_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.053,
+        "max_jaccard_p95": 0.312
+      },
+      "P4F_T3_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.05,
+        "max_jaccard_p95": 0.333
+      }
+    },
+    "P4E_confirm": {
+      "P3_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.053,
+        "max_jaccard_p95": 0.333
+      },
+      "P4_execsft_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.045,
+        "max_jaccard_p95": 0.294
+      },
+      "P4E_mix20w_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 10,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.062,
+        "max_jaccard_p95": 0.333
+      },
+      "P4F_T3_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 10,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.059,
+        "max_jaccard_p95": 0.333
+      }
+    },
+    "P4F_confirm": {
+      "P3_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.048,
+        "max_jaccard_p95": 0.333
+      },
+      "P4_execsft_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 8,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.045,
+        "max_jaccard_p95": 0.312
+      },
+      "P4E_mix20w_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 9,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.056,
+        "max_jaccard_p95": 0.333
+      },
+      "P4F_T3_train": {
+        "n": 402,
+        "exact": 0,
+        "skeleton_shared": 9,
+        "near_dup_j60": 8,
+        "max_jaccard_median": 0.056,
+        "max_jaccard_p95": 0.333
+      }
+    },
+    "P4F_confirm_vs_P3_holdouts": {
+      "n": 402,
+      "exact": 148,
+      "skeleton_shared": 343,
+      "near_dup_j60": 231,
+      "max_jaccard_median": 0.652,
+      "max_jaccard_p95": 1.0
+    },
+    "P4E_confirm_vs_P3_holdouts": {
+      "n": 402,
+      "exact": 161,
+      "skeleton_shared": 345,
+      "near_dup_j60": 234,
+      "max_jaccard_median": 0.667,
+      "max_jaccard_p95": 1.0
+    }
+  },
+  "p4g_dev_vs_confirm": {
+    "n": 288,
+    "exact": 0,
+    "skeleton_shared": 0,
+    "near_dup_j60": 0,
+    "max_jaccard_median": 0.0,
+    "max_jaccard_p95": 0.143
+  },
+  "tool_overlap": {
+    "P4G_dev": {
+      "tools_exercised": [
+        "convert_units",
+        "get_email",
+        "get_incident",
+        "get_on_call",
+        "get_public_holidays",
+        "get_report_status",
+        "get_service_status",
+        "get_shipment_status",
+        "query_metrics",
+        "search_email",
+        "search_notes",
+        "update_incident"
+      ],
+      "also_in_training": [
+        "convert_units",
+        "get_email",
+        "get_incident",
+        "get_service_status",
+        "query_metrics",
+        "search_email",
+        "search_notes",
+        "update_incident"
+      ],
+      "never_in_training": [
+        "get_on_call",
+        "get_public_holidays",
+        "get_report_status",
+        "get_shipment_status"
+      ]
+    },
+    "P4G_confirm": {
+      "tools_exercised": [
+        "convert_units",
+        "get_email",
+        "get_incident",
+        "get_on_call",
+        "get_public_holidays",
+        "get_report_status",
+        "get_service_status",
+        "get_shipment_status",
+        "query_metrics",
+        "search_email",
+        "search_notes",
+        "update_incident"
+      ],
+      "also_in_training": [
+        "convert_units",
+        "get_email",
+        "get_incident",
+        "get_service_status",
+        "query_metrics",
+        "search_email",
+        "search_notes",
+        "update_incident"
+      ],
+      "never_in_training": [
+        "get_on_call",
+        "get_public_holidays",
+        "get_report_status",
+        "get_shipment_status"
+      ]
+    }
+  },
+  "shared_generation_patterns": [
+    "Same synthetic world builder (contacts, services, incidents, metrics, logs) and the same 15 original tool schemas as P3-P4F.",
+    "P09 conditional_metric uses the 'check status, branch on it' pattern of P3 C3 retrieve_then_update (different wording, metrics instead of a write).",
+    "P10 write_then_report reuses update_incident note-writing (as P3 F3 t1) but asks for a value from the write's response.",
+    "P11/P12 inject failures with the same mechanism (failure_plan, TEMPORARY_UNAVAILABLE / TIMEOUT / PERMANENT_FAILURE) and the same permanent-failure checks as P3 G1/G5/G6, applied to new tools.",
+    "P07 missing_argument uses the same clarify validator (question + slot keyword) as P3 F2.",
+    "P05/P06 use the same no-tool validators (answer text / inability regex) as P3 E1/E2.",
+    "All P4-G templates were authored in this phase by the same author (the assistant) that authored the earlier families; independence of authorship is therefore not established."
+  ]
+}

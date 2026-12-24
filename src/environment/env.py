@@ -26,7 +26,7 @@ from dataclasses import asdict, dataclass, field
 
 import jsonschema
 
-from .tools import TOOLS, ToolError
+from .tools import ALL_TOOLS, TOOLS, ToolError
 from .world import MUTABLE_KEYS, apply_injections, build_world, canonical, mutable_hash, world_hash
 
 
@@ -122,7 +122,7 @@ class ToolEnv:
     # ------------------------------------------------------------ views
     def get_available_tools(self) -> list[dict]:
         names = self._task.get("tools") or list(TOOLS)
-        return [TOOLS[n].definition() for n in names]
+        return [ALL_TOOLS[n].definition() for n in names]
 
     def available_names(self) -> list[str]:
         return self._task.get("tools") or list(TOOLS)
@@ -150,10 +150,10 @@ class ToolEnv:
 
     # ------------------------------------------------------------ execution
     def _cost(self, name):
-        return float(self.config.cost_overrides.get(name, TOOLS[name].cost))
+        return float(self.config.cost_overrides.get(name, ALL_TOOLS[name].cost))
 
     def _latency(self, name):
-        return int(self.config.latency_overrides.get(name, TOOLS[name].latency_ms))
+        return int(self.config.latency_overrides.get(name, ALL_TOOLS[name].latency_ms))
 
     def _record(self, name, arguments, status, *, effective=None, result=None, error=None,
                 cost=0.0, latency=0, wall=0.0, changed=False, injected=None):
@@ -185,10 +185,10 @@ class ToolEnv:
                               f"tool-call limit of {self.config.max_tool_calls} reached")
             self.terminate(None, "max_tool_calls")
             return obs
-        if not isinstance(name, str) or name not in self.available_names():
+        if not isinstance(name, str) or name not in self.available_names() or name not in ALL_TOOLS:
             return self._error(name if isinstance(name, str) else repr(name), arguments, "UNKNOWN_TOOL",
                                f"no tool named {name!r} is available")
-        tool = TOOLS[name]
+        tool = ALL_TOOLS[name]
         if not isinstance(arguments, dict):
             return self._error(name, arguments, "INVALID_ARGUMENTS", "arguments must be a JSON object",
                                cost=0.0)

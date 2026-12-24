@@ -180,6 +180,8 @@ def apply_injections(world: dict, inj: dict) -> dict:
             world["metrics"][sid][m] = copy.deepcopy(pts)
     for table, rows in inj.get("reference", {}).items():
         world["reference"][table].update(copy.deepcopy(rows))
+    if "p4g" in inj:  # Phase 4-G tool tables (absent from every earlier task, so their worlds are unchanged)
+        world["p4g"] = copy.deepcopy(inj["p4g"])
     return world
 
 

@@ -118,7 +118,7 @@ def oracle_arg_diff(task, ep) -> list[str]:
         calls = [s for s in okc if s["tool"] == st["tool"]]
         if not calls:
             continue
-        from src.environment.tools import TOOLS
+        from src.environment.tools import ALL_TOOLS as TOOLS
         defaults = {k for k, sp in TOOLS[st["tool"]].parameters["properties"].items() if "default" in sp}
 
         def mismatch(eff):

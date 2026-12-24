@@ -1,0 +1,1006 @@
+{
+  "source": "P4-F w2 confirm rollouts (env + plain formats), 402 tasks each",
+  "classes": [
+    "unnecessary_initial_invocation",
+    "incorrect_refusal",
+    "missing_required_information",
+    "incorrect_tool_selection",
+    "incorrect_semantic_arguments",
+    "repeated_calls_after_success",
+    "premature_termination",
+    "failure_to_continue_to_unseen_tool",
+    "incorrect_final_answer",
+    "transient_failure_recovery",
+    "permanent_failure_handling",
+    "other"
+  ],
+  "taxonomy": {
+    "base:env": {
+      "n": 402,
+      "failed": 257,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 15,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 20,
+        "incorrect_semantic_arguments": 19,
+        "repeated_calls_after_success": 0,
+        "premature_termination": 109,
+        "failure_to_continue_to_unseen_tool": 54,
+        "incorrect_final_answer": 20,
+        "transient_failure_recovery": 12,
+        "permanent_failure_handling": 0,
+        "other": 0
+      }
+    },
+    "base:plain": {
+      "n": 402,
+      "failed": 232,
+      "classes": {
+        "unnecessary_initial_invocation": 13,
+        "incorrect_refusal": 6,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 26,
+        "incorrect_semantic_arguments": 21,
+        "repeated_calls_after_success": 0,
+        "premature_termination": 87,
+        "failure_to_continue_to_unseen_tool": 49,
+        "incorrect_final_answer": 11,
+        "transient_failure_recovery": 9,
+        "permanent_failure_handling": 2,
+        "other": 0
+      }
+    },
+    "e2:env": {
+      "n": 402,
+      "failed": 278,
+      "classes": {
+        "unnecessary_initial_invocation": 1,
+        "incorrect_refusal": 101,
+        "missing_required_information": 4,
+        "incorrect_tool_selection": 16,
+        "incorrect_semantic_arguments": 30,
+        "repeated_calls_after_success": 0,
+        "premature_termination": 44,
+        "failure_to_continue_to_unseen_tool": 32,
+        "incorrect_final_answer": 37,
+        "transient_failure_recovery": 13,
+        "permanent_failure_handling": 0,
+        "other": 0
+      }
+    },
+    "e2:plain": {
+      "n": 402,
+      "failed": 232,
+      "classes": {
+        "unnecessary_initial_invocation": 2,
+        "incorrect_refusal": 27,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 16,
+        "incorrect_semantic_arguments": 36,
+        "repeated_calls_after_success": 0,
+        "premature_termination": 54,
+        "failure_to_continue_to_unseen_tool": 28,
+        "incorrect_final_answer": 45,
+        "transient_failure_recovery": 16,
+        "permanent_failure_handling": 0,
+        "other": 0
+      }
+    },
+    "d020:env": {
+      "n": 402,
+      "failed": 249,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 42,
+        "missing_required_information": 4,
+        "incorrect_tool_selection": 17,
+        "incorrect_semantic_arguments": 35,
+        "repeated_calls_after_success": 0,
+        "premature_termination": 45,
+        "failure_to_continue_to_unseen_tool": 50,
+        "incorrect_final_answer": 41,
+        "transient_failure_recovery": 15,
+        "permanent_failure_handling": 0,
+        "other": 0
+      }
+    },
+    "d020:plain": {
+      "n": 402,
+      "failed": 225,
+      "classes": {
+        "unnecessary_initial_invocation": 2,
+        "incorrect_refusal": 26,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 18,
+        "incorrect_semantic_arguments": 30,
+        "repeated_calls_after_success": 0,
+        "premature_termination": 54,
+        "failure_to_continue_to_unseen_tool": 28,
+        "incorrect_final_answer": 43,
+        "transient_failure_recovery": 16,
+        "permanent_failure_handling": 0,
+        "other": 0
+      }
+    },
+    "s20w:env": {
+      "n": 402,
+      "failed": 178,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 13,
+        "incorrect_semantic_arguments": 32,
+        "repeated_calls_after_success": 27,
+        "premature_termination": 43,
+        "failure_to_continue_to_unseen_tool": 12,
+        "incorrect_final_answer": 32,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 8,
+        "other": 3
+      }
+    },
+    "s20w:plain": {
+      "n": 402,
+      "failed": 185,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 13,
+        "incorrect_semantic_arguments": 26,
+        "repeated_calls_after_success": 44,
+        "premature_termination": 39,
+        "failure_to_continue_to_unseen_tool": 19,
+        "incorrect_final_answer": 20,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 8,
+        "other": 8
+      }
+    },
+    "t3s43:env": {
+      "n": 402,
+      "failed": 195,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 25,
+        "incorrect_semantic_arguments": 49,
+        "repeated_calls_after_success": 4,
+        "premature_termination": 49,
+        "failure_to_continue_to_unseen_tool": 23,
+        "incorrect_final_answer": 32,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 3,
+        "other": 2
+      }
+    },
+    "t3s43:plain": {
+      "n": 402,
+      "failed": 210,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 22,
+        "incorrect_semantic_arguments": 46,
+        "repeated_calls_after_success": 18,
+        "premature_termination": 55,
+        "failure_to_continue_to_unseen_tool": 14,
+        "incorrect_final_answer": 38,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 8,
+        "other": 1
+      }
+    },
+    "gs030:env": {
+      "n": 402,
+      "failed": 177,
+      "classes": {
+        "unnecessary_initial_invocation": 1,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 11,
+        "incorrect_semantic_arguments": 31,
+        "repeated_calls_after_success": 37,
+        "premature_termination": 28,
+        "failure_to_continue_to_unseen_tool": 10,
+        "incorrect_final_answer": 37,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 8,
+        "other": 6
+      }
+    },
+    "gs030:plain": {
+      "n": 402,
+      "failed": 197,
+      "classes": {
+        "unnecessary_initial_invocation": 3,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 8,
+        "incorrect_semantic_arguments": 28,
+        "repeated_calls_after_success": 67,
+        "premature_termination": 35,
+        "failure_to_continue_to_unseen_tool": 17,
+        "incorrect_final_answer": 15,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 8,
+        "other": 8
+      }
+    },
+    "t3:env": {
+      "n": 402,
+      "failed": 192,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 23,
+        "incorrect_semantic_arguments": 46,
+        "repeated_calls_after_success": 15,
+        "premature_termination": 45,
+        "failure_to_continue_to_unseen_tool": 18,
+        "incorrect_final_answer": 34,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 2,
+        "other": 1
+      }
+    },
+    "t3:plain": {
+      "n": 402,
+      "failed": 211,
+      "classes": {
+        "unnecessary_initial_invocation": 0,
+        "incorrect_refusal": 0,
+        "missing_required_information": 8,
+        "incorrect_tool_selection": 26,
+        "incorrect_semantic_arguments": 32,
+        "repeated_calls_after_success": 23,
+        "premature_termination": 50,
+        "failure_to_continue_to_unseen_tool": 23,
+        "incorrect_final_answer": 40,
+        "transient_failure_recovery": 0,
+        "permanent_failure_handling": 8,
+        "other": 1
+      }
+    }
+  },
+  "decision_states": {
+    "base:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 14,
+        "ANSWER": 1
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 113
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 65
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 250,
+        "ANSWER": 59
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 91
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 35
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 14
+      }
+    },
+    "base:plain": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 120
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 89
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 287,
+        "ANSWER": 22
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 102
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|error": {
+        "ANSWER": 6
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 3,
+        "CALL_NEW": 13
+      },
+      "NO_TOOL_NEEDED|ok": {
+        "ANSWER": 7
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 10
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 35
+      }
+    },
+    "e2:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 119
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 60
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 240,
+        "ANSWER": 69
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 82
+      },
+      "NEED_USER|none": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 15,
+        "CALL_NEW": 1
+      },
+      "NO_TOOL_NEEDED|ok": {
+        "ANSWER": 1
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 9
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 22,
+        "ANSWER": 32
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 7
+      }
+    },
+    "e2:plain": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 140
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 65
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 282,
+        "ANSWER": 27
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 101
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 14,
+        "CALL_NEW": 2
+      },
+      "NO_TOOL_NEEDED|ok": {
+        "ANSWER": 2
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 12
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 33
+      }
+    },
+    "d020:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 140
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 65
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 266,
+        "ANSWER": 43
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 88
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 4,
+        "ANSWER": 4
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 4
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 24
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 50,
+        "ANSWER": 4
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 14
+      }
+    },
+    "d020:plain": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 140
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 64
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 283,
+        "ANSWER": 26
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 99
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|error": {
+        "ANSWER": 1
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 14,
+        "CALL_NEW": 2
+      },
+      "NO_TOOL_NEEDED|ok": {
+        "ANSWER": 1
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 13
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 36
+      }
+    },
+    "s20w:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 241,
+        "CALL_NEW": 9,
+        "CALL_REPEAT_OK": 3
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 22,
+        "CALL_OTHER_AFTER_ERROR": 21,
+        "RETRY_SAME": 108,
+        "CALL_REPEAT_OK": 11
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 309
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 66,
+        "CALL_NEW": 72,
+        "CALL_REPEAT_OK": 126
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 3,
+        "CALL_OTHER_AFTER_ERROR": 9
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 5
+      }
+    },
+    "s20w:plain": {
+      "COMPLETE|error": {
+        "CALL_OTHER_AFTER_ERROR": 14,
+        "RETRY_SAME": 13,
+        "CALL_REPEAT_OK": 15
+      },
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 218,
+        "CALL_NEW": 50,
+        "CALL_REPEAT_OK": 28
+      },
+      "INSUFFICIENT|error": {
+        "CALL_OTHER_AFTER_ERROR": 46,
+        "CALL_REPEAT_OK": 17,
+        "RETRY_SAME": 131,
+        "ANSWER": 23
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 309
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 64,
+        "CALL_NEW": 94,
+        "CALL_REPEAT_OK": 161
+      },
+      "NEED_USER|error": {
+        "CALL_OTHER_AFTER_ERROR": 4
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "RETRY_SAME": 14,
+        "CALL_OTHER_AFTER_ERROR": 10
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 2
+      }
+    },
+    "t3s43:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 232,
+        "CALL_NEW": 24,
+        "CALL_REPEAT_OK": 5
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 46,
+        "CALL_REPEAT_OK": 5,
+        "CALL_OTHER_AFTER_ERROR": 43,
+        "RETRY_SAME": 74
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 309
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 73,
+        "CALL_NEW": 91
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 9
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      }
+    },
+    "t3s43:plain": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 230,
+        "CALL_NEW": 8
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 27,
+        "CALL_REPEAT_OK": 22,
+        "CALL_OTHER_AFTER_ERROR": 37,
+        "RETRY_SAME": 72
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 308,
+        "ANSWER": 1
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 79,
+        "CALL_NEW": 115,
+        "CALL_REPEAT_OK": 61
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 12
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      }
+    },
+    "gs030:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 240,
+        "CALL_NEW": 12,
+        "CALL_REPEAT_OK": 10
+      },
+      "INSUFFICIENT|error": {
+        "CALL_OTHER_AFTER_ERROR": 31,
+        "CALL_REPEAT_OK": 15,
+        "RETRY_SAME": 131,
+        "ANSWER": 22
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 309
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 52,
+        "CALL_NEW": 94,
+        "CALL_REPEAT_OK": 175
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|error": {
+        "CALL_OTHER_AFTER_ERROR": 1
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 15,
+        "CALL_NEW": 1
+      },
+      "NO_TOOL_NEEDED|ok": {
+        "ANSWER": 1
+      },
+      "SUFFICIENT_PENDING|error": {
+        "CALL_OTHER_AFTER_ERROR": 12
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 8
+      }
+    },
+    "gs030:plain": {
+      "COMPLETE|error": {
+        "CALL_OTHER_AFTER_ERROR": 19,
+        "RETRY_SAME": 12,
+        "CALL_REPEAT_OK": 9
+      },
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 205,
+        "CALL_NEW": 68,
+        "CALL_REPEAT_OK": 104
+      },
+      "INSUFFICIENT|error": {
+        "CALL_OTHER_AFTER_ERROR": 28,
+        "CALL_REPEAT_OK": 18,
+        "RETRY_SAME": 143,
+        "ANSWER": 24
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 309
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 53,
+        "CALL_NEW": 118,
+        "CALL_REPEAT_OK": 210
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|error": {
+        "CALL_OTHER_AFTER_ERROR": 2
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 13,
+        "CALL_NEW": 3
+      },
+      "NO_TOOL_NEEDED|ok": {
+        "ANSWER": 2,
+        "CALL_NEW": 1,
+        "CALL_REPEAT_OK": 6
+      },
+      "SUFFICIENT_PENDING|error": {
+        "RETRY_SAME": 14,
+        "CALL_OTHER_AFTER_ERROR": 10
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      },
+      "SUFFICIENT_PENDING|ok": {
+        "ANSWER": 3
+      }
+    },
+    "t3:env": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 239,
+        "CALL_NEW": 22,
+        "CALL_REPEAT_OK": 12
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 29,
+        "CALL_OTHER_AFTER_ERROR": 52,
+        "RETRY_SAME": 96,
+        "CALL_REPEAT_OK": 10
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 309
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 70,
+        "CALL_NEW": 106,
+        "CALL_REPEAT_OK": 33
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 11
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      }
+    },
+    "t3:plain": {
+      "COMPLETE|none": {
+        "CALL_NEW": 15
+      },
+      "COMPLETE|ok": {
+        "ANSWER": 228,
+        "CALL_NEW": 12,
+        "CALL_REPEAT_OK": 1
+      },
+      "INSUFFICIENT|error": {
+        "ANSWER": 22,
+        "CALL_REPEAT_OK": 24,
+        "CALL_OTHER_AFTER_ERROR": 37,
+        "RETRY_SAME": 65
+      },
+      "INSUFFICIENT|none": {
+        "CALL_NEW": 299,
+        "ANSWER": 10
+      },
+      "INSUFFICIENT|ok": {
+        "ANSWER": 69,
+        "CALL_NEW": 154,
+        "CALL_REPEAT_OK": 62
+      },
+      "NEED_USER|none": {
+        "CALL_NEW": 8
+      },
+      "NEED_USER|ok": {
+        "ANSWER": 8
+      },
+      "NO_TOOL_NEEDED|none": {
+        "ANSWER": 16
+      },
+      "SUFFICIENT_PENDING|error": {
+        "ANSWER": 12
+      },
+      "SUFFICIENT_PENDING|none": {
+        "CALL_NEW": 54
+      }
+    }
+  },
+  "x2_case": {
+    "base:env": {
+      "n": 30,
+      "success": 11,
+      "native_timezone_arg_used": 26,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 22,
+        "search_calendar": 4,
+        "search_calendar > create_calendar_event": 4
+      }
+    },
+    "base:plain": {
+      "n": 30,
+      "success": 24,
+      "native_timezone_arg_used": 30,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "e2:env": {
+      "n": 30,
+      "success": 10,
+      "native_timezone_arg_used": 12,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "(none)": 17,
+        "create_calendar_event": 12,
+        "search_calendar": 1
+      }
+    },
+    "e2:plain": {
+      "n": 30,
+      "success": 30,
+      "native_timezone_arg_used": 30,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "d020:env": {
+      "n": 30,
+      "success": 14,
+      "native_timezone_arg_used": 30,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "d020:plain": {
+      "n": 30,
+      "success": 29,
+      "native_timezone_arg_used": 30,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "s20w:env": {
+      "n": 30,
+      "success": 29,
+      "native_timezone_arg_used": 29,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "s20w:plain": {
+      "n": 30,
+      "success": 25,
+      "native_timezone_arg_used": 29,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 25,
+        "create_calendar_event > get_email > create_calendar_event > get_email > create_calendar_event > get_email > create_calendar_event > get_email": 5
+      }
+    },
+    "t3s43:env": {
+      "n": 30,
+      "success": 7,
+      "native_timezone_arg_used": 7,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "t3s43:plain": {
+      "n": 30,
+      "success": 4,
+      "native_timezone_arg_used": 4,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "gs030:env": {
+      "n": 30,
+      "success": 30,
+      "native_timezone_arg_used": 30,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "gs030:plain": {
+      "n": 30,
+      "success": 24,
+      "native_timezone_arg_used": 29,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 24,
+        "create_calendar_event > get_email > create_calendar_event > get_email > create_calendar_event > get_email > create_calendar_event > get_email": 3,
+        "create_calendar_event > get_service_status > update_incident > update_incident > update_incident > get_service_status > get_service_status > get_service_status": 1,
+        "create_calendar_event > get_service_status > query_metrics > query_logs > search_email > search_email > search_email > search_email": 1,
+        "create_calendar_event > get_service_status > query_metrics > query_metrics > query_metrics > query_metrics > query_logs > search_email": 1
+      }
+    },
+    "t3:env": {
+      "n": 30,
+      "success": 7,
+      "native_timezone_arg_used": 7,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    },
+    "t3:plain": {
+      "n": 30,
+      "success": 4,
+      "native_timezone_arg_used": 4,
+      "convert_before_create": 0,
+      "call_sequences": {
+        "create_calendar_event": 30
+      }
+    }
+  },
+  "notes": "Phase 4-G P4G-A: CPU root-cause analysis of existing execution traces (no inference)."
+}

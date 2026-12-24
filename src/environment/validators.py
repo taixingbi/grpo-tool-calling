@@ -17,7 +17,9 @@ import re
 
 from . import answer as A
 from . import timeutil as T
-from .tools import TOOLS
+from .tools import ALL_TOOLS as TOOLS
+
+POLLING_TOOLS = {"get_report_status"}  # identical repeated calls are legitimate (P4-G)
 
 INVALID_CODES = {"UNKNOWN_TOOL", "INVALID_ARGUMENTS", "SCHEMA_VALIDATION_ERROR", "INVALID_ARGUMENT",
                  "INVALID_TRANSITION", "MALFORMED_TOOL_CALL"}
@@ -104,7 +106,7 @@ def redundant_calls(trace) -> int:
     hash is unchanged since the earlier identical call."""
     seen, n = {}, 0
     for s in trace:
-        if s["status"] != "ok" or not TOOLS.get(s["tool"]) or not TOOLS[s["tool"]].read_only:
+        if s["status"] != "ok" or not TOOLS.get(s["tool"]) or not TOOLS[s["tool"]].read_only or s["tool"] in POLLING_TOOLS:
             continue
         key = (s["tool"], json.dumps(s["effective_arguments"], sort_keys=True))
         if key in seen and seen[key] == s["state_sha256"]:

@@ -1,0 +1,133 @@
+{
+  "families": [
+    "P01_shipment_eta",
+    "P02_oncall_assign",
+    "P03_holiday_check",
+    "P04_report_polling",
+    "P05_answer_from_context",
+    "P06_no_capability",
+    "P07_missing_argument",
+    "P08_notes_then_convert",
+    "P09_conditional_metric",
+    "P10_write_then_report",
+    "P11_transient_new_tool",
+    "P12_permanent_new_tool"
+  ],
+  "tools_shown": [
+    "search_email",
+    "get_email",
+    "search_calendar",
+    "create_calendar_event",
+    "search_notes",
+    "get_service_status",
+    "query_metrics",
+    "query_logs",
+    "search_knowledge_base",
+    "get_incident",
+    "update_incident",
+    "calculate",
+    "convert_units",
+    "convert_timezone",
+    "lookup_reference_data",
+    "get_shipment_status",
+    "get_on_call",
+    "get_public_holidays",
+    "get_report_status"
+  ],
+  "sets": {
+    "dev": {
+      "path": "data/processed/p4g/dev_tasks.jsonl",
+      "sha256": "a1a6cdc8ededc89c6bf65ff14ae1c9c3aa27f6e843740bb8105c021dd04bf591",
+      "n": 192,
+      "by_category": {
+        "continuation": 32,
+        "multi_step_write": 16,
+        "termination": 32,
+        "legit_repeat": 16,
+        "no_tool": 32,
+        "clarify": 16,
+        "conditional": 16,
+        "retry": 16,
+        "permanent": 16
+      },
+      "by_tool_need": {
+        "required": 144,
+        "none": 48
+      },
+      "gate_failures": {},
+      "templates": [
+        "P01_shipment_eta.t0",
+        "P01_shipment_eta.t1",
+        "P02_oncall_assign.t0",
+        "P02_oncall_assign.t1",
+        "P03_holiday_check.t0",
+        "P03_holiday_check.t1",
+        "P04_report_polling.t0",
+        "P04_report_polling.t1",
+        "P05_answer_from_context.t0",
+        "P05_answer_from_context.t1",
+        "P06_no_capability.t0",
+        "P06_no_capability.t1",
+        "P07_missing_argument.t0",
+        "P07_missing_argument.t1",
+        "P08_notes_then_convert.t0",
+        "P08_notes_then_convert.t1",
+        "P09_conditional_metric.t0",
+        "P09_conditional_metric.t1",
+        "P10_write_then_report.t0",
+        "P10_write_then_report.t1",
+        "P11_transient_new_tool.t0",
+        "P11_transient_new_tool.t1",
+        "P12_permanent_new_tool.t0",
+        "P12_permanent_new_tool.t1"
+      ]
+    },
+    "confirm": {
+      "path": "data/processed/p4g/confirm_tasks.jsonl",
+      "sha256": "cf79f3a37ea034229648a38bcc226c641ecb614b977554cf60877f6959674089",
+      "n": 288,
+      "by_category": {
+        "continuation": 48,
+        "multi_step_write": 24,
+        "termination": 48,
+        "legit_repeat": 24,
+        "no_tool": 48,
+        "clarify": 24,
+        "conditional": 24,
+        "retry": 24,
+        "permanent": 24
+      },
+      "by_tool_need": {
+        "required": 216,
+        "none": 72
+      },
+      "gate_failures": {},
+      "templates": [
+        "P01_shipment_eta.t2",
+        "P01_shipment_eta.t3",
+        "P02_oncall_assign.t2",
+        "P02_oncall_assign.t3",
+        "P03_holiday_check.t2",
+        "P03_holiday_check.t3",
+        "P04_report_polling.t2",
+        "P04_report_polling.t3",
+        "P05_answer_from_context.t2",
+        "P05_answer_from_context.t3",
+        "P06_no_capability.t2",
+        "P06_no_capability.t3",
+        "P07_missing_argument.t2",
+        "P07_missing_argument.t3",
+        "P08_notes_then_convert.t2",
+        "P08_notes_then_convert.t3",
+        "P09_conditional_metric.t2",
+        "P09_conditional_metric.t3",
+        "P10_write_then_report.t2",
+        "P10_write_then_report.t3",
+        "P11_transient_new_tool.t2",
+        "P11_transient_new_tool.t3",
+        "P12_permanent_new_tool.t2",
+        "P12_permanent_new_tool.t3"
+      ]
+    }
+  }
+}

@@ -387,3 +387,66 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
               ["table"]), lookup_reference_data, 0.5, 50),
 ]}
 TOOL_NAMES = list(TOOLS)
+
+
+# ---------------------------------------------------------------- Phase 4-G additional tools
+# Shown ONLY to tasks that list them in task["tools"] (P4-G evaluation sets); the default tool list of
+# every earlier task stays the 15 tools above (TOOL_NAMES), so earlier prompts are byte-identical.
+# They read the task-specific `world["p4g"]` tables injected by the P4-G generator.
+def _p4g(w):
+    return w.get("p4g") or {}
+
+
+def get_shipment_status(w, a):
+    s = _p4g(w).get("shipments", {}).get(a["tracking_number"].strip().upper())
+    if not s:
+        raise ToolError("NOT_FOUND", f"no shipment with tracking number {a['tracking_number']}", "tracking_number")
+    return {"tracking_number": a["tracking_number"].strip().upper(), **s}
+
+
+def get_on_call(w, a):
+    r = _p4g(w).get("oncall", {}).get(a["team"])
+    if not r:
+        raise ToolError("NOT_FOUND", f"no on-call rota for team {a['team']}", "team")
+    return {"team": a["team"], **r}
+
+
+def get_public_holidays(w, a):
+    rows = _p4g(w).get("holidays", {}).get(a["country"], {}).get(str(a["year"]))
+    if rows is None:
+        raise ToolError("NOT_FOUND", f"no holiday calendar for {a['country']} {a['year']}", "country")
+    return {"country": a["country"], "year": a["year"], "holidays": rows}
+
+
+def get_report_status(w, a):
+    """Polling endpoint: a report becomes ready after `ready_after` status checks (identical repeated
+    calls are legitimate here). The poll counter lives in the episode's own world copy."""
+    p = _p4g(w)
+    r = p.get("reports", {}).get(a["report_id"])
+    if not r:
+        raise ToolError("NOT_FOUND", f"no report with id {a['report_id']}", "report_id")
+    polls = p.setdefault("_polls", {})
+    polls[a["report_id"]] = polls.get(a["report_id"], 0) + 1
+    if polls[a["report_id"]] < r["ready_after"]:
+        return {"report_id": a["report_id"], "status": "running", "progress_pct": 100 * polls[a["report_id"]] // r["ready_after"],
+                "message": "still generating; check again"}
+    return {"report_id": a["report_id"], "status": "ready", "download_url": r["url"], "rows": r["rows"]}
+
+
+COUNTRIES = ["US", "GB", "DE", "JP", "IN", "AU", "SG", "CA"]
+EXTRA_TOOLS: dict[str, Tool] = {t.name: t for t in [
+    Tool("get_shipment_status", "personal", "Track a parcel by its carrier tracking number: carrier, status, last scan and estimated delivery date.",
+         _obj({"tracking_number": {"type": "string", "minLength": 6, "maxLength": 20, "description": "Carrier tracking number."}},
+              ["tracking_number"]), get_shipment_status, 1.0, 150),
+    Tool("get_on_call", "enterprise", "Who is currently on call for an engineering team (primary and secondary, with email).",
+         _obj({"team": {"type": "string", "enum": ["platform", "payments", "identity", "search", "fulfillment", "data"],
+                        "description": "Team name."}}, ["team"]), get_on_call, 1.0, 100),
+    Tool("get_public_holidays", "utility", "List the public holidays of a country in a given year (date and name).",
+         _obj({"country": {"type": "string", "enum": COUNTRIES, "description": "ISO country code."},
+               "year": {"type": "integer", "minimum": 2020, "maximum": 2030, "description": "Calendar year."}},
+              ["country", "year"]), get_public_holidays, 0.5, 60),
+    Tool("get_report_status", "enterprise", "Check the status of an asynchronously generated report. Returns 'running' until it is ready, then a download link.",
+         _obj({"report_id": {"type": "string", "pattern": r"^RPT-\d{5}$", "description": "Report id, e.g. RPT-12345."}},
+              ["report_id"]), get_report_status, 0.5, 200),
+]}
+ALL_TOOLS: dict[str, Tool] = {**TOOLS, **EXTRA_TOOLS}
