@@ -11,6 +11,10 @@ before execution:
     MAX_OBJECTIONS per episode; the policy's second proposal is accepted (soft veto).
   * a call proposed on the last allowed turn is blocked by the guard and the policy gets ONE extra generation to
     answer (budget rule); if it still calls, the episode ends with max_turns as before.
+    guard_version "v1" (Phase 4-G, as registered and run) grants that extra generation only when the last-turn block's
+    rule was `final_turn`; a call blocked on the last turn by another rule (e.g. repeat_after_permanent_error)
+    pre-empted it and the episode ended without an answer (documented P4-G flaw). "v2" (default from Phase 4-H)
+    grants it after ANY guard block on the last turn and tells the policy that it is the last step.
 Controller LLM calls (C2/C3) go to a separate frozen judge model; their tokens and latency are logged per episode.
 """
 from __future__ import annotations
@@ -28,9 +32,11 @@ CONTROLLERS = ("c0", "c1", "c2", "c3", "c4")
 
 
 def run_controlled_episode(store: TaskStore, task_id: str, generate, tok, controller: str = "c0", judge=None,
-                           config: EnvConfig | None = None, seed: int = 0, prompt_format: str = "env") -> dict:
+                           config: EnvConfig | None = None, seed: int = 0, prompt_format: str = "env",
+                           guard_version: str = "v2") -> dict:
     """`judge(messages) -> (text, n_prompt_tokens, n_output_tokens, latency_s)` is required for c2/c3."""
     assert controller in CONTROLLERS
+    assert guard_version in ("v1", "v2")
     cfg = config or EnvConfig()
     env = ToolEnv(store, cfg)
     pub = env.reset(task_id, seed)
@@ -38,7 +44,7 @@ def run_controlled_episode(store: TaskStore, task_id: str, generate, tok, contro
     messages = initial_messages(pub["prompt"], prompt_format)
     st = ObsState.new(pub["prompt"], tools, cfg.max_tool_calls, cfg.max_turns)
     use_guard = controller in ("c1", "c3", "c4")
-    turns, ctl = [], {"controller": controller, "consults": [], "blocks": [], "objections": [], "extra_generations": 0,
+    turns, ctl = [], {"controller": controller, "guard_version": guard_version, "consults": [], "blocks": [], "objections": [], "extra_generations": 0,
                       "judge_prompt_tokens": 0, "judge_output_tokens": 0, "judge_latency_s": 0.0, "judge_parse_failures": 0}
     n_obj = 0
     t_ep = time.perf_counter()
@@ -121,6 +127,8 @@ def run_controlled_episode(store: TaskStore, task_id: str, generate, tok, contro
                                          "now with what you have.")
             if verdict:
                 rule, msg = verdict
+                if guard_version == "v2" and last_turn and rule != "final_turn":
+                    msg += " This is also the last step available for this request: reply to the user now with what you have."
                 ctl["blocks"].append({"turn": turn, "tool": c["name"] if isinstance(c["name"], str) else "?", "rule": rule})
                 obs = {"error": {"code": "CONTROLLER_BLOCKED", "rule": rule, "message": msg, "retryable": False}}
                 messages.append({"role": "tool", "name": c["name"] if isinstance(c["name"], str) else "?",
@@ -135,7 +143,8 @@ def run_controlled_episode(store: TaskStore, task_id: str, generate, tok, contro
                 break
         if env.terminated:
             break
-        if last_turn and use_guard and any(b["turn"] == turn and b["rule"] == "final_turn" for b in ctl["blocks"]):
+        if last_turn and use_guard and any(b["turn"] == turn and (b["rule"] == "final_turn" or guard_version == "v2")
+                                           for b in ctl["blocks"]):
             # budget rule: one extra generation to answer
             prompt = render(tok, messages, tools)
             g = generate(prompt, turn + 1, 0)

@@ -39,6 +39,8 @@ def main() -> int:
     ap.add_argument("--judge-max-tokens", type=int, default=96)
     ap.add_argument("--format", default="env", choices=["env", "plain"])
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--guard-version", default="v2", choices=["v1", "v2"],
+                    help="v1 = Phase 4-G as run (last-turn flaw); v2 = fixed last-turn answer opportunity (Phase 4-H)")
     a = ap.parse_args()
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(str(ROOT / "data/raw/qwen25_1p5b_tokenizer"))
@@ -71,7 +73,8 @@ def main() -> int:
         def gen(prompt, turn, sample):
             c = cl.complete(prompt, seed=42)
             return GenResult(c.text, c.n_prompt_tokens, c.n_output_tokens, c.latency_s, c.finish_reason)
-        r = run_controlled_episode(store, tid, gen, tok, a.controller, judge, cfg, prompt_format=a.format)
+        r = run_controlled_episode(store, tid, gen, tok, a.controller, judge, cfg, prompt_format=a.format,
+                                   guard_version=a.guard_version)
         r.update({"model": a.model, "split": store[tid]["split"], "family": store[tid]["family"], "category": store[tid]["category"]})
         return r
 
@@ -84,7 +87,7 @@ def main() -> int:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     ctl = [r["controller"] for r in rows]
-    meta = {"model": a.model, "controller": a.controller, "judge_model": a.judge_model if judge else None, "tasks_file": a.tasks,
+    meta = {"model": a.model, "controller": a.controller, "guard_version": a.guard_version, "judge_model": a.judge_model if judge else None, "tasks_file": a.tasks,
             "tasks_sha256": hashlib.sha256(open(a.tasks, "rb").read()).hexdigest(), "n_tasks": len(tasks), "prompt_format": a.format,
             "env_config": config_dict(cfg), "system_prompt_sha256": SYSTEM_PROMPT_SHA256, "wall_s": round(wall, 1),
             "success_rate": round(sum(r["validation"]["success"] for r in rows) / max(1, len(rows)), 4),
