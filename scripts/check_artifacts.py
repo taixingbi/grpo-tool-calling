@@ -14,6 +14,10 @@ SECRET = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{2
 THIRD_PARTY_ROW = re.compile(rb'"(sample_id|id)":\s*"(xlam60k|xlam_irrelevance|when2call|glaive)[-_:]')
 BAD_SUFFIX = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".parquet", ".gguf")
 MAX_BYTES = 10_000_000
+# per-episode / per-item run outputs of Phase 4 and later stay local (artifact policy D-043; P4-E incident D-054);
+# aggregate JSON, logs, metadata and training logs are tracked
+RUN_OUTPUT = re.compile(r"^results/p4e?_runs/.*\.jsonl$")
+RUN_OUTPUT_ALLOW = re.compile(r"/train_log_[A-Za-z0-9]+\.jsonl$")
 
 
 def main() -> int:
@@ -25,6 +29,8 @@ def main() -> int:
             data = open(f, "rb").read()
         except (FileNotFoundError, IsADirectoryError):
             continue
+        if RUN_OUTPUT.search(f) and not RUN_OUTPUT_ALLOW.search(f):
+            bad.append((f, "per-episode run output (keep local)"))
         if f.endswith(BAD_SUFFIX) or f.startswith(("data/raw/", "data/processed/", "checkpoints/")):
             bad.append((f, "weights/raw data path"))
         if len(data) > MAX_BYTES:

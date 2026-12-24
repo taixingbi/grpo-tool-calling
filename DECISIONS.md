@@ -537,3 +537,14 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - Checkpoints ge010 and ge020, selected on dev.
 
 *Accepted.*
+
+**D-054 · 2026-12-24 · Per-episode outputs committed by mistake (505ee33); untracked.**
+- **What happened:** commit 505ee33 included 18 per-item P4-E output files under `results/p4e_runs/w1/`, because `.gitignore` covered only `results/p4_runs/`. The files were:
+  - environment dev traces (synthetic);
+  - BFCL single-turn completions and scorer verdicts (ids, prompt hashes, our model's outputs);
+  - general-suite completions (ids and our model's outputs).
+- **What was not exposed:** no benchmark prompt or gold answer, no third-party dataset row, no secret and no weight. The same kind of model-output file was published in Phase 1 (`results/p1_runs/`). It still violated the Phase 4 artifact policy (D-043).
+- **Fix:** the files are untracked in a follow-up commit. `.gitignore` covers `results/p4e_runs/`. `check_artifacts.py` now blocks any `results/p4*_runs/**/*.jsonl` except training logs.
+- **History:** not rewritten (no force-push).
+
+*Accepted.*
