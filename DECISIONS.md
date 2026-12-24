@@ -660,3 +660,16 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not relaxed after results.**
 
 *Accepted.*
+
+**D-059 · 2026-12-24 · Phase 4-F window-1 dev results and selection (before the final window).**
+- Window 1 (gpu-node-1 only): 4 LoRA SFT runs from s20w (T1, T2, T3 seed 42, T3 seed 43; 60 steps, effective batch 16, lr 1e-4; 1,007–1,091 s training each) plus dev evaluation of the candidates and E2/s20w. All 14 plan jobs and 25 workstation jobs returned 0; reload checks: adapter diff 0.0, argmax agreement ≥ 0.987. vLLM downtime 5,812 s; health 200, test inference answered, GPU memory 15 MiB before restore.
+- No candidate passes all nine D-058 gates. Gates failed: T1 {3, 4, 7, 9}; T2 {4, 5, 6, 7, 9}; T3 {4, 5, 6, 7}; T3s43 {6, 7}.
+- Key dev numbers (env / plain success; unnecessary-call rate on 48 no-tool; BFCL MT dev accuracy / force-term; BFCL ST dev):
+  - s20w 57.3 / 47.4; 50.0%; 0.75% / 73.75%; 74.3%.
+  - E2 51.0 / 47.9; 43.8%; 6.50% / 2.25%; 76.7%.
+  - T3s43 72.9 / 66.2; 14.6%; 3.25% / 21.75%; 68.7%.
+  - T3 70.8 / 67.7; 27.1%; 2.50% / 40.0%; 69.3%.
+- Seed sensitivity is large: T3 seeds differ by 12.5 pp in unnecessary calls and 18 pp in MT force-termination on identical data.
+- Selected under the D-058 rule: **T3s43, as "best failing"** (7/9 gates). The final window evaluates T3s43, T3 (other seed), base, E2, d020, s20w and gs030 on the frozen confirm suites. Gates are recomputed on confirm and reported only; they are not relaxed.
+
+*Accepted.*

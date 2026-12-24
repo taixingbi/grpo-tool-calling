@@ -1,0 +1,36 @@
+# model|command (workstation): P4-F final evaluation, once
+t3s43|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model t3s43 --out results/p4f_runs/w2/t3s43_confirm.jsonl
+t3s43|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model t3s43 --out results/p4f_runs/w2/t3s43_confirmplain.jsonl
+t3s43|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model t3s43 --out results/p4f_runs/w2/t3s43_gsmconfirm.jsonl
+t3s43|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/t3s43_general.jsonl --model t3s43
+t3s43|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model t3s43 --out results/p4f_runs/w2/t3s43_bfcl_mt_confirm.jsonl
+t3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model t3 --out results/p4f_runs/w2/t3_confirm.jsonl
+t3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model t3 --out results/p4f_runs/w2/t3_confirmplain.jsonl
+t3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model t3 --out results/p4f_runs/w2/t3_gsmconfirm.jsonl
+t3|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/t3_general.jsonl --model t3
+t3|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model t3 --out results/p4f_runs/w2/t3_bfcl_mt_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model s20w --out results/p4f_runs/w2/s20w_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model s20w --out results/p4f_runs/w2/s20w_confirmplain.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model s20w --out results/p4f_runs/w2/s20w_gsmconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/s20w_general.jsonl --model s20w
+s20w|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model s20w --out results/p4f_runs/w2/s20w_bfcl_mt_confirm.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model e2 --out results/p4f_runs/w2/e2_confirm.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model e2 --out results/p4f_runs/w2/e2_confirmplain.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model e2 --out results/p4f_runs/w2/e2_gsmconfirm.jsonl
+e2|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/e2_general.jsonl --model e2
+e2|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model e2 --out results/p4f_runs/w2/e2_bfcl_mt_confirm.jsonl
+gs030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model gs030 --out results/p4f_runs/w2/gs030_confirm.jsonl
+gs030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model gs030 --out results/p4f_runs/w2/gs030_confirmplain.jsonl
+gs030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model gs030 --out results/p4f_runs/w2/gs030_gsmconfirm.jsonl
+gs030|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/gs030_general.jsonl --model gs030
+gs030|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model gs030 --out results/p4f_runs/w2/gs030_bfcl_mt_confirm.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model d020 --out results/p4f_runs/w2/d020_confirm.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model d020 --out results/p4f_runs/w2/d020_confirmplain.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model d020 --out results/p4f_runs/w2/d020_gsmconfirm.jsonl
+d020|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/d020_general.jsonl --model d020
+d020|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model d020 --out results/p4f_runs/w2/d020_bfcl_mt_confirm.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model base --out results/p4f_runs/w2/base_confirm.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --format plain --model base --out results/p4f_runs/w2/base_confirmplain.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model base --out results/p4f_runs/w2/base_gsmconfirm.jsonl
+base|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w2/base_general.jsonl --model base
+base|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model base --out results/p4f_runs/w2/base_bfcl_mt_confirm.jsonl

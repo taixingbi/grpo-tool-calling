@@ -1,0 +1,16 @@
+# Phase 4-F final window (D-058, run once): confirmatory suites for the selected checkpoint(s) and the references.
+# requires: prompts/p1_prompts_native.jsonl scripts/gpu/generate_vllm.py scripts/gpu/serve_model.sh ckpt/p4f/T3s43/merged/model.safetensors ckpt/p4f/T3/merged/model.safetensors ckpt/p4e/S20w/merged/model.safetensors ckpt/E2/merged/model.safetensors ckpt/p4e/GS/step030/merged/model.safetensors ckpt/p4/D/step020/merged/model.safetensors
+p4f_w2_bfclho_t3s43|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_t3s43.jsonl --select holdout --model ckpt/p4f/T3s43/merged
+p4f_w2_bfclho_t3|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_t3.jsonl --select holdout --model ckpt/p4f/T3/merged
+p4f_w2_bfclho_s20w|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_s20w.jsonl --select holdout --model ckpt/p4e/S20w/merged
+p4f_w2_bfclho_e2|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_e2.jsonl --select holdout --model ckpt/E2/merged
+p4f_w2_bfclho_gs030|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_gs030.jsonl --select holdout --model ckpt/p4e/GS/step030/merged
+p4f_w2_bfclho_d020|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_d020.jsonl --select holdout --model ckpt/p4/D/step020/merged
+p4f_w2_bfclho_base|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w2_bfclho_base.jsonl --select holdout
+p4f_w2_serve_t3s43|2400|bash scripts/gpu/serve_model.sh t3s43 ckpt/p4f/T3s43/merged
+p4f_w2_serve_t3|2400|bash scripts/gpu/serve_model.sh t3 ckpt/p4f/T3/merged
+p4f_w2_serve_s20w|2400|bash scripts/gpu/serve_model.sh s20w ckpt/p4e/S20w/merged
+p4f_w2_serve_e2|2400|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged
+p4f_w2_serve_gs030|2400|bash scripts/gpu/serve_model.sh gs030 ckpt/p4e/GS/step030/merged
+p4f_w2_serve_d020|2400|bash scripts/gpu/serve_model.sh d020 ckpt/p4/D/step020/merged
+p4f_w2_serve_base|2400|bash scripts/gpu/serve_model.sh base base
