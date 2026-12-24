@@ -1,0 +1,15 @@
+# model|command (workstation): Paper 1 window 1 (D-066)
+base|scp -q gpu-node-1:grpo-tool-calling/runs/p1_w1_embeddings.npz data/processed/paper1/embeddings.npz
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode zero --suite main --out results/paper1_runs/w1/base_zero_main.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode zero --suite robust --out results/paper1_runs/w1/base_zero_robust.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode zero --suite retrieval --emb data/processed/paper1/embeddings.npz --out results/paper1_runs/w1/base_zero_retrieval.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode zero --suite latency --out results/paper1_runs/w1/base_zero_latency.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode few --suite main --out results/paper1_runs/w1/base_few_main.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode few --suite robust --out results/paper1_runs/w1/base_few_robust.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode few --suite retrieval --emb data/processed/paper1/embeddings.npz --out results/paper1_runs/w1/base_few_retrieval.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode few --suite latency --out results/paper1_runs/w1/base_few_latency.jsonl
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model base --mode native --suite main --out results/paper1_runs/w1/base_native_main.jsonl
+e2|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model e2 --mode native --suite main --out results/paper1_runs/w1/e2_native_main.jsonl
+e2|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model e2 --mode zero --suite main --out results/paper1_runs/w1/e2_zero_main.jsonl
+t3s43|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model t3s43 --mode native --suite main --out results/paper1_runs/w1/t3s43_native_main.jsonl
+t3s43|.venv/bin/python -I paper1-tool-routing/scripts/p1c_llm.py --model t3s43 --mode zero --suite main --out results/paper1_runs/w1/t3s43_zero_main.jsonl

@@ -115,52 +115,93 @@ class EmbeddingRouter(ScoreRouter):
         return [float(q @ self.emb[tool_text(c)]) for c in ex["candidates"]]
 
 
-class SupervisedRouter(ScoreRouter):
-    """Pairwise logistic regression: P(candidate is the gold | request, candidate) from features; NO_CALL if the best
-    candidate's probability is below tau. Trained with plain gradient descent (numpy)."""
+class SupervisedRouter:
+    """Conventional two-stage supervised reference (trained on the training split, seen tools only; NOT zero-shot):
+      ranker      logistic regression P(gold | request, candidate) over per-candidate lexical (+ embedding) features
+      call gate   logistic regression P(a tool should be called | request, candidate set) over item-level features
+                  (best / second-best ranker score, BM25 and embedding maxima, K)
+    Route: NO_CALL if P(call) < tau (tau tuned on dev), else the top-ranked candidate. Plain numpy gradient descent."""
     name = "supervised_lr"
 
     def __init__(self, bm25: BM25Router, emb: EmbeddingRouter | None = None):
         self.bm25, self.embr = bm25, emb
         self.kw = KeywordRouter()
-        self.w = None
+        self.tau = 0.5
 
     def feats(self, ex):
         b = self.bm25.scores(ex)
         k = self.kw.scores(ex)
         e = self.embr.scores(ex) if self.embr else [0.0] * len(b)
         q = set(tokens(ex["request"]))
-        F = []
-        bmax, emax = max(b) if b else 0, max(e) if e else 0
-        border = np.argsort(-np.array(b)) if b else []
+        bmax, emax = max(b), max(e)
+        border = np.argsort(-np.array(b))
         rank = {int(i): r for r, i in enumerate(border)}
+        F = []
         for i, c in enumerate(ex["candidates"]):
             nt = set(tokens(c["name"]))
-            F.append([1.0, b[i], b[i] - bmax, k[i], len(q & nt) / (len(nt) or 1), e[i], e[i] - emax, 1.0 / (1 + rank[i]),
-                      math.log(len(ex["candidates"]))])
-        return np.array(F, dtype=float)
+            F.append([1.0, b[i], b[i] - bmax, k[i], len(q & nt) / (len(nt) or 1), e[i], e[i] - emax, 1.0 / (1 + rank[i])])
+        return np.array(F, dtype=float), b, e
 
-    def fit(self, train, epochs=300, lr=0.5, l2=1e-3):
-        X, y = [], []
+    @staticmethod
+    def _lr(X, y, epochs=400, lr=0.3, l2=1e-3, balanced=True):
+        mu, sd = X.mean(0), X.std(0) + 1e-9
+        mu[0], sd[0] = 0.0, 1.0
+        Xn = (X - mu) / sd
+        w = np.zeros(X.shape[1])
+        pos = y.mean()
+        sw = np.where(y == 1, 0.5 / pos, 0.5 / (1 - pos)) if balanced else np.ones_like(y)
+        for _ in range(epochs):
+            p = 1 / (1 + np.exp(-np.clip(Xn @ w, -30, 30)))
+            w -= lr * (Xn.T @ ((p - y) * sw) / len(y) + l2 * w)
+        return w, mu, sd
+
+    def _rank_scores(self, F):
+        return 1 / (1 + np.exp(-np.clip(((F - self.mu) / self.sd) @ self.w, -30, 30)))
+
+    def _gate_feats(self, ex, F, b, e):
+        r = np.sort(self._rank_scores(F))[::-1]
+        r2 = r[1] if len(r) > 1 else 0.0
+        bs = sorted(b, reverse=True)
+        es = sorted(e, reverse=True)
+        return [1.0, r[0], r[0] - r2, bs[0], bs[0] - (bs[1] if len(bs) > 1 else 0.0), es[0], es[0] - (es[1] if len(es) > 1 else 0.0),
+                math.log(len(b))]
+
+    def fit(self, train):
+        X, y, items = [], [], []
         for ex in train:
-            F = self.feats(ex)
+            F, b, e = self.feats(ex)
+            items.append((ex, F, b, e))
+            if ex["label"] != "tool":
+                continue
             for i, c in enumerate(ex["candidates"]):
                 X.append(F[i])
                 y.append(1.0 if c["tool_id"] in ex["gold"] else 0.0)
-        X, y = np.array(X), np.array(y)
-        self.mu, self.sd = X.mean(0), X.std(0) + 1e-9
-        self.mu[0], self.sd[0] = 0.0, 1.0
-        Xn = (X - self.mu) / self.sd
-        w = np.zeros(X.shape[1])
-        pos = y.mean()
-        sw = np.where(y == 1, 0.5 / pos, 0.5 / (1 - pos))
-        for _ in range(epochs):
-            p = 1 / (1 + np.exp(-Xn @ w))
-            g = Xn.T @ ((p - y) * sw) / len(y) + l2 * w
-            w -= lr * g
-        self.w = w
+        self.w, self.mu, self.sd = self._lr(np.array(X), np.array(y))
+        G = np.array([self._gate_feats(ex, F, b, e) for ex, F, b, e in items])
+        gy = np.array([1.0 if ex["label"] == "tool" else 0.0 for ex, *_ in items])
+        self.gw, self.gmu, self.gsd = self._lr(G, gy)
         return self
 
-    def scores(self, ex):
-        F = (self.feats(ex) - self.mu) / self.sd
-        return list(1 / (1 + np.exp(-F @ self.w)))
+    def p_call(self, ex):
+        F, b, e = self.feats(ex)
+        g = (np.array(self._gate_feats(ex, F, b, e)) - self.gmu) / self.gsd
+        return float(1 / (1 + np.exp(-np.clip(g @ self.gw, -30, 30)))), F
+
+    def route_ex(self, ex):
+        pc, F = self.p_call(ex)
+        if pc < self.tau:
+            return NO_CALL
+        return ex["candidates"][int(np.argmax(self._rank_scores(F)))]["tool_id"]
+
+    def tune(self, dev):
+        S = []
+        for ex in dev:
+            pc, F = self.p_call(ex)
+            S.append((ex, pc, ex["candidates"][int(np.argmax(self._rank_scores(F)))]["tool_id"]))
+        best = (-1, 0.5)
+        for t in sorted({round(x[1], 4) for x in S}) + [1.01]:
+            ok = sum(((top if pc >= t else NO_CALL) in ex["gold"]) for ex, pc, top in S)
+            if ok > best[0]:
+                best = (ok, t)
+        self.tau = best[1]
+        return self.tau

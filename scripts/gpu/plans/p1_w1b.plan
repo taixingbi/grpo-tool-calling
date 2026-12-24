@@ -1,0 +1,5 @@
+# Paper 1 window 1b (D-066): rerun after the 1a abort (client URL bug, fixed); embeddings already computed in 1a.
+# robustness, retrieval, latency, native format); historical references E2 and T3s43 (native + zero-shot). No training.
+p1_w1b_serve_base|7200|bash scripts/gpu/serve_model.sh base base
+p1_w1b_serve_e2|2400|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged
+p1_w1b_serve_t3s43|2400|bash scripts/gpu/serve_model.sh t3s43 ckpt/p4f/T3s43/merged

@@ -887,3 +887,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - BM25 / embedding top-5 / top-10 retrieval filtering of K = 100 items (candidate recall plus final accuracy).
 
 *Accepted.*
+
+**D-067 · 2026-12-24 · Phase 4-H outcome (closeout; archived under D-065).**
+- **Primary result, H2 vs H0 (T3s43), P4-H confirm (unseen support domain, 256 tasks), three-seed mean:**
+
+  | Measure | Δ (pp) | 95% CI |
+  |---|---:|---|
+  | Success | +32.2 | [+17.6, +47.1] |
+  | Semantic-argument accuracy | +32.9 | [+17.7, +49.3] |
+
+  - All seeds are positive. Seed SD is 4.5 / 4.1 pp, above the registered 3 pp, so the result is not "stable".
+- **Gates:** 11 of 12 pass. **Gate 2 (clarification) fails as registered**, so H2 does not pass D-063.
+- **Post-hoc clarification correction** (validator-consistent detector, found after the results): +10.4 pp with seeds +25 / +18.75 / −12.5. It is reported, but it does not change the verdict.
+- **Transfer to other task logic** is small and uncertain:
+  - P4-F confirm +3.5 [−1.6, +8.7];
+  - P4-G confirm +3.5 [−8.1, +15.6];
+  - P4-G clarification falls in 2 of 3 seeds.
+- **Capability:** no material drift vs H0 on fresh GSM8K / IFEval / NQ, fresh GSM8K-with-tools, BFCL ST and BFCL MT.
+- **H1 (no replay):** GSM8K-with-tools −9.0 pp and BFCL ST −2.2 pp, so replay matters.
+- **H3 (from s20w):** about H2 in-domain (+3.0 [−4.0, +10.7]), with GSM8K-with-tools 20 pp lower.
+- **GPU:** 2 windows; downtime 8,266 s + 1,858 s; every restore verified.
+- **Decision:** Phase 4-H is concluded. No further agent-execution training. The line is archived (D-065).
+
+*Accepted.*

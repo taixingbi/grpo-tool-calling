@@ -1,0 +1,7 @@
+# Paper 1 window 1 (D-066): bge-m3 embeddings of benchmark texts; frozen Qwen2.5-1.5B-Instruct (zero / few-shot,
+# robustness, retrieval, latency, native format); historical references E2 and T3s43 (native + zero-shot). No training.
+# requires: data/processed/paper1/embed_texts.jsonl scripts/gpu/embed_bge.py scripts/gpu/serve_model.sh ckpt/E2/merged/model.safetensors ckpt/p4f/T3s43/merged/model.safetensors
+p1_w1_embed|1200|.venv-gpu/bin/python scripts/gpu/embed_bge.py data/processed/paper1/embed_texts.jsonl runs/p1_w1_embeddings.npz
+p1_w1_serve_base|7200|bash scripts/gpu/serve_model.sh base base
+p1_w1_serve_e2|2400|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged
+p1_w1_serve_t3s43|2400|bash scripts/gpu/serve_model.sh t3s43 ckpt/p4f/T3s43/merged

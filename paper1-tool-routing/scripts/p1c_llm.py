@@ -70,6 +70,7 @@ def main() -> int:
     ap.add_argument("--max-tokens", type=int, default=16)
     ap.add_argument("--max-prompt-tokens", type=int, default=30000)
     ap.add_argument("--emb", default=None)
+    ap.add_argument("--limit", type=int, default=None, help="smoke test: first N items only")
     a = ap.parse_args()
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(str(ROOT / "data/raw/qwen25_1p5b_tokenizer"))
@@ -84,8 +85,10 @@ def main() -> int:
     else:
         items = [e for e in load("confirm") if e["track"] in ("seen", "unseen_tool")][:200]
         a.workers = 1
+    if a.limit:
+        items = items[: a.limit]
     max_tokens = 128 if a.mode == "native" else a.max_tokens
-    cl = CompletionClient(f"{a.endpoint}/v1/completions", a.model, max_tokens=max_tokens)
+    cl = CompletionClient(a.endpoint, a.model, max_tokens=max_tokens)   # the client appends /v1/completions
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 
     def one(ex):
