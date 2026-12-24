@@ -1,0 +1,12 @@
+{
+  "model": "f030",
+  "endpoint_models": [
+    "f030"
+  ],
+  "n": 700,
+  "wall_s": 29.9,
+  "output_tokens": 90600,
+  "truncated": 19,
+  "errors": 0,
+  "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"
+}

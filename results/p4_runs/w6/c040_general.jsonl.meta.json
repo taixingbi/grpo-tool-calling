@@ -1,0 +1,12 @@
+{
+  "model": "c040",
+  "endpoint_models": [
+    "c040"
+  ],
+  "n": 700,
+  "wall_s": 38.2,
+  "output_tokens": 121761,
+  "truncated": 13,
+  "errors": 0,
+  "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"
+}

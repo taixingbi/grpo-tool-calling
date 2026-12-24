@@ -14,7 +14,7 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 3 (executable environment) is complete and awaiting review. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status:** Phase 4 (execution-grounded GRPO pilot) is complete and awaiting review. Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -31,6 +31,14 @@ Details: [P2_sft_evaluation.md](reports/P2_sft_evaluation.md).
 - **General capability:** E2 regresses on GSM8K (−7.0 pp, p = 0.016).
 
 Details: [P3_execution_baseline.md](reports/P3_execution_baseline.md), [P3_failure_analysis.md](reports/P3_failure_analysis.md).
+
+**GRPO pilot result (P4):** genuine multi-turn GRPO in the executable environment (per-rollout environments, assistant-token-only loss, reward R3 = success + partial progress − penalties, calibrated first), 40 steps per arm, checkpoints selected on dev, holdouts evaluated once in a single same-window comparison.
+- **E2 + GRPO (arm D)** is the only arm whose gain transfers: pooled holdouts **32.3% → 38.8%** (+6.5 pp, template-cluster CI [+0.5, +12.9], McNemar p < 0.001), mostly on unseen tools. Incorrect refusals 33% → 19%. No material regression: GSM8K/IFEval/NQ ±1.5 pp, BFCL single-turn −2.3 pp (within the pre-registered −3), BFCL multi-turn +0.5 pp.
+- **Base + GRPO (arm C):** +9.4 pp on dev, but only +1.0 pp on holdouts (n.s.).
+- **GRPO alone never solved a dependent multi-step or transient-retry task:** 0 successes on C1/C2/G1/G6 in training and evaluation. Only execution SFT on 200 verified demonstrations (arms E, F) made C1/G1/G6 reachable (holdout_id 16–19 of 24). It also caused heavy over-calling and a material BFCL regression (single-turn −24 pp).
+- **No arm met all five pre-registered pilot criteria.** Recommendation: **NO-GO** for scaling GRPO as configured (details in [P4D_training_results.md](reports/P4D_training_results.md)).
+
+Details: [P4D_training_results.md](reports/P4D_training_results.md), [P4_failure_analysis.md](reports/P4_failure_analysis.md), [P4_regression_analysis.md](reports/P4_regression_analysis.md).
 
 **Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
@@ -81,15 +89,25 @@ make p3-window-pilot p3-window-full
 make p3-eval            # metrics, transitions, BFCL multi-turn scoring, general-capability comparison
 ```
 
+## Phase 4 GRPO
+
+```bash
+make p4-calibrate p4-data grpo-test   # reward calibration, pools + demonstrations, GRPO unit tests (CPU)
+make p4-deploy                        # code, configs, pools, plans -> gpu-node-1 (no GPU use)
+# GPU windows (each stops the shared vLLM service; restored by trap + watchdog, verified):
+make p4-window-signal grpo-smoke grpo-pilot grpo-final
+make grpo-eval                        # same-window paired comparisons -> results/P4_comparison.json
+```
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `src/datasets/` | canonical schema and validator (`schema.py`), type normalization, source adapters (xLAM, Glaive, BFCL) |
-| `src/training/` | assistant-only loss masking for the Qwen native template (`masking.py`); LoRA SFT trainer run on the GPU host (`sft_train.py`) |
+| `src/training/` | assistant-only loss masking for the Qwen native template (`masking.py`); LoRA SFT trainer run on the GPU host (`sft_train.py`); multi-turn GRPO (`grpo/episode.py` token-level episodes, `grpo/loss.py`, `grpo_train.py`) |
 | `src/evaluation/` | native Qwen tool-call parser (`parser.py`, lenient and BFCL-exact modes); scorer, metrics and error taxonomy (`scorer.py`); IFEval strict checks (`ifeval_lite.py`) |
 | `src/environment/` | Phase 3 executable environment: `ToolEnv`, tool registry, synthetic world, task families, validators, rollout, replay |
-| `src/rewards/` | raw reward components for Phase 4 (`env_reward.py`; no default weights) |
+| `src/rewards/` | raw reward components (`env_reward.py`) and the Phase 4 GRPO rewards R1–R3 (`grpo_reward.py`) |
 | `src/inference/` | OpenAI-compatible completion client used by the Phase 3 drivers |
 | `scripts/bfcl_mt/` | BFCL multi-turn: safe executor sidecar, entry export, official scoring with the safe executor |
 | `scripts/` | downloads, audit, split freezing, prompt rendering, official-scorer bridge, scorer-validation suite, P1 evaluation |
@@ -98,7 +116,7 @@ make p3-eval            # metrics, transitions, BFCL multi-turn scoring, general
 | `configs/` | `sft.yaml` (Phase 2, used); draft configs for later phases |
 | `data/manifests/` | tracked provenance: repo, revision, license, sha256 per file; `derived/` holds the hashes of every training pool and tokenized mixture |
 | `data/raw`, `data/processed`, `checkpoints/` | git-ignored |
-| `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md). P2: [dataset audit](reports/P2_dataset_audit.md), [loss masking](reports/P2_loss_masking.md), [SFT smoke](reports/P2_sft_smoke.md), [data ablation](reports/P2_data_ablation.md), [training](reports/P2_sft_training.md), [evaluation](reports/P2_sft_evaluation.md), [failure transitions](reports/P2_failure_transitions.md), [GPU execution](reports/P2_gpu_execution.md). P3: [environment design](reports/P3_environment_design.md), [task dataset audit](reports/P3_task_dataset_audit.md), [environment validation](reports/P3_environment_validation.md), [execution baseline](reports/P3_execution_baseline.md), [failure analysis](reports/P3_failure_analysis.md), [reward interface](reports/P3_reward_interface.md), [general-capability regression](reports/P3_general_capability_regression.md) |
+| `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md). P2: [dataset audit](reports/P2_dataset_audit.md), [loss masking](reports/P2_loss_masking.md), [SFT smoke](reports/P2_sft_smoke.md), [data ablation](reports/P2_data_ablation.md), [training](reports/P2_sft_training.md), [evaluation](reports/P2_sft_evaluation.md), [failure transitions](reports/P2_failure_transitions.md), [GPU execution](reports/P2_gpu_execution.md). P3: [environment design](reports/P3_environment_design.md), [task dataset audit](reports/P3_task_dataset_audit.md), [environment validation](reports/P3_environment_validation.md), [execution baseline](reports/P3_execution_baseline.md), [failure analysis](reports/P3_failure_analysis.md), [reward interface](reports/P3_reward_interface.md), [general-capability regression](reports/P3_general_capability_regression.md). P4: [reward calibration](reports/P4A_reward_calibration.md), [learning signal](reports/P4B_learning_signal.md), [GRPO implementation](reports/P4C_grpo_implementation.md), [training results](reports/P4D_training_results.md), [failure analysis](reports/P4_failure_analysis.md), [regression analysis](reports/P4_regression_analysis.md), [GPU execution](reports/P4_gpu_execution.md) |
 | `results/` | tracked metrics |
 
 ## Canonical sample

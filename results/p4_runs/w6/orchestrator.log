@@ -1,0 +1,429 @@
+[2026-12-22T23:14:51-05:00] orch: start plan scripts/gpu/plans/p2_w4_final.plan (watchdog 45 min)
+[2026-12-22T23:14:52-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 395678, engine pids [ 395736 395737 ], GPU 20205 MiB, 0 %
+[2026-12-22T23:14:52-05:00] open: watchdog pid 396489 armed; forced restore at 2026-12-22T23:59:52-05:00
+[2026-12-22T23:14:52-05:00] open: stopping service: SIGTERM to verified listener pid 395678
+[2026-12-22T23:14:54-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-22T23:14:54-05:00] orch: job p2_final_E0_holdout start (max 1200s)
+started p2_final_E0_holdout pid 396542
+p2_final_E0_holdout rc=0 wall=179s
+INFO 12-22 23:15:07 [llm.py:388] Supported tasks: ['generate']
+{"n": 3175, "generation_wall_s": 164.81, "output_tokens": 236671, "truncated": 11, "output_tokens_per_s": 1436.0}
+[2026-12-22T23:17:54-05:00] orch: job p2_final_E0_holdout rc=0
+[2026-12-22T23:17:54-05:00] orch: job p2_final_E2_holdout start (max 1200s)
+started p2_final_E2_holdout pid 396881
+p2_final_E2_holdout rc=0 wall=164s
+INFO 12-22 23:18:05 [llm.py:388] Supported tasks: ['generate']
+{"n": 3175, "generation_wall_s": 150.07, "output_tokens": 159309, "truncated": 2, "output_tokens_per_s": 1061.5}
+[2026-12-22T23:20:39-05:00] orch: job p2_final_E2_holdout rc=0
+[2026-12-22T23:20:39-05:00] orch: job p2_final_E0_confirm start (max 900s)
+started p2_final_E0_confirm pid 397153
+p2_final_E0_confirm rc=0 wall=16s
+INFO 12-22 23:20:49 [llm.py:388] Supported tasks: ['generate']
+{"n": 166, "generation_wall_s": 4.26, "output_tokens": 7849, "truncated": 0, "output_tokens_per_s": 1841.9}
+[2026-12-22T23:20:59-05:00] orch: job p2_final_E0_confirm rc=0
+[2026-12-22T23:20:59-05:00] orch: job p2_final_E2_confirm start (max 900s)
+started p2_final_E2_confirm pid 397312
+p2_final_E2_confirm rc=0 wall=18s
+INFO 12-22 23:21:10 [llm.py:388] Supported tasks: ['generate']
+{"n": 166, "generation_wall_s": 3.85, "output_tokens": 7283, "truncated": 0, "output_tokens_per_s": 1893.9}
+[2026-12-22T23:21:19-05:00] orch: job p2_final_E2_confirm rc=0
+[2026-12-22T23:21:19-05:00] orch: job p2_final_E0_latency start (max 900s)
+started p2_final_E0_latency pid 397471
+p2_final_E0_latency rc=0 wall=29s
+INFO 12-22 23:21:30 [llm.py:388] Supported tasks: ['generate']
+{"n": 50, "generation_wall_s": 17.59, "output_tokens": 3063, "truncated": 0, "output_tokens_per_s": 174.2}
+[2026-12-22T23:21:49-05:00] orch: job p2_final_E0_latency rc=0
+[2026-12-22T23:21:49-05:00] orch: job p2_final_E2_latency start (max 900s)
+started p2_final_E2_latency pid 397631
+p2_final_E2_latency rc=0 wall=28s
+INFO 12-22 23:22:00 [llm.py:388] Supported tasks: ['generate']
+{"n": 50, "generation_wall_s": 14.38, "output_tokens": 2435, "truncated": 0, "output_tokens_per_s": 169.3}
+[2026-12-22T23:22:19-05:00] orch: job p2_final_E2_latency rc=0
+[2026-12-22T23:22:19-05:00] orch: plan complete
+[2026-12-22T23:22:19-05:00] orch: closing window (trap)
+[2026-12-22T23:22:19-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-22T23:22:19-05:00] close: launching original service
+[2026-12-22T23:22:44-05:00] close: health 200 after 25 s
+[2026-12-22T23:22:44-05:00] close: downtime 472 s (SIGTERM -> health 200)
+[2026-12-22T23:22:45-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-22T23:22:45-05:00] close: verified: test inference answered 4
+[2026-12-22T23:22:45-05:00] close: watchdog stopped
+[2026-12-22T23:22:45-05:00] orch: close rc=0
+[2026-12-23T07:51:13-05:00] orch: start plan scripts/gpu/plans/p3_w1_pilot.plan (watchdog 75 min)
+[2026-12-23T07:51:13-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 397817, engine pids [ 397873 397874 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:51:13-05:00] open: watchdog pid 402260 armed; forced restore at 2026-12-23T09:06:13-05:00
+[2026-12-23T07:51:13-05:00] open: stopping service: SIGTERM to verified listener pid 397817
+[2026-12-23T07:51:15-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T07:51:15-05:00] orch: job p3_w1_serve_base start (max 1800s)
+started p3_w1_serve_base pid 402332
+p3_w1_serve_base rc=0 wall=46s
+(APIServer pid=402341) INFO:     Waiting for application shutdown.
+(APIServer pid=402341) INFO:     Application shutdown complete.
+[2026-12-23T07:52:05-05:00] orch: job p3_w1_serve_base rc=0
+[2026-12-23T07:52:05-05:00] orch: job p3_w1_serve_e2 start (max 1800s)
+started p3_w1_serve_e2 pid 402615
+p3_w1_serve_e2 rc=0 wall=38s
+(APIServer pid=402627) INFO:     Waiting for application shutdown.
+(APIServer pid=402627) INFO:     Application shutdown complete.
+[2026-12-23T07:52:45-05:00] orch: job p3_w1_serve_e2 rc=0
+[2026-12-23T07:52:45-05:00] orch: plan complete
+[2026-12-23T07:52:45-05:00] orch: closing window (trap)
+[2026-12-23T07:52:46-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T07:52:46-05:00] close: launching original service
+[2026-12-23T07:53:11-05:00] close: health 200 after 25 s
+[2026-12-23T07:53:11-05:00] close: downtime 118 s (SIGTERM -> health 200)
+[2026-12-23T07:53:11-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T07:53:11-05:00] close: verified: test inference answered 4
+[2026-12-23T07:53:11-05:00] close: watchdog stopped
+[2026-12-23T07:53:11-05:00] orch: close rc=0
+[2026-12-23T07:59:07-05:00] orch: start plan scripts/gpu/plans/p3_w2_full.plan (watchdog 230 min)
+[2026-12-23T07:59:07-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 402977, engine pids [ 403029 403030 ], GPU 20205 MiB, 0 %
+[2026-12-23T07:59:07-05:00] open: watchdog pid 403830 armed; forced restore at 2026-12-23T11:49:07-05:00
+[2026-12-23T07:59:07-05:00] open: stopping service: SIGTERM to verified listener pid 402977
+[2026-12-23T07:59:09-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T07:59:09-05:00] orch: job p3_w2_serve_base start (max 5400s)
+started p3_w2_serve_base pid 403920
+p3_w2_serve_base rc=0 wall=396s
+(APIServer pid=403929) INFO:     Waiting for application shutdown.
+(APIServer pid=403929) INFO:     Application shutdown complete.
+[2026-12-23T08:05:50-05:00] orch: job p3_w2_serve_base rc=0
+[2026-12-23T08:05:50-05:00] orch: job p3_w2_serve_e2 start (max 6600s)
+started p3_w2_serve_e2 pid 404399
+p3_w2_serve_e2 rc=0 wall=527s
+(APIServer pid=404411) INFO:     Waiting for application shutdown.
+(APIServer pid=404411) INFO:     Application shutdown complete.
+[2026-12-23T08:14:40-05:00] orch: job p3_w2_serve_e2 rc=0
+[2026-12-23T08:14:40-05:00] orch: plan complete
+[2026-12-23T08:14:40-05:00] orch: closing window (trap)
+[2026-12-23T08:14:40-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T08:14:40-05:00] close: launching original service
+[2026-12-23T08:15:05-05:00] close: health 200 after 25 s
+[2026-12-23T08:15:05-05:00] close: downtime 958 s (SIGTERM -> health 200)
+[2026-12-23T08:15:05-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T08:15:05-05:00] close: verified: test inference answered 4
+[2026-12-23T08:15:05-05:00] close: watchdog stopped
+[2026-12-23T08:15:05-05:00] orch: close rc=0
+[2026-12-23T11:01:44-05:00] orch: start plan scripts/gpu/plans/p4_w1_signal.plan (watchdog 45 min)
+[2026-12-23T11:01:44-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 405053, engine pids [ 405105 405106 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:01:44-05:00] open: watchdog pid 407151 armed; forced restore at 2026-12-23T11:46:44-05:00
+[2026-12-23T11:01:44-05:00] open: stopping service: SIGTERM to verified listener pid 405053
+[2026-12-23T11:01:46-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T11:01:46-05:00] orch: job p4_w1_serve_base start (max 1200s)
+started p4_w1_serve_base pid 407247
+p4_w1_serve_base rc=0 wall=181s
+(APIServer pid=407256) INFO:     Waiting for application shutdown.
+(APIServer pid=407256) INFO:     Application shutdown complete.
+[2026-12-23T11:04:51-05:00] orch: job p4_w1_serve_base rc=0
+[2026-12-23T11:04:51-05:00] orch: job p4_w1_serve_e2 start (max 1200s)
+started p4_w1_serve_e2 pid 407602
+p4_w1_serve_e2 rc=0 wall=128s
+(APIServer pid=407615) INFO:     Waiting for application shutdown.
+(APIServer pid=407615) INFO:     Application shutdown complete.
+[2026-12-23T11:07:01-05:00] orch: job p4_w1_serve_e2 rc=0
+[2026-12-23T11:07:01-05:00] orch: plan complete
+[2026-12-23T11:07:01-05:00] orch: closing window (trap)
+[2026-12-23T11:07:02-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T11:07:02-05:00] close: launching original service
+[2026-12-23T11:07:27-05:00] close: health 200 after 25 s
+[2026-12-23T11:07:27-05:00] close: downtime 343 s (SIGTERM -> health 200)
+[2026-12-23T11:07:27-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T11:07:27-05:00] close: verified: test inference answered 4
+[2026-12-23T11:07:27-05:00] close: watchdog stopped
+[2026-12-23T11:07:27-05:00] orch: close rc=0
+[2026-12-23T11:26:47-05:00] orch: start plan scripts/gpu/plans/p4_w2_smoke.plan (watchdog 120 min)
+[2026-12-23T11:26:48-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 408015, engine pids [ 408123 408124 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:26:48-05:00] open: watchdog pid 409396 armed; forced restore at 2026-12-23T13:26:48-05:00
+[2026-12-23T11:26:48-05:00] open: stopping service: SIGTERM to verified listener pid 408015
+[2026-12-23T11:27:02-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T11:27:02-05:00] orch: job p4_w2_smoke_C start (max 2400s)
+started p4_w2_smoke_C pid 409445
+p4_w2_smoke_C rc=0 wall=673s
+/home/tb/grpo-tool-calling/.venv-gpu/lib/python3.12/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+[2026-12-23T11:38:17-05:00] orch: job p4_w2_smoke_C rc=0
+[2026-12-23T11:38:17-05:00] orch: job p4_w2_smoke_D start (max 2400s)
+started p4_w2_smoke_D pid 413326
+p4_w2_smoke_D rc=0 wall=544s
+{"step": 4, "stage": 4, "success": 0.0625, "R3": -0.0547, "zero_variance_groups": 0, "kl_per_token": 0.000436, "grad_norm": 0.1253, "t_step_s": 100.9, "gpu_max_reserved_gb": 21.32}
+{"step": 5, "stage": 5, "success": 0.1562, "R3": 0.0719, "zero_variance_groups": 0, "kl_per_token": 0.000457, "grad_norm": 0.1444, "t_step_s": 87.1, "gpu_max_reserved_gb": 21.33}
+[2026-12-23T11:47:22-05:00] orch: job p4_w2_smoke_D rc=0
+[2026-12-23T11:47:22-05:00] orch: job p4_w2_execsft_E start (max 2400s)
+started p4_w2_execsft_E pid 416507
+p4_w2_execsft_E rc=1 wall=460s
+                  ^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.14 GiB. GPU 0 has a total capacity of 23.56 GiB of which 2.39 GiB is free. Including non-PyTorch memory, this process has 21.14 GiB memory in use. Of the allocated memory 18.47 GiB is allocated by PyTorch, and 2.35 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[2026-12-23T11:55:02-05:00] orch: job p4_w2_execsft_E rc=1
+[2026-12-23T11:55:02-05:00] orch: aborting plan after failure of p4_w2_execsft_E
+[2026-12-23T11:55:02-05:00] orch: closing window (trap)
+[2026-12-23T11:55:02-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T11:55:02-05:00] close: launching original service
+[2026-12-23T11:55:57-05:00] close: health 200 after 55 s
+[2026-12-23T11:55:58-05:00] close: downtime 1749 s (SIGTERM -> health 200)
+[2026-12-23T11:55:58-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T11:55:58-05:00] close: verified: test inference answered 4
+[2026-12-23T11:55:58-05:00] close: watchdog stopped
+[2026-12-23T11:55:58-05:00] orch: close rc=0
+[2026-12-23T11:59:01-05:00] orch: start plan scripts/gpu/plans/p4_w3_armC.plan (watchdog 170 min)
+[2026-12-23T11:59:01-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 419178, engine pids [ 419289 419290 ], GPU 20205 MiB, 0 %
+[2026-12-23T11:59:01-05:00] open: watchdog pid 421473 armed; forced restore at 2026-12-23T14:49:01-05:00
+[2026-12-23T11:59:01-05:00] open: stopping service: SIGTERM to verified listener pid 419178
+[2026-12-23T11:59:05-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T11:59:05-05:00] orch: job p4_w3_train_C start (max 6600s)
+started p4_w3_train_C pid 421573
+p4_w3_train_C rc=0 wall=4551s
+{"step": 39, "stage": 5, "success": 0.0, "R3": -0.0844, "zero_variance_groups": 0, "kl_per_token": 0.004535, "grad_norm": 0.0675, "t_step_s": 108.0, "gpu_max_reserved_gb": 13.44}
+{"step": 40, "stage": 5, "success": 0.4375, "R3": 0.4609, "zero_variance_groups": 1, "kl_per_token": 0.002962, "grad_norm": 0.1022, "t_step_s": 100.0, "gpu_max_reserved_gb": 13.44}
+[2026-12-23T13:14:57-05:00] orch: job p4_w3_train_C rc=0
+[2026-12-23T13:14:57-05:00] orch: job p4_w3_merge_C start (max 2400s)
+started p4_w3_merge_C pid 423615
+p4_w3_merge_C rc=0 wall=41s
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/C/step040/merged", "sha256": "6fbf5ff75459bb747a3c0a2b00adcda271327bd11257ec2b81ec7c957b0af006"}
+[2026-12-23T13:15:42-05:00] orch: job p4_w3_merge_C rc=0
+[2026-12-23T13:15:42-05:00] orch: job p4_w3_serve_c010 start (max 900s)
+started p4_w3_serve_c010 pid 423813
+p4_w3_serve_c010 rc=0 wall=44s
+(APIServer pid=423828) INFO:     Waiting for application shutdown.
+(APIServer pid=423828) INFO:     Application shutdown complete.
+[2026-12-23T13:16:27-05:00] orch: job p4_w3_serve_c010 rc=0
+[2026-12-23T13:16:27-05:00] orch: job p4_w3_serve_c020 start (max 900s)
+started p4_w3_serve_c020 pid 424171
+p4_w3_serve_c020 rc=0 wall=37s
+(APIServer pid=424184) INFO:     Waiting for application shutdown.
+(APIServer pid=424184) INFO:     Application shutdown complete.
+[2026-12-23T13:17:07-05:00] orch: job p4_w3_serve_c020 rc=0
+[2026-12-23T13:17:07-05:00] orch: job p4_w3_serve_c030 start (max 900s)
+started p4_w3_serve_c030 pid 424451
+p4_w3_serve_c030 rc=0 wall=37s
+(APIServer pid=424464) INFO:     Waiting for application shutdown.
+(APIServer pid=424464) INFO:     Application shutdown complete.
+[2026-12-23T13:17:47-05:00] orch: job p4_w3_serve_c030 rc=0
+[2026-12-23T13:17:47-05:00] orch: job p4_w3_serve_c040 start (max 900s)
+started p4_w3_serve_c040 pid 424736
+p4_w3_serve_c040 rc=0 wall=35s
+(APIServer pid=424748) INFO:     Waiting for application shutdown.
+(APIServer pid=424748) INFO:     Application shutdown complete.
+[2026-12-23T13:18:22-05:00] orch: job p4_w3_serve_c040 rc=0
+[2026-12-23T13:18:22-05:00] orch: plan complete
+[2026-12-23T13:18:22-05:00] orch: closing window (trap)
+[2026-12-23T13:18:22-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T13:18:22-05:00] close: launching original service
+[2026-12-23T13:19:17-05:00] close: health 200 after 55 s
+[2026-12-23T13:19:17-05:00] close: downtime 4816 s (SIGTERM -> health 200)
+[2026-12-23T13:19:17-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T13:19:17-05:00] close: verified: test inference answered 4
+[2026-12-23T13:19:17-05:00] close: watchdog stopped
+[2026-12-23T13:19:17-05:00] orch: close rc=0
+[2026-12-23T13:20:43-05:00] orch: start plan scripts/gpu/plans/p4_w4_armD.plan (watchdog 170 min)
+[2026-12-23T13:20:43-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 425097, engine pids [ 425206 425207 ], GPU 20205 MiB, 0 %
+[2026-12-23T13:20:43-05:00] open: watchdog pid 426256 armed; forced restore at 2026-12-23T16:10:43-05:00
+[2026-12-23T13:20:43-05:00] open: stopping service: SIGTERM to verified listener pid 425097
+[2026-12-23T13:20:45-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T13:20:45-05:00] orch: job p4_w4_train_D start (max 6600s)
+started p4_w4_train_D pid 426326
+p4_w4_train_D rc=0 wall=4082s
+{"step": 39, "stage": 5, "success": 0.1875, "R3": 0.2094, "zero_variance_groups": 0, "kl_per_token": 0.018034, "grad_norm": 0.1345, "t_step_s": 95.6, "gpu_max_reserved_gb": 14.79}
+{"step": 40, "stage": 5, "success": 0.4688, "R3": 0.4922, "zero_variance_groups": 1, "kl_per_token": 0.021311, "grad_norm": 0.1098, "t_step_s": 91.6, "gpu_max_reserved_gb": 14.79}
+[2026-12-23T14:28:51-05:00] orch: job p4_w4_train_D rc=0
+[2026-12-23T14:28:51-05:00] orch: job p4_w4_merge_D start (max 2400s)
+started p4_w4_merge_D pid 427875
+p4_w4_merge_D rc=0 wall=53s
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/D/step040/merged", "sha256": "405c485cd97e169e8cf0b2a0203a82f41275eafc1b97446b56dada7661730201"}
+[2026-12-23T14:29:46-05:00] orch: job p4_w4_merge_D rc=0
+[2026-12-23T14:29:46-05:00] orch: job p4_w4_serve_d010 start (max 900s)
+started p4_w4_serve_d010 pid 428078
+p4_w4_serve_d010 rc=0 wall=45s
+(APIServer pid=428092) INFO:     Waiting for application shutdown.
+(APIServer pid=428092) INFO:     Application shutdown complete.
+[2026-12-23T14:30:31-05:00] orch: job p4_w4_serve_d010 rc=0
+[2026-12-23T14:30:31-05:00] orch: job p4_w4_serve_d020 start (max 900s)
+started p4_w4_serve_d020 pid 428390
+p4_w4_serve_d020 rc=0 wall=30s
+(APIServer pid=428402) INFO:     Waiting for application shutdown.
+(APIServer pid=428402) INFO:     Application shutdown complete.
+[2026-12-23T14:31:01-05:00] orch: job p4_w4_serve_d020 rc=0
+[2026-12-23T14:31:01-05:00] orch: job p4_w4_serve_d030 start (max 900s)
+started p4_w4_serve_d030 pid 428663
+p4_w4_serve_d030 rc=0 wall=27s
+(APIServer pid=428675) INFO:     Waiting for application shutdown.
+(APIServer pid=428675) INFO:     Application shutdown complete.
+[2026-12-23T14:31:31-05:00] orch: job p4_w4_serve_d030 rc=0
+[2026-12-23T14:31:31-05:00] orch: job p4_w4_serve_d040 start (max 900s)
+started p4_w4_serve_d040 pid 428937
+p4_w4_serve_d040 rc=0 wall=32s
+(APIServer pid=428949) INFO:     Waiting for application shutdown.
+(APIServer pid=428949) INFO:     Application shutdown complete.
+[2026-12-23T14:32:06-05:00] orch: job p4_w4_serve_d040 rc=0
+[2026-12-23T14:32:06-05:00] orch: plan complete
+[2026-12-23T14:32:06-05:00] orch: closing window (trap)
+[2026-12-23T14:32:06-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T14:32:06-05:00] close: launching original service
+[2026-12-23T14:33:02-05:00] close: health 200 after 55 s
+[2026-12-23T14:33:02-05:00] close: downtime 4339 s (SIGTERM -> health 200)
+[2026-12-23T14:33:02-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T14:33:02-05:00] close: verified: test inference answered 4
+[2026-12-23T14:33:02-05:00] close: watchdog stopped
+[2026-12-23T14:33:02-05:00] orch: close rc=0
+[2026-12-23T14:33:51-05:00] orch: start plan scripts/gpu/plans/p4_w5_armF.plan (watchdog 170 min)
+[2026-12-23T14:33:51-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 429296, engine pids [ 429405 429406 ], GPU 20205 MiB, 0 %
+[2026-12-23T14:33:51-05:00] open: watchdog pid 430422 armed; forced restore at 2026-12-23T17:23:51-05:00
+[2026-12-23T14:33:51-05:00] open: stopping service: SIGTERM to verified listener pid 429296
+[2026-12-23T14:33:53-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T14:33:53-05:00] orch: job p4_w5_train_F start (max 6600s)
+started p4_w5_train_F pid 430525
+p4_w5_train_F rc=0 wall=4524s
+{"step": 39, "stage": 5, "success": 0.3125, "R3": 0.3857, "zero_variance_groups": 0, "kl_per_token": 0.005307, "grad_norm": 0.1255, "t_step_s": 117.2, "gpu_max_reserved_gb": 14.89}
+{"step": 40, "stage": 5, "success": 0.3438, "R3": 0.4344, "zero_variance_groups": 0, "kl_per_token": 0.004247, "grad_norm": 0.0692, "t_step_s": 129.6, "gpu_max_reserved_gb": 14.89}
+[2026-12-23T15:49:19-05:00] orch: job p4_w5_train_F rc=0
+[2026-12-23T15:49:19-05:00] orch: job p4_w5_merge_F start (max 2400s)
+started p4_w5_merge_F pid 432599
+p4_w5_merge_F rc=0 wall=49s
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"out": "ckpt/p4/F/step040/merged", "sha256": "e7a6785d2c5532045f6905689acdfcccd62297c0c2666c6cc839e3fc2a82a363"}
+[2026-12-23T15:50:09-05:00] orch: job p4_w5_merge_F rc=0
+[2026-12-23T15:50:09-05:00] orch: job p4_w5_serve_e start (max 900s)
+started p4_w5_serve_e pid 432796
+p4_w5_serve_e rc=0 wall=48s
+(APIServer pid=432808) INFO:     Waiting for application shutdown.
+(APIServer pid=432808) INFO:     Application shutdown complete.
+[2026-12-23T15:51:00-05:00] orch: job p4_w5_serve_e rc=0
+[2026-12-23T15:51:00-05:00] orch: job p4_w5_serve_f010 start (max 900s)
+started p4_w5_serve_f010 pid 433113
+p4_w5_serve_f010 rc=0 wall=37s
+(APIServer pid=433126) INFO:     Waiting for application shutdown.
+(APIServer pid=433126) INFO:     Application shutdown complete.
+[2026-12-23T15:51:40-05:00] orch: job p4_w5_serve_f010 rc=0
+[2026-12-23T15:51:40-05:00] orch: job p4_w5_serve_f020 start (max 900s)
+started p4_w5_serve_f020 pid 433395
+p4_w5_serve_f020 rc=0 wall=36s
+(APIServer pid=433408) INFO:     Waiting for application shutdown.
+(APIServer pid=433408) INFO:     Application shutdown complete.
+[2026-12-23T15:52:20-05:00] orch: job p4_w5_serve_f020 rc=0
+[2026-12-23T15:52:20-05:00] orch: job p4_w5_serve_f030 start (max 900s)
+started p4_w5_serve_f030 pid 433673
+p4_w5_serve_f030 rc=0 wall=32s
+(APIServer pid=433685) INFO:     Waiting for application shutdown.
+(APIServer pid=433685) INFO:     Application shutdown complete.
+[2026-12-23T15:52:55-05:00] orch: job p4_w5_serve_f030 rc=0
+[2026-12-23T15:52:55-05:00] orch: job p4_w5_serve_f040 start (max 900s)
+started p4_w5_serve_f040 pid 433952
+p4_w5_serve_f040 rc=0 wall=37s
+(APIServer pid=433964) INFO:     Waiting for application shutdown.
+(APIServer pid=433964) INFO:     Application shutdown complete.
+[2026-12-23T15:53:35-05:00] orch: job p4_w5_serve_f040 rc=0
+[2026-12-23T15:53:35-05:00] orch: plan complete
+[2026-12-23T15:53:35-05:00] orch: closing window (trap)
+[2026-12-23T15:53:35-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T15:53:35-05:00] close: launching original service
+[2026-12-23T15:54:30-05:00] close: health 200 after 55 s
+[2026-12-23T15:54:30-05:00] close: downtime 4839 s (SIGTERM -> health 200)
+[2026-12-23T15:54:30-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T15:54:30-05:00] close: verified: test inference answered 4
+[2026-12-23T15:54:30-05:00] close: watchdog stopped
+[2026-12-23T15:54:30-05:00] orch: close rc=0
+[2026-12-23T15:55:46-05:00] orch: start plan scripts/gpu/plans/p4_w6_final.plan (watchdog 200 min)
+[2026-12-23T15:55:46-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 434311, engine pids [ 434420 434421 ], GPU 20205 MiB, 0 %
+[2026-12-23T15:55:46-05:00] open: watchdog pid 435434 armed; forced restore at 2026-12-23T19:15:46-05:00
+[2026-12-23T15:55:46-05:00] open: stopping service: SIGTERM to verified listener pid 434311
+[2026-12-23T15:55:48-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T15:55:48-05:00] orch: plan complete
+[2026-12-23T15:55:48-05:00] orch: closing window (trap)
+[2026-12-23T15:55:48-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T15:55:48-05:00] close: launching original service
+[2026-12-23T15:56:09-05:00] close: health 200 after 20 s
+[2026-12-23T15:56:09-05:00] close: downtime 23 s (SIGTERM -> health 200)
+[2026-12-23T15:56:09-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T15:56:09-05:00] close: verified: test inference answered 4
+[2026-12-23T15:56:09-05:00] close: watchdog stopped
+[2026-12-23T15:56:09-05:00] orch: close rc=0
+[2026-12-23T19:02:40-05:00] orch: start plan /tmp/emptyplan.438203 (watchdog 1 min)
+[2026-12-23T19:02:40-05:00] orch: plan /tmp/emptyplan.438203 missing or has no job lines; service NOT stopped
+[2026-12-23T19:02:50-05:00] orch: start plan scripts/gpu/plans/p4_w6_final.plan (watchdog 200 min)
+[2026-12-23T19:02:50-05:00] orch: plan has 12 job lines
+[2026-12-23T19:02:50-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 435555, engine pids [ 435607 435608 ], GPU 20205 MiB, 0 %
+[2026-12-23T19:02:50-05:00] open: watchdog pid 438530 armed; forced restore at 2026-12-23T22:22:50-05:00
+[2026-12-23T19:02:50-05:00] open: stopping service: SIGTERM to verified listener pid 435555
+[2026-12-23T19:02:52-05:00] open: service stopped; GPU memory now 15 MiB; apps: 
+[2026-12-23T19:02:52-05:00] orch: job p4_w6_bfclst_base start (max 900s)
+started p4_w6_bfclst_base pid 438628
+p4_w6_bfclst_base rc=0 wall=50s
+INFO 12-23 19:03:09 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 31.92, "output_tokens": 22047, "truncated": 1, "output_tokens_per_s": 690.7}
+[2026-12-23T19:03:42-05:00] orch: job p4_w6_bfclst_base rc=0
+[2026-12-23T19:03:42-05:00] orch: job p4_w6_bfclst_e2 start (max 900s)
+started p4_w6_bfclst_e2 pid 438857
+p4_w6_bfclst_e2 rc=0 wall=32s
+INFO 12-23 19:03:58 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 12.38, "output_tokens": 14323, "truncated": 0, "output_tokens_per_s": 1157.1}
+[2026-12-23T19:04:17-05:00] orch: job p4_w6_bfclst_e2 rc=0
+[2026-12-23T19:04:17-05:00] orch: job p4_w6_bfclst_c040 start (max 900s)
+started p4_w6_bfclst_c040 pid 439082
+p4_w6_bfclst_c040 rc=0 wall=38s
+INFO 12-23 19:04:39 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 13.2, "output_tokens": 18456, "truncated": 0, "output_tokens_per_s": 1397.9}
+[2026-12-23T19:04:57-05:00] orch: job p4_w6_bfclst_c040 rc=0
+[2026-12-23T19:04:57-05:00] orch: job p4_w6_bfclst_d020 start (max 900s)
+started p4_w6_bfclst_d020 pid 439304
+p4_w6_bfclst_d020 rc=0 wall=46s
+INFO 12-23 19:05:17 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 23.11, "output_tokens": 17334, "truncated": 0, "output_tokens_per_s": 750.2}
+[2026-12-23T19:05:47-05:00] orch: job p4_w6_bfclst_d020 rc=0
+[2026-12-23T19:05:47-05:00] orch: job p4_w6_bfclst_e start (max 900s)
+started p4_w6_bfclst_e pid 439476
+p4_w6_bfclst_e rc=0 wall=57s
+INFO 12-23 19:06:06 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 35.04, "output_tokens": 26516, "truncated": 3, "output_tokens_per_s": 756.7}
+[2026-12-23T19:06:47-05:00] orch: job p4_w6_bfclst_e rc=0
+[2026-12-23T19:06:47-05:00] orch: job p4_w6_bfclst_f030 start (max 900s)
+started p4_w6_bfclst_f030 pid 439701
+p4_w6_bfclst_f030 rc=0 wall=57s
+INFO 12-23 19:07:09 [llm.py:388] Supported tasks: ['generate']
+{"n": 300, "generation_wall_s": 31.82, "output_tokens": 18427, "truncated": 1, "output_tokens_per_s": 579.1}
+[2026-12-23T19:07:47-05:00] orch: job p4_w6_bfclst_f030 rc=0
+[2026-12-23T19:07:47-05:00] orch: job p4_w6_serve_base start (max 3600s)
+started p4_w6_serve_base pid 439933
+p4_w6_serve_base rc=0 wall=365s
+(APIServer pid=439942) INFO:     Waiting for application shutdown.
+(APIServer pid=439942) INFO:     Application shutdown complete.
+[2026-12-23T19:13:58-05:00] orch: job p4_w6_serve_base rc=0
+[2026-12-23T19:13:58-05:00] orch: job p4_w6_serve_e2 start (max 3600s)
+started p4_w6_serve_e2 pid 440462
+p4_w6_serve_e2 rc=0 wall=479s
+(APIServer pid=440475) INFO:     Waiting for application shutdown.
+(APIServer pid=440475) INFO:     Application shutdown complete.
+[2026-12-23T19:21:58-05:00] orch: job p4_w6_serve_e2 rc=0
+[2026-12-23T19:21:58-05:00] orch: job p4_w6_serve_c040 start (max 3600s)
+started p4_w6_serve_c040 pid 441011
+p4_w6_serve_c040 rc=0 wall=372s
+(APIServer pid=441023) INFO:     Waiting for application shutdown.
+(APIServer pid=441023) INFO:     Application shutdown complete.
+[2026-12-23T19:28:13-05:00] orch: job p4_w6_serve_c040 rc=0
+[2026-12-23T19:28:13-05:00] orch: job p4_w6_serve_d020 start (max 3600s)
+started p4_w6_serve_d020 pid 441485
+p4_w6_serve_d020 rc=0 wall=442s
+(APIServer pid=441497) INFO:     Waiting for application shutdown.
+(APIServer pid=441497) INFO:     Application shutdown complete.
+[2026-12-23T19:35:38-05:00] orch: job p4_w6_serve_d020 rc=0
+[2026-12-23T19:35:38-05:00] orch: job p4_w6_serve_e start (max 3600s)
+started p4_w6_serve_e pid 442003
+p4_w6_serve_e rc=0 wall=783s
+(APIServer pid=442015) INFO:     Waiting for application shutdown.
+(APIServer pid=442015) INFO:     Application shutdown complete.
+[2026-12-23T19:48:43-05:00] orch: job p4_w6_serve_e rc=0
+[2026-12-23T19:48:43-05:00] orch: job p4_w6_serve_f030 start (max 3600s)
+started p4_w6_serve_f030 pid 442738
+p4_w6_serve_f030 rc=0 wall=773s
+(APIServer pid=442750) INFO:     Waiting for application shutdown.
+(APIServer pid=442750) INFO:     Application shutdown complete.
+[2026-12-23T20:01:39-05:00] orch: job p4_w6_serve_f030 rc=0
+[2026-12-23T20:01:39-05:00] orch: plan complete
+[2026-12-23T20:01:39-05:00] orch: closing window (trap)
+[2026-12-23T20:01:39-05:00] close: GPU memory before restore: 15 MiB
+[2026-12-23T20:01:39-05:00] close: launching original service
+[2026-12-23T20:02:34-05:00] close: health 200 after 55 s
+[2026-12-23T20:02:34-05:00] close: downtime 3584 s (SIGTERM -> health 200)
+[2026-12-23T20:02:34-05:00] close: verified: /v1/models serves Qwen/Qwen2.5-7B-Instruct, max_model_len 4096; GPU 20205 MiB, 0 %
+[2026-12-23T20:02:34-05:00] close: verified: test inference answered 4
+[2026-12-23T20:02:34-05:00] close: watchdog stopped
+[2026-12-23T20:02:34-05:00] orch: close rc=0

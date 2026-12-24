@@ -7,6 +7,9 @@ NAME="$1"; PLAN="$2"; MIN="$3"; HOST=gpu-node-1; RR='$HOME/grpo-tool-calling'
 OUT="results/p4_runs/$NAME"; mkdir -p "$OUT"; LOG="$OUT/local.log"
 log(){ echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
 ssh -o ConnectTimeout=15 "$HOST" "CHECK_ONLY=1 bash $RR/scripts/gpu/window_open.sh 1" >> "$LOG" 2>&1 || { log "preflight failed"; exit 1; }
+scp -q "$PLAN" "$HOST:grpo-tool-calling/$PLAN" || { log "could not copy plan to node"; exit 1; }
+nl=$(grep -cvE '^\s*(#|$)' "$PLAN"); nr=$(ssh "$HOST" "grep -cvE '^\s*(#|\$)' $RR/$PLAN" 2>/dev/null)
+[[ "$nl" -ge 1 && "$nl" == "$nr" ]] || { log "plan check failed (local $nl job lines, node ${nr:-none})"; exit 1; }
 log "starting window $NAME ($PLAN, watchdog $MIN min)"
 ssh "$HOST" "cd $RR && (setsid nohup bash scripts/gpu/p2_window.sh $MIN $PLAN >/dev/null 2>&1 </dev/null &)"
 sleep 30

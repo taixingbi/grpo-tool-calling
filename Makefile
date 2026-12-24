@@ -12,7 +12,7 @@ REMOTE = ~/grpo-tool-calling
         splits-freeze prompts-render scorer-validate gpu-deploy gpu-window-open gpu-window-close \
         baseline-smoke baseline-pilot baseline-full baseline-fetch baseline-score \
         dataset-prepare p2-deploy sft-smoke sft-pilot sft-20k sft-eval \
-        p3-tasks environment-test p3-prepare p3-deploy p3-window-pilot p3-window-full p3-eval grpo-smoke grpo-pilot grpo-eval feedback-simulation report
+        p3-tasks environment-test p3-prepare p3-deploy p3-window-pilot p3-window-full p3-eval p4-calibrate p4-data grpo-test p4-deploy p4-window-signal grpo-smoke grpo-pilot grpo-final grpo-eval feedback-simulation report
 
 help:
 	@grep -E "^[a-z0-9-]+:" Makefile | cut -d: -f1 | tr "\n" " "; echo
@@ -149,6 +149,42 @@ p3-window-full:     ## full evaluation: all splits, E2 train sampling, general s
 p3-eval:            ## metrics, transitions, BFCL multi-turn scoring, general-capability comparison
 	$(PYI) scripts/p3_report_all.py
 
+# ---- Phase 4 (CPU) ------------------------------------------------------------------------
+p4-calibrate:       ## reward R1-R3 calibration on train/dev traces -> results/P4_reward_metrics.json
+	$(PYI) scripts/p4_reward_calibration.py
+	$(PY) -m pytest -q tests/test_p4_reward.py
+
+p4-data:            ## GRPO task pool, demo pool, execution-verified SFT demonstrations (+ manifests)
+	$(PYI) scripts/p4_build_pools.py
+	$(PYI) scripts/p4_build_demos.py
+
+grpo-test:          ## multi-turn GRPO unit tests (torch tests skip without torch; run on the node for all 10)
+	$(PY) -m pytest -q tests/test_grpo.py
+
+p4-deploy:          ## copy P4 code, configs, pools and plans to the GPU host (no GPU use)
+	scp scripts/gpu/*.sh scripts/gpu/merge_lora.py $(GPU_HOST):$(REMOTE)/scripts/gpu/
+	scp scripts/gpu/plans/p4_*.plan $(GPU_HOST):$(REMOTE)/scripts/gpu/plans/
+	scp -r src configs $(GPU_HOST):$(REMOTE)/
+	scp -r data/processed/p4 $(GPU_HOST):$(REMOTE)/data/processed/
+
+# ---- Phase 4 (GPU windows; each stops and restores the shared vLLM service) ----------------
+p4-window-signal:   ## P4-B: Base/E2 sampled train rollouts (T=1, n=8)
+	OUT_ROOT=results/p4_runs bash scripts/p3_window_local.sh w1 scripts/gpu/plans/p4_w1_signal.plan 45 scripts/gpu/plans/p4_w1_jobs.txt
+
+grpo-smoke:         ## 5-step GRPO smoke for C and D + arm E execution SFT
+	bash scripts/p4_window_train.sh w2 scripts/gpu/plans/p4_w2_smoke.plan 120
+
+grpo-pilot:         ## 40-step pilots C, D, F with dev evaluation of steps 10/20/30/40 (three windows)
+	OUT_ROOT=results/p4_runs RUNPREFIX=p4_w3 WAIT_LOOPS=1800 MODELS="c010 c020 c030 c040" bash scripts/p3_window_local.sh w3 scripts/gpu/plans/p4_w3_armC.plan 170 scripts/gpu/plans/p4_w3_jobs.txt
+	OUT_ROOT=results/p4_runs RUNPREFIX=p4_w4 WAIT_LOOPS=1800 MODELS="d010 d020 d030 d040" bash scripts/p3_window_local.sh w4 scripts/gpu/plans/p4_w4_armD.plan 170 scripts/gpu/plans/p4_w4_jobs.txt
+	OUT_ROOT=results/p4_runs RUNPREFIX=p4_w5 WAIT_LOOPS=1800 MODELS="e f010 f020 f030 f040" bash scripts/p3_window_local.sh w5 scripts/gpu/plans/p4_w5_armF.plan 170 scripts/gpu/plans/p4_w5_jobs.txt
+
+grpo-final:         ## final window (run once): selected checkpoints + Base/E2 on holdouts, general suite, BFCL
+	OUT_ROOT=results/p4_runs RUNPREFIX=p4_w6 WAIT_LOOPS=3600 MODELS="base e2 c040 d020 e f030" bash scripts/p3_window_local.sh w6 scripts/gpu/plans/p4_w6_final.plan 200 scripts/gpu/plans/p4_w6_jobs.txt
+
+grpo-eval:          ## same-window paired comparisons -> results/P4_comparison.json
+	$(PYI) scripts/p4_final_compare.py
+
 # ---- later phases: not implemented yet (each needs explicit approval to start) ----
-grpo-smoke grpo-pilot grpo-eval feedback-simulation report:
+feedback-simulation report:
 	@echo "'$@' is not implemented yet (see ROADMAP.md)"; exit 1

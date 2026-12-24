@@ -10,6 +10,12 @@ MIN="$1"; PLAN="$2"; LOG="$W/orchestrator.log"
 log(){ echo "[$(date -Is)] orch: $*" >> "$LOG"; }
 echo $$ > "$W/orchestrator.pid"
 log "start plan $PLAN (watchdog ${MIN} min)"
+# Never stop the shared service for a plan that cannot run (P4 window 6 incident: missing plan file).
+NJOBS=$(grep -cvE '^\s*(#|$)' "$PLAN" 2>/dev/null || true)
+if [[ ! -r "$PLAN" || "${NJOBS:-0}" -lt 1 ]]; then
+  log "plan $PLAN missing or has no job lines; service NOT stopped"; rm -f "$W/orchestrator.pid"; exit 2
+fi
+log "plan has $NJOBS job lines"
 bash "$R/scripts/gpu/window_open.sh" "$MIN" >> "$LOG" 2>&1 || {
   log "window_open failed; running window_close to make sure the service is up"
   bash "$R/scripts/gpu/window_close.sh" >> "$LOG" 2>&1; exit 1; }

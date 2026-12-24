@@ -1,14 +1,14 @@
 # Roadmap
 
-Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-23 (end of Phase 3).
+Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4).
 
 | Phase | Scope | Status | Gate to next phase |
 |---|---|---|---|
 | **P0** Setup & dataset audit | repo, env, infra inventory, dataset audit, canonical schema, adapters, validation tests | **Done** (approved) | n/a |
 | **P1** Baseline evaluation | xLAM real-data audit; evaluator + official-scorer validation; frozen BFCL splits; base-model BFCL baseline; error analysis; BFCL multi-turn investigation | **Done** (approved) | n/a |
 | **P2** SFT | no-tool source audit; cleaned/decontaminated pools; assistant-only masking; 20-step smoke; E0–E4 ratio ablation on **dev**; 20k scale-up; pre-registered holdout + confirmatory comparison | **Done** (approved) | n/a |
-| **P3** Executable environment | 15 synthetic tools, 31 task families, 1,074 grouped-split tasks, execution-grounded validators, 12 quality gates; base vs E2; BFCL multi-turn with a safe executor; reward interface; general-capability baseline | **Done, awaiting review**: [P3_execution_baseline.md](reports/P3_execution_baseline.md) | D-042 recommends a conditional GO |
-| **P4** GRPO | reward design + calibration, E1–E6 reward ablations from the SFT checkpoint | Not started | holdout improvement (not only training reward) |
+| **P3** Executable environment | 15 synthetic tools, 31 task families, 1,074 grouped-split tasks, execution-grounded validators, 12 quality gates; base vs E2; BFCL multi-turn with a safe executor; reward interface; general-capability baseline | **Done** (approved) | n/a |
+| **P4** Execution-grounded GRPO | reward R1–R3 + calibration; learning-signal analysis; multi-turn GRPO with unit tests; arms A–F (Base/E2 ± GRPO, execution SFT ± GRPO) 40-step pilots; dev selection; one same-window holdout + regression evaluation | **Done, awaiting review**: [P4D_training_results.md](reports/P4D_training_results.md) | D-049: NO-GO for scaling as configured; targeted fixes first |
 | **P5** Feedback loop | simulated deployment, feedback validation, iterative SFT/GRPO, regression checks | Not started | n/a |
 | Final | experiment matrix A–G, robustness (5–100 tools), statistics with ≥3 seeds | Not started | n/a |
 
@@ -46,6 +46,19 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | E2 train sampling (T = 1, n = 4) | 40% of tasks mixed; pass@1 36%, pass@4 57%; C1/C2/G1/G6 all-fail |
 | GPU | 2 windows, 1,076 s of shared-service downtime, both restores verified |
 
+## Phase 4 results at a glance
+
+| | |
+|---|---|
+| Pooled holdout task success (n = 402, same window) | Base 36.6, E2 32.3, C 37.6, **D 38.8**, E 30.9, F 33.3 |
+| Arm vs its start, holdouts | C +1.0 (n.s.); **D +6.5 [+0.5, +12.9], p < 0.001**; E −1.5 (n.s.); F +2.5 (n.s.) |
+| Arm vs its start, dev (selection set) | C +9.4, D +7.8, E −6.3, F +6.8 |
+| Pre-registered pilot criteria (5) | no arm passes all; F 4/5, D 3/5, C 2/5, E 2/5 |
+| Unreachable families (C1/C2/G1/G6) | 0 for every GRPO-only arm (also 0 successes in training); E/F solve C1, G1, G6 on holdout_id (16–19/24); C2 never |
+| Incorrect refusals (holdouts) | E2 33.1 → D 19.1; E/F ~3–7 |
+| Regression vs start (D-045) | C, D, F none; **E material** (BFCL ST −24.3, MT −4.3 pp) |
+| GPU | 7 windows, 19,693 s downtime in total, all restores verified; GRPO 102–114 s/step, ≤ 14.9 GB reserved |
+
 ## Make targets by phase
 
 | Phase | Targets |
@@ -57,7 +70,8 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | P2 (GPU host) | `sft-smoke`, `sft-pilot`, `sft-20k` (each **needs approval**: one consolidated window, restored by trap + watchdog) |
 | P3 (CPU) | `p3-tasks`, `environment-test`, `p3-prepare`, `p3-deploy`, `p3-eval` |
 | P3 (GPU host) | `p3-window-pilot`, `p3-window-full` (each **needs approval**) |
-| P4 | `grpo-smoke`, `grpo-pilot`, `grpo-eval` |
+| P4 (CPU) | `p4-calibrate`, `p4-data`, `grpo-test`, `p4-deploy`, `grpo-eval` |
+| P4 (GPU windows) | `p4-window-signal`, `grpo-smoke`, `grpo-pilot`, `grpo-final` |
 | P5 | `feedback-simulation`, `report` |
 
 Targets for later phases fail with "not implemented yet" until their phase is built.

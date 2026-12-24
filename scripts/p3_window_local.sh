@@ -19,6 +19,11 @@ trap cleanup EXIT
 
 log "preflight (read-only)"
 ssh -o ConnectTimeout=15 "$HOST" "CHECK_ONLY=1 bash $RR/scripts/gpu/window_open.sh 1" >> "$LOG" 2>&1 || { log "preflight failed"; exit 1; }
+# copy the plan to the node and verify it before anything can stop the shared service
+scp -q "$PLAN" "$HOST:grpo-tool-calling/$PLAN" || { log "could not copy plan to node"; exit 1; }
+nl=$(grep -cvE '^\s*(#|$)' "$PLAN"); nr=$(ssh "$HOST" "grep -cvE '^\s*(#|\$)' $RR/$PLAN" 2>/dev/null)
+[[ "$nl" -ge 1 && "$nl" == "$nr" ]] || { log "plan check failed (local $nl job lines, node ${nr:-none})"; exit 1; }
+log "plan verified on node: $nl job lines"
 log "starting window $NAME plan $PLAN watchdog ${MIN} min"
 T0=$(date +%s)
 ssh "$HOST" "cd $RR && rm -f window/release_* && (setsid nohup bash scripts/gpu/p2_window.sh $MIN $PLAN >/dev/null 2>&1 </dev/null &)"
@@ -28,9 +33,14 @@ fail=0
 for M in ${MODELS:-base e2}; do
   log "waiting for model $M"
   ok=0
+  k=0
   for _ in $(seq 1 ${WAIT_LOOPS:-180}); do
     curl -s -m5 http://127.0.0.1:18100/v1/models 2>/dev/null | grep -q "\"id\":\"$M\"" && { ok=1; break; }
-    sleep 5
+    sleep 5; k=$((k+1))
+    # every minute: stop waiting if the node orchestrator has already exited (plan finished or aborted)
+    if (( k % 12 == 0 )) && ! ssh -o ConnectTimeout=15 "$HOST" "test -f $RR/window/orchestrator.pid" 2>/dev/null; then
+      log "node orchestrator is gone while waiting for $M"; break
+    fi
   done
   [[ $ok == 1 ]] || { log "model $M not served in time"; fail=1; for X in ${MODELS:-base e2}; do release $X; done; break; }
   log "model $M is up"

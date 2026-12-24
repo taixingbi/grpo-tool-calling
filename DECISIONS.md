@@ -439,3 +439,36 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Caveat:** dev also chose among 4 checkpoints, so the selected dev deltas are optimistic. The holdouts are evaluated once (window 6) for these four checkpoints and are not used for any further choice.
 
 *Accepted.*
+
+**D-048 · 2026-12-24 · Window 6 empty-plan incident and safeguards.**
+- **What happened:** the first window-6 launch used a plan file that had not been copied to the node. `p2_window.sh` stopped the shared service, found no jobs, and restored it (23 s downtime, verified). The workstation driver then waited about 3 h for a model server that would never start, and was stopped by hand. No results were affected.
+- **Fixes:**
+  - `p2_window.sh` exits before `window_open` (service untouched) when the plan is missing or has no job lines; tested on the node.
+  - `p3_window_local.sh` and `p4_window_train.sh` copy the plan to the node and compare job-line counts before starting.
+  - `p3_window_local.sh` stops waiting when the node orchestrator is gone.
+  - Make target `p4-deploy` added.
+- **Relaunch:** completed normally (3,584 s downtime, verified).
+
+*Accepted.*
+
+**D-049 · 2026-12-24 · Phase 4 results and recommendation.**
+- **Final window (w6, once):** all six models in one window, holdouts run once for the D-047 selections. Results: `results/P4_comparison.json`, `reports/P4D_training_results.md`.
+- **Pooled holdouts (402):** Base 36.6, E2 32.3, C 37.6, D 38.8, E 30.9, F 33.3.
+- **Against each arm's start** (template-cluster CI):
+  - C +1.0 [−4.0, +4.8];
+  - **D +6.5 [+0.5, +12.9], p < 0.001**;
+  - E −1.5;
+  - F +2.5 [−1.3, +6.6].
+- **Pilot criteria (D-045, dev):** no arm passes all five.
+- **Material regression:**
+  - E only: BFCL single-turn −24.3 pp and multi-turn −4.3 pp vs E2, caused by over-calling, with irrelevance errors 23 → 78.
+  - GRPO arms: none. D's BFCL single-turn −2.3 pp (p 0.016) is inside the threshold, and is noted as a directional drift toward calling.
+- **Mechanism:**
+  - GRPO-only arms had 0 successful training rollouts on C1/C2/G1/G6, and stayed at 0 in evaluation.
+  - Execution SFT made C1/G1/G6 reachable (holdout_id 16–19/24), at the cost of over-calling.
+  - C2 was never solved.
+- **Decision:** NO-GO for scaling GRPO as configured. No Phase 5 or large-scale training.
+- **Recommended follow-up pilot:** a revised execution-SFT set (multi-step/retry + no-tool/irrelevance + replay), gated on BFCL; then GRPO from it, with a reweighted curriculum and two calibrated reward terms. See P4D §7.
+- **Preserved:** the Base model and the frozen E2 checkpoint (sha `a682bfe9…`, re-verified on 2026-12-24).
+
+*Proposed; awaiting review.*

@@ -1,0 +1,57 @@
+{
+  "model": "e2",
+  "n": 800,
+  "wall_s": 380.5,
+  "entries_sha256": "d49429d46bbce8945532bf75413440433a89239eaf7e76bf9130c816396efc6d",
+  "force_quit": 17,
+  "inference_errors": 44,
+  "generations": 6731,
+  "prompt_tokens": 33524343,
+  "output_tokens": 279770,
+  "sidecar_stats": [
+    {
+      "calls": 786,
+      "rejected_non_literal": 0,
+      "unknown_name": 5,
+      "denied": 0,
+      "errors": 16
+    },
+    {
+      "calls": 877,
+      "rejected_non_literal": 0,
+      "unknown_name": 7,
+      "denied": 0,
+      "errors": 36
+    },
+    {
+      "calls": 756,
+      "rejected_non_literal": 0,
+      "unknown_name": 1,
+      "denied": 0,
+      "errors": 14
+    },
+    {
+      "calls": 810,
+      "rejected_non_literal": 0,
+      "unknown_name": 7,
+      "denied": 0,
+      "errors": 25
+    },
+    {
+      "calls": 831,
+      "rejected_non_literal": 0,
+      "unknown_name": 23,
+      "denied": 0,
+      "errors": 18
+    },
+    {
+      "calls": 675,
+      "rejected_non_literal": 0,
+      "unknown_name": 14,
+      "denied": 0,
+      "errors": 20
+    }
+  ],
+  "live_instances_after": 0,
+  "max_tokens": 1024
+}

@@ -1,0 +1,92 @@
+[2026-12-24T00:02:47Z] preflight (read-only)
+[2026-12-23T19:02:48-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 435555, engine pids [ 435607 435608 ], GPU 20205 MiB, 0 %
+[2026-12-23T19:02:48-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-24T00:02:49Z] plan verified on node: 12 job lines
+[2026-12-24T00:02:49Z] starting window w6 plan scripts/gpu/plans/p4_w6_final.plan watchdog 200 min
+[2026-12-24T00:02:50Z] waiting for model base
+[2026-12-24T00:08:14Z] model base is up
+[2026-12-24T00:08:14Z] job[base]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model base --out results/p4_runs/w6/base_env.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "base", "n_tasks": 594, "samples": 1, "wall_s": 19.5, "success_rate": 0.3906, "errors": 0}
+[2026-12-24T00:08:35Z] job[base] rc=0 (21 s)
+[2026-12-24T00:08:35Z] job[base]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/base_general.jsonl --model base
+{"model": "base", "endpoint_models": ["base"], "n": 700, "wall_s": 37.5, "output_tokens": 120908, "truncated": 15, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T00:09:12Z] job[base] rc=0 (37 s)
+[2026-12-24T00:09:12Z] job[base]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model base --out results/p4_runs/w6/base_bfcl_mt.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "base", "n": 800, "wall_s": 278.8, "force_quit": 4, "inference_errors": 18, "generations": 6160, "live_instances_after": 0}
+[2026-12-24T00:13:52Z] job[base] rc=0 (280 s)
+[2026-12-24T00:13:52Z] released base
+[2026-12-24T00:13:52Z] waiting for model e2
+[2026-12-24T00:14:39Z] model e2 is up
+[2026-12-24T00:14:39Z] job[e2]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model e2 --out results/p4_runs/w6/e2_env.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e2", "n_tasks": 594, "samples": 1, "wall_s": 15.4, "success_rate": 0.3838, "errors": 0}
+[2026-12-24T00:14:55Z] job[e2] rc=0 (16 s)
+[2026-12-24T00:14:55Z] job[e2]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/e2_general.jsonl --model e2
+{"model": "e2", "endpoint_models": ["e2"], "n": 700, "wall_s": 33.6, "output_tokens": 97926, "truncated": 12, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T00:15:29Z] job[e2] rc=0 (34 s)
+[2026-12-24T00:15:29Z] job[e2]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --out results/p4_runs/w6/e2_bfcl_mt.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e2", "n": 800, "wall_s": 380.5, "force_quit": 17, "inference_errors": 44, "generations": 6731, "live_instances_after": 0}
+[2026-12-24T00:21:50Z] job[e2] rc=0 (381 s)
+[2026-12-24T00:21:50Z] released e2
+[2026-12-24T00:21:50Z] waiting for model c040
+[2026-12-24T00:22:16Z] model c040 is up
+[2026-12-24T00:22:16Z] job[c040]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model c040 --out results/p4_runs/w6/c040_env.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "c040", "n_tasks": 594, "samples": 1, "wall_s": 19.1, "success_rate": 0.4276, "errors": 0}
+[2026-12-24T00:22:36Z] job[c040] rc=0 (20 s)
+[2026-12-24T00:22:36Z] job[c040]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/c040_general.jsonl --model c040
+{"model": "c040", "endpoint_models": ["c040"], "n": 700, "wall_s": 38.2, "output_tokens": 121761, "truncated": 13, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T00:23:14Z] job[c040] rc=0 (38 s)
+[2026-12-24T00:23:14Z] job[c040]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model c040 --out results/p4_runs/w6/c040_bfcl_mt.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "c040", "n": 800, "wall_s": 289.1, "force_quit": 5, "inference_errors": 17, "generations": 6195, "live_instances_after": 0}
+[2026-12-24T00:28:04Z] job[c040] rc=0 (290 s)
+[2026-12-24T00:28:05Z] released c040
+[2026-12-24T00:28:05Z] waiting for model d020
+[2026-12-24T00:28:31Z] model d020 is up
+[2026-12-24T00:28:31Z] job[d020]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model d020 --out results/p4_runs/w6/d020_env.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "d020", "n_tasks": 594, "samples": 1, "wall_s": 16.3, "success_rate": 0.4529, "errors": 0}
+[2026-12-24T00:28:48Z] job[d020] rc=0 (17 s)
+[2026-12-24T00:28:48Z] job[d020]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/d020_general.jsonl --model d020
+{"model": "d020", "endpoint_models": ["d020"], "n": 700, "wall_s": 33.9, "output_tokens": 98536, "truncated": 13, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T00:29:22Z] job[d020] rc=0 (34 s)
+[2026-12-24T00:29:22Z] job[d020]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model d020 --out results/p4_runs/w6/d020_bfcl_mt.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "d020", "n": 800, "wall_s": 368.4, "force_quit": 16, "inference_errors": 39, "generations": 6834, "live_instances_after": 0}
+[2026-12-24T00:35:31Z] job[d020] rc=0 (369 s)
+[2026-12-24T00:35:31Z] released d020
+[2026-12-24T00:35:31Z] waiting for model e
+[2026-12-24T00:35:57Z] model e is up
+[2026-12-24T00:35:57Z] job[e]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model e --out results/p4_runs/w6/e_env.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e", "n_tasks": 594, "samples": 1, "wall_s": 34.9, "success_rate": 0.3535, "errors": 0}
+[2026-12-24T00:36:33Z] job[e] rc=0 (36 s)
+[2026-12-24T00:36:33Z] job[e]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/e_general.jsonl --model e
+{"model": "e", "endpoint_models": ["e"], "n": 700, "wall_s": 29.9, "output_tokens": 94134, "truncated": 23, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T00:37:03Z] job[e] rc=0 (30 s)
+[2026-12-24T00:37:03Z] job[e]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e --out results/p4_runs/w6/e_bfcl_mt.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "e", "n": 800, "wall_s": 695.0, "force_quit": 644, "inference_errors": 54, "generations": 15446, "live_instances_after": 0}
+[2026-12-24T00:48:39Z] job[e] rc=0 (696 s)
+[2026-12-24T00:48:39Z] released e
+[2026-12-24T00:48:39Z] waiting for model f030
+[2026-12-24T00:49:00Z] model f030 is up
+[2026-12-24T00:49:00Z] job[f030]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev holdout_id holdout_unseen_family holdout_unseen_tool --model f030 --out results/p4_runs/w6/f030_env.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "f030", "n_tasks": 594, "samples": 1, "wall_s": 27.9, "success_rate": 0.3923, "errors": 0}
+[2026-12-24T00:49:28Z] job[f030] rc=0 (28 s)
+[2026-12-24T00:49:28Z] job[f030]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4_runs/w6/f030_general.jsonl --model f030
+{"model": "f030", "endpoint_models": ["f030"], "n": 700, "wall_s": 29.9, "output_tokens": 90600, "truncated": 19, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T00:49:58Z] job[f030] rc=0 (30 s)
+[2026-12-24T00:49:58Z] job[f030]: .venv/bin/python -I scripts/p3_bfcl_multiturn.py --model f030 --out results/p4_runs/w6/f030_bfcl_mt.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "f030", "n": 800, "wall_s": 692.5, "force_quit": 585, "inference_errors": 60, "generations": 14889, "live_instances_after": 0}
+[2026-12-24T01:01:32Z] job[f030] rc=0 (694 s)
+[2026-12-24T01:01:33Z] released f030
+[2026-12-24T01:01:33Z] waiting for the window to close and the shared service to come back
+[2026-12-24T01:02:38Z] service health after window: 200 (local wall 3589 s)
+[2026-12-24T01:02:49Z] window w6 complete
