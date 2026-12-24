@@ -1,6 +1,16 @@
 # Roadmap
 
-Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4-G).
+## Current roadmap (D-065, 2026-12-24): three papers
+
+| Paper | Scope | Status |
+|---|---|---|
+| **1. Specialized Tool Routing** | request + tool registry → `NO_CALL` or one Tool ID; dataset audit, frozen benchmark (seen / unseen tools, unseen families, hard distractors, K = 5–100), baselines (lexical, embedding, supervised reference, frozen 1.5B / 7B LLMs), robustness, latency and cost | **Active**: [PAPER1_RESEARCH_PLAN.md](reports/PAPER1_RESEARCH_PLAN.md), [P1_progress_report.md](reports/P1_progress_report.md) |
+| 2. Tool-routing post-training | Base vs SFT, Base vs GRPO, SFT vs SFT + GRPO on the Paper 1 benchmark's reserved split | Not started; **needs approval**. Evaluation data reserved (D-066) |
+| 3. Online continual learning for routing | human feedback, tool reselection, dynamic registration, continual SFT / GRPO, forgetting, drift detection, regression testing, versioning / rollback | Not started; **needs approval** |
+
+## Archived: agent-execution line (Phases 0–4H)
+
+Historical research outside the Paper 1 scope. Preserved unchanged and reproducible. Each phase below was started only after the previous one had been reviewed and approved.
 
 | Phase | Scope | Status | Gate to next phase |
 |---|---|---|---|
@@ -12,8 +22,8 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | **P4-E** Balanced Execution SFT + GRPO | over-calling diagnosis; 600 balanced verified demonstrations (10/20/30% no-tool); frozen confirmatory set; reward R4 + calibration; 2 SFT rounds (Phase 2 replay); GRPO from E2 (fallback) and from the selected SFT; one final window | **Done, awaiting review**: [P4E_final_comparison.md](reports/P4E_final_comparison.md) | D-057: NO-GO for GRPO / scale-up; fix out-of-format over-calling first |
 | **P4-F** Invocation & termination calibration | CPU root cause (harness ruled out; training-data cause); 786 verified corrective demos in 2 prompt formats; frozen dev/confirm suites (env ×2 formats, GSM8K-with-tools executed, BFCL MT even/odd); T1/T2/T3 ×2 seeds from s20w; pre-registered gates; one final window; no GRPO | **Done, awaiting review**: [P4F_final_comparison.md](reports/P4F_final_comparison.md) | D-060: NO-GO for GRPO from P4-F checkpoints; termination fixed but execution skills and unseen-tool generalization regress |
 | **P4-G** Information-sufficiency controller | CPU trace taxonomy and decision-state analysis; independent P4-G dev/confirm sets (12 new families, 4 new tools) and overlap audit; controllers C0–C4 (guard, frozen judge, hybrid, oracle); offline replay screening; one live window; no training | **Done, awaiting review**: [P4G_final_comparison.md](reports/P4G_final_comparison.md) | D-062: NO-GO for GRPO; guard removes loops but no reliable success gain; judge fails; consolidate for a paper |
-| **P5** Feedback loop | simulated deployment, feedback validation, iterative SFT/GRPO, regression checks | Not started | n/a |
-| Final | experiment matrix A–G, robustness (5–100 tools), statistics with ≥3 seeds | Not started | n/a |
+| **P4-H** Semantic arguments & clarification | CPU semantic failure analysis (timezone erratum reproduced); three disjoint synthetic record domains (train / dev / confirm); 16 contrastive families; H1 / H2 (3 seeds) from T3s43, H3 from s20w; fresh external subsets; controller last-turn fix | **Done, archived**: [P4H_final_comparison.md](reports/P4H_final_comparison.md) | D-067: +32 pp in-family (11 / 12 gates; clarification gate failed; not seed-stable); little transfer to other task logic; line archived (D-065) |
+| ~~P5~~ Feedback loop | superseded by Paper 3 (D-065) | Not started | needs approval |
 
 ## Phase 1 results at a glance
 

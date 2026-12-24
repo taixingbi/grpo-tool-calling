@@ -14,7 +14,23 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 4-G (information-sufficiency / tool-invocation controller, inference-time only) is complete and awaiting review. No training was run in P4-G, and Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status (2026-12-24): roadmap reset (D-065).** The project is now organised as three papers:
+
+1. **Specialized Tool Routing** (request + tool registry → `NO_CALL` or one Tool ID). **Active.** See [paper1-tool-routing/](paper1-tool-routing) and [PAPER1_RESEARCH_PLAN.md](reports/PAPER1_RESEARCH_PLAN.md).
+2. Tool-routing post-training (Base vs SFT vs GRPO). Future; needs approval.
+3. Online continual learning for routing. Future; needs approval.
+
+**Archived:** Phases 0–4H below (agent execution: argument filling, multi-step execution, retry, termination calibration, controllers) are preserved as **historical research outside the Paper 1 scope**. Their code, reports and results are unchanged and reproducible. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+
+**Paper 1 initial results** (frozen benchmark: 4,100 confirm requests over seen / unseen tools, unseen request families and hard distractors, plus K = 5–100 scale sets; D-066 / D-068):
+- **Frozen Qwen2.5-7B (zero-shot):** **83.4%** joint routing accuracy, best uncontaminated (+5.9 pp vs BM25).
+- **BM25 (CPU, about 0.07 ms):** 77.5%.
+- **Frozen Qwen2.5-1.5B:** 67.6% with a routing prompt and 76.4% in its native tool-calling format. It over-calls (NO_CALL accuracy 43%) and is strongly position-biased (37-pp swing).
+- **Scale:** accuracy falls from K = 5 to 100 for every router; BM25 top-5 retrieval → 7B recovers 75%.
+
+Details: [P1_progress_report.md](reports/P1_progress_report.md).
+
+> Everything from here down to "Paper 1" is the archived agent-execution line (Phases 0–4H).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -82,6 +98,14 @@ Details: [P4F_final_comparison.md](reports/P4F_final_comparison.md), [P4F_root_c
 - **Recommendation:** NO-GO for GRPO; consolidate for a paper.
 
 Details: [P4G_final_comparison.md](reports/P4G_final_comparison.md), [P4G_root_cause_analysis.md](reports/P4G_root_cause_analysis.md), [P4G_dataset_independence_audit.md](reports/P4G_dataset_independence_audit.md), [P4G_information_sufficiency.md](reports/P4G_information_sufficiency.md), [P4G_controller_design.md](reports/P4G_controller_design.md), [P4G_offline_replay.md](reports/P4G_offline_replay.md), [P4G_live_evaluation.md](reports/P4G_live_evaluation.md).
+
+**Phase 4-H result (archived; final training experiment of that line):** contrastive semantic-argument and clarification SFT from T3s43. Data came from a training-only synthetic domain; evaluation used an unseen dev domain and an unseen confirm domain (D-063).
+- **In-family gain, three seeds:** confirm success **+32.2 pp** [+17.6, +47.1] and semantic-argument accuracy +32.9 pp.
+- **Gates:** 11 of 12 pass; clarification (gate 2) fails as registered. Seed SD is 4–5 pp, above the registered 3 pp.
+- **Little transfer to other task logic:** P4-F / P4-G confirm +3.5 pp, CIs include 0.
+- **No material capability drift**; capability replay mattered (H1 without replay regresses).
+
+Details: [P4H_final_comparison.md](reports/P4H_final_comparison.md).
 
 **Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
@@ -172,6 +196,27 @@ bash scripts/p4g_window_local.sh w1 scripts/gpu/plans/p4g_w1.plan 150 scripts/gp
 python scripts/p4g_compare.py                                            # D-061 gates -> results/P4G_comparison.json
 ```
 
+## Paper 1 — specialized tool routing (active)
+
+```bash
+python paper1-tool-routing/scripts/p1a_convert_audit.py   # P1-A: dataset audit + standard routing pool (CPU)
+python paper1-tool-routing/scripts/p1b_build.py           # P1-B: frozen benchmark (train/dev/confirm, Paper 2 reservation)
+python paper1-tool-routing/scripts/p1b_audit.py           # independence + shortcut audit
+python paper1-tool-routing/scripts/p1c_baselines.py --emb data/processed/paper1/embeddings.npz   # CPU baselines
+bash scripts/p4g_window_local.sh w1b scripts/gpu/plans/p1_w1b.plan 150 scripts/gpu/plans/p1_w1b_jobs.txt   # frozen LLM routers
+python paper1-tool-routing/scripts/p1_compare.py          # -> results/P1_routing_comparison.json
+```
+
+Reports:
+- [research plan](reports/PAPER1_RESEARCH_PLAN.md)
+- [dataset audit](reports/P1A_dataset_audit.md)
+- [benchmark design](reports/P1B_benchmark_design.md)
+- [independence audit](reports/P1B_independence_audit.md)
+- [baselines](reports/P1C_baseline_results.md)
+- [robustness](reports/P1D_routing_robustness.md)
+- [production efficiency](reports/P1_production_efficiency.md)
+- [progress report](reports/P1_progress_report.md)
+
 ## Layout
 
 | Path | Contents |
@@ -190,7 +235,8 @@ python scripts/p4g_compare.py                                            # D-061
 | `data/manifests/` | tracked provenance: repo, revision, license, sha256 per file; `derived/` holds the hashes of every training pool and tokenized mixture |
 | `data/raw`, `data/processed`, `checkpoints/` | git-ignored |
 | `reports/` | P0: [dataset audit](reports/P0_dataset_audit.md) (updated with xLAM), [infrastructure](reports/P0_infrastructure.md). P1: [baseline](reports/P1_baseline.md), [scorer validation](reports/P1_scorer_validation.md), [error analysis](reports/P1_error_analysis.md), [GPU execution](reports/P1_gpu_execution.md), [BFCL multi-turn investigation](reports/P1_bfcl_multiturn_investigation.md). P2: [dataset audit](reports/P2_dataset_audit.md), [loss masking](reports/P2_loss_masking.md), [SFT smoke](reports/P2_sft_smoke.md), [data ablation](reports/P2_data_ablation.md), [training](reports/P2_sft_training.md), [evaluation](reports/P2_sft_evaluation.md), [failure transitions](reports/P2_failure_transitions.md), [GPU execution](reports/P2_gpu_execution.md). P3: [environment design](reports/P3_environment_design.md), [task dataset audit](reports/P3_task_dataset_audit.md), [environment validation](reports/P3_environment_validation.md), [execution baseline](reports/P3_execution_baseline.md), [failure analysis](reports/P3_failure_analysis.md), [reward interface](reports/P3_reward_interface.md), [general-capability regression](reports/P3_general_capability_regression.md). P4: [reward calibration](reports/P4A_reward_calibration.md), [learning signal](reports/P4B_learning_signal.md), [GRPO implementation](reports/P4C_grpo_implementation.md), [training results](reports/P4D_training_results.md), [failure analysis](reports/P4_failure_analysis.md), [regression analysis](reports/P4_regression_analysis.md), [GPU execution](reports/P4_gpu_execution.md) |
-| `results/` | tracked metrics |
+| `paper1-tool-routing/` | Paper 1: `routing/` (router interface and metrics `core.py`, non-LLM baselines, LLM router and robustness variants, embedding cache), `scripts/` (P1-A to P1-D) |
+| `results/` | tracked metrics (aggregates only; per-item outputs under `results/*_runs/` are git-ignored) |
 
 ## Canonical sample
 

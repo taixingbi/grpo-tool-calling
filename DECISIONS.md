@@ -910,3 +910,21 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Decision:** Phase 4-H is concluded. No further agent-execution training. The line is archived (D-065).
 
 *Accepted.*
+
+**D-068 · 2026-12-24 · Paper 1 initial results (P1-A to P1-D) and disclosed deviations.**
+- **Best uncontaminated router:** frozen Qwen2.5-7B-Instruct, zero-shot routing prompt.
+  - Confirm joint accuracy **83.4% [82.2, 84.5]** (dev 83.3%), +5.9 pp vs BM25 [+4.6, +7.3].
+  - NO_CALL accuracy 84.8%.
+- **Best CPU method:** BM25, 77.5%.
+- **Frozen 1.5B:** routing prompt 67.6%; native tool-calling format 76.4% (≈ BM25, p = 0.21), the best method on the hard track (77.8%).
+- **1.5B error profile:** over-calling (NO_CALL accuracy 43%), a 37-pp position swing, −11 pp without descriptions.
+- **Scale:** every router degrades from K = 5 to K = 100 (7B 83.7 → 62.7). BM25 top-5 retrieval → 7B recovers 75.0% at K = 100.
+- **Historical SFT checkpoints** (E2 / T3s43, native) reach 84.0% but are contaminated on xLAM-derived tracks. They are references only and motivate Paper 2.
+- **Deviations:**
+  1. The supervised reference was redesigned (single- to two-stage) after its first confirm score had been printed. This is post-hoc, disclosed, and it is not a headline method.
+  2. GPU window 1 aborted on a client URL bug and was rerun as 1b. The rerun plan lacked a `# requires:` line, so the required-file check was skipped.
+  3. The 7B few-shot and robustness suites were not run, to limit load on the shared service.
+- **GPU:** downtime 398 s (aborted) + 2,713 s; every restore verified; the 7B used the live shared service (no downtime).
+- **Scope:** no SFT or GRPO was run, and Paper 2 / Paper 3 are not started.
+
+*Accepted.*
