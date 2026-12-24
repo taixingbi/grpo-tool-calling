@@ -1,0 +1,9 @@
+# model|command (workstation): P4-E window 3 dev selection
+gs010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model gs010 --out results/p4e_runs/w3/gs010_dev.jsonl
+gs010|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w3/gs010_general.jsonl --model gs010
+gs015|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model gs015 --out results/p4e_runs/w3/gs015_dev.jsonl
+gs015|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w3/gs015_general.jsonl --model gs015
+gs020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model gs020 --out results/p4e_runs/w3/gs020_dev.jsonl
+gs020|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w3/gs020_general.jsonl --model gs020
+gs030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model gs030 --out results/p4e_runs/w3/gs030_dev.jsonl
+gs030|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w3/gs030_general.jsonl --model gs030

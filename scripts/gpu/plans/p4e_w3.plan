@@ -1,0 +1,10 @@
+# Phase 4-E window 3: GRPO from the selected balanced SFT (s20w, D-052/D-053): R4, smoke 5 steps at 5e-6, pilot 30 steps
+# saved every 10 with the D-052 LR and stop rules; merges; serve step010/020/030 for dev selection (step 0 = s20w, from window 2).
+# requires: configs/p4e_grpo.yaml src/training/grpo_train.py src/rewards/grpo_reward.py data/processed/p4/grpo_pool.jsonl ckpt/p4e/S20w/merged/model.safetensors scripts/gpu/serve_model.sh scripts/gpu/merge_lora.py
+p4e_w3_grpoS_smoke|1500|PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python -m src.training.grpo_train --config configs/p4e_grpo.yaml --init ckpt/p4e/S20w/merged --pool data/processed/p4/grpo_pool.jsonl --out ckpt/p4e/GS_smoke --steps 5 --save-every 5
+p4e_w3_grpoS_pilot|4800|LR=$(.venv-gpu/bin/python -c "import json;r=[json.loads(l) for l in open('ckpt/p4e/GS_smoke/train_log.jsonl')];k=r[-1]['kl_per_token'];print('0.00002' if k<1e-3 else '0.000005')"); echo pilot_lr=$LR; PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python -m src.training.grpo_train --config configs/p4e_grpo.yaml --init ckpt/p4e/S20w/merged --pool data/processed/p4/grpo_pool.jsonl --out ckpt/p4e/GS --steps 30 --save-every 10 --lr $LR --stop-if-no-target-success-by 15
+p4e_w3_grpoS_merge|1200|for d in ckpt/p4e/GS/step*; do [ -d $d ] && .venv-gpu/bin/python scripts/gpu/merge_lora.py --init ckpt/p4e/S20w/merged --adapter $d --out $d/merged || exit 1; done
+p4e_w3_serve_gs010|1200|if [ -d ckpt/p4e/GS/step010/merged ]; then bash scripts/gpu/serve_model.sh gs010 ckpt/p4e/GS/step010/merged; else touch window/skip_gs010; echo skipped gs010; fi
+p4e_w3_serve_gs015|1200|if [ -d ckpt/p4e/GS/step015/merged ]; then bash scripts/gpu/serve_model.sh gs015 ckpt/p4e/GS/step015/merged; else touch window/skip_gs015; echo skipped gs015; fi
+p4e_w3_serve_gs020|1200|if [ -d ckpt/p4e/GS/step020/merged ]; then bash scripts/gpu/serve_model.sh gs020 ckpt/p4e/GS/step020/merged; else touch window/skip_gs020; echo skipped gs020; fi
+p4e_w3_serve_gs030|1200|if [ -d ckpt/p4e/GS/step030/merged ]; then bash scripts/gpu/serve_model.sh gs030 ckpt/p4e/GS/step030/merged; else touch window/skip_gs030; echo skipped gs030; fi

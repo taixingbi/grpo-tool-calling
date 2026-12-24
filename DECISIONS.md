@@ -548,3 +548,30 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **History:** not rewritten (no force-push).
 
 *Accepted.*
+
+**D-055 · 2026-12-24 · Round 2 selects mix20w; fallback GRPO from E2 stops at step 15; GRPO from s20w (window 3).**
+- **Round 2 (window 2, dev; `results/p4e_runs/w2/selection.json`):**
+
+  | model | dev success | unnecessary calls | BFCL ST vs E2 | GSM8K vs E2 | C1 / C2 / G1 / G6 | passes |
+  |---|---|---|---|---|---|---|
+  | s20 (round 1) | 60.4% | 33% | −17.7 pp | n.s. | 6 / 0 / 1 / 8 of 8 | no |
+  | s20r | 61.5% | 25% | −10.7 pp (p 2e-6) | +2.5 pp | 7 / 3 / 1 / 8 | no (BFCL) |
+  | s20w | 57.3% | 33% | −2.3 pp (p 0.30) | +2.5 pp | 2 / 1 / 1 / 8 | **yes** |
+
+  - s20w is selected under the D-052 rule (the only passer). Dev vs E2: +6.3 pp (McNemar p 0.18, cluster CI [−13.5, +26.6]).
+  - Vs E: +12.5 pp (p 0.005).
+  - The When2Call share buys back most of the BFCL loss (irrelevance errors), at the cost of some C1 multi-step gains.
+  - tools_gsm still calls a tool on 100% of prompts (E2: 16%).
+- **Fallback GRPO from E2 with R4:**
+  - The smoke KL per token at step 5 was 5.0e-4, so the pilot ran at 2e-5.
+  - The pilot stopped at step 15 under the stop rule: 0 target-family successes in 128 rollouts.
+  - Dev: ge010 54.7%, ge015 54.2% (vs E2 +3.6 / +3.1 pp, n.s.).
+  - Unnecessary calls rose from 17% to 50%; multi-step and recovery both stayed at 0.
+  - This replicates the Phase 4 finding (D-046): from E2 the target families give no reward signal, under R4 as under R3.
+- **Window 3:** GRPO from s20w under D-052 as registered.
+  - Settings: smoke 5 steps at 5e-6; the pilot LR is set by the KL rule; 30 steps, saved every 10; stop rule at step 15.
+  - Selection on dev task success among step 0 (s20w), 10, 20 and 30; ties go to the earlier step.
+  - Then the single final window (D-052) runs e2, s20w, the selected GRPO step and ge010.
+  - s20 and the frozen references (base, d020, e, f030) are env-only.
+
+*Accepted.*
