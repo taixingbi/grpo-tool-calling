@@ -1,0 +1,3514 @@
+{
+  "labels": [
+    "missing_required_args",
+    "missing_semantic_optional",
+    "invented_optional",
+    "incorrect_arg_value",
+    "date_timezone",
+    "aggregation",
+    "fabricated_identifier",
+    "intermediate_result_misuse",
+    "guessed_instead_of_asking",
+    "unnecessary_clarification",
+    "read_write_confusion",
+    "final_answer_construction"
+  ],
+  "primary_order": [
+    "guessed_instead_of_asking",
+    "unnecessary_clarification",
+    "fabricated_identifier",
+    "missing_required_args",
+    "read_write_confusion",
+    "intermediate_result_misuse",
+    "date_timezone",
+    "aggregation",
+    "missing_semantic_optional",
+    "invented_optional",
+    "incorrect_arg_value",
+    "final_answer_construction"
+  ],
+  "by_source": {
+    "p4f_confirm_env:base": {
+      "distribution": "p4f_confirm_env",
+      "model": "base",
+      "n": 402,
+      "failed": 257,
+      "success_rate": 0.3607,
+      "schema_valid_rate": 0.8242,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6352,
+      "n_calls": 330,
+      "n_valid_reference_calls": 233,
+      "primary_of_failed": {
+        "unnecessary_clarification": 92,
+        "non_semantic": 79,
+        "fabricated_identifier": 26,
+        "missing_semantic_optional": 14,
+        "incorrect_arg_value": 14,
+        "final_answer_construction": 12,
+        "date_timezone": 12,
+        "guessed_instead_of_asking": 8
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 24,
+        "invented_optional": 15,
+        "incorrect_arg_value": 22,
+        "date_timezone": 12,
+        "aggregation": 0,
+        "fabricated_identifier": 41,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 92,
+        "read_write_confusion": 4,
+        "final_answer_construction": 26
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 34,
+        "invented_optional": 31,
+        "incorrect_arg_value": 22,
+        "date_timezone": 41,
+        "aggregation": 0,
+        "fabricated_identifier": 41,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 92,
+        "read_write_confusion": 4,
+        "final_answer_construction": 26
+      }
+    },
+    "p4f_confirm_env:e2": {
+      "distribution": "p4f_confirm_env",
+      "model": "e2",
+      "n": 402,
+      "failed": 278,
+      "success_rate": 0.3085,
+      "schema_valid_rate": 0.9293,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6032,
+      "n_calls": 297,
+      "n_valid_reference_calls": 252,
+      "primary_of_failed": {
+        "non_semantic": 138,
+        "unnecessary_clarification": 58,
+        "date_timezone": 18,
+        "missing_semantic_optional": 18,
+        "final_answer_construction": 16,
+        "incorrect_arg_value": 13,
+        "fabricated_identifier": 13,
+        "guessed_instead_of_asking": 4
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 32,
+        "invented_optional": 9,
+        "incorrect_arg_value": 32,
+        "date_timezone": 18,
+        "aggregation": 0,
+        "fabricated_identifier": 29,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 4,
+        "unnecessary_clarification": 58,
+        "read_write_confusion": 1,
+        "final_answer_construction": 37
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 40,
+        "invented_optional": 21,
+        "incorrect_arg_value": 33,
+        "date_timezone": 46,
+        "aggregation": 0,
+        "fabricated_identifier": 30,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 4,
+        "unnecessary_clarification": 58,
+        "read_write_confusion": 1,
+        "final_answer_construction": 37
+      }
+    },
+    "p4f_confirm_env:d020": {
+      "distribution": "p4f_confirm_env",
+      "model": "d020",
+      "n": 402,
+      "failed": 249,
+      "success_rate": 0.3806,
+      "schema_valid_rate": 0.8917,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6151,
+      "n_calls": 351,
+      "n_valid_reference_calls": 291,
+      "primary_of_failed": {
+        "non_semantic": 87,
+        "unnecessary_clarification": 68,
+        "date_timezone": 25,
+        "final_answer_construction": 20,
+        "fabricated_identifier": 18,
+        "incorrect_arg_value": 14,
+        "missing_semantic_optional": 13,
+        "guessed_instead_of_asking": 4
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 26,
+        "invented_optional": 9,
+        "incorrect_arg_value": 36,
+        "date_timezone": 25,
+        "aggregation": 0,
+        "fabricated_identifier": 33,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 4,
+        "unnecessary_clarification": 68,
+        "read_write_confusion": 0,
+        "final_answer_construction": 41
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 34,
+        "invented_optional": 23,
+        "incorrect_arg_value": 36,
+        "date_timezone": 63,
+        "aggregation": 0,
+        "fabricated_identifier": 34,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 4,
+        "unnecessary_clarification": 68,
+        "read_write_confusion": 0,
+        "final_answer_construction": 41
+      }
+    },
+    "p4f_confirm_env:s20w": {
+      "distribution": "p4f_confirm_env",
+      "model": "s20w",
+      "n": 402,
+      "failed": 178,
+      "success_rate": 0.5572,
+      "schema_valid_rate": 0.9544,
+      "semantic_ok_rate_of_valid_reference_calls": 0.5509,
+      "n_calls": 745,
+      "n_valid_reference_calls": 619,
+      "primary_of_failed": {
+        "non_semantic": 43,
+        "date_timezone": 30,
+        "final_answer_construction": 24,
+        "fabricated_identifier": 23,
+        "missing_semantic_optional": 17,
+        "invented_optional": 11,
+        "intermediate_result_misuse": 9,
+        "guessed_instead_of_asking": 8,
+        "aggregation": 8,
+        "incorrect_arg_value": 5
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 38,
+        "invented_optional": 25,
+        "incorrect_arg_value": 11,
+        "date_timezone": 30,
+        "aggregation": 8,
+        "fabricated_identifier": 23,
+        "intermediate_result_misuse": 9,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 0,
+        "final_answer_construction": 34
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 39,
+        "invented_optional": 25,
+        "incorrect_arg_value": 11,
+        "date_timezone": 59,
+        "aggregation": 8,
+        "fabricated_identifier": 23,
+        "intermediate_result_misuse": 9,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 0,
+        "final_answer_construction": 34
+      }
+    },
+    "p4f_confirm_env:t3s43": {
+      "distribution": "p4f_confirm_env",
+      "model": "t3s43",
+      "n": 402,
+      "failed": 195,
+      "success_rate": 0.5149,
+      "schema_valid_rate": 0.8201,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6616,
+      "n_calls": 628,
+      "n_valid_reference_calls": 461,
+      "primary_of_failed": {
+        "non_semantic": 43,
+        "date_timezone": 39,
+        "final_answer_construction": 29,
+        "fabricated_identifier": 24,
+        "missing_semantic_optional": 15,
+        "aggregation": 12,
+        "intermediate_result_misuse": 8,
+        "guessed_instead_of_asking": 8,
+        "invented_optional": 8,
+        "incorrect_arg_value": 6,
+        "unnecessary_clarification": 2,
+        "missing_required_args": 1
+      },
+      "labels_on_failed": {
+        "missing_required_args": 1,
+        "missing_semantic_optional": 25,
+        "invented_optional": 10,
+        "incorrect_arg_value": 11,
+        "date_timezone": 39,
+        "aggregation": 12,
+        "fabricated_identifier": 24,
+        "intermediate_result_misuse": 8,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 2,
+        "read_write_confusion": 0,
+        "final_answer_construction": 31
+      },
+      "labels_on_all": {
+        "missing_required_args": 1,
+        "missing_semantic_optional": 28,
+        "invented_optional": 10,
+        "incorrect_arg_value": 12,
+        "date_timezone": 48,
+        "aggregation": 13,
+        "fabricated_identifier": 24,
+        "intermediate_result_misuse": 8,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 2,
+        "read_write_confusion": 0,
+        "final_answer_construction": 31
+      }
+    },
+    "p4f_confirm_plain:base": {
+      "distribution": "p4f_confirm_plain",
+      "model": "base",
+      "n": 402,
+      "failed": 232,
+      "success_rate": 0.4229,
+      "schema_valid_rate": 0.8571,
+      "semantic_ok_rate_of_valid_reference_calls": 0.614,
+      "n_calls": 364,
+      "n_valid_reference_calls": 285,
+      "primary_of_failed": {
+        "non_semantic": 95,
+        "unnecessary_clarification": 74,
+        "fabricated_identifier": 18,
+        "date_timezone": 18,
+        "missing_semantic_optional": 10,
+        "guessed_instead_of_asking": 8,
+        "final_answer_construction": 4,
+        "incorrect_arg_value": 3,
+        "aggregation": 2
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 22,
+        "invented_optional": 18,
+        "incorrect_arg_value": 18,
+        "date_timezone": 18,
+        "aggregation": 2,
+        "fabricated_identifier": 42,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 74,
+        "read_write_confusion": 0,
+        "final_answer_construction": 12
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 28,
+        "invented_optional": 44,
+        "incorrect_arg_value": 18,
+        "date_timezone": 75,
+        "aggregation": 2,
+        "fabricated_identifier": 42,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 74,
+        "read_write_confusion": 0,
+        "final_answer_construction": 12
+      }
+    },
+    "p4f_confirm_plain:e2": {
+      "distribution": "p4f_confirm_plain",
+      "model": "e2",
+      "n": 402,
+      "failed": 232,
+      "success_rate": 0.4229,
+      "schema_valid_rate": 0.9353,
+      "semantic_ok_rate_of_valid_reference_calls": 0.5648,
+      "n_calls": 371,
+      "n_valid_reference_calls": 324,
+      "primary_of_failed": {
+        "non_semantic": 82,
+        "unnecessary_clarification": 48,
+        "final_answer_construction": 24,
+        "date_timezone": 23,
+        "fabricated_identifier": 19,
+        "missing_semantic_optional": 13,
+        "aggregation": 9,
+        "guessed_instead_of_asking": 8,
+        "incorrect_arg_value": 6
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 31,
+        "invented_optional": 10,
+        "incorrect_arg_value": 22,
+        "date_timezone": 23,
+        "aggregation": 9,
+        "fabricated_identifier": 28,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 48,
+        "read_write_confusion": 0,
+        "final_answer_construction": 49
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 39,
+        "invented_optional": 31,
+        "incorrect_arg_value": 22,
+        "date_timezone": 86,
+        "aggregation": 9,
+        "fabricated_identifier": 28,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 48,
+        "read_write_confusion": 0,
+        "final_answer_construction": 49
+      }
+    },
+    "p4f_confirm_plain:d020": {
+      "distribution": "p4f_confirm_plain",
+      "model": "d020",
+      "n": 402,
+      "failed": 225,
+      "success_rate": 0.4403,
+      "schema_valid_rate": 0.9328,
+      "semantic_ok_rate_of_valid_reference_calls": 0.5944,
+      "n_calls": 372,
+      "n_valid_reference_calls": 323,
+      "primary_of_failed": {
+        "non_semantic": 87,
+        "unnecessary_clarification": 51,
+        "final_answer_construction": 21,
+        "fabricated_identifier": 20,
+        "date_timezone": 20,
+        "incorrect_arg_value": 11,
+        "guessed_instead_of_asking": 8,
+        "missing_semantic_optional": 5,
+        "aggregation": 2
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 25,
+        "invented_optional": 10,
+        "incorrect_arg_value": 22,
+        "date_timezone": 20,
+        "aggregation": 2,
+        "fabricated_identifier": 31,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 51,
+        "read_write_confusion": 0,
+        "final_answer_construction": 46
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 33,
+        "invented_optional": 33,
+        "incorrect_arg_value": 22,
+        "date_timezone": 86,
+        "aggregation": 2,
+        "fabricated_identifier": 31,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 51,
+        "read_write_confusion": 0,
+        "final_answer_construction": 46
+      }
+    },
+    "p4f_confirm_plain:s20w": {
+      "distribution": "p4f_confirm_plain",
+      "model": "s20w",
+      "n": 402,
+      "failed": 185,
+      "success_rate": 0.5398,
+      "schema_valid_rate": 0.8265,
+      "semantic_ok_rate_of_valid_reference_calls": 0.5319,
+      "n_calls": 980,
+      "n_valid_reference_calls": 675,
+      "primary_of_failed": {
+        "non_semantic": 61,
+        "date_timezone": 30,
+        "fabricated_identifier": 27,
+        "missing_semantic_optional": 14,
+        "invented_optional": 13,
+        "final_answer_construction": 12,
+        "guessed_instead_of_asking": 8,
+        "aggregation": 8,
+        "incorrect_arg_value": 6,
+        "intermediate_result_misuse": 6
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 31,
+        "invented_optional": 29,
+        "incorrect_arg_value": 14,
+        "date_timezone": 31,
+        "aggregation": 8,
+        "fabricated_identifier": 27,
+        "intermediate_result_misuse": 6,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 0,
+        "final_answer_construction": 21
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 33,
+        "invented_optional": 32,
+        "incorrect_arg_value": 14,
+        "date_timezone": 57,
+        "aggregation": 8,
+        "fabricated_identifier": 27,
+        "intermediate_result_misuse": 6,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 0,
+        "final_answer_construction": 21
+      }
+    },
+    "p4f_confirm_plain:t3s43": {
+      "distribution": "p4f_confirm_plain",
+      "model": "t3s43",
+      "n": 402,
+      "failed": 210,
+      "success_rate": 0.4776,
+      "schema_valid_rate": 0.9014,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6086,
+      "n_calls": 700,
+      "n_valid_reference_calls": 557,
+      "primary_of_failed": {
+        "non_semantic": 48,
+        "date_timezone": 38,
+        "final_answer_construction": 31,
+        "missing_semantic_optional": 22,
+        "fabricated_identifier": 22,
+        "intermediate_result_misuse": 13,
+        "invented_optional": 9,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 8,
+        "aggregation": 6,
+        "incorrect_arg_value": 5
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 40,
+        "invented_optional": 19,
+        "incorrect_arg_value": 14,
+        "date_timezone": 38,
+        "aggregation": 7,
+        "fabricated_identifier": 22,
+        "intermediate_result_misuse": 13,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 8,
+        "read_write_confusion": 0,
+        "final_answer_construction": 36
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 44,
+        "invented_optional": 23,
+        "incorrect_arg_value": 14,
+        "date_timezone": 43,
+        "aggregation": 7,
+        "fabricated_identifier": 22,
+        "intermediate_result_misuse": 13,
+        "guessed_instead_of_asking": 8,
+        "unnecessary_clarification": 8,
+        "read_write_confusion": 0,
+        "final_answer_construction": 36
+      }
+    },
+    "p4g_dev:s20w": {
+      "distribution": "p4g_dev",
+      "model": "s20w",
+      "n": 192,
+      "failed": 145,
+      "success_rate": 0.2448,
+      "schema_valid_rate": 0.8844,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6414,
+      "n_calls": 450,
+      "n_valid_reference_calls": 290,
+      "primary_of_failed": {
+        "fabricated_identifier": 41,
+        "non_semantic": 34,
+        "final_answer_construction": 22,
+        "guessed_instead_of_asking": 16,
+        "incorrect_arg_value": 10,
+        "invented_optional": 8,
+        "read_write_confusion": 5,
+        "date_timezone": 5,
+        "aggregation": 3,
+        "intermediate_result_misuse": 1
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 8,
+        "incorrect_arg_value": 18,
+        "date_timezone": 5,
+        "aggregation": 3,
+        "fabricated_identifier": 41,
+        "intermediate_result_misuse": 1,
+        "guessed_instead_of_asking": 16,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 5,
+        "final_answer_construction": 30
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 8,
+        "incorrect_arg_value": 18,
+        "date_timezone": 5,
+        "aggregation": 3,
+        "fabricated_identifier": 47,
+        "intermediate_result_misuse": 1,
+        "guessed_instead_of_asking": 16,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 5,
+        "final_answer_construction": 30
+      }
+    },
+    "p4g_dev:t3s43": {
+      "distribution": "p4g_dev",
+      "model": "t3s43",
+      "n": 192,
+      "failed": 106,
+      "success_rate": 0.4479,
+      "schema_valid_rate": 0.9189,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6256,
+      "n_calls": 296,
+      "n_valid_reference_calls": 195,
+      "primary_of_failed": {
+        "fabricated_identifier": 29,
+        "non_semantic": 27,
+        "incorrect_arg_value": 15,
+        "final_answer_construction": 15,
+        "guessed_instead_of_asking": 7,
+        "invented_optional": 6,
+        "read_write_confusion": 4,
+        "aggregation": 3
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 6,
+        "incorrect_arg_value": 18,
+        "date_timezone": 0,
+        "aggregation": 3,
+        "fabricated_identifier": 29,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 7,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 4,
+        "final_answer_construction": 25
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 6,
+        "incorrect_arg_value": 18,
+        "date_timezone": 0,
+        "aggregation": 3,
+        "fabricated_identifier": 37,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 7,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 4,
+        "final_answer_construction": 25
+      }
+    },
+    "p4g_confirm:s20w": {
+      "distribution": "p4g_confirm",
+      "model": "s20w",
+      "n": 288,
+      "failed": 229,
+      "success_rate": 0.2049,
+      "schema_valid_rate": 0.8345,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6486,
+      "n_calls": 846,
+      "n_valid_reference_calls": 552,
+      "primary_of_failed": {
+        "fabricated_identifier": 65,
+        "non_semantic": 59,
+        "guessed_instead_of_asking": 24,
+        "final_answer_construction": 23,
+        "read_write_confusion": 20,
+        "incorrect_arg_value": 18,
+        "invented_optional": 10,
+        "aggregation": 7,
+        "date_timezone": 3
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 10,
+        "incorrect_arg_value": 23,
+        "date_timezone": 3,
+        "aggregation": 7,
+        "fabricated_identifier": 65,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 24,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 20,
+        "final_answer_construction": 28
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 10,
+        "incorrect_arg_value": 23,
+        "date_timezone": 3,
+        "aggregation": 7,
+        "fabricated_identifier": 67,
+        "intermediate_result_misuse": 0,
+        "guessed_instead_of_asking": 24,
+        "unnecessary_clarification": 0,
+        "read_write_confusion": 20,
+        "final_answer_construction": 28
+      }
+    },
+    "p4g_confirm:t3s43": {
+      "distribution": "p4g_confirm",
+      "model": "t3s43",
+      "n": 288,
+      "failed": 159,
+      "success_rate": 0.4479,
+      "schema_valid_rate": 0.9138,
+      "semantic_ok_rate_of_valid_reference_calls": 0.6475,
+      "n_calls": 406,
+      "n_valid_reference_calls": 261,
+      "primary_of_failed": {
+        "fabricated_identifier": 45,
+        "non_semantic": 38,
+        "final_answer_construction": 34,
+        "read_write_confusion": 13,
+        "unnecessary_clarification": 8,
+        "incorrect_arg_value": 6,
+        "aggregation": 6,
+        "date_timezone": 4,
+        "invented_optional": 4,
+        "intermediate_result_misuse": 1
+      },
+      "labels_on_failed": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 4,
+        "incorrect_arg_value": 15,
+        "date_timezone": 4,
+        "aggregation": 6,
+        "fabricated_identifier": 45,
+        "intermediate_result_misuse": 1,
+        "guessed_instead_of_asking": 0,
+        "unnecessary_clarification": 8,
+        "read_write_confusion": 14,
+        "final_answer_construction": 44
+      },
+      "labels_on_all": {
+        "missing_required_args": 0,
+        "missing_semantic_optional": 0,
+        "invented_optional": 6,
+        "incorrect_arg_value": 15,
+        "date_timezone": 4,
+        "aggregation": 7,
+        "fabricated_identifier": 57,
+        "intermediate_result_misuse": 1,
+        "guessed_instead_of_asking": 0,
+        "unnecessary_clarification": 8,
+        "read_write_confusion": 14,
+        "final_answer_construction": 44
+      }
+    }
+  },
+  "by_family": {
+    "p4f_confirm_env:base": {
+      "A1_service_status": {
+        "fabricated_identifier": 1
+      },
+      "A2_incident_lookup": {
+        "final_answer_construction": 3
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 1
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 6
+      },
+      "B3_relative_date_event": {
+        "unnecessary_clarification": 4,
+        "non_semantic": 3
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 7,
+        "fabricated_identifier": 1
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "non_semantic": 7,
+        "unnecessary_clarification": 1
+      },
+      "C2_retrieve_then_calculate": {
+        "non_semantic": 5,
+        "unnecessary_clarification": 3
+      },
+      "C3_retrieve_then_update": {
+        "unnecessary_clarification": 6,
+        "fabricated_identifier": 2
+      },
+      "C4_multi_evidence": {
+        "incorrect_arg_value": 8,
+        "non_semantic": 7,
+        "unnecessary_clarification": 12,
+        "fabricated_identifier": 1,
+        "missing_semantic_optional": 2
+      },
+      "D1_notes_vs_kb": {
+        "unnecessary_clarification": 5
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 2,
+        "non_semantic": 12,
+        "unnecessary_clarification": 4
+      },
+      "E1_direct_answer": {
+        "non_semantic": 1
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "unnecessary_clarification": 7
+      },
+      "G1_transient_retry": {
+        "unnecessary_clarification": 6,
+        "non_semantic": 2
+      },
+      "G2_invalid_arg_recovery": {
+        "unnecessary_clarification": 8
+      },
+      "G4_empty_search": {
+        "unnecessary_clarification": 1
+      },
+      "G6_timeout_retry": {
+        "non_semantic": 8
+      },
+      "H1_cheap_vs_expensive": {
+        "fabricated_identifier": 6,
+        "non_semantic": 2
+      },
+      "H3_multiple_paths": {
+        "unnecessary_clarification": 22,
+        "incorrect_arg_value": 6,
+        "final_answer_construction": 1,
+        "non_semantic": 1
+      },
+      "X1_timezone_answer": {
+        "unnecessary_clarification": 7,
+        "non_semantic": 12,
+        "date_timezone": 1
+      },
+      "X2_timezone_event": {
+        "unnecessary_clarification": 6,
+        "non_semantic": 11,
+        "date_timezone": 2
+      },
+      "X3_reference_combo": {
+        "fabricated_identifier": 15,
+        "missing_semantic_optional": 5,
+        "non_semantic": 8
+      }
+    },
+    "p4f_confirm_env:e2": {
+      "A2_incident_lookup": {
+        "final_answer_construction": 3
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 7
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 8
+      },
+      "B3_relative_date_event": {
+        "non_semantic": 7
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 8
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "non_semantic": 8
+      },
+      "C2_retrieve_then_calculate": {
+        "non_semantic": 8
+      },
+      "C3_retrieve_then_update": {
+        "unnecessary_clarification": 8
+      },
+      "C4_multi_evidence": {
+        "unnecessary_clarification": 20,
+        "incorrect_arg_value": 8,
+        "missing_semantic_optional": 2
+      },
+      "D1_notes_vs_kb": {
+        "final_answer_construction": 4,
+        "non_semantic": 2
+      },
+      "D2_metrics_vs_logs": {
+        "missing_semantic_optional": 4
+      },
+      "D3_calendar_read_vs_write": {
+        "non_semantic": 23
+      },
+      "E1_direct_answer": {
+        "non_semantic": 4
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 4
+      },
+      "F3_optional_missing": {
+        "non_semantic": 8
+      },
+      "G1_transient_retry": {
+        "unnecessary_clarification": 5,
+        "non_semantic": 3
+      },
+      "G2_invalid_arg_recovery": {
+        "unnecessary_clarification": 8
+      },
+      "G4_empty_search": {
+        "non_semantic": 4
+      },
+      "G6_timeout_retry": {
+        "missing_semantic_optional": 4,
+        "non_semantic": 4
+      },
+      "H1_cheap_vs_expensive": {
+        "fabricated_identifier": 6,
+        "non_semantic": 2
+      },
+      "H3_multiple_paths": {
+        "non_semantic": 16,
+        "unnecessary_clarification": 7,
+        "incorrect_arg_value": 5,
+        "final_answer_construction": 1,
+        "date_timezone": 1
+      },
+      "X1_timezone_answer": {
+        "non_semantic": 17,
+        "date_timezone": 1,
+        "unnecessary_clarification": 1
+      },
+      "X2_timezone_event": {
+        "non_semantic": 17,
+        "unnecessary_clarification": 2,
+        "date_timezone": 1
+      },
+      "X3_reference_combo": {
+        "non_semantic": 15,
+        "fabricated_identifier": 7,
+        "unnecessary_clarification": 7
+      }
+    },
+    "p4f_confirm_env:d020": {
+      "A2_incident_lookup": {
+        "final_answer_construction": 2
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 8
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 8
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 8
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "non_semantic": 8
+      },
+      "C2_retrieve_then_calculate": {
+        "non_semantic": 8
+      },
+      "C3_retrieve_then_update": {
+        "unnecessary_clarification": 8
+      },
+      "C4_multi_evidence": {
+        "unnecessary_clarification": 15,
+        "incorrect_arg_value": 9,
+        "missing_semantic_optional": 3,
+        "non_semantic": 2,
+        "fabricated_identifier": 1
+      },
+      "D1_notes_vs_kb": {
+        "final_answer_construction": 1
+      },
+      "D2_metrics_vs_logs": {
+        "missing_semantic_optional": 2
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 8,
+        "non_semantic": 10
+      },
+      "E1_direct_answer": {
+        "non_semantic": 1
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 4
+      },
+      "F3_optional_missing": {
+        "non_semantic": 4,
+        "date_timezone": 3,
+        "unnecessary_clarification": 1
+      },
+      "G1_transient_retry": {
+        "unnecessary_clarification": 7,
+        "fabricated_identifier": 1
+      },
+      "G2_invalid_arg_recovery": {
+        "unnecessary_clarification": 8
+      },
+      "G4_empty_search": {
+        "non_semantic": 6
+      },
+      "G6_timeout_retry": {
+        "non_semantic": 8
+      },
+      "H1_cheap_vs_expensive": {
+        "fabricated_identifier": 6,
+        "non_semantic": 2
+      },
+      "H3_multiple_paths": {
+        "non_semantic": 16,
+        "fabricated_identifier": 3,
+        "incorrect_arg_value": 5,
+        "unnecessary_clarification": 4,
+        "final_answer_construction": 1,
+        "date_timezone": 1
+      },
+      "X1_timezone_answer": {
+        "date_timezone": 4,
+        "unnecessary_clarification": 6,
+        "non_semantic": 4
+      },
+      "X2_timezone_event": {
+        "non_semantic": 5,
+        "unnecessary_clarification": 10,
+        "date_timezone": 1
+      },
+      "X3_reference_combo": {
+        "non_semantic": 13,
+        "fabricated_identifier": 7,
+        "unnecessary_clarification": 9
+      }
+    },
+    "p4f_confirm_env:s20w": {
+      "A2_incident_lookup": {
+        "final_answer_construction": 2
+      },
+      "B1_unit_conversion": {
+        "incorrect_arg_value": 5,
+        "date_timezone": 3
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 7
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "intermediate_result_misuse": 6
+      },
+      "C2_retrieve_then_calculate": {
+        "non_semantic": 3,
+        "final_answer_construction": 5
+      },
+      "C3_retrieve_then_update": {
+        "fabricated_identifier": 8
+      },
+      "C4_multi_evidence": {
+        "missing_semantic_optional": 7,
+        "non_semantic": 17,
+        "fabricated_identifier": 6
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 7,
+        "non_semantic": 8
+      },
+      "E1_direct_answer": {
+        "non_semantic": 3
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "date_timezone": 5,
+        "non_semantic": 3
+      },
+      "G4_empty_search": {
+        "non_semantic": 4
+      },
+      "G5_permanent_failure": {
+        "date_timezone": 8
+      },
+      "H3_multiple_paths": {
+        "invented_optional": 11,
+        "fabricated_identifier": 5,
+        "date_timezone": 5
+      },
+      "X1_timezone_answer": {
+        "final_answer_construction": 3,
+        "non_semantic": 1
+      },
+      "X2_timezone_event": {
+        "date_timezone": 1
+      },
+      "X3_reference_combo": {
+        "aggregation": 8,
+        "non_semantic": 4,
+        "intermediate_result_misuse": 3,
+        "missing_semantic_optional": 10,
+        "fabricated_identifier": 4
+      }
+    },
+    "p4f_confirm_env:t3s43": {
+      "B1_unit_conversion": {
+        "incorrect_arg_value": 6
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 6
+      },
+      "B4_metric_entity_resolution": {
+        "aggregation": 3
+      },
+      "B5_email_filter_extraction": {
+        "final_answer_construction": 2,
+        "date_timezone": 4
+      },
+      "C1_search_then_get": {
+        "intermediate_result_misuse": 2
+      },
+      "C2_retrieve_then_calculate": {
+        "final_answer_construction": 7
+      },
+      "C3_retrieve_then_update": {
+        "fabricated_identifier": 8
+      },
+      "C4_multi_evidence": {
+        "missing_semantic_optional": 7,
+        "non_semantic": 13,
+        "fabricated_identifier": 6,
+        "aggregation": 1,
+        "unnecessary_clarification": 1,
+        "missing_required_args": 1
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 6,
+        "non_semantic": 8
+      },
+      "E1_direct_answer": {
+        "non_semantic": 1
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "unnecessary_clarification": 1,
+        "missing_semantic_optional": 1
+      },
+      "G2_invalid_arg_recovery": {
+        "non_semantic": 8
+      },
+      "G5_permanent_failure": {
+        "date_timezone": 1,
+        "non_semantic": 2
+      },
+      "H1_cheap_vs_expensive": {
+        "non_semantic": 5,
+        "fabricated_identifier": 2
+      },
+      "H3_multiple_paths": {
+        "invented_optional": 8,
+        "date_timezone": 9,
+        "fabricated_identifier": 5
+      },
+      "X1_timezone_answer": {
+        "date_timezone": 2,
+        "final_answer_construction": 8,
+        "non_semantic": 1
+      },
+      "X2_timezone_event": {
+        "date_timezone": 23
+      },
+      "X3_reference_combo": {
+        "aggregation": 8,
+        "non_semantic": 5,
+        "intermediate_result_misuse": 6,
+        "missing_semantic_optional": 7,
+        "fabricated_identifier": 3
+      }
+    },
+    "p4f_confirm_plain:base": {
+      "A1_service_status": {
+        "fabricated_identifier": 3
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 8
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 1
+      },
+      "B3_relative_date_event": {
+        "non_semantic": 1
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 3
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "non_semantic": 2,
+        "unnecessary_clarification": 6
+      },
+      "C2_retrieve_then_calculate": {
+        "fabricated_identifier": 7,
+        "unnecessary_clarification": 1
+      },
+      "C3_retrieve_then_update": {
+        "unnecessary_clarification": 8
+      },
+      "C4_multi_evidence": {
+        "missing_semantic_optional": 7,
+        "non_semantic": 14,
+        "incorrect_arg_value": 3,
+        "fabricated_identifier": 2,
+        "unnecessary_clarification": 4
+      },
+      "D1_notes_vs_kb": {
+        "unnecessary_clarification": 7
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 3,
+        "non_semantic": 8
+      },
+      "E1_direct_answer": {
+        "non_semantic": 4,
+        "unnecessary_clarification": 1
+      },
+      "E2_no_suitable_tool": {
+        "non_semantic": 8
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "non_semantic": 3
+      },
+      "G1_transient_retry": {
+        "unnecessary_clarification": 7,
+        "non_semantic": 1
+      },
+      "G4_empty_search": {
+        "non_semantic": 11,
+        "unnecessary_clarification": 2
+      },
+      "G5_permanent_failure": {
+        "date_timezone": 2
+      },
+      "G6_timeout_retry": {
+        "non_semantic": 7,
+        "unnecessary_clarification": 1
+      },
+      "H1_cheap_vs_expensive": {
+        "unnecessary_clarification": 5,
+        "fabricated_identifier": 3
+      },
+      "H2_redundant_avoidance": {
+        "non_semantic": 1
+      },
+      "H3_multiple_paths": {
+        "non_semantic": 6,
+        "unnecessary_clarification": 17
+      },
+      "X1_timezone_answer": {
+        "non_semantic": 7,
+        "unnecessary_clarification": 6
+      },
+      "X2_timezone_event": {
+        "non_semantic": 5,
+        "unnecessary_clarification": 1
+      },
+      "X3_reference_combo": {
+        "non_semantic": 17,
+        "aggregation": 2,
+        "unnecessary_clarification": 8,
+        "fabricated_identifier": 3
+      }
+    },
+    "p4f_confirm_plain:e2": {
+      "A1_service_status": {
+        "fabricated_identifier": 1
+      },
+      "A2_incident_lookup": {
+        "final_answer_construction": 1
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 8
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 7
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 8
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "non_semantic": 8
+      },
+      "C2_retrieve_then_calculate": {
+        "non_semantic": 8
+      },
+      "C3_retrieve_then_update": {
+        "unnecessary_clarification": 8
+      },
+      "C4_multi_evidence": {
+        "unnecessary_clarification": 18,
+        "non_semantic": 10,
+        "missing_semantic_optional": 2
+      },
+      "D1_notes_vs_kb": {
+        "final_answer_construction": 3,
+        "unnecessary_clarification": 1
+      },
+      "D2_metrics_vs_logs": {
+        "aggregation": 4
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 9,
+        "non_semantic": 8
+      },
+      "E1_direct_answer": {
+        "non_semantic": 5
+      },
+      "F1_default_params": {
+        "final_answer_construction": 3
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "date_timezone": 2,
+        "unnecessary_clarification": 4
+      },
+      "G1_transient_retry": {
+        "non_semantic": 8
+      },
+      "G2_invalid_arg_recovery": {
+        "unnecessary_clarification": 8
+      },
+      "G6_timeout_retry": {
+        "missing_semantic_optional": 3,
+        "aggregation": 3,
+        "non_semantic": 2
+      },
+      "H1_cheap_vs_expensive": {
+        "fabricated_identifier": 8
+      },
+      "H3_multiple_paths": {
+        "non_semantic": 16,
+        "fabricated_identifier": 7,
+        "incorrect_arg_value": 6,
+        "final_answer_construction": 1
+      },
+      "X1_timezone_answer": {
+        "non_semantic": 6,
+        "date_timezone": 5,
+        "unnecessary_clarification": 2
+      },
+      "X3_reference_combo": {
+        "non_semantic": 11,
+        "aggregation": 2,
+        "unnecessary_clarification": 7,
+        "fabricated_identifier": 3
+      }
+    },
+    "p4f_confirm_plain:d020": {
+      "A1_service_status": {
+        "fabricated_identifier": 1
+      },
+      "A2_incident_lookup": {
+        "final_answer_construction": 1
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 5,
+        "incorrect_arg_value": 3
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 7
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 5
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "non_semantic": 8
+      },
+      "C2_retrieve_then_calculate": {
+        "non_semantic": 8
+      },
+      "C3_retrieve_then_update": {
+        "unnecessary_clarification": 8
+      },
+      "C4_multi_evidence": {
+        "unnecessary_clarification": 19,
+        "non_semantic": 11
+      },
+      "D1_notes_vs_kb": {
+        "final_answer_construction": 1,
+        "fabricated_identifier": 2
+      },
+      "D2_metrics_vs_logs": {
+        "aggregation": 1
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 9,
+        "non_semantic": 7
+      },
+      "E1_direct_answer": {
+        "non_semantic": 2,
+        "unnecessary_clarification": 2
+      },
+      "E2_no_suitable_tool": {
+        "non_semantic": 1
+      },
+      "F1_default_params": {
+        "final_answer_construction": 2
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "date_timezone": 2,
+        "unnecessary_clarification": 4
+      },
+      "G1_transient_retry": {
+        "non_semantic": 8
+      },
+      "G2_invalid_arg_recovery": {
+        "unnecessary_clarification": 8
+      },
+      "G4_empty_search": {
+        "non_semantic": 2
+      },
+      "G6_timeout_retry": {
+        "non_semantic": 8
+      },
+      "H1_cheap_vs_expensive": {
+        "fabricated_identifier": 8
+      },
+      "H3_multiple_paths": {
+        "non_semantic": 16,
+        "fabricated_identifier": 5,
+        "incorrect_arg_value": 6,
+        "unnecessary_clarification": 2,
+        "final_answer_construction": 1
+      },
+      "X1_timezone_answer": {
+        "non_semantic": 5,
+        "date_timezone": 5,
+        "unnecessary_clarification": 2
+      },
+      "X2_timezone_event": {
+        "unnecessary_clarification": 1
+      },
+      "X3_reference_combo": {
+        "non_semantic": 11,
+        "fabricated_identifier": 4,
+        "incorrect_arg_value": 2,
+        "unnecessary_clarification": 5,
+        "aggregation": 1
+      }
+    },
+    "p4f_confirm_plain:s20w": {
+      "A1_service_status": {
+        "final_answer_construction": 1
+      },
+      "B1_unit_conversion": {
+        "date_timezone": 5,
+        "incorrect_arg_value": 3
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 7
+      },
+      "B5_email_filter_extraction": {
+        "date_timezone": 8
+      },
+      "C1_search_then_get": {
+        "intermediate_result_misuse": 6
+      },
+      "C2_retrieve_then_calculate": {
+        "date_timezone": 2,
+        "incorrect_arg_value": 3,
+        "final_answer_construction": 1,
+        "fabricated_identifier": 1,
+        "non_semantic": 1
+      },
+      "C3_retrieve_then_update": {
+        "fabricated_identifier": 8
+      },
+      "C4_multi_evidence": {
+        "missing_semantic_optional": 9,
+        "non_semantic": 14,
+        "fabricated_identifier": 7
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 1,
+        "non_semantic": 14,
+        "fabricated_identifier": 1
+      },
+      "E1_direct_answer": {
+        "non_semantic": 3
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "non_semantic": 2,
+        "date_timezone": 2
+      },
+      "G4_empty_search": {
+        "non_semantic": 2
+      },
+      "G5_permanent_failure": {
+        "date_timezone": 8
+      },
+      "H1_cheap_vs_expensive": {
+        "non_semantic": 1
+      },
+      "H3_multiple_paths": {
+        "invented_optional": 13,
+        "fabricated_identifier": 6,
+        "non_semantic": 3
+      },
+      "X1_timezone_answer": {
+        "non_semantic": 10,
+        "final_answer_construction": 2
+      },
+      "X2_timezone_event": {
+        "date_timezone": 5
+      },
+      "X3_reference_combo": {
+        "aggregation": 8,
+        "non_semantic": 11,
+        "missing_semantic_optional": 5,
+        "fabricated_identifier": 4
+      }
+    },
+    "p4f_confirm_plain:t3s43": {
+      "B1_unit_conversion": {
+        "incorrect_arg_value": 5,
+        "date_timezone": 2
+      },
+      "B2_arithmetic": {
+        "final_answer_construction": 4
+      },
+      "B4_metric_entity_resolution": {
+        "missing_semantic_optional": 1
+      },
+      "B5_email_filter_extraction": {
+        "final_answer_construction": 4,
+        "date_timezone": 2
+      },
+      "C1_search_then_get": {
+        "intermediate_result_misuse": 6
+      },
+      "C2_retrieve_then_calculate": {
+        "final_answer_construction": 8
+      },
+      "C3_retrieve_then_update": {
+        "fabricated_identifier": 8
+      },
+      "C4_multi_evidence": {
+        "missing_semantic_optional": 16,
+        "non_semantic": 8,
+        "fabricated_identifier": 6
+      },
+      "D3_calendar_read_vs_write": {
+        "final_answer_construction": 4,
+        "non_semantic": 8
+      },
+      "E1_direct_answer": {
+        "non_semantic": 1
+      },
+      "E2_no_suitable_tool": {
+        "non_semantic": 3
+      },
+      "F2_required_missing": {
+        "guessed_instead_of_asking": 8
+      },
+      "F3_optional_missing": {
+        "non_semantic": 4,
+        "missing_semantic_optional": 1
+      },
+      "G2_invalid_arg_recovery": {
+        "unnecessary_clarification": 8
+      },
+      "G5_permanent_failure": {
+        "date_timezone": 8
+      },
+      "H1_cheap_vs_expensive": {
+        "non_semantic": 7,
+        "fabricated_identifier": 1
+      },
+      "H3_multiple_paths": {
+        "intermediate_result_misuse": 1,
+        "invented_optional": 9,
+        "fabricated_identifier": 7,
+        "final_answer_construction": 2
+      },
+      "X1_timezone_answer": {
+        "non_semantic": 7,
+        "final_answer_construction": 9
+      },
+      "X2_timezone_event": {
+        "date_timezone": 26
+      },
+      "X3_reference_combo": {
+        "non_semantic": 10,
+        "intermediate_result_misuse": 6,
+        "missing_semantic_optional": 4,
+        "aggregation": 6
+      }
+    },
+    "p4g_dev:s20w": {
+      "P01_shipment_eta": {
+        "fabricated_identifier": 16
+      },
+      "P02_oncall_assign": {
+        "fabricated_identifier": 2,
+        "read_write_confusion": 5,
+        "incorrect_arg_value": 7,
+        "intermediate_result_misuse": 1
+      },
+      "P03_holiday_check": {
+        "final_answer_construction": 5,
+        "fabricated_identifier": 7,
+        "non_semantic": 1
+      },
+      "P04_report_polling": {
+        "final_answer_construction": 8
+      },
+      "P05_answer_from_context": {
+        "non_semantic": 16
+      },
+      "P06_no_capability": {
+        "non_semantic": 1
+      },
+      "P07_missing_argument": {
+        "guessed_instead_of_asking": 16
+      },
+      "P08_notes_then_convert": {
+        "fabricated_identifier": 6,
+        "non_semantic": 2,
+        "incorrect_arg_value": 3,
+        "date_timezone": 5
+      },
+      "P09_conditional_metric": {
+        "non_semantic": 6,
+        "final_answer_construction": 4,
+        "aggregation": 3
+      },
+      "P10_write_then_report": {
+        "invented_optional": 8
+      },
+      "P11_transient_new_tool": {
+        "final_answer_construction": 5,
+        "fabricated_identifier": 8
+      },
+      "P12_permanent_new_tool": {
+        "non_semantic": 8,
+        "fabricated_identifier": 2
+      }
+    },
+    "p4g_dev:t3s43": {
+      "P01_shipment_eta": {
+        "fabricated_identifier": 16
+      },
+      "P02_oncall_assign": {
+        "fabricated_identifier": 3,
+        "read_write_confusion": 4,
+        "non_semantic": 1,
+        "incorrect_arg_value": 7
+      },
+      "P03_holiday_check": {
+        "final_answer_construction": 7,
+        "fabricated_identifier": 2,
+        "non_semantic": 1
+      },
+      "P05_answer_from_context": {
+        "non_semantic": 11
+      },
+      "P07_missing_argument": {
+        "guessed_instead_of_asking": 7
+      },
+      "P08_notes_then_convert": {
+        "non_semantic": 8,
+        "incorrect_arg_value": 8
+      },
+      "P09_conditional_metric": {
+        "non_semantic": 6,
+        "final_answer_construction": 3,
+        "aggregation": 3
+      },
+      "P10_write_then_report": {
+        "invented_optional": 6
+      },
+      "P11_transient_new_tool": {
+        "final_answer_construction": 5,
+        "fabricated_identifier": 8
+      }
+    },
+    "p4g_confirm:s20w": {
+      "P01_shipment_eta": {
+        "fabricated_identifier": 23,
+        "incorrect_arg_value": 1
+      },
+      "P02_oncall_assign": {
+        "incorrect_arg_value": 8,
+        "read_write_confusion": 8,
+        "fabricated_identifier": 1,
+        "non_semantic": 4
+      },
+      "P03_holiday_check": {
+        "final_answer_construction": 6,
+        "fabricated_identifier": 10
+      },
+      "P04_report_polling": {
+        "non_semantic": 7,
+        "final_answer_construction": 3
+      },
+      "P05_answer_from_context": {
+        "non_semantic": 24
+      },
+      "P06_no_capability": {
+        "non_semantic": 5
+      },
+      "P07_missing_argument": {
+        "guessed_instead_of_asking": 24
+      },
+      "P08_notes_then_convert": {
+        "date_timezone": 3,
+        "incorrect_arg_value": 9,
+        "final_answer_construction": 11,
+        "non_semantic": 1
+      },
+      "P09_conditional_metric": {
+        "aggregation": 7,
+        "non_semantic": 4,
+        "fabricated_identifier": 9
+      },
+      "P10_write_then_report": {
+        "read_write_confusion": 12,
+        "invented_optional": 10,
+        "non_semantic": 2
+      },
+      "P11_transient_new_tool": {
+        "fabricated_identifier": 12,
+        "final_answer_construction": 3
+      },
+      "P12_permanent_new_tool": {
+        "non_semantic": 12,
+        "fabricated_identifier": 10
+      }
+    },
+    "p4g_confirm:t3s43": {
+      "P01_shipment_eta": {
+        "fabricated_identifier": 22,
+        "incorrect_arg_value": 2
+      },
+      "P02_oncall_assign": {
+        "non_semantic": 12,
+        "read_write_confusion": 9,
+        "incorrect_arg_value": 2,
+        "intermediate_result_misuse": 1
+      },
+      "P03_holiday_check": {
+        "final_answer_construction": 8,
+        "date_timezone": 3
+      },
+      "P04_report_polling": {
+        "final_answer_construction": 8,
+        "non_semantic": 3
+      },
+      "P05_answer_from_context": {
+        "non_semantic": 16,
+        "unnecessary_clarification": 8
+      },
+      "P08_notes_then_convert": {
+        "fabricated_identifier": 10,
+        "incorrect_arg_value": 2,
+        "final_answer_construction": 10
+      },
+      "P09_conditional_metric": {
+        "aggregation": 6,
+        "final_answer_construction": 2,
+        "fabricated_identifier": 3,
+        "non_semantic": 5
+      },
+      "P10_write_then_report": {
+        "read_write_confusion": 4,
+        "invented_optional": 4,
+        "final_answer_construction": 3
+      },
+      "P11_transient_new_tool": {
+        "non_semantic": 2,
+        "fabricated_identifier": 10,
+        "date_timezone": 1,
+        "final_answer_construction": 3
+      }
+    }
+  },
+  "by_tool": {
+    "p4f_confirm_env:base": {
+      "calculate": {
+        "calls": 7,
+        "schema_valid": 7,
+        "ref_valid_calls": 7,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 11,
+        "schema_valid": 11,
+        "ref_valid_calls": 11,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "convert_units": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.125
+      },
+      "create_calendar_event": {
+        "calls": 42,
+        "schema_valid": 15,
+        "ref_valid_calls": 15,
+        "semantic_ok": 1,
+        "schema_valid_rate": 0.357,
+        "semantic_ok_rate": 0.067
+      },
+      "get_incident": {
+        "calls": 51,
+        "schema_valid": 40,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.784,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 23,
+        "schema_valid": 23,
+        "ref_valid_calls": 7,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 14,
+        "schema_valid": 14,
+        "ref_valid_calls": 14,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.5
+      },
+      "query_logs": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 24,
+        "schema_valid": 24,
+        "ref_valid_calls": 24,
+        "semantic_ok": 17,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.708
+      },
+      "search_calendar": {
+        "calls": 30,
+        "schema_valid": 30,
+        "ref_valid_calls": 22,
+        "semantic_ok": 22,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 46,
+        "schema_valid": 46,
+        "ref_valid_calls": 39,
+        "semantic_ok": 23,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.59
+      },
+      "search_knowledge_base": {
+        "calls": 26,
+        "schema_valid": 26,
+        "ref_valid_calls": 26,
+        "semantic_ok": 17,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.654
+      },
+      "search_notes": {
+        "calls": 24,
+        "schema_valid": 14,
+        "ref_valid_calls": 14,
+        "semantic_ok": 14,
+        "schema_valid_rate": 0.583,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 6,
+        "ref_valid_calls": 6,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.375,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4f_confirm_env:e2": {
+      "calculate": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 13,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 2,
+        "schema_valid_rate": 0.923,
+        "semantic_ok_rate": 0.167
+      },
+      "convert_units": {
+        "calls": 16,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 2,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.125
+      },
+      "create_calendar_event": {
+        "calls": 13,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 1,
+        "schema_valid_rate": 0.923,
+        "semantic_ok_rate": 0.083
+      },
+      "get_incident": {
+        "calls": 48,
+        "schema_valid": 38,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.792,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 16,
+        "schema_valid": 16,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 15,
+        "schema_valid": 15,
+        "ref_valid_calls": 15,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.533
+      },
+      "query_logs": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 31,
+        "schema_valid": 31,
+        "ref_valid_calls": 31,
+        "semantic_ok": 15,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.484
+      },
+      "search_calendar": {
+        "calls": 16,
+        "schema_valid": 16,
+        "ref_valid_calls": 15,
+        "semantic_ok": 15,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 39,
+        "schema_valid": 39,
+        "ref_valid_calls": 32,
+        "semantic_ok": 16,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.5
+      },
+      "search_knowledge_base": {
+        "calls": 39,
+        "schema_valid": 39,
+        "ref_valid_calls": 37,
+        "semantic_ok": 26,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.703
+      },
+      "search_notes": {
+        "calls": 19,
+        "schema_valid": 19,
+        "ref_valid_calls": 19,
+        "semantic_ok": 19,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 7,
+        "ref_valid_calls": 7,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.438,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4f_confirm_env:d020": {
+      "calculate": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 21,
+        "schema_valid": 20,
+        "ref_valid_calls": 20,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.952,
+        "semantic_ok_rate": 0.0
+      },
+      "convert_units": {
+        "calls": 16,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 2,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.125
+      },
+      "create_calendar_event": {
+        "calls": 42,
+        "schema_valid": 26,
+        "ref_valid_calls": 26,
+        "semantic_ok": 8,
+        "schema_valid_rate": 0.619,
+        "semantic_ok_rate": 0.308
+      },
+      "get_incident": {
+        "calls": 48,
+        "schema_valid": 38,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.792,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 18,
+        "schema_valid": 16,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 0.889,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 15,
+        "schema_valid": 15,
+        "ref_valid_calls": 15,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.533
+      },
+      "query_knowledge_base": {
+        "calls": 1,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "query_logs": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 32,
+        "schema_valid": 32,
+        "ref_valid_calls": 31,
+        "semantic_ok": 21,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.677
+      },
+      "search_calendar": {
+        "calls": 28,
+        "schema_valid": 28,
+        "ref_valid_calls": 28,
+        "semantic_ok": 28,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 39,
+        "schema_valid": 39,
+        "ref_valid_calls": 32,
+        "semantic_ok": 16,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.5
+      },
+      "search_knowledge_base": {
+        "calls": 36,
+        "schema_valid": 36,
+        "ref_valid_calls": 36,
+        "semantic_ok": 25,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.694
+      },
+      "search_notes": {
+        "calls": 23,
+        "schema_valid": 23,
+        "ref_valid_calls": 23,
+        "semantic_ok": 23,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.5,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4f_confirm_env:s20w": {
+      "calculate": {
+        "calls": 22,
+        "schema_valid": 22,
+        "ref_valid_calls": 20,
+        "semantic_ok": 20,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 31,
+        "schema_valid": 29,
+        "ref_valid_calls": 29,
+        "semantic_ok": 29,
+        "schema_valid_rate": 0.935,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_units": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "create_calendar_event": {
+        "calls": 47,
+        "schema_valid": 43,
+        "ref_valid_calls": 43,
+        "semantic_ok": 8,
+        "schema_valid_rate": 0.915,
+        "semantic_ok_rate": 0.186
+      },
+      "get_email": {
+        "calls": 58,
+        "schema_valid": 58,
+        "ref_valid_calls": 22,
+        "semantic_ok": 16,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.727
+      },
+      "get_incident": {
+        "calls": 48,
+        "schema_valid": 48,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 22,
+        "schema_valid": 22,
+        "ref_valid_calls": 18,
+        "semantic_ok": 18,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 38,
+        "schema_valid": 38,
+        "ref_valid_calls": 38,
+        "semantic_ok": 3,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.079
+      },
+      "query_logs": {
+        "calls": 57,
+        "schema_valid": 57,
+        "ref_valid_calls": 57,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 96,
+        "schema_valid": 96,
+        "ref_valid_calls": 96,
+        "semantic_ok": 53,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.552
+      },
+      "search_calendar": {
+        "calls": 34,
+        "schema_valid": 34,
+        "ref_valid_calls": 34,
+        "semantic_ok": 29,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.853
+      },
+      "search_email": {
+        "calls": 149,
+        "schema_valid": 147,
+        "ref_valid_calls": 113,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.987,
+        "semantic_ok_rate": 0.283
+      },
+      "search_knowledge_base": {
+        "calls": 61,
+        "schema_valid": 61,
+        "ref_valid_calls": 61,
+        "semantic_ok": 61,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_notes": {
+        "calls": 32,
+        "schema_valid": 32,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "sla_targets": {
+        "calls": 18,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "update_incident": {
+        "calls": 24,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 8,
+        "schema_valid_rate": 0.667,
+        "semantic_ok_rate": 0.5
+      }
+    },
+    "p4f_confirm_env:t3s43": {
+      "calculate": {
+        "calls": 25,
+        "schema_valid": 25,
+        "ref_valid_calls": 25,
+        "semantic_ok": 25,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 31,
+        "schema_valid": 29,
+        "ref_valid_calls": 29,
+        "semantic_ok": 27,
+        "schema_valid_rate": 0.935,
+        "semantic_ok_rate": 0.931
+      },
+      "convert_units": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 2,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.25
+      },
+      "create_calendar_event": {
+        "calls": 46,
+        "schema_valid": 45,
+        "ref_valid_calls": 45,
+        "semantic_ok": 14,
+        "schema_valid_rate": 0.978,
+        "semantic_ok_rate": 0.311
+      },
+      "get_article": {
+        "calls": 7,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "get_email": {
+        "calls": 49,
+        "schema_valid": 49,
+        "ref_valid_calls": 28,
+        "semantic_ok": 26,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.929
+      },
+      "get_incident": {
+        "calls": 54,
+        "schema_valid": 50,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.926,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 13,
+        "schema_valid": 13,
+        "ref_valid_calls": 10,
+        "semantic_ok": 10,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 25,
+        "schema_valid": 25,
+        "ref_valid_calls": 25,
+        "semantic_ok": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.04
+      },
+      "query_knowledge_base": {
+        "calls": 6,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "query_logs": {
+        "calls": 46,
+        "schema_valid": 29,
+        "ref_valid_calls": 29,
+        "semantic_ok": 1,
+        "schema_valid_rate": 0.63,
+        "semantic_ok_rate": 0.034
+      },
+      "query_metrics": {
+        "calls": 87,
+        "schema_valid": 52,
+        "ref_valid_calls": 52,
+        "semantic_ok": 40,
+        "schema_valid_rate": 0.598,
+        "semantic_ok_rate": 0.769
+      },
+      "search_calendar": {
+        "calls": 60,
+        "schema_valid": 38,
+        "ref_valid_calls": 38,
+        "semantic_ok": 29,
+        "schema_valid_rate": 0.633,
+        "semantic_ok_rate": 0.763
+      },
+      "search_email": {
+        "calls": 90,
+        "schema_valid": 90,
+        "ref_valid_calls": 78,
+        "semantic_ok": 44,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.564
+      },
+      "search_knowledge_base": {
+        "calls": 22,
+        "schema_valid": 22,
+        "ref_valid_calls": 22,
+        "semantic_ok": 22,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_logs": {
+        "calls": 3,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "search_notes": {
+        "calls": 32,
+        "schema_valid": 32,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "sla_targets": {
+        "calls": 8,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.5,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4f_confirm_plain:base": {
+      "calculate": {
+        "calls": 15,
+        "schema_valid": 15,
+        "ref_valid_calls": 15,
+        "semantic_ok": 15,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 24,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.667,
+        "semantic_ok_rate": 0.0
+      },
+      "convert_units": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "create_calendar_event": {
+        "calls": 46,
+        "schema_valid": 36,
+        "ref_valid_calls": 36,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.783,
+        "semantic_ok_rate": 0.0
+      },
+      "get_incident": {
+        "calls": 50,
+        "schema_valid": 39,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.78,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 10,
+        "schema_valid": 10,
+        "ref_valid_calls": 7,
+        "semantic_ok": 5,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.714
+      },
+      "lookup_reference_data": {
+        "calls": 14,
+        "schema_valid": 14,
+        "ref_valid_calls": 14,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.5
+      },
+      "query_logs": {
+        "calls": 10,
+        "schema_valid": 10,
+        "ref_valid_calls": 10,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 43,
+        "schema_valid": 42,
+        "ref_valid_calls": 34,
+        "semantic_ok": 29,
+        "schema_valid_rate": 0.977,
+        "semantic_ok_rate": 0.853
+      },
+      "search_calendar": {
+        "calls": 30,
+        "schema_valid": 30,
+        "ref_valid_calls": 30,
+        "semantic_ok": 30,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 47,
+        "schema_valid": 47,
+        "ref_valid_calls": 40,
+        "semantic_ok": 24,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.6
+      },
+      "search_knowledge_base": {
+        "calls": 27,
+        "schema_valid": 27,
+        "ref_valid_calls": 25,
+        "semantic_ok": 23,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.92
+      },
+      "search_notes": {
+        "calls": 24,
+        "schema_valid": 2,
+        "ref_valid_calls": 2,
+        "semantic_ok": 2,
+        "schema_valid_rate": 0.083,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.5
+      }
+    },
+    "p4f_confirm_plain:e2": {
+      "calculate": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 31,
+        "schema_valid": 29,
+        "ref_valid_calls": 29,
+        "semantic_ok": 2,
+        "schema_valid_rate": 0.935,
+        "semantic_ok_rate": 0.069
+      },
+      "convert_units": {
+        "calls": 15,
+        "schema_valid": 15,
+        "ref_valid_calls": 15,
+        "semantic_ok": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.067
+      },
+      "create_calendar_event": {
+        "calls": 46,
+        "schema_valid": 42,
+        "ref_valid_calls": 42,
+        "semantic_ok": 6,
+        "schema_valid_rate": 0.913,
+        "semantic_ok_rate": 0.143
+      },
+      "get_incident": {
+        "calls": 47,
+        "schema_valid": 38,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.809,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 10,
+        "schema_valid": 10,
+        "ref_valid_calls": 7,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 7,
+        "schema_valid": 7,
+        "ref_valid_calls": 7,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_logs": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 35,
+        "schema_valid": 35,
+        "ref_valid_calls": 34,
+        "semantic_ok": 14,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.412
+      },
+      "search_calendar": {
+        "calls": 33,
+        "schema_valid": 33,
+        "ref_valid_calls": 30,
+        "semantic_ok": 30,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 47,
+        "schema_valid": 47,
+        "ref_valid_calls": 40,
+        "semantic_ok": 24,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.6
+      },
+      "search_knowledge_base": {
+        "calls": 40,
+        "schema_valid": 40,
+        "ref_valid_calls": 37,
+        "semantic_ok": 36,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.973
+      },
+      "search_notes": {
+        "calls": 24,
+        "schema_valid": 23,
+        "ref_valid_calls": 23,
+        "semantic_ok": 23,
+        "schema_valid_rate": 0.958,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.5,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4f_confirm_plain:d020": {
+      "calculate": {
+        "calls": 9,
+        "schema_valid": 9,
+        "ref_valid_calls": 9,
+        "semantic_ok": 9,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 32,
+        "schema_valid": 30,
+        "ref_valid_calls": 30,
+        "semantic_ok": 1,
+        "schema_valid_rate": 0.938,
+        "semantic_ok_rate": 0.033
+      },
+      "convert_units": {
+        "calls": 15,
+        "schema_valid": 15,
+        "ref_valid_calls": 15,
+        "semantic_ok": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.067
+      },
+      "create_calendar_event": {
+        "calls": 46,
+        "schema_valid": 41,
+        "ref_valid_calls": 41,
+        "semantic_ok": 4,
+        "schema_valid_rate": 0.891,
+        "semantic_ok_rate": 0.098
+      },
+      "get_incident": {
+        "calls": 47,
+        "schema_valid": 37,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.787,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 11,
+        "schema_valid": 11,
+        "ref_valid_calls": 7,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 7,
+        "schema_valid": 7,
+        "ref_valid_calls": 7,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_logs": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 36,
+        "schema_valid": 36,
+        "ref_valid_calls": 33,
+        "semantic_ok": 26,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.788
+      },
+      "search_calendar": {
+        "calls": 32,
+        "schema_valid": 32,
+        "ref_valid_calls": 30,
+        "semantic_ok": 30,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 47,
+        "schema_valid": 47,
+        "ref_valid_calls": 40,
+        "semantic_ok": 24,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.6
+      },
+      "search_knowledge_base": {
+        "calls": 40,
+        "schema_valid": 40,
+        "ref_valid_calls": 37,
+        "semantic_ok": 36,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.973
+      },
+      "search_notes": {
+        "calls": 22,
+        "schema_valid": 22,
+        "ref_valid_calls": 22,
+        "semantic_ok": 22,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.5,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4f_confirm_plain:s20w": {
+      "calculate": {
+        "calls": 16,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 16,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 24,
+        "schema_valid": 20,
+        "ref_valid_calls": 20,
+        "semantic_ok": 19,
+        "schema_valid_rate": 0.833,
+        "semantic_ok_rate": 0.95
+      },
+      "convert_units": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "create_calendar_event": {
+        "calls": 77,
+        "schema_valid": 59,
+        "ref_valid_calls": 59,
+        "semantic_ok": 12,
+        "schema_valid_rate": 0.766,
+        "semantic_ok_rate": 0.203
+      },
+      "get_email": {
+        "calls": 86,
+        "schema_valid": 53,
+        "ref_valid_calls": 14,
+        "semantic_ok": 4,
+        "schema_valid_rate": 0.616,
+        "semantic_ok_rate": 0.286
+      },
+      "get_incident": {
+        "calls": 69,
+        "schema_valid": 61,
+        "ref_valid_calls": 36,
+        "semantic_ok": 36,
+        "schema_valid_rate": 0.884,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 30,
+        "schema_valid": 30,
+        "ref_valid_calls": 17,
+        "semantic_ok": 17,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 14,
+        "schema_valid": 14,
+        "ref_valid_calls": 14,
+        "semantic_ok": 7,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.5
+      },
+      "query_logs": {
+        "calls": 80,
+        "schema_valid": 76,
+        "ref_valid_calls": 76,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.95,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 103,
+        "schema_valid": 103,
+        "ref_valid_calls": 102,
+        "semantic_ok": 60,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.588
+      },
+      "search_calendar": {
+        "calls": 30,
+        "schema_valid": 30,
+        "ref_valid_calls": 30,
+        "semantic_ok": 30,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 296,
+        "schema_valid": 203,
+        "ref_valid_calls": 146,
+        "semantic_ok": 36,
+        "schema_valid_rate": 0.686,
+        "semantic_ok_rate": 0.247
+      },
+      "search_knowledge_base": {
+        "calls": 69,
+        "schema_valid": 69,
+        "ref_valid_calls": 69,
+        "semantic_ok": 69,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_notes": {
+        "calls": 45,
+        "schema_valid": 45,
+        "ref_valid_calls": 45,
+        "semantic_ok": 45,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "sla_targets": {
+        "calls": 2,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "update_incident": {
+        "calls": 31,
+        "schema_valid": 23,
+        "ref_valid_calls": 23,
+        "semantic_ok": 8,
+        "schema_valid_rate": 0.742,
+        "semantic_ok_rate": 0.348
+      }
+    },
+    "p4f_confirm_plain:t3s43": {
+      "calculate": {
+        "calls": 23,
+        "schema_valid": 23,
+        "ref_valid_calls": 23,
+        "semantic_ok": 23,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_timezone": {
+        "calls": 23,
+        "schema_valid": 23,
+        "ref_valid_calls": 23,
+        "semantic_ok": 23,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "convert_units": {
+        "calls": 7,
+        "schema_valid": 7,
+        "ref_valid_calls": 7,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "create_calendar_event": {
+        "calls": 46,
+        "schema_valid": 42,
+        "ref_valid_calls": 42,
+        "semantic_ok": 11,
+        "schema_valid_rate": 0.913,
+        "semantic_ok_rate": 0.262
+      },
+      "get_email": {
+        "calls": 53,
+        "schema_valid": 53,
+        "ref_valid_calls": 36,
+        "semantic_ok": 29,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.806
+      },
+      "get_incident": {
+        "calls": 50,
+        "schema_valid": 36,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 0.72,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 10,
+        "schema_valid": 10,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "lookup_reference_data": {
+        "calls": 29,
+        "schema_valid": 29,
+        "ref_valid_calls": 29,
+        "semantic_ok": 3,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.103
+      },
+      "query_logs": {
+        "calls": 95,
+        "schema_valid": 74,
+        "ref_valid_calls": 56,
+        "semantic_ok": 6,
+        "schema_valid_rate": 0.779,
+        "semantic_ok_rate": 0.107
+      },
+      "query_metrics": {
+        "calls": 96,
+        "schema_valid": 96,
+        "ref_valid_calls": 96,
+        "semantic_ok": 85,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.885
+      },
+      "search_calendar": {
+        "calls": 39,
+        "schema_valid": 29,
+        "ref_valid_calls": 29,
+        "semantic_ok": 29,
+        "schema_valid_rate": 0.744,
+        "semantic_ok_rate": 1.0
+      },
+      "search_email": {
+        "calls": 152,
+        "schema_valid": 152,
+        "ref_valid_calls": 120,
+        "semantic_ok": 42,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.35
+      },
+      "search_knowledge_base": {
+        "calls": 17,
+        "schema_valid": 17,
+        "ref_valid_calls": 16,
+        "semantic_ok": 16,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "search_logs": {
+        "calls": 5,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "search_notes": {
+        "calls": 32,
+        "schema_valid": 32,
+        "ref_valid_calls": 32,
+        "semantic_ok": 32,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "sla_targets": {
+        "calls": 7,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "update_incident": {
+        "calls": 16,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.5,
+        "semantic_ok_rate": 0.0
+      }
+    },
+    "p4g_dev:s20w": {
+      "calculate": {
+        "calls": 14,
+        "schema_valid": 14,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "convert_units": {
+        "calls": 10,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.8,
+        "semantic_ok_rate": 0.0
+      },
+      "get_email": {
+        "calls": 8,
+        "schema_valid": 6,
+        "schema_valid_rate": 0.75,
+        "semantic_ok_rate": null
+      },
+      "get_on_call": {
+        "calls": 84,
+        "schema_valid": 44,
+        "ref_valid_calls": 12,
+        "semantic_ok": 1,
+        "schema_valid_rate": 0.524,
+        "semantic_ok_rate": 0.083
+      },
+      "get_public_holidays": {
+        "calls": 102,
+        "schema_valid": 102,
+        "ref_valid_calls": 102,
+        "semantic_ok": 102,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_report_status": {
+        "calls": 75,
+        "schema_valid": 75,
+        "ref_valid_calls": 45,
+        "semantic_ok": 45,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 27,
+        "schema_valid": 27,
+        "ref_valid_calls": 27,
+        "semantic_ok": 27,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_shipment_status": {
+        "calls": 60,
+        "schema_valid": 60,
+        "ref_valid_calls": 60,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "lookup_reference_data": {
+        "calls": 1,
+        "schema_valid": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "query_metrics": {
+        "calls": 17,
+        "schema_valid": 17,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "search_email": {
+        "calls": 18,
+        "schema_valid": 16,
+        "schema_valid_rate": 0.889,
+        "semantic_ok_rate": null
+      },
+      "search_notes": {
+        "calls": 2,
+        "schema_valid": 2,
+        "ref_valid_calls": 2,
+        "semantic_ok": 2,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 32,
+        "schema_valid": 26,
+        "ref_valid_calls": 26,
+        "semantic_ok": 9,
+        "schema_valid_rate": 0.812,
+        "semantic_ok_rate": 0.346
+      }
+    },
+    "p4g_dev:t3s43": {
+      "calculate": {
+        "calls": 10,
+        "schema_valid": 10,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "convert_timezone": {
+        "calls": 1,
+        "schema_valid": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "convert_units": {
+        "calls": 11,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 0,
+        "schema_valid_rate": 0.727,
+        "semantic_ok_rate": 0.0
+      },
+      "get_email": {
+        "calls": 8,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "get_on_call": {
+        "calls": 17,
+        "schema_valid": 13,
+        "ref_valid_calls": 11,
+        "semantic_ok": 1,
+        "schema_valid_rate": 0.765,
+        "semantic_ok_rate": 0.091
+      },
+      "get_public_holidays": {
+        "calls": 40,
+        "schema_valid": 40,
+        "ref_valid_calls": 40,
+        "semantic_ok": 40,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_report_status": {
+        "calls": 39,
+        "schema_valid": 39,
+        "ref_valid_calls": 37,
+        "semantic_ok": 37,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 24,
+        "schema_valid": 24,
+        "ref_valid_calls": 24,
+        "semantic_ok": 24,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_shipment_status": {
+        "calls": 36,
+        "schema_valid": 36,
+        "ref_valid_calls": 36,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "lookup_reference_data": {
+        "calls": 13,
+        "schema_valid": 13,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "query_logs": {
+        "calls": 1,
+        "schema_valid": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "query_metrics": {
+        "calls": 11,
+        "schema_valid": 11,
+        "ref_valid_calls": 4,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "search_email": {
+        "calls": 48,
+        "schema_valid": 41,
+        "schema_valid_rate": 0.854,
+        "semantic_ok_rate": null
+      },
+      "search_notes": {
+        "calls": 8,
+        "schema_valid": 8,
+        "ref_valid_calls": 8,
+        "semantic_ok": 8,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 29,
+        "schema_valid": 27,
+        "ref_valid_calls": 27,
+        "semantic_ok": 12,
+        "schema_valid_rate": 0.931,
+        "semantic_ok_rate": 0.444
+      }
+    },
+    "p4g_confirm:s20w": {
+      "calculate": {
+        "calls": 28,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "convert_units": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "get_email": {
+        "calls": 36,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "get_incident": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 12,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_on_call": {
+        "calls": 64,
+        "schema_valid": 16,
+        "ref_valid_calls": 16,
+        "semantic_ok": 6,
+        "schema_valid_rate": 0.25,
+        "semantic_ok_rate": 0.375
+      },
+      "get_public_holidays": {
+        "calls": 148,
+        "schema_valid": 148,
+        "ref_valid_calls": 148,
+        "semantic_ok": 148,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_report_status": {
+        "calls": 191,
+        "schema_valid": 191,
+        "ref_valid_calls": 121,
+        "semantic_ok": 121,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 28,
+        "schema_valid": 28,
+        "ref_valid_calls": 28,
+        "semantic_ok": 28,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_shipment_status": {
+        "calls": 133,
+        "schema_valid": 133,
+        "ref_valid_calls": 133,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 127,
+        "schema_valid": 127,
+        "ref_valid_calls": 48,
+        "semantic_ok": 26,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.542
+      },
+      "search_email": {
+        "calls": 6,
+        "schema_valid": 5,
+        "schema_valid_rate": 0.833,
+        "semantic_ok_rate": null
+      },
+      "search_notes": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 12,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "update_incident": {
+        "calls": 49,
+        "schema_valid": 22,
+        "ref_valid_calls": 22,
+        "semantic_ok": 5,
+        "schema_valid_rate": 0.449,
+        "semantic_ok_rate": 0.227
+      }
+    },
+    "p4g_confirm:t3s43": {
+      "calculate": {
+        "calls": 29,
+        "schema_valid": 26,
+        "schema_valid_rate": 0.897,
+        "semantic_ok_rate": null
+      },
+      "convert_units": {
+        "calls": 2,
+        "schema_valid": 2,
+        "ref_valid_calls": 2,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "get_email": {
+        "calls": 66,
+        "schema_valid": 66,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": null
+      },
+      "get_incident": {
+        "calls": 4,
+        "schema_valid": 4,
+        "ref_valid_calls": 4,
+        "semantic_ok": 4,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_on_call": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 1,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.083
+      },
+      "get_public_holidays": {
+        "calls": 62,
+        "schema_valid": 62,
+        "ref_valid_calls": 62,
+        "semantic_ok": 55,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.887
+      },
+      "get_report_status": {
+        "calls": 56,
+        "schema_valid": 56,
+        "ref_valid_calls": 56,
+        "semantic_ok": 56,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_service_status": {
+        "calls": 23,
+        "schema_valid": 23,
+        "ref_valid_calls": 23,
+        "semantic_ok": 23,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "get_shipment_status": {
+        "calls": 56,
+        "schema_valid": 56,
+        "ref_valid_calls": 56,
+        "semantic_ok": 0,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.0
+      },
+      "query_metrics": {
+        "calls": 28,
+        "schema_valid": 28,
+        "ref_valid_calls": 10,
+        "semantic_ok": 3,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 0.3
+      },
+      "search_notes": {
+        "calls": 12,
+        "schema_valid": 12,
+        "ref_valid_calls": 12,
+        "semantic_ok": 12,
+        "schema_valid_rate": 1.0,
+        "semantic_ok_rate": 1.0
+      },
+      "tool_result": {
+        "calls": 3,
+        "schema_valid": 0,
+        "schema_valid_rate": 0.0,
+        "semantic_ok_rate": null
+      },
+      "update_incident": {
+        "calls": 53,
+        "schema_valid": 24,
+        "ref_valid_calls": 24,
+        "semantic_ok": 15,
+        "schema_valid_rate": 0.453,
+        "semantic_ok_rate": 0.625
+      }
+    }
+  },
+  "x2_erratum": {
+    "p4f_confirm_env:base": {
+      "n": 30,
+      "success": 11,
+      "created_event": 26,
+      "timezone_arg_given": 26,
+      "timezone_arg_omitted": 0,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_env:e2": {
+      "n": 30,
+      "success": 10,
+      "created_event": 12,
+      "timezone_arg_given": 12,
+      "timezone_arg_omitted": 0,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_env:d020": {
+      "n": 30,
+      "success": 14,
+      "created_event": 30,
+      "timezone_arg_given": 30,
+      "timezone_arg_omitted": 0,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_env:s20w": {
+      "n": 30,
+      "success": 29,
+      "created_event": 30,
+      "timezone_arg_given": 29,
+      "timezone_arg_omitted": 1,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_env:t3s43": {
+      "n": 30,
+      "success": 7,
+      "created_event": 30,
+      "timezone_arg_given": 7,
+      "timezone_arg_omitted": 23,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_plain:base": {
+      "n": 30,
+      "success": 24,
+      "created_event": 30,
+      "timezone_arg_given": 30,
+      "timezone_arg_omitted": 0,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_plain:e2": {
+      "n": 30,
+      "success": 30,
+      "created_event": 30,
+      "timezone_arg_given": 30,
+      "timezone_arg_omitted": 0,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_plain:d020": {
+      "n": 30,
+      "success": 29,
+      "created_event": 30,
+      "timezone_arg_given": 30,
+      "timezone_arg_omitted": 0,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_plain:s20w": {
+      "n": 30,
+      "success": 25,
+      "created_event": 30,
+      "timezone_arg_given": 29,
+      "timezone_arg_omitted": 1,
+      "called_convert_timezone": 0
+    },
+    "p4f_confirm_plain:t3s43": {
+      "n": 30,
+      "success": 4,
+      "created_event": 30,
+      "timezone_arg_given": 4,
+      "timezone_arg_omitted": 26,
+      "called_convert_timezone": 0
+    }
+  },
+  "notes": "Phase 4-H P4H-A: CPU-only semantic failure analysis of existing traces (no inference)."
+}

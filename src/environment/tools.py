@@ -450,3 +450,11 @@ EXTRA_TOOLS: dict[str, Tool] = {t.name: t for t in [
               ["report_id"]), get_report_status, 0.5, 200),
 ]}
 ALL_TOOLS: dict[str, Tool] = {**TOOLS, **EXTRA_TOOLS}
+
+
+# ---------------------------------------------------------------- Phase 4-H domain tools (see p4h_tools.py)
+# Shown ONLY to tasks that list them; three disjoint domains (training / P4-H dev / P4-H confirm).
+from .p4h_tools import build_tools as _p4h_build  # noqa: E402
+
+P4H_TOOLS: dict[str, Tool] = _p4h_build(Tool, _obj)
+ALL_TOOLS.update(P4H_TOOLS)

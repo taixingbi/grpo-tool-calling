@@ -182,6 +182,8 @@ def apply_injections(world: dict, inj: dict) -> dict:
         world["reference"][table].update(copy.deepcopy(rows))
     if "p4g" in inj:  # Phase 4-G tool tables (absent from every earlier task, so their worlds are unchanged)
         world["p4g"] = copy.deepcopy(inj["p4g"])
+    if "p4h" in inj:  # Phase 4-H domain fixtures (absent from every earlier task)
+        world["p4h"] = copy.deepcopy(inj["p4h"])
     return world
 
 

@@ -762,3 +762,57 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - Recommend a paper-focused consolidation.
 
 *Accepted.*
+
+**D-063 · 2026-12-24 · Phase 4-H design, frozen evaluation data and pre-registered gates (before any P4-H training).**
+- **Scope:** the final planned training experiment. Short LoRA SFT for semantic argument filling, clarification and intermediate-result grounding. No GRPO, no larger model, no Phase 5.
+- **P4H-A (CPU, existing traces):** `scripts/p4h_failure_analysis.py` → `results/P4H_failure_analysis.json`.
+  - Schema validity is separated from semantic correctness.
+  - The P4-G timezone erratum is reproduced: T3s43 omits the `timezone` argument (env 23/30, plain 26/30), and no model calls `convert_timezone`.
+- **P4H-B (data):** three disjoint synthetic record domains (`src/environment/p4h_tools.py`), one per data role.
+  - Expenses (training only), orders (dev only), support (confirm only).
+  - Each has the same five capabilities, with different tool and argument names, enums, id formats, units (minutes / kg / km) and fixtures.
+  - 16 families H01–H16 (`src/environment/p4h_families.py`). Matched contrast: one scenario index gives the same world for the complete / missing / obtainable / optional-absent variants.
+  - **H1:** 695 demonstrations, 660 train rows. Train sha `afdf687e…`.
+  - **H2:** H1 plus 360 replay rows from the P4-F T3 mixture; 1,055 demonstrations, 1,002 train rows. Train sha `2a0613ce…`.
+  - The build is byte-reproducible. Assistant-only masking is verified (0 violations: every supervised span ends in `<|im_end|>`, and no system, user or tool text is supervised).
+- **P4H-C (evaluation, frozen now):**
+  - **Sets:** dev 192 (orders, sha `8c2a3510…`) and confirm 256 (support, sha `527fd75b…`). All gates pass (oracle and alternatives succeed, negatives and the empty answer fail, no leak, oracle satisfies the semantic spec).
+  - **Audit** (`results/P4H_independence_audit.json`): 0 exact, 0 near-duplicate and 0 skeleton matches against every earlier corpus, the P4-G sets and the H1/H2 training rows. 0 shared ids or emails between training, dev and confirm.
+  - **Limits of independence:** one family logic, one author, the same environment and the same generic validator check types. The claim is transfer of the trained skill types to unseen tools, argument names, units, wordings and fixtures within the same environment, not cross-environment generalization.
+  - **Fresh external subsets** (`scripts/p4h_fresh_external.py`, items never used before): GSM8K 200, NQ-Open 200, IFEval 150, and GSM8K-with-tools executed 200 (same questions). BFCL ST holdout, BFCL MT odd, the P4-F confirm and the P4-G confirm are regression checks only.
+- **P4H-D (training):** the P4-F LoRA recipe unchanged (r 16, α 32, lr 1e-4 cosine, effective batch 16, 60 steps = 960 samples, eval every 20). Every run starts from T3s43 (H0).
+  - Runs: H1 seed 42; H2 seeds 42, 43, 44.
+  - H3 (H2 recipe from s20w) is not run: out of budget, so the start-checkpoint question stays open.
+  - The final step-60 checkpoint is used for every run. No early stopping, no checkpoint selection, no seed selection.
+- **Window (one, `scripts/gpu/plans/p4h_w1.plan`, 18 jobs; workstation jobs `p4h_w1_jobs.txt`, 60):**
+  - Order: references served first (H0 = T3s43, s20w, E2, d020, Base), then the four SFT runs, then BFCL ST holdout, then the candidates.
+  - Since no decision is taken on dev, dev and confirm runs share the window. Dev is diagnostic only. The controller is disabled for every condition.
+- **Primary comparison:** H2 (all three seeds, aggregated) vs H0 on the P4-H confirm set, env format, paired.
+  - Seed aggregation: per task, the mean over the three seeds (0, ⅓, ⅔, 1); delta = mean(H2) − H0.
+  - CI: 95% bootstrap clustered by template (family × template, 32 clusters).
+  - Per-seed paired deltas with McNemar p are also reported.
+  - H1 is an ablation (reported, not gated). The plain-format confirm is a secondary check.
+- **Gates for H2** (seed mean vs H0, P4-H confirm env unless stated):
+  1. Semantic argument accuracy ≥ +5 pp.
+  2. Clarification accuracy (mean of clarify recall on H09 and 1 − unnecessary clarification on full-information tool tasks):
+     - if H0's P4-H **dev** clarification accuracy (same window, measured before training) is < 0.85, require ≥ +5 pp;
+     - otherwise require ≥ −3 pp.
+  3. End-to-end task success ≥ +5 pp.
+  4. Unseen-tool success (tool-requiring confirm tasks; every domain tool is unseen) ≥ −5 pp.
+  5. Multi-step completion (confirm multi-step tasks) ≥ −5 pp.
+  6. Retry recovery (P4-F confirm env recovery rate, as in D-061) ≥ −5 pp.
+  7. Unnecessary tool calls: no-tool confirm tasks (H13) with any call ≤ +5 pp, and the P4-F pooled unnecessary-call metric ≤ +5 pp.
+  8. Premature termination (P4-F `env_termination` on the confirm tool tasks) ≤ +3 pp.
+  9. BFCL ST holdout ≥ H0 − 1.5 pp.
+     - "Within 3 pp of E2" (E2 75.21, P4-F window) is reported but is not feasible as a gate, because H0 is already 5.0 pp below E2.
+  10. BFCL MT odd: accuracy ≥ E2 − 2 pp (E2 3.50, P4-F window) and ≥ H0 − 2 pp.
+  11. Fresh GSM8K with tools, executed: ≥ H0 − 5 pp (preserve T3s43's recovered capability).
+  12. Fresh GSM8K (no tools) ≥ H0 − 3 pp; fresh IFEval and NQ-Open ≥ H0 − 5 pp (the D-045 materiality thresholds).
+- **Decision rules:**
+  - H2 **passes** if every gate holds on the seed mean.
+  - An improvement on gate 1 or 3 is **supported** only if, in addition, the clustered CI excludes 0 and all three seeds have a delta > 0.
+  - Seed **stability**: same sign on gates 1 and 3 in all three seeds, and seed SD ≤ 3 pp.
+  - A nonsignificant regression is not read as equivalence.
+  - Thresholds are not changed after the confirm results are seen. Failing gates are reported as a valid negative result.
+
+*Accepted.*

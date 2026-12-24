@@ -1,0 +1,27 @@
+{
+  "seed": 9601,
+  "general_fresh": {
+    "path": "data/processed/p4h/general_fresh_prompts.jsonl",
+    "sha256": "a16b6387d1a66f8aa2ae9fedc8926dd220ba5851df056e1796fc976b4db6e524",
+    "counts": {
+      "gsm8k": 200,
+      "nq_open": 200,
+      "ifeval": 150
+    }
+  },
+  "gsm_tools_fresh": {
+    "path": "data/processed/p4h/gsm_tools_fresh_tasks.jsonl",
+    "sha256": "010092bbabb68f7d7570187b2553552c6e39197d664a08baf210f4b7933cbbab",
+    "n": 200
+  },
+  "excluded": {
+    "gsm8k_test_used": 250,
+    "nq_used": 300,
+    "ifeval_used": 150
+  },
+  "regression_only": [
+    "BFCL single-turn (dev/holdout used since P2)",
+    "BFCL multi-turn (both halves used in P4-F/P4-G)",
+    "P4-F GSM-T confirm (250, used in P4-F/P4-G)"
+  ]
+}

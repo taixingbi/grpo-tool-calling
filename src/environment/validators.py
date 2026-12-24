@@ -255,6 +255,18 @@ def validate(task, initial, final, trace, final_answer, reason) -> dict:
             v.add(t, not bad, bad)
             for f in list(c.get("fields", {})) + ["notes"]:
                 allowed.add(("incidents", "modified", c["id"], f))
+        elif t == "p4h_write":  # Phase 4-H domain write (counters["p4h_writes"]); exclusive = no other writes
+            writes = final.get("counters", {}).get("p4h_writes", [])
+            def wok(x):
+                return x["tool"] == c["tool"] and x["record_id"] == c["record_id"] and x["utc"] == c["utc"] and \
+                    abs(float(x["qty"]) - c["qty"]) <= max(c.get("abs", 0.0), c.get("rel", 0.0) * abs(c["qty"]))
+            good = [x for x in writes if wok(x)]
+            other = [x for x in writes if not wok(x)]
+            v.add(t, bool(good) and not (c.get("exclusive", True) and other),
+                  {"writes": [(x["record_id"], x["utc"], x["qty"]) for x in writes]})
+        elif t == "p4h_no_write":
+            writes = final.get("counters", {}).get("p4h_writes", [])
+            v.add(t, not writes, len(writes))
         elif t == "cost_budget":
             cost = round(sum(s["cost"] for s in trace), 3)
             v.add(t, cost <= c["max"], cost, hard=False)

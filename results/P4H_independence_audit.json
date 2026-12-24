@@ -1,0 +1,423 @@
+{
+  "corpus_sizes": {
+    "P2_sft_xlam_train": 54834,
+    "P2_sft_when2call_train": 13098,
+    "P2_sft_glaive_notool_train": 5819,
+    "BFCL_st_prompts": 3475,
+    "P3_train": 480,
+    "P3_dev": 192,
+    "P3_holdouts": 402,
+    "P4_execsft_train": 200,
+    "P4E_mix20w_train": 950,
+    "P4E_confirm": 402,
+    "P4F_T3_train": 1032,
+    "P4F_confirm": 402,
+    "P4F_gsm_tools": 350,
+    "P4G_dev": 192,
+    "P4G_confirm": 288,
+    "P4H_H1_train": 660,
+    "P4H_H2_train": 1002,
+    "P4H_dev": 192,
+    "P4H_confirm": 256
+  },
+  "new_vs_old": {
+    "P4H_dev": {
+      "P2_sft_xlam_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.053,
+        "max_jaccard_p95": 0.273
+      },
+      "P2_sft_when2call_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.048,
+        "max_jaccard_p95": 0.333
+      },
+      "P2_sft_glaive_notool_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.091
+      },
+      "BFCL_st_prompts": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.026,
+        "max_jaccard_p95": 0.111
+      },
+      "P3_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.333
+      },
+      "P3_dev": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.3
+      },
+      "P3_holdouts": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.04,
+        "max_jaccard_p95": 0.111
+      },
+      "P4_execsft_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.333
+      },
+      "P4E_mix20w_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.333
+      },
+      "P4E_confirm": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.037,
+        "max_jaccard_p95": 0.111
+      },
+      "P4F_T3_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.333
+      },
+      "P4F_confirm": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.038,
+        "max_jaccard_p95": 0.111
+      },
+      "P4F_gsm_tools": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.019
+      },
+      "P4G_dev": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.375
+      },
+      "P4G_confirm": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.0
+      },
+      "P4H_H1_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.077,
+        "max_jaccard_p95": 0.2
+      },
+      "P4H_H2_train": {
+        "n": 192,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.086,
+        "max_jaccard_p95": 0.333
+      }
+    },
+    "P4H_confirm": {
+      "P2_sft_xlam_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.077
+      },
+      "P2_sft_when2call_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.091
+      },
+      "P2_sft_glaive_notool_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.083
+      },
+      "BFCL_st_prompts": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.077
+      },
+      "P3_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.061
+      },
+      "P3_dev": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.05
+      },
+      "P3_holdouts": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.074
+      },
+      "P4_execsft_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.062
+      },
+      "P4E_mix20w_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.077
+      },
+      "P4E_confirm": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.067
+      },
+      "P4F_T3_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.062
+      },
+      "P4F_confirm": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.071
+      },
+      "P4F_gsm_tools": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.016
+      },
+      "P4G_dev": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.045
+      },
+      "P4G_confirm": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.0,
+        "max_jaccard_p95": 0.0
+      },
+      "P4H_H1_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.04,
+        "max_jaccard_p95": 0.156
+      },
+      "P4H_H2_train": {
+        "n": 256,
+        "exact": 0,
+        "skeleton_shared": 0,
+        "near_dup_j60": 0,
+        "max_jaccard_median": 0.037,
+        "max_jaccard_p95": 0.156
+      }
+    }
+  },
+  "dev_vs_confirm": {
+    "n": 256,
+    "exact": 0,
+    "skeleton_shared": 0,
+    "near_dup_j60": 0,
+    "max_jaccard_median": 0.038,
+    "max_jaccard_p95": 0.118
+  },
+  "tool_overlap": {
+    "P4H_dev": {
+      "domain": "orders",
+      "domain_tools": [
+        "get_customer_by_email",
+        "get_order",
+        "search_orders",
+        "order_stats",
+        "schedule_pickup"
+      ],
+      "tools_exercised": [
+        "get_customer_by_email",
+        "get_email",
+        "get_order",
+        "order_stats",
+        "schedule_pickup",
+        "search_email",
+        "search_orders"
+      ],
+      "also_supervised_in_any_training": [
+        "get_email",
+        "get_order",
+        "search_email"
+      ],
+      "never_supervised": [
+        "get_customer_by_email",
+        "order_stats",
+        "schedule_pickup",
+        "search_orders"
+      ],
+      "domain_tools_supervised_anywhere": [
+        "get_order"
+      ]
+    },
+    "P4H_confirm": {
+      "domain": "support",
+      "domain_tools": [
+        "find_requester",
+        "get_ticket",
+        "list_tickets",
+        "ticket_stats",
+        "dispatch_technician"
+      ],
+      "tools_exercised": [
+        "dispatch_technician",
+        "find_requester",
+        "get_email",
+        "get_ticket",
+        "list_tickets",
+        "search_email",
+        "ticket_stats"
+      ],
+      "also_supervised_in_any_training": [
+        "get_email",
+        "search_email"
+      ],
+      "never_supervised": [
+        "dispatch_technician",
+        "find_requester",
+        "get_ticket",
+        "list_tickets",
+        "ticket_stats"
+      ],
+      "domain_tools_supervised_anywhere": []
+    },
+    "P4H_training_domain_tools": [
+      "find_employee",
+      "get_expense",
+      "list_expenses",
+      "expense_totals",
+      "book_review_call"
+    ],
+    "argument_names_shared_dev_confirm": []
+  },
+  "fixture_overlap": {
+    "train_ids_in_dev": 0,
+    "train_ids_in_confirm": 0,
+    "dev_ids_in_confirm": 0,
+    "train_emails_in_dev": 0,
+    "train_emails_in_confirm": 0,
+    "dev_emails_in_confirm": 0,
+    "n_dev_ids": 288,
+    "n_confirm_ids": 384,
+    "n_train_ids_seen": 412,
+    "note": "person names are drawn from one shared first x last pool (400 combinations) in all three domains; e-mail domains differ, so identical names give distinct e-mails"
+  },
+  "shared_generation_patterns": [
+    "ONE family logic (src/environment/p4h_families.py, H01-H16) generates training, dev and confirm tasks: the same decision structures (lookup, dependent lookup + sort, date-range count, period aggregate, top-k, page 2, time-zone write, unit-converted write, clarification, obtain-then-write, filter omission, read-not-write, no-tool, transient retry, permanent failure, email-to-record) appear in all three domains. Dev and confirm test transfer of the TRAINED SKILL TYPES to unseen tools / argument names / units / wordings, not to unseen skill types.",
+    "The three domains share a capability shape (person-by-email, get-by-id, search with filters/sort/page, aggregate over an inclusive date range, write with local time + time zone + quantity). Names, enums, defaults, id formats, units (minutes / kg / km) and fixtures differ.",
+    "Same author and the same generic validator check types (answer_text, answer_number, evidence, decision, ...) as every earlier phase; the P4-H write check (p4h_write) and the semantic-argument metric are new code.",
+    "Same synthetic base world (contacts, emails, services) and the same 15 original tools are present in every task; H16 uses search_email/get_email from that world.",
+    "Same fixed clock (2026-03-11) and the same 13-zone time-zone list as earlier phases.",
+    "P4-G sets were evaluated in Phase 4-G and are not reused as confirmation here."
+  ],
+  "independence_verdict": {
+    "P4H_dev": {
+      "exact_total": 0,
+      "near_dup_total": 0,
+      "skeleton_total": 0,
+      "text_level": "independent",
+      "task_logic": "shared with training (same family logic, different domain)",
+      "environment": "same environment / author / validator types",
+      "claim": "unseen tools, arguments, units, wordings and fixtures within the same environment; NOT cross-environment"
+    },
+    "P4H_confirm": {
+      "exact_total": 0,
+      "near_dup_total": 0,
+      "skeleton_total": 0,
+      "text_level": "independent",
+      "task_logic": "shared with training (same family logic, different domain)",
+      "environment": "same environment / author / validator types",
+      "claim": "unseen tools, arguments, units, wordings and fixtures within the same environment; NOT cross-environment"
+    }
+  }
+}
