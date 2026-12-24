@@ -615,3 +615,48 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - Phase 5 was not started.
 
 *Accepted.*
+
+**D-058 · 2026-12-24 · Phase 4-F design, evaluation suites and pre-registered gates (before any P4-F training).**
+- **Scope.**
+  - Corrective SFT from s20w only. No GRPO, no change of model size, no Phase 5.
+  - This is a new exploratory intervention. It does not revise the P4-E selection (gs030 stays the P4-E pre-registered pick; D-057 stands).
+- **Root cause found on CPU** (`reports/P4F_root_cause_analysis.md`):
+  - s20w's 950 training rows include 380 Phase 2 rows in the BFCL-like prompt condition (Qwen default system prompt, no project system prompt). None of them contains a tool response, so the model never saw "result received → answer" in that condition.
+  - All 737 post-response decisions are in the environment format. 87 follow an error, and in 69 of those the identical call is repeated.
+  - Replaying s20w's BFCL multi-turn calls through the sidecar shows 1,076 identical re-calls immediately after a *successful* result, against 777 after an error. The harness follows BFCL's official loop (20 steps; the turn ends when no call is decoded), so it is not inventing the repeats.
+- **Data (P4F-B):** `scripts/p4f_build_data.py`, seed 8101, 786 validated demonstrations from P3 train templates, assigned 50/50 to two prompt formats:
+  - `env`: the environment system prompt;
+  - `plain`: no project system prompt, plus 0–6 xLAM-train distractor tools.
+
+  | mixture | content | rows |
+  |---|---|---|
+  | T1 | invocation only: first assistant action supervised | 786 |
+  | T2 | full trajectories | 786 |
+  | T3 | T2 + 300 replayed mix20w rows | 1,086 |
+
+  Category A also includes GSM8K *train* worked solutions (110). GSM8K test and the 100 dev items are excluded.
+- **Training:** LoRA r16 from s20w, `configs/p4f_sft.yaml`, 60 steps (960 samples) for every mixture. T3 gets a second seed (43).
+- **Evaluation suites** (`scripts/p4f_build_eval.py`, frozen before training; `data/manifests/derived/p4f_eval.json`):
+
+  | role | contents |
+  |---|---|
+  | dev | P3 dev (192) in `env` and in `plain` format; GSM8K-train-with-tools, executed (100); BFCL multi-turn even scenarios (400); BFCL single-turn dev (300); general suite |
+  | confirm (once) | new-seed environment set (seed 7101, 402 tasks) in both formats; GSM8K-test-with-tools, executed (250); BFCL multi-turn odd scenarios (400); BFCL single-turn holdout (3,175); general suite |
+
+  The environment confirmatory set reuses the Phase 3 holdout templates (not independently authored), so its results are labelled exploratory.
+- **Gates (dev; every one must pass):**
+  1. env-format dev task success ≥ s20w − 3 pp;
+  2. multi-step completion ≥ s20w − 5 pp;
+  3. failure-recovery rate ≥ s20w − 5 pp;
+  4. unnecessary tool-call rate ≤ 15% on dev no-tool tasks, pooled over both formats (n = 48);
+  5. BFCL MT dev force-termination ≤ 50% of s20w's dev rate (73.75%, so ≤ 36.9%);
+  6. BFCL MT dev accuracy ≥ E2 − 2 pp (E2 6.50%, so ≥ 4.50%);
+  7. BFCL ST dev ≥ E2 − 3 pp (≥ 73.67%);
+  8. GSM8K-with-tools (executed, dev) ≥ 0.8 × E2's accuracy measured in the same window;
+  9. no material regression vs s20w on GSM8K (−3 pp, McNemar p < 0.05), IFEval (−5 pp) or NQ-Open (−5 pp).
+- **Selection:** among checkpoints that pass every gate, the highest mean dev task success over the two formats wins; ties go to fewer training rows (T1 < T2 < T3).
+  - If none passes, the checkpoint passing the most gates, then highest mean dev success, goes to the final window as "best failing", and is reported that way.
+  - The final window evaluates the selected checkpoint, the other T3 seed, and the references base, E2, d020, s20w and gs030.
+- **Not relaxed after results.**
+
+*Accepted.*

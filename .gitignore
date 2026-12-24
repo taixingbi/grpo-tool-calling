@@ -37,3 +37,6 @@ results/p4_runs/**/*.gpu.csv
 results/p4e_runs/**/*.gpu.csv
 results/p4_runs/**/*.metrics.txt
 results/p4e_runs/**/*.metrics.txt
+results/p4f_runs/**/*.jsonl
+results/p4f_runs/**/*.gpu.csv
+results/p4f_runs/**/*.metrics.txt

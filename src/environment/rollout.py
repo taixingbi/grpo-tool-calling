@@ -32,6 +32,19 @@ SYSTEM_PROMPT = (
     "request is missing information that you need, ask the user. When you are finished, reply to the user "
     "in plain text.")
 SYSTEM_PROMPT_SHA256 = hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()
+# P4-F "plain" prompt condition: no project system prompt (the Qwen2.5 template then inserts its default
+# system prompt, as in BFCL), the date/user context moves into the user message.
+PLAIN_CONTEXT = ("(Context: it is Wednesday, March 11, 2026, 09:00 America/New_York. "
+                 "I am Alex Morgan, alex.morgan@example.com.)\n")
+PROMPT_FORMATS = ("env", "plain")
+
+
+def initial_messages(prompt: str, prompt_format: str = "env") -> list[dict]:
+    if prompt_format == "env":
+        return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}]
+    if prompt_format == "plain":
+        return [{"role": "user", "content": PLAIN_CONTEXT + prompt}]
+    raise ValueError(prompt_format)
 
 
 @dataclass
@@ -51,13 +64,13 @@ def render(tok, messages, tools) -> str:
 
 
 def run_episode(store: TaskStore, task_id: str, generate: Generate, tok, config: EnvConfig | None = None,
-                seed: int = 0, sample: int = 0) -> dict:
+                seed: int = 0, sample: int = 0, prompt_format: str = "env") -> dict:
     cfg = config or EnvConfig()
     env = ToolEnv(store, cfg)
     pub = env.reset(task_id, seed)
     assert set(pub) == {"task_id", "prompt"}
     tools = env.get_available_tools()
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": pub["prompt"]}]
+    messages = initial_messages(pub["prompt"], prompt_format)
     turns = []
     t_ep = time.perf_counter()
     for turn in range(cfg.max_turns):
@@ -95,7 +108,7 @@ def run_episode(store: TaskStore, task_id: str, generate: Generate, tok, config:
         env.terminate(None, "max_turns")
     val = env.validate_task()
     trace = env.get_execution_trace()
-    return {"task_id": task_id, "sample": sample, "seed": seed, "turns": turns, "messages": messages,
+    return {"task_id": task_id, "sample": sample, "seed": seed, "prompt_format": prompt_format, "turns": turns, "messages": messages,
             "final_answer": env.final_answer, "termination_reason": env.termination_reason,
             "validation": val, "trace": trace, "summary": env.summary(),
             "episode_wall_s": round(time.perf_counter() - t_ep, 4),

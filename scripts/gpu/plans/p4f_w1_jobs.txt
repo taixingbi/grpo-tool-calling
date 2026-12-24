@@ -1,0 +1,25 @@
+# model|command (workstation): P4-F window 1 dev suites (D-058)
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --format plain --model e2 --out results/p4f_runs/w1/e2_devplain.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_dev --model e2 --out results/p4f_runs/w1/e2_gsmdev.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --format plain --model s20w --out results/p4f_runs/w1/s20w_devplain.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_dev --model s20w --out results/p4f_runs/w1/s20w_gsmdev.jsonl
+t1|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model t1 --out results/p4f_runs/w1/t1_dev.jsonl
+t1|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --format plain --model t1 --out results/p4f_runs/w1/t1_devplain.jsonl
+t1|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_dev --model t1 --out results/p4f_runs/w1/t1_gsmdev.jsonl
+t1|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w1/t1_general.jsonl --model t1
+t1|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_dev_entries.jsonl --model t1 --out results/p4f_runs/w1/t1_bfcl_mt_dev.jsonl
+t2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model t2 --out results/p4f_runs/w1/t2_dev.jsonl
+t2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --format plain --model t2 --out results/p4f_runs/w1/t2_devplain.jsonl
+t2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_dev --model t2 --out results/p4f_runs/w1/t2_gsmdev.jsonl
+t2|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w1/t2_general.jsonl --model t2
+t2|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_dev_entries.jsonl --model t2 --out results/p4f_runs/w1/t2_bfcl_mt_dev.jsonl
+t3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model t3 --out results/p4f_runs/w1/t3_dev.jsonl
+t3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --format plain --model t3 --out results/p4f_runs/w1/t3_devplain.jsonl
+t3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_dev --model t3 --out results/p4f_runs/w1/t3_gsmdev.jsonl
+t3|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w1/t3_general.jsonl --model t3
+t3|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_dev_entries.jsonl --model t3 --out results/p4f_runs/w1/t3_bfcl_mt_dev.jsonl
+t3s43|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model t3s43 --out results/p4f_runs/w1/t3s43_dev.jsonl
+t3s43|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --format plain --model t3s43 --out results/p4f_runs/w1/t3s43_devplain.jsonl
+t3s43|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_dev --model t3s43 --out results/p4f_runs/w1/t3s43_gsmdev.jsonl
+t3s43|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4f_runs/w1/t3s43_general.jsonl --model t3s43
+t3s43|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_dev_entries.jsonl --model t3s43 --out results/p4f_runs/w1/t3s43_bfcl_mt_dev.jsonl

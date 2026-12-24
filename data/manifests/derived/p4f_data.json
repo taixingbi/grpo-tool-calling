@@ -1,0 +1,232 @@
+{
+  "gen_seed": 8101,
+  "stats": {
+    "dropped_duplicate": 35,
+    "gsm_train_excluded_dev": 100,
+    "gsm_train_near_test_dropped": 0,
+    "dropped_conflicting_label_prompts": 0,
+    "failed_validation": 14
+  },
+  "n_demos": 786,
+  "checks": {
+    "non_train_templates": 0,
+    "eval_prompts_in_training": 0,
+    "gsm8k_test_questions": 0,
+    "gsm8k_dev_items": 0,
+    "bfcl_data": 0,
+    "conflicting_label_prompts_dropped": 0
+  },
+  "mixtures": {
+    "T1": {
+      "n": 786,
+      "train": 747,
+      "val": 39,
+      "content_sha256": {
+        "train": "6033f883c0bd0ffc4a4c14ab35b3a24b8789a07d569d65991df41824f7e91c4a",
+        "val": "a5e87ea930b2012f428e79f4ad2848efd787dab5906b85f0f76872f4b48b897b"
+      },
+      "examples_by_category": {
+        "A_direct": [
+          226,
+          0.288
+        ],
+        "C_termination": [
+          200,
+          0.254
+        ],
+        "D_continuation": [
+          200,
+          0.254
+        ],
+        "E_recovery": [
+          80,
+          0.102
+        ],
+        "F_clarify_semantic": [
+          80,
+          0.102
+        ]
+      },
+      "supervised_tokens_by_category": {
+        "A_direct": [
+          9771,
+          0.343
+        ],
+        "C_termination": [
+          6473,
+          0.227
+        ],
+        "D_continuation": [
+          6968,
+          0.245
+        ],
+        "E_recovery": [
+          2698,
+          0.095
+        ],
+        "F_clarify_semantic": [
+          2580,
+          0.091
+        ]
+      },
+      "format": {
+        "plain": 398,
+        "env": 388
+      },
+      "first_action_call": 535,
+      "no_call": 251,
+      "supervised_call_tokens": 18469,
+      "supervised_answer_tokens": 10021,
+      "after_tool_response_actions": {},
+      "mean_tokens": 3654.6,
+      "max_tokens": 4919
+    },
+    "T2": {
+      "n": 786,
+      "train": 747,
+      "val": 39,
+      "content_sha256": {
+        "train": "2202d6f8f4883a5f408e3c1c04a06518e865b7410ee8497ccfcace237295a8fc",
+        "val": "b111bff1b3ca615d1b5be659cfb57c9556fd90ae277b2cdca2b4655952365737"
+      },
+      "examples_by_category": {
+        "A_direct": [
+          226,
+          0.288
+        ],
+        "C_termination": [
+          200,
+          0.254
+        ],
+        "D_continuation": [
+          200,
+          0.254
+        ],
+        "E_recovery": [
+          80,
+          0.102
+        ],
+        "F_clarify_semantic": [
+          80,
+          0.102
+        ]
+      },
+      "supervised_tokens_by_category": {
+        "A_direct": [
+          9771,
+          0.204
+        ],
+        "C_termination": [
+          8818,
+          0.184
+        ],
+        "D_continuation": [
+          20346,
+          0.425
+        ],
+        "E_recovery": [
+          5349,
+          0.112
+        ],
+        "F_clarify_semantic": [
+          3596,
+          0.075
+        ]
+      },
+      "format": {
+        "env": 388,
+        "plain": 398
+      },
+      "first_action_call": 535,
+      "no_call": 251,
+      "supervised_call_tokens": 30031,
+      "supervised_answer_tokens": 17849,
+      "after_tool_response_actions": {
+        "ok_answer": 499,
+        "ok_call": 340,
+        "err_answer": 36,
+        "err_call": 44
+      },
+      "mean_tokens": 3818.4,
+      "max_tokens": 5486
+    },
+    "T3": {
+      "n": 1086,
+      "train": 1032,
+      "val": 54,
+      "content_sha256": {
+        "train": "a9450a663e5e4a4d40c3a36f2951430810b77e6181cb28fffd8da6b37f150d0a",
+        "val": "185c3cb400dfeeca5066abc4f18d8bda9e59096276eb5cbee25e74bd73661eea"
+      },
+      "examples_by_category": {
+        "A_direct": [
+          226,
+          0.208
+        ],
+        "C_termination": [
+          200,
+          0.184
+        ],
+        "D_continuation": [
+          200,
+          0.184
+        ],
+        "E_recovery": [
+          80,
+          0.074
+        ],
+        "F_clarify_semantic": [
+          80,
+          0.074
+        ],
+        "replay_s20w": [
+          300,
+          0.276
+        ]
+      },
+      "supervised_tokens_by_category": {
+        "A_direct": [
+          9771,
+          0.156
+        ],
+        "C_termination": [
+          8818,
+          0.141
+        ],
+        "D_continuation": [
+          20346,
+          0.325
+        ],
+        "E_recovery": [
+          5349,
+          0.085
+        ],
+        "F_clarify_semantic": [
+          3596,
+          0.057
+        ],
+        "replay_s20w": [
+          14685,
+          0.235
+        ]
+      },
+      "format": {
+        "env": 577,
+        "plain": 398,
+        "plain_p2": 111
+      },
+      "first_action_call": 747,
+      "no_call": 339,
+      "supervised_call_tokens": 30031,
+      "supervised_answer_tokens": 17849,
+      "after_tool_response_actions": {
+        "ok_call": 340,
+        "ok_answer": 499,
+        "err_call": 44,
+        "err_answer": 36
+      },
+      "mean_tokens": 3449.0,
+      "max_tokens": 5486
+    }
+  }
+}

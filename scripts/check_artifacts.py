@@ -16,7 +16,7 @@ BAD_SUFFIX = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".parquet", ".gguf
 MAX_BYTES = 10_000_000
 # per-episode / per-item run outputs of Phase 4 and later stay local (artifact policy D-043; P4-E incident D-054);
 # aggregate JSON, logs, metadata and training logs are tracked
-RUN_OUTPUT = re.compile(r"^results/p4e?_runs/.*\.jsonl$")
+RUN_OUTPUT = re.compile(r"^results/p4[ef]?_runs/.*\.jsonl$")
 RUN_OUTPUT_ALLOW = re.compile(r"/train_log_[A-Za-z0-9]+\.jsonl$")
 
 

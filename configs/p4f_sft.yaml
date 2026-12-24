@@ -1,0 +1,23 @@
+# Phase 4-F corrective SFT (T1/T2/T3) from s20w: same LoRA recipe as P4-E, 60 steps (960 samples) for every mixture.
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]   # all linear
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 8192          # execution demos: max 4,303 tokens; over-length rows would be dropped
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16   # effective batch 16
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 60                 # 960 samples: T1/T2 ~1.3 epochs over 747 rows, T3 ~0.9 epoch over 1,032 (equal compute)
+logging_steps: 1
+loss_masking: assistant_only  # src/training/masking.py; loss = mean over supervised tokens per optimizer step
+chat_template: native         # tokenizer_config @ 989aa79, canonical JSON-Schema tools

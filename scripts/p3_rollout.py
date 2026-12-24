@@ -38,6 +38,7 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--max-tokens", type=int, default=1024)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--format", default="env", choices=["env", "plain"], help="prompt condition (P4-F)")
     ap.add_argument("--sequential", action="store_true", help="one episode at a time (latency measurement)")
     a = ap.parse_args()
     from transformers import AutoTokenizer
@@ -58,7 +59,7 @@ def main() -> int:
             seed = int(hashlib.sha256(f"{tid}:{sample}:{turn}".encode()).hexdigest()[:8], 16) if a.temperature > 0 else 42
             c = cl.complete(prompt, seed=seed)
             return GenResult(c.text, c.n_prompt_tokens, c.n_output_tokens, c.latency_s, c.finish_reason)
-        r = run_episode(store, tid, gen, tok, cfg, seed=0, sample=k)
+        r = run_episode(store, tid, gen, tok, cfg, seed=0, sample=k, prompt_format=a.format)
         r.update({"model": a.model, "split": store[tid]["split"], "family": store[tid]["family"],
                   "category": store[tid]["category"]})
         return r
@@ -79,7 +80,7 @@ def main() -> int:
             "tasks_sha256": hashlib.sha256(open(a.tasks, "rb").read()).hexdigest(), "splits": a.splits,
             "n_tasks": len(tasks), "samples": a.samples, "temperature": a.temperature, "max_tokens": a.max_tokens,
             "workers": 1 if a.sequential else a.workers, "env_config": config_dict(cfg),
-            "system_prompt_sha256": SYSTEM_PROMPT_SHA256, "wall_s": round(wall, 1),
+            "system_prompt_sha256": SYSTEM_PROMPT_SHA256, "prompt_format": a.format, "wall_s": round(wall, 1),
             "success_rate": round(sum(r["validation"]["success"] for r in rows) / max(1, len(rows)), 4),
             "prompt_tokens": sum(r["n_prompt_tokens"] for r in rows), "output_tokens": sum(r["n_output_tokens"] for r in rows),
             "errors": sum(any(t["finish_reason"].startswith("error") for t in r["turns"]) for r in rows)}

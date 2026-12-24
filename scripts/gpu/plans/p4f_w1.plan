@@ -1,0 +1,17 @@
+# Phase 4-F window 1 (D-058): corrective SFT from s20w (T1, T2, T3 seed 42, T3 seed 43; 60 steps each), BFCL ST dev,
+# then serve references (e2, s20w) and candidates for the dev suites.
+# requires: configs/p4f_sft.yaml configs/p4f_sft_seed43.yaml src/training/sft_train.py data/processed/p4f/T1_train.jsonl.gz data/processed/p4f/T2_train.jsonl.gz data/processed/p4f/T3_train.jsonl.gz data/processed/p4f/valdir_T1/val_T1.jsonl.gz data/processed/p4f/valdir_T2/val_T2.jsonl.gz data/processed/p4f/valdir_T3/val_T3.jsonl.gz ckpt/p4e/S20w/merged/model.safetensors ckpt/E2/merged/model.safetensors prompts/p1_prompts_native.jsonl scripts/gpu/generate_vllm.py scripts/gpu/serve_model.sh
+p4f_w1_sft_T1|2400|SFT_PROBE_ROWS=1 SFT_PROBE_MAX_TOKENS=1024 PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python src/training/sft_train.py --config configs/p4f_sft.yaml --train data/processed/p4f/T1_train.jsonl.gz --val-dir data/processed/p4f/valdir_T1 --out ckpt/p4f/T1 --base-model ckpt/p4e/S20w/merged --eval-steps 20
+p4f_w1_sft_T2|2400|SFT_PROBE_ROWS=1 SFT_PROBE_MAX_TOKENS=1024 PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python src/training/sft_train.py --config configs/p4f_sft.yaml --train data/processed/p4f/T2_train.jsonl.gz --val-dir data/processed/p4f/valdir_T2 --out ckpt/p4f/T2 --base-model ckpt/p4e/S20w/merged --eval-steps 20
+p4f_w1_sft_T3|2400|SFT_PROBE_ROWS=1 SFT_PROBE_MAX_TOKENS=1024 PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python src/training/sft_train.py --config configs/p4f_sft.yaml --train data/processed/p4f/T3_train.jsonl.gz --val-dir data/processed/p4f/valdir_T3 --out ckpt/p4f/T3 --base-model ckpt/p4e/S20w/merged --eval-steps 20
+p4f_w1_sft_T3s43|2400|SFT_PROBE_ROWS=1 SFT_PROBE_MAX_TOKENS=1024 PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python src/training/sft_train.py --config configs/p4f_sft_seed43.yaml --train data/processed/p4f/T3_train.jsonl.gz --val-dir data/processed/p4f/valdir_T3 --out ckpt/p4f/T3s43 --base-model ckpt/p4e/S20w/merged --eval-steps 20
+p4f_w1_bfclst_t1|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w1_bfclst_t1.jsonl --select dev --model ckpt/p4f/T1/merged
+p4f_w1_bfclst_t2|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w1_bfclst_t2.jsonl --select dev --model ckpt/p4f/T2/merged
+p4f_w1_bfclst_t3|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w1_bfclst_t3.jsonl --select dev --model ckpt/p4f/T3/merged
+p4f_w1_bfclst_t3s43|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4f_w1_bfclst_t3s43.jsonl --select dev --model ckpt/p4f/T3s43/merged
+p4f_w1_serve_e2|1200|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged
+p4f_w1_serve_s20w|1200|bash scripts/gpu/serve_model.sh s20w ckpt/p4e/S20w/merged
+p4f_w1_serve_t1|2400|bash scripts/gpu/serve_model.sh t1 ckpt/p4f/T1/merged
+p4f_w1_serve_t2|2400|bash scripts/gpu/serve_model.sh t2 ckpt/p4f/T2/merged
+p4f_w1_serve_t3|2400|bash scripts/gpu/serve_model.sh t3 ckpt/p4f/T3/merged
+p4f_w1_serve_t3s43|2400|bash scripts/gpu/serve_model.sh t3s43 ckpt/p4f/T3s43/merged
