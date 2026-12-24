@@ -101,11 +101,14 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--save-every", type=int, default=None)
     ap.add_argument("--cpu-test", action="store_true", help="tiny random model on CPU (pipeline test only)")
+    ap.add_argument("--lr", type=float, default=None, help="override the config learning rate (P4-E smoke KL rule, D-052)")
     ap.add_argument("--stop-if-no-target-success-by", type=int, default=0,
                     help="P4-E stop rule: end the run (saving the adapter) if no rollout of the target families "
                          "(C1/C2/G1/G6) has succeeded by this step; 0 = off")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
+    if a.lr:
+        cfg["learning_rate"] = a.lr
     RK = cfg.get("reward", "R3")  # reward configuration used for advantages (R3 in Phase 4; R4 in Phase 4-E)
     assert RK in ("R1", "R2", "R3", "R4"), RK
     steps = a.steps or cfg["max_steps"]
