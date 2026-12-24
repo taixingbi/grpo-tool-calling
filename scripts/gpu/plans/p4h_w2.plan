@@ -1,0 +1,5 @@
+# Phase 4-H window 2 (D-064): H3 = H2 data + D-063 recipe from s20w (seed 42); BFCL ST holdout; serve for the candidate suites.
+# requires: configs/p4h_sft.yaml src/training/sft_train.py data/processed/p4h/H2_train.jsonl.gz data/processed/p4h/valdir_H2/val_H2.jsonl.gz ckpt/p4e/S20w/merged/model.safetensors prompts/p1_prompts_native.jsonl scripts/gpu/generate_vllm.py scripts/gpu/serve_model.sh
+p4h_w2_sft_H3|2700|SFT_PROBE_ROWS=1 SFT_PROBE_MAX_TOKENS=1024 PYTORCH_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python src/training/sft_train.py --config configs/p4h_sft.yaml --train data/processed/p4h/H2_train.jsonl.gz --val-dir data/processed/p4h/valdir_H2 --out ckpt/p4h/H3 --base-model ckpt/p4e/S20w/merged --eval-steps 20
+p4h_w2_bfclho_h3|1500|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4h_w2_bfclho_h3.jsonl --select holdout --model ckpt/p4h/H3/merged
+p4h_w2_serve_h3|2700|bash scripts/gpu/serve_model.sh h3 ckpt/p4h/H3/merged

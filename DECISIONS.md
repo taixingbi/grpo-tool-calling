@@ -816,3 +816,13 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - Thresholds are not changed after the confirm results are seen. Failing gates are reported as a valid negative result.
 
 *Accepted.*
+
+**D-064 · 2026-12-24 · Amendment to D-063 before any P4-H candidate exists: add H3 (H2 recipe from s20w) as a secondary arm.**
+- **Correction:** D-063 left H3 out "for budget". That rested on a wrong elapsed-time estimate. The window started 22 min into the 8-hour budget.
+- **Timing:** this amendment is committed while window 1 is still serving the references. No H1/H2 checkpoint exists yet, and no candidate result has been seen.
+- **H3 run:** H2 data and the D-063 recipe unchanged, seed 42, started from s20w (`ckpt/p4e/S20w/merged`). It runs in a second window (`p4h_w2.plan`) after window 1, with the same workstation suites as the window-1 candidates.
+- **Status:** H3 is secondary and exploratory, with a single seed (no stability claim).
+- **Reporting:** H3 is compared with s20w (its start point) and with H2 using the same metrics. The D-063 gates are reported for H3 vs s20w descriptively.
+- **Role:** H3 answers whether the P4-H recipe's effect depends on the starting checkpoint. It does not replace H2 as the primary candidate, and nothing about H2 is re-selected.
+
+*Accepted.*

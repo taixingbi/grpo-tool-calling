@@ -1,0 +1,9 @@
+# model|command (workstation): P4-H window 2 (D-064), H3 only; controller disabled.
+h3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4h/dev_tasks.jsonl --model h3 --out results/p4h_runs/w2/h3_dev.jsonl
+h3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4h/confirm_tasks.jsonl --model h3 --out results/p4h_runs/w2/h3_confirm.jsonl
+h3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4h/confirm_tasks.jsonl --format plain --model h3 --out results/p4h_runs/w2/h3_confirmplain.jsonl
+h3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4h/gsm_tools_fresh_tasks.jsonl --model h3 --out results/p4h_runs/w2/h3_gsmfresh.jsonl
+h3|.venv/bin/python -I scripts/p3_generate.py data/processed/p4h/general_fresh_prompts.jsonl results/p4h_runs/w2/h3_generalfresh.jsonl --model h3
+h3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model h3 --out results/p4h_runs/w2/h3_p4fconfirm.jsonl
+h3|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model h3 --out results/p4h_runs/w2/h3_p4gconfirm.jsonl
+h3|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model h3 --out results/p4h_runs/w2/h3_bfcl_mt_confirm.jsonl
