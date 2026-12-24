@@ -14,7 +14,7 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status:** Phase 4-E (balanced Execution SFT + execution-grounded GRPO) is complete and awaiting review. Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Status:** Phase 4-F (tool invocation and termination calibration, SFT only) is complete and awaiting review. No GRPO was run in P4-F, and Phase 5 has not started. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -48,6 +48,24 @@ Details: [P4D_training_results.md](reports/P4D_training_results.md), [P4_failure
 - **Recommendation:** **NO-GO** for further GRPO or scale-up. The balanced SFT data needs a targeted fix for over-calling outside the environment format first.
 
 Details: [P4E_final_comparison.md](reports/P4E_final_comparison.md), [P4E_execution_sft.md](reports/P4E_execution_sft.md), [P4E_grpo_results.md](reports/P4E_grpo_results.md), [P4E_capability_drift.md](reports/P4E_capability_drift.md), [P4E_reward_calibration.md](reports/P4E_reward_calibration.md), [P4E_dataset_balance.md](reports/P4E_dataset_balance.md), [P4E_gpu_execution.md](reports/P4E_gpu_execution.md).
+
+**Phase 4-F result:** a targeted corrective SFT from s20w. It used 786 execution-verified demonstrations of when to call, when not to call, and when to stop, in both the environment and BFCL-like prompt formats, plus a replay of s20w data. Four short LoRA runs (T1/T2/T3 and a second T3 seed) were compared under gates pre-registered in D-058. One checkpoint, T3s43, went to the confirmatory window as "best failing" (7/9 gates on dev).
+- **Termination loops fixed:**
+  - BFCL multi-turn force-quits fall from 76% to 18%, and accuracy rises from 1.25% to 4.5% (+3.25 pp [+0.75, +6.25]);
+  - environment repeat-after-success falls from 53% to 3%.
+- **GSM8K with tools offered fixed:** s20w calls a tool on 100% of problems (10% correct); T3s43 answers directly (60% vs E2 62.8%).
+- **But execution skills regress on confirm:**
+  - task success is −4.2 pp (env format, CI [−14.6, +5.7]) and −6.2 pp (plain format, p = 0.005) vs s20w;
+  - unseen-tool success is 62% → 30%;
+  - multi-step completion is 33% → 20%;
+  - premature termination doubles (12% → 26%).
+- **Other regressions:**
+  - GSM8K without tools regresses materially (−8.5 pp, p = 0.024; seed-dependent);
+  - BFCL ST is −5.0 pp vs E2;
+  - unnecessary calls on no-tool tasks stay at 33%, from an untrained "missing argument" template.
+- **Recommendation:** **NO-GO** for GRPO from any P4-F checkpoint. Seed variance in termination behaviour is large (two seeds differ by 22 pp in MT force-quits).
+
+Details: [P4F_final_comparison.md](reports/P4F_final_comparison.md), [P4F_root_cause_analysis.md](reports/P4F_root_cause_analysis.md), [P4F_dataset_design.md](reports/P4F_dataset_design.md), [P4F_sft_results.md](reports/P4F_sft_results.md), [P4F_invocation_calibration.md](reports/P4F_invocation_calibration.md), [P4F_termination_calibration.md](reports/P4F_termination_calibration.md), [P4F_capability_drift.md](reports/P4F_capability_drift.md), [P4F_gpu_execution.md](reports/P4F_gpu_execution.md).
 
 **Methodology disclosure:** the base model's holdout results were observed (P1) before any Phase 2 decision. All Phase 2 choices used the dev split only, and the holdout was generated once, after selection.
 
@@ -117,6 +135,16 @@ python scripts/p4e_reward_calibration.py                    # R4 calibration -> 
 bash scripts/p3_window_local.sh <name> <plan> <watchdog-min> <jobs>
 python scripts/p4e_select_sft.py [--round 2]; python scripts/p4e_select_grpo.py    # dev selection
 python scripts/p4e_make_final_plan.py ...; python scripts/p4e_final_compare.py ...  # final window -> results/P4E_comparison.json
+```
+
+## Phase 4-F invocation and termination calibration
+
+```bash
+python scripts/p4f_build_eval.py; python scripts/p4f_build_data.py      # frozen eval suites + corrective SFT data T1-T3 (CPU)
+bash scripts/p3_window_local.sh w1 scripts/gpu/plans/p4f_w1.plan 200 scripts/gpu/plans/p4f_w1_jobs.txt   # SFT + dev evals
+python scripts/p4f_select.py                                           # D-058 gates on dev -> results/p4f_runs/w1/selection.json
+python scripts/p4f_make_final_plan.py m=ckpt ...                        # final-window plan
+python scripts/p4f_final_compare.py --models ... --selected ... --pairs ref:new ...   # -> results/P4F_comparison.json
 ```
 
 ## Layout

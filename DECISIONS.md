@@ -673,3 +673,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - Selected under the D-058 rule: **T3s43, as "best failing"** (7/9 gates). The final window evaluates T3s43, T3 (other seed), base, E2, d020, s20w and gs030 on the frozen confirm suites. Gates are recomputed on confirm and reported only; they are not relaxed.
 
 *Accepted.*
+
+**D-060 · 2026-12-24 · Phase 4-F outcome: corrective SFT fixes termination loops but not execution generalization; NO-GO for subsequent GRPO.**
+- Final window w2 (gpu-node-1, 3,920 s downtime, restore verified) evaluated T3s43 (selected on dev, "best failing", D-059), T3, s20w, E2, gs030, d020 and base once on the frozen P4-F confirm suites.
+- **Improvements (T3s43 vs s20w, confirm):**
+  - BFCL MT force-quit 76.0 → 18.0%, accuracy 1.25 → 4.50% (+3.25 pp [+0.75, +6.25], p = 0.002);
+  - env repeat-after-success 52.8 → 3.1%;
+  - GSM8K-with-tools executed 10.4 → 60.0% (E2 62.8%).
+- **Regressions:**
+  - env task success −4.2 pp [−14.6, +5.7] (env format) and −6.2 pp (plain, p = 0.005);
+  - concentrated on unseen tools (62.2 → 30.0%), with multi-step completion 32.8 → 19.7% and premature termination 12.3 → 26.4%;
+  - GSM8K −8.5 pp (p = 0.024, material; seed-dependent, T3 −2.5);
+  - BFCL ST −5.0 pp vs E2 (material).
+- Unnecessary calls stay at 33.3% (16/48), all on the F2 "required argument missing" template, which is absent from training. The dev improvement on F2 reflected template coverage.
+- Confirmatory D-058 gates (reported only, not relaxed): T3s43 passes 3/9 (5, 6, 8), T3 passes 2/9.
+- **Interpretation:** the dev split had no unseen-tool tasks and few F2 templates, so dev selection could not detect the loss of generalization. The termination correction shifted the stop boundary earlier instead of making it state-dependent. Seed variance at 60 steps is large (MT force-quit 18 vs 40% on identical data).
+- **Decision:** **NO-GO** for GRPO from any P4-F checkpoint. s20w remains the reference execution checkpoint; the P4-E results and the NO-GO (D-057) are unchanged.
+- **Prerequisites for a future attempt (not started, need approval):**
+  - a dev split that includes unseen-tool and unseen-template tasks;
+  - corrective termination data conditioned on task state (stop only when sufficient), including multi-step "continue" negatives for new tools;
+  - ≥ 3 seeds.
+- **Post-hoc tooling note:** the first run of `p4f_final_compare.py` passed `--pairs` in new:ref order (gate 9 null). It was rerun with ref:new, per `paired(A=ref, B=new)`. No data or thresholds changed.
+
+*Accepted.*

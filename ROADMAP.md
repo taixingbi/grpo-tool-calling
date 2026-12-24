@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4-E).
+Each phase starts only after the previous one has been reviewed and approved. Status as of 2026-12-24 (end of Phase 4-F).
 
 | Phase | Scope | Status | Gate to next phase |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | **P3** Executable environment | 15 synthetic tools, 31 task families, 1,074 grouped-split tasks, execution-grounded validators, 12 quality gates; base vs E2; BFCL multi-turn with a safe executor; reward interface; general-capability baseline | **Done** (approved) | n/a |
 | **P4** Execution-grounded GRPO | reward R1–R3 + calibration; learning-signal analysis; multi-turn GRPO with unit tests; arms A–F (Base/E2 ± GRPO, execution SFT ± GRPO) 40-step pilots; dev selection; one same-window holdout + regression evaluation | **Done, awaiting review**: [P4D_training_results.md](reports/P4D_training_results.md) | D-049: NO-GO for scaling as configured; targeted fixes first |
 | **P4-E** Balanced Execution SFT + GRPO | over-calling diagnosis; 600 balanced verified demonstrations (10/20/30% no-tool); frozen confirmatory set; reward R4 + calibration; 2 SFT rounds (Phase 2 replay); GRPO from E2 (fallback) and from the selected SFT; one final window | **Done, awaiting review**: [P4E_final_comparison.md](reports/P4E_final_comparison.md) | D-057: NO-GO for GRPO / scale-up; fix out-of-format over-calling first |
+| **P4-F** Invocation & termination calibration | CPU root cause (harness ruled out; training-data cause); 786 verified corrective demos in 2 prompt formats; frozen dev/confirm suites (env ×2 formats, GSM8K-with-tools executed, BFCL MT even/odd); T1/T2/T3 ×2 seeds from s20w; pre-registered gates; one final window; no GRPO | **Done, awaiting review**: [P4F_final_comparison.md](reports/P4F_final_comparison.md) | D-060: NO-GO for GRPO from P4-F checkpoints; termination fixed but execution skills and unseen-tool generalization regress |
 | **P5** Feedback loop | simulated deployment, feedback validation, iterative SFT/GRPO, regression checks | Not started | n/a |
 | Final | experiment matrix A–G, robustness (5–100 tools), statistics with ≥3 seeds | Not started | n/a |
 
@@ -71,6 +72,19 @@ Each phase starts only after the previous one has been reviewed and approved. St
 | Unnecessary calls, no-tool tasks (confirm) | E2 0, E 87.5, **s20w 37.5** |
 | Regression vs E2 (D-045) | BFCL ST −2.3 (ok); **BFCL MT −3.75 (material)**; GSM8K/IFEval/NQ ok; GSM8K-with-tools 46 → 0 |
 | GPU | 4 windows, 14,426 s downtime, all restores verified |
+
+## Phase 4-F results at a glance
+
+| | |
+|---|---|
+| Dev gates (D-058) | No candidate passes all 9; T3s43 best (7/9), selected as "best failing" (D-059) |
+| Env confirm success, env / plain (n = 402 each) | E2 30.8 / 42.3, s20w 55.7 / 54.0, gs030 56.0 / 51.0, T3 52.2 / 47.5, **T3s43 51.5 / 47.8** |
+| T3s43 vs s20w (confirm) | env −4.2 [−14.6, +5.7]; plain −6.2 (p = 0.005); unseen tools 62.2 → 30.0; multi-step 32.8 → 19.7 |
+| Termination (T3s43 vs s20w) | BFCL MT force-quit 76.0 → **18.0**; MT acc 1.25 → 4.50; env repeat-after-success 52.8 → 3.1; premature 12.3 → 26.4 |
+| Invocation | GSM8K-with-tools exec 10.4 → **60.0** (E2 62.8); unnecessary calls 33.3 → 33.3 (F2 template not covered) |
+| Regression (D-045) | vs s20w: **GSM8K −8.5 (material, seed-dependent)**; vs E2: **BFCL ST −5.0 (material)**; IFEval/NQ ok |
+| Confirmatory gates (reported only) | T3s43 3/9, T3 2/9 |
+| GPU | 2 windows, 9,732 s downtime, all restores verified |
 
 ## Make targets by phase
 
