@@ -575,3 +575,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - s20 and the frozen references (base, d020, e, f030) are env-only.
 
 *Accepted.*
+
+**D-056 · 2026-12-24 · GRPO from s20w: gs030 selected on dev; final-window composition (before any confirmatory result).**
+- **Window 3** (`results/p4e_runs/w3/selection.json`):
+  - The smoke KL per token at step 5 was 3.0e-4, so the pilot ran at 2e-5.
+  - All 30 steps ran. The stop rule did not fire: target families succeeded from stage 2 on.
+  - KL per token stayed at or below 2.0e-3, and peak reserved memory was 13.5 GB.
+
+  | step | dev success | vs s20w (McNemar p, cluster CI) | unnecessary calls | multi-step | C1 / C2 / G1 / G6 | GSM8K |
+  |---|---|---|---|---|---|---|
+  | 0 (s20w) | 57.3% | — | 33% | 30% | 2 / 1 / 1 / 8 | 77.0% |
+  | 10 | 59.4% | +2.1 pp (0.22, [−1.0, +6.8]) | 25% | 28% | 1 / 1 / 1 / 8 | 78.5% |
+  | 20 | 59.9% | +2.6 pp (0.33) | 58% | 43% | 7 / 1 / 1 / 8 | 77.5% |
+  | 30 | **62.5%** | +5.2 pp (0.10, [−7.3, +17.7]) | 63% | 45% | 8 / 1 / 1 / 8 | 79.0% |
+
+- **Selection:** D-052's rule (highest dev success) selects **gs030**.
+  - Its dev unnecessary-call rate (63%, on 12 no-tool dev tasks) exceeds the 40% over-calling line that D-052 set for SFT checkpoints. That line was not registered as a GRPO selection gate, so the rule is applied as written and the over-calling is reported as a regression.
+  - **gs010** (best success among steps that stay ≤ 40% unnecessary calls) also goes through the final window. It is a *post-hoc, exploratory* comparison and is not the pre-registered selection.
+- **Final window (w4, once):**
+  - Full evaluation (dev, confirmatory set, BFCL single-turn dev, BFCL multi-turn, general suite): e2 (start reference), s20w (selected SFT), gs030 (selected GRPO), gs010 (exploratory) and ge010 (fallback GRPO from E2, best saved step on dev).
+  - Env-only (dev and confirmatory; general, BFCL ST and BFCL MT from Phase 4 window 6, cross-window): base, s20 (best round-1 SFT, failed the BFCL gate), d020, e and f030.
+  - D-045 regression thresholds apply against E2.
+
+*Accepted.*

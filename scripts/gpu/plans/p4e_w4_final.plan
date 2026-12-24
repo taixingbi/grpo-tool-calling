@@ -1,0 +1,18 @@
+# Phase 4-E final window (run once, D-052): selected checkpoints + frozen references on the confirmatory set,
+# dev, general suite, BFCL single-turn dev (offline) and BFCL multi-turn.
+# requires: prompts/p1_prompts_native.jsonl scripts/gpu/generate_vllm.py scripts/gpu/serve_model.sh ckpt/E2/merged/model.safetensors ckpt/p4e/S20w/merged/model.safetensors ckpt/p4e/GS/step030/merged/model.safetensors ckpt/p4e/GS/step010/merged/model.safetensors ckpt/p4e/GE/step010/merged/model.safetensors ckpt/p4e/S20/merged/model.safetensors ckpt/p4/D/step020/merged/model.safetensors ckpt/p4/E_execsft/merged/model.safetensors ckpt/p4/F/step030/merged/model.safetensors
+p4e_w4_bfclst_e2|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4e_w4_bfclst_e2.jsonl --select dev --model ckpt/E2/merged
+p4e_w4_bfclst_s20w|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4e_w4_bfclst_s20w.jsonl --select dev --model ckpt/p4e/S20w/merged
+p4e_w4_bfclst_gs030|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4e_w4_bfclst_gs030.jsonl --select dev --model ckpt/p4e/GS/step030/merged
+p4e_w4_bfclst_gs010|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4e_w4_bfclst_gs010.jsonl --select dev --model ckpt/p4e/GS/step010/merged
+p4e_w4_bfclst_ge010|900|.venv-gpu/bin/python scripts/gpu/generate_vllm.py --prompts prompts/p1_prompts_native.jsonl --out runs/p4e_w4_bfclst_ge010.jsonl --select dev --model ckpt/p4e/GE/step010/merged
+p4e_w4_serve_e2|2400|bash scripts/gpu/serve_model.sh e2 ckpt/E2/merged
+p4e_w4_serve_s20w|2400|bash scripts/gpu/serve_model.sh s20w ckpt/p4e/S20w/merged
+p4e_w4_serve_gs030|2400|bash scripts/gpu/serve_model.sh gs030 ckpt/p4e/GS/step030/merged
+p4e_w4_serve_gs010|2400|bash scripts/gpu/serve_model.sh gs010 ckpt/p4e/GS/step010/merged
+p4e_w4_serve_ge010|2400|bash scripts/gpu/serve_model.sh ge010 ckpt/p4e/GE/step010/merged
+p4e_w4_serve_base|2400|bash scripts/gpu/serve_model.sh base base
+p4e_w4_serve_s20|2400|bash scripts/gpu/serve_model.sh s20 ckpt/p4e/S20/merged
+p4e_w4_serve_d020|2400|bash scripts/gpu/serve_model.sh d020 ckpt/p4/D/step020/merged
+p4e_w4_serve_e|2400|bash scripts/gpu/serve_model.sh e ckpt/p4/E_execsft/merged
+p4e_w4_serve_f030|2400|bash scripts/gpu/serve_model.sh f030 ckpt/p4/F/step030/merged

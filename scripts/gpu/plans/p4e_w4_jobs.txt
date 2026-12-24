@@ -1,0 +1,31 @@
+# model|command (workstation): P4-E final evaluation, once
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model e2 --out results/p4e_runs/w4/e2_dev.jsonl
+e2|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model e2 --out results/p4e_runs/w4/e2_confirm.jsonl
+e2|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w4/e2_general.jsonl --model e2
+e2|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model e2 --out results/p4e_runs/w4/e2_bfcl_mt.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s20w --out results/p4e_runs/w4/s20w_dev.jsonl
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model s20w --out results/p4e_runs/w4/s20w_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w4/s20w_general.jsonl --model s20w
+s20w|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model s20w --out results/p4e_runs/w4/s20w_bfcl_mt.jsonl
+gs030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model gs030 --out results/p4e_runs/w4/gs030_dev.jsonl
+gs030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model gs030 --out results/p4e_runs/w4/gs030_confirm.jsonl
+gs030|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w4/gs030_general.jsonl --model gs030
+gs030|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model gs030 --out results/p4e_runs/w4/gs030_bfcl_mt.jsonl
+gs010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model gs010 --out results/p4e_runs/w4/gs010_dev.jsonl
+gs010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model gs010 --out results/p4e_runs/w4/gs010_confirm.jsonl
+gs010|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w4/gs010_general.jsonl --model gs010
+gs010|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model gs010 --out results/p4e_runs/w4/gs010_bfcl_mt.jsonl
+ge010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model ge010 --out results/p4e_runs/w4/ge010_dev.jsonl
+ge010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model ge010 --out results/p4e_runs/w4/ge010_confirm.jsonl
+ge010|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w4/ge010_general.jsonl --model ge010
+ge010|.venv/bin/python -I scripts/p3_bfcl_multiturn.py --model ge010 --out results/p4e_runs/w4/ge010_bfcl_mt.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model base --out results/p4e_runs/w4/base_dev.jsonl
+base|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model base --out results/p4e_runs/w4/base_confirm.jsonl
+s20|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s20 --out results/p4e_runs/w4/s20_dev.jsonl
+s20|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model s20 --out results/p4e_runs/w4/s20_confirm.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model d020 --out results/p4e_runs/w4/d020_dev.jsonl
+d020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model d020 --out results/p4e_runs/w4/d020_confirm.jsonl
+e|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model e --out results/p4e_runs/w4/e_dev.jsonl
+e|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model e --out results/p4e_runs/w4/e_confirm.jsonl
+f030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model f030 --out results/p4e_runs/w4/f030_dev.jsonl
+f030|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p4e/confirm_tasks.jsonl --model f030 --out results/p4e_runs/w4/f030_confirm.jsonl
