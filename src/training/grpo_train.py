@@ -48,13 +48,18 @@ STAGES = [  # curriculum (P4-B): single step -> semantic args -> two dependent c
 ]
 
 
-def schedule(step: int, n_steps: int, n_tasks: int, pool_by_family: dict, rng: random.Random, curriculum: bool):
-    fams = [f for st in STAGES for f in st if f in pool_by_family]
+TARGET_FAMILIES = ("C1_search_then_get", "C2_retrieve_then_calculate", "G1_transient_retry", "G6_timeout_retry")
+
+
+def schedule(step: int, n_steps: int, n_tasks: int, pool_by_family: dict, rng: random.Random, curriculum: bool,
+             stages: list | None = None):
+    STAGES_ = stages or STAGES
+    fams = [f for st in STAGES_ for f in st if f in pool_by_family]
     if not curriculum:
         return [rng.choice(pool_by_family[rng.choice(fams)])["task_id"] for _ in range(n_tasks)], 0
-    stage = min(len(STAGES) - 1, (step - 1) * len(STAGES) // n_steps)
-    cur = [f for f in STAGES[stage] if f in pool_by_family]
-    seen = [f for st in STAGES[: stage + 1] for f in st if f in pool_by_family]
+    stage = min(len(STAGES_) - 1, (step - 1) * len(STAGES_) // n_steps)
+    cur = [f for f in STAGES_[stage] if f in pool_by_family]
+    seen = [f for st in STAGES_[: stage + 1] for f in st if f in pool_by_family]
     out = []
     for k in range(n_tasks):  # half from the current stage, half replayed from all stages so far
         fam = rng.choice(cur) if k % 2 == 0 else rng.choice(seen)
@@ -96,6 +101,9 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--save-every", type=int, default=None)
     ap.add_argument("--cpu-test", action="store_true", help="tiny random model on CPU (pipeline test only)")
+    ap.add_argument("--stop-if-no-target-success-by", type=int, default=0,
+                    help="P4-E stop rule: end the run (saving the adapter) if no rollout of the target families "
+                         "(C1/C2/G1/G6) has succeeded by this step; 0 = off")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
     RK = cfg.get("reward", "R3")  # reward configuration used for advantages (R3 in Phase 4; R4 in Phase 4-E)
@@ -151,9 +159,10 @@ def main() -> int:
     eplog = open(out / "episodes.jsonl", "a")
     if cuda:
         torch.cuda.reset_peak_memory_stats()
+    target_seen, target_succ, stopped = {}, {}, None
     for step in range(1, steps + 1):
         ts = time.time()
-        tids, stage = schedule(step, steps, n_tasks, by_fam, rng, cfg.get("curriculum", True))
+        tids, stage = schedule(step, steps, n_tasks, by_fam, rng, cfg.get("curriculum", True), cfg.get("stages"))
         torch.manual_seed(cfg["seed"] * 1000 + step)
         model.eval()
         eps = run_rollouts(builder, [(t, g) for t in tids for g in range(G)], gen)
@@ -229,15 +238,27 @@ def main() -> int:
         eplog.flush()
         print(json.dumps({k: rec[k] for k in ("step", "stage", "success", "R3", "zero_variance_groups", "kl_per_token", "grad_norm",
                                               "t_step_s", "gpu_max_reserved_gb")}), flush=True)
-        if step % save_every == 0 or step == steps:
+        for e, (v, r) in zip(eps, rw):
+            fam_ = e.task_id.split(".")[0]
+            if fam_ in TARGET_FAMILIES:
+                target_seen[fam_] = target_seen.get(fam_, 0) + 1
+                target_succ[fam_] = target_succ.get(fam_, 0) + r["success"]
+        stop_now = bool(a.stop_if_no_target_success_by and step >= a.stop_if_no_target_success_by
+                        and sum(target_seen.values()) > 0 and sum(target_succ.values()) == 0)
+        if step % save_every == 0 or step == steps or stop_now:
             d = out / f"step{step:03d}"
             model.save_pretrained(str(d))
             (d / "init.txt").write_text(init_desc + "\n")
+        if stop_now:
+            stopped = {"step": step, "reason": "no successful target-family rollout", "target_rollouts": dict(target_seen)}
+            print(json.dumps({"stopped": stopped}), flush=True)
+            break
     summary = {"init": init_desc, "config": cfg, "steps": steps, "load_s": round(load_s, 1), "pool": a.pool,
                "pool_sha256": hashlib.sha256(open(a.pool, "rb").read()).hexdigest(), "cuda": cuda,
                "gpu": torch.cuda.get_device_name(0) if cuda else "cpu",
                "gpu_max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2) if cuda else None,
-               "trainable_params": sum(p.numel() for p in params)}
+               "trainable_params": sum(p.numel() for p in params), "reward_key": RK,
+               "target_family_rollouts": target_seen, "target_family_successes": target_succ, "stopped_early": stopped}
     (out / "run_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return 0
 

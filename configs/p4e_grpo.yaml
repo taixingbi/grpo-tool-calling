@@ -1,0 +1,33 @@
+# Phase 4-E GRPO pilot (from the selected balanced-SFT checkpoint).
+# Phase 4 execution-grounded GRPO (src/training/grpo_train.py). Provisional values from the Phase 4 brief;
+# changes after the smoke test are recorded in DECISIONS.md.
+method: grpo
+lora_rank: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.000005     # P4-E brief: initial 5e-6; pilot LR set by the smoke KL rule (D-052)
+group_size: 8              # P4-B: G=8 halves zero-variance groups vs G=4 under R3
+tasks_per_step: 4          # 32 episodes per optimizer step
+max_steps: 30
+save_every: 10
+clip_eps: 0.2
+kl_beta: 0.04              # k3 estimator against the starting checkpoint (adapter disabled)
+max_grad_norm: 1.0
+reward: R4                 # P4-E: R3 - invented optional - intermediate-id copy (D-051)
+advantage: center          # reward minus group mean, no std division (D-044)
+curriculum: true           # STAGES in grpo_train.py
+max_new_tokens: 384
+max_turns: 8
+max_tool_calls: 10
+max_prompt_tokens: 12000
+gen_chunk: 16              # smoke peaked at 22.2 GB reserved with 32
+gradient_checkpointing: true
+seed: 42
+# P4-E curriculum (replaces the P4 STAGES; half of each batch replays earlier stages): C1/C2/G1/G6 get their
+# own stages and the last stage mixes the target families with no-tool and clarification tasks.
+stages:
+  - [A1_service_status, A2_incident_lookup, B4_metric_entity_resolution, B5_email_filter_extraction, D1_notes_vs_kb, E1_direct_answer, E2_no_suitable_tool, F3_optional_missing]
+  - [C1_search_then_get, C2_retrieve_then_calculate, C3_retrieve_then_update]
+  - [G1_transient_retry, G6_timeout_retry, G2_invalid_arg_recovery, G5_permanent_failure]
+  - [C1_search_then_get, C2_retrieve_then_calculate, G1_transient_retry, G6_timeout_retry, E1_direct_answer, E2_no_suitable_tool, F2_required_missing, B3_relative_date_event]
+

@@ -472,3 +472,45 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Preserved:** the Base model and the frozen E2 checkpoint (sha `a682bfe9…`, re-verified on 2026-12-24).
 
 *Proposed; awaiting review.*
+
+**D-050 · 2026-12-24 · Phase 4-E data: balanced demonstrations and a frozen confirmatory set.**
+- **Diagnosis** (`reports/P4E_dataset_balance.md`): arm E's over-calling is a composition effect.
+  - 91.7% of the original demonstrations open with a tool call; 5.5% are no-tool.
+  - 81.5% of supervised tokens are call JSON.
+  - 36% of the demonstrations come from the long-chain C1/C2/G1/G6 families.
+  - Final answers are validator stubs.
+  - Masking and formatting were re-audited and are correct.
+- **Balanced set:** three nested 600-row mixtures (10/20/30% no-tool), from training templates only (seed 5201), every row environment-validated.
+  - Direct answers are asked with all tools in the prompt.
+  - "No suitable tool" demonstrations are capped at 25% of the no-tool set.
+  - Stub answers are rewritten to natural answers and re-validated.
+- **Confirmatory set:** seed 6101, 402 tasks, sha `df626664…`. Held-out templates, new worlds. Frozen before training and used once after selection. It is partially independent: 161 prompts are identical to Phase 3 holdout prompts, and the templates were evaluated earlier.
+
+*Accepted.*
+
+**D-051 · 2026-12-24 · Reward R4.**
+- **Definition:** R4 = R3 − invented/incorrect optional argument (0.05 per call, cap 0.10) − intermediate-id copy (0.15, failed episodes only).
+  - The optional-argument term is grounded in the oracle and all alternative paths: explicit defaults are allowed, and free-text optionals are judged by presence only.
+  - No refusal penalty on validated successes (fixes R3's G5 quirk).
+- **Calibration** (`scripts/p4e_reward_calibration.py`, train + dev only): 13/13 properties and probes pass. Minimum success 1.25, maximum failure 0.3.
+- **Agreement:** on Phase 4 dev traces, R4's optional term fires on all 274 episodes the evaluator flags as filter hallucination (plus 114 more), and the id term catches the 16/16 "one call short" C1/G1 failures of f030.
+- **Effect on zero-variance groups:** 13.96% → 12.92% (Base) and 11.46% → 10.83% (E2) on the P4-B G = 8 groups.
+- Results: `results/P4E_reward_metrics.json`.
+
+*Accepted.*
+
+**D-052 · 2026-12-24 · Pre-registered P4-E selection rules and gates (before any P4-E result).**
+- **Balanced-SFT selection (dev, 192 tasks; BFCL single-turn dev 300; GSM8K 200).** References are the Phase 4 window-6 E2 values: success 51.0%, unnecessary-call 16.7%, BFCL single-turn 76.67%, GSM8K 74.5%. A mixture may proceed to GRPO only if:
+  1. the dev unnecessary-tool-call rate on no-tool tasks is ≤ 40% (E: 83%; "severe over-calling" = above 40%);
+  2. BFCL single-turn dev is ≥ E2 − 3 pp;
+  3. there is no GSM8K material regression vs E2 (−3 pp with McNemar p < 0.05).
+
+  Among passing mixtures, the highest dev task success wins; ties go to the lower no-tool share. If none passes, no GRPO is run from balanced SFT. The fallback experiment is GRPO from E2 with R4.
+- **GRPO pilot** (`configs/p4e_grpo.yaml`): R4, G = 8, 4 tasks per step, rebalanced curriculum, seed 42.
+  - **Smoke:** 5 steps at lr 5e-6. If its KL per token at step 5 is below 1e-3 (the Phase 4 noise floor, D-046), the pilot uses 2e-5; otherwise 5e-6.
+  - **Pilot:** 30 steps, saved every 10.
+  - **Stop rule:** stop at step 15 if no target-family (C1/C2/G1/G6) rollout has succeeded.
+  - **Selection:** dev task success among the saved steps, plus the start checkpoint as step 0. Ties go to the earlier step.
+- **Final evaluation:** one window. The selected checkpoints and the frozen Phase 4 references go through the confirmatory set (once), BFCL single-turn and multi-turn, and the general suite. The Phase 4 D-045 regression thresholds apply.
+
+*Accepted.*
