@@ -1,0 +1,738 @@
+{
+  "source": "P4-F w2 confirm rollouts",
+  "models": {
+    "base:env": {
+      "episodes": 402,
+      "successful": 145,
+      "episodes_with_intervention": 4,
+      "first_justified": 4,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 0,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 4,
+      "all_blocks": 4,
+      "all_justified": 4,
+      "first_rule": {
+        "missing_required": 4
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 0,
+      "looping_episodes_intervened": 0,
+      "loop_false_negative_rate": null,
+      "failure_classes": {
+        "incorrect_tool_selection": 20,
+        "incorrect_final_answer": 20,
+        "incorrect_semantic_arguments": 19,
+        "premature_termination": 109,
+        "incorrect_refusal": 15,
+        "missing_required_information": 8,
+        "transient_failure_recovery": 12,
+        "failure_to_continue_to_unseen_tool": 54
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 2,
+        "premature_termination": 2
+      },
+      "coverage_by_class": {
+        "incorrect_tool_selection": 0.1,
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "premature_termination": 0.018,
+        "incorrect_refusal": 0.0,
+        "missing_required_information": 0.0,
+        "transient_failure_recovery": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.0
+      }
+    },
+    "base:plain": {
+      "episodes": 402,
+      "successful": 170,
+      "episodes_with_intervention": 2,
+      "first_justified": 2,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 0,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 2,
+      "all_blocks": 2,
+      "all_justified": 2,
+      "first_rule": {
+        "unknown_tool": 2
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 0,
+      "looping_episodes_intervened": 0,
+      "loop_false_negative_rate": null,
+      "failure_classes": {
+        "incorrect_semantic_arguments": 21,
+        "incorrect_tool_selection": 26,
+        "incorrect_final_answer": 11,
+        "premature_termination": 87,
+        "unnecessary_initial_invocation": 13,
+        "missing_required_information": 8,
+        "transient_failure_recovery": 9,
+        "permanent_failure_handling": 2,
+        "incorrect_refusal": 6,
+        "failure_to_continue_to_unseen_tool": 49
+      },
+      "failure_classes_intervened": {
+        "unnecessary_initial_invocation": 2
+      },
+      "coverage_by_class": {
+        "incorrect_semantic_arguments": 0.0,
+        "incorrect_tool_selection": 0.0,
+        "incorrect_final_answer": 0.0,
+        "premature_termination": 0.0,
+        "unnecessary_initial_invocation": 0.154,
+        "missing_required_information": 0.0,
+        "transient_failure_recovery": 0.0,
+        "permanent_failure_handling": 0.0,
+        "incorrect_refusal": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.0
+      }
+    },
+    "e2:env": {
+      "episodes": 402,
+      "successful": 124,
+      "episodes_with_intervention": 10,
+      "first_justified": 10,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 0,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 10,
+      "all_blocks": 10,
+      "all_justified": 10,
+      "first_rule": {
+        "missing_required": 10
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 0,
+      "looping_episodes_intervened": 0,
+      "loop_false_negative_rate": null,
+      "failure_classes": {
+        "incorrect_final_answer": 37,
+        "incorrect_semantic_arguments": 30,
+        "incorrect_refusal": 101,
+        "premature_termination": 44,
+        "incorrect_tool_selection": 16,
+        "unnecessary_initial_invocation": 1,
+        "missing_required_information": 4,
+        "transient_failure_recovery": 13,
+        "failure_to_continue_to_unseen_tool": 32
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 8,
+        "premature_termination": 2
+      },
+      "coverage_by_class": {
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "incorrect_refusal": 0.0,
+        "premature_termination": 0.045,
+        "incorrect_tool_selection": 0.5,
+        "unnecessary_initial_invocation": 0.0,
+        "missing_required_information": 0.0,
+        "transient_failure_recovery": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.0
+      }
+    },
+    "e2:plain": {
+      "episodes": 402,
+      "successful": 170,
+      "episodes_with_intervention": 9,
+      "first_justified": 9,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 0,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 9,
+      "all_blocks": 9,
+      "all_justified": 9,
+      "first_rule": {
+        "missing_required": 9
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 0,
+      "looping_episodes_intervened": 0,
+      "loop_false_negative_rate": null,
+      "failure_classes": {
+        "incorrect_tool_selection": 16,
+        "incorrect_final_answer": 45,
+        "incorrect_semantic_arguments": 36,
+        "premature_termination": 54,
+        "incorrect_refusal": 27,
+        "unnecessary_initial_invocation": 2,
+        "missing_required_information": 8,
+        "transient_failure_recovery": 16,
+        "failure_to_continue_to_unseen_tool": 28
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 8,
+        "premature_termination": 1
+      },
+      "coverage_by_class": {
+        "incorrect_tool_selection": 0.5,
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "premature_termination": 0.019,
+        "incorrect_refusal": 0.0,
+        "unnecessary_initial_invocation": 0.0,
+        "missing_required_information": 0.0,
+        "transient_failure_recovery": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.0
+      }
+    },
+    "d020:env": {
+      "episodes": 402,
+      "successful": 153,
+      "episodes_with_intervention": 11,
+      "first_justified": 11,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 0,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 11,
+      "all_blocks": 11,
+      "all_justified": 11,
+      "first_rule": {
+        "unknown_tool": 1,
+        "missing_required": 10
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 0,
+      "looping_episodes_intervened": 0,
+      "loop_false_negative_rate": null,
+      "failure_classes": {
+        "incorrect_final_answer": 41,
+        "incorrect_semantic_arguments": 35,
+        "incorrect_refusal": 42,
+        "premature_termination": 45,
+        "incorrect_tool_selection": 17,
+        "missing_required_information": 4,
+        "transient_failure_recovery": 15,
+        "failure_to_continue_to_unseen_tool": 50
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 9,
+        "premature_termination": 2
+      },
+      "coverage_by_class": {
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "incorrect_refusal": 0.0,
+        "premature_termination": 0.044,
+        "incorrect_tool_selection": 0.529,
+        "missing_required_information": 0.0,
+        "transient_failure_recovery": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.0
+      }
+    },
+    "d020:plain": {
+      "episodes": 402,
+      "successful": 177,
+      "episodes_with_intervention": 10,
+      "first_justified": 10,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 0,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 10,
+      "all_blocks": 10,
+      "all_justified": 10,
+      "first_rule": {
+        "missing_required": 10
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 0,
+      "looping_episodes_intervened": 0,
+      "loop_false_negative_rate": null,
+      "failure_classes": {
+        "incorrect_tool_selection": 18,
+        "incorrect_final_answer": 43,
+        "incorrect_semantic_arguments": 30,
+        "premature_termination": 54,
+        "incorrect_refusal": 26,
+        "unnecessary_initial_invocation": 2,
+        "missing_required_information": 8,
+        "transient_failure_recovery": 16,
+        "failure_to_continue_to_unseen_tool": 28
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 8,
+        "premature_termination": 2
+      },
+      "coverage_by_class": {
+        "incorrect_tool_selection": 0.444,
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "premature_termination": 0.037,
+        "incorrect_refusal": 0.0,
+        "unnecessary_initial_invocation": 0.0,
+        "missing_required_information": 0.0,
+        "transient_failure_recovery": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.0
+      }
+    },
+    "s20w:env": {
+      "episodes": 402,
+      "successful": 224,
+      "episodes_with_intervention": 49,
+      "first_justified": 49,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 204,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 49,
+      "all_blocks": 253,
+      "all_justified": 253,
+      "first_rule": {
+        "duplicate_success": 20,
+        "repeat_after_permanent_error": 22,
+        "unknown_tool": 7
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 43,
+      "looping_episodes_intervened": 43,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_final_answer": 32,
+        "incorrect_semantic_arguments": 32,
+        "premature_termination": 43,
+        "repeated_calls_after_success": 27,
+        "incorrect_tool_selection": 13,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 8,
+        "failure_to_continue_to_unseen_tool": 12,
+        "other": 3
+      },
+      "failure_classes_intervened": {
+        "repeated_calls_after_success": 27,
+        "incorrect_tool_selection": 5,
+        "permanent_failure_handling": 8,
+        "premature_termination": 5,
+        "failure_to_continue_to_unseen_tool": 1,
+        "other": 3
+      },
+      "coverage_by_class": {
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "premature_termination": 0.116,
+        "repeated_calls_after_success": 1.0,
+        "incorrect_tool_selection": 0.385,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.083,
+        "other": 1.0
+      }
+    },
+    "s20w:plain": {
+      "episodes": 402,
+      "successful": 217,
+      "episodes_with_intervention": 97,
+      "first_justified": 92,
+      "first_unjustified": 5,
+      "later_would_be_blocks": 315,
+      "intervened_successful_episodes": 10,
+      "intervened_failed_episodes": 87,
+      "all_blocks": 412,
+      "all_justified": 397,
+      "first_rule": {
+        "repeat_after_permanent_error": 45,
+        "duplicate_success": 46,
+        "final_turn": 3,
+        "missing_required": 1,
+        "unknown_tool": 2
+      },
+      "first_intervention_false_positive_rate": 0.0515,
+      "all_blocks_false_positive_rate": 0.0364,
+      "looping_episodes": 79,
+      "looping_episodes_intervened": 79,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_final_answer": 20,
+        "incorrect_semantic_arguments": 26,
+        "repeated_calls_after_success": 44,
+        "premature_termination": 39,
+        "incorrect_tool_selection": 13,
+        "other": 8,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 8,
+        "failure_to_continue_to_unseen_tool": 19
+      },
+      "failure_classes_intervened": {
+        "repeated_calls_after_success": 44,
+        "premature_termination": 12,
+        "incorrect_tool_selection": 7,
+        "other": 8,
+        "incorrect_semantic_arguments": 2,
+        "permanent_failure_handling": 8,
+        "failure_to_continue_to_unseen_tool": 6
+      },
+      "coverage_by_class": {
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.077,
+        "repeated_calls_after_success": 1.0,
+        "premature_termination": 0.308,
+        "incorrect_tool_selection": 0.538,
+        "other": 1.0,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.316
+      }
+    },
+    "gs030:env": {
+      "episodes": 402,
+      "successful": 225,
+      "episodes_with_intervention": 74,
+      "first_justified": 74,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 267,
+      "intervened_successful_episodes": 4,
+      "intervened_failed_episodes": 70,
+      "all_blocks": 341,
+      "all_justified": 341,
+      "first_rule": {
+        "repeat_after_permanent_error": 36,
+        "duplicate_success": 32,
+        "missing_required": 1,
+        "unknown_tool": 4,
+        "final_turn": 1
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 57,
+      "looping_episodes_intervened": 57,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_final_answer": 37,
+        "incorrect_semantic_arguments": 31,
+        "repeated_calls_after_success": 37,
+        "premature_termination": 28,
+        "incorrect_tool_selection": 11,
+        "unnecessary_initial_invocation": 1,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 8,
+        "other": 6,
+        "failure_to_continue_to_unseen_tool": 10
+      },
+      "failure_classes_intervened": {
+        "repeated_calls_after_success": 37,
+        "premature_termination": 12,
+        "incorrect_tool_selection": 4,
+        "permanent_failure_handling": 8,
+        "other": 6,
+        "failure_to_continue_to_unseen_tool": 3
+      },
+      "coverage_by_class": {
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "repeated_calls_after_success": 1.0,
+        "premature_termination": 0.429,
+        "incorrect_tool_selection": 0.364,
+        "unnecessary_initial_invocation": 0.0,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "other": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.3
+      }
+    },
+    "gs030:plain": {
+      "episodes": 402,
+      "successful": 205,
+      "episodes_with_intervention": 131,
+      "first_justified": 128,
+      "first_unjustified": 3,
+      "later_would_be_blocks": 417,
+      "intervened_successful_episodes": 17,
+      "intervened_failed_episodes": 114,
+      "all_blocks": 548,
+      "all_justified": 539,
+      "first_rule": {
+        "duplicate_success": 77,
+        "repeat_after_permanent_error": 47,
+        "final_turn": 3,
+        "missing_required": 1,
+        "unknown_tool": 3
+      },
+      "first_intervention_false_positive_rate": 0.0229,
+      "all_blocks_false_positive_rate": 0.0164,
+      "looping_episodes": 107,
+      "looping_episodes_intervened": 107,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_semantic_arguments": 28,
+        "incorrect_final_answer": 15,
+        "repeated_calls_after_success": 67,
+        "premature_termination": 35,
+        "incorrect_tool_selection": 8,
+        "other": 8,
+        "unnecessary_initial_invocation": 3,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 8,
+        "failure_to_continue_to_unseen_tool": 17
+      },
+      "failure_classes_intervened": {
+        "repeated_calls_after_success": 67,
+        "premature_termination": 14,
+        "incorrect_tool_selection": 6,
+        "other": 8,
+        "unnecessary_initial_invocation": 1,
+        "incorrect_semantic_arguments": 3,
+        "permanent_failure_handling": 8,
+        "failure_to_continue_to_unseen_tool": 7
+      },
+      "coverage_by_class": {
+        "incorrect_semantic_arguments": 0.107,
+        "incorrect_final_answer": 0.0,
+        "repeated_calls_after_success": 1.0,
+        "premature_termination": 0.4,
+        "incorrect_tool_selection": 0.75,
+        "other": 1.0,
+        "unnecessary_initial_invocation": 0.333,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.412
+      }
+    },
+    "t3:env": {
+      "episodes": 402,
+      "successful": 210,
+      "episodes_with_intervention": 37,
+      "first_justified": 37,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 127,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 37,
+      "all_blocks": 164,
+      "all_justified": 164,
+      "first_rule": {
+        "unknown_tool": 10,
+        "repeat_after_permanent_error": 15,
+        "duplicate_success": 10,
+        "final_turn": 2
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 33,
+      "looping_episodes_intervened": 33,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_semantic_arguments": 46,
+        "incorrect_final_answer": 34,
+        "premature_termination": 45,
+        "incorrect_tool_selection": 23,
+        "repeated_calls_after_success": 15,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 2,
+        "other": 1,
+        "failure_to_continue_to_unseen_tool": 18
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 10,
+        "repeated_calls_after_success": 15,
+        "incorrect_semantic_arguments": 1,
+        "permanent_failure_handling": 2,
+        "other": 1,
+        "failure_to_continue_to_unseen_tool": 8
+      },
+      "coverage_by_class": {
+        "incorrect_semantic_arguments": 0.022,
+        "incorrect_final_answer": 0.0,
+        "premature_termination": 0.0,
+        "incorrect_tool_selection": 0.435,
+        "repeated_calls_after_success": 1.0,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "other": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.444
+      }
+    },
+    "t3:plain": {
+      "episodes": 402,
+      "successful": 191,
+      "episodes_with_intervention": 45,
+      "first_justified": 45,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 128,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 45,
+      "all_blocks": 173,
+      "all_justified": 173,
+      "first_rule": {
+        "unknown_tool": 4,
+        "duplicate_success": 25,
+        "final_turn": 6,
+        "repeat_after_permanent_error": 10
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 41,
+      "looping_episodes_intervened": 41,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_final_answer": 40,
+        "incorrect_semantic_arguments": 32,
+        "premature_termination": 50,
+        "incorrect_tool_selection": 26,
+        "repeated_calls_after_success": 23,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 8,
+        "other": 1,
+        "failure_to_continue_to_unseen_tool": 23
+      },
+      "failure_classes_intervened": {
+        "incorrect_tool_selection": 9,
+        "repeated_calls_after_success": 23,
+        "permanent_failure_handling": 8,
+        "other": 1,
+        "failure_to_continue_to_unseen_tool": 4
+      },
+      "coverage_by_class": {
+        "incorrect_final_answer": 0.0,
+        "incorrect_semantic_arguments": 0.0,
+        "premature_termination": 0.0,
+        "incorrect_tool_selection": 0.346,
+        "repeated_calls_after_success": 1.0,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "other": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.174
+      }
+    },
+    "t3s43:env": {
+      "episodes": 402,
+      "successful": 207,
+      "episodes_with_intervention": 35,
+      "first_justified": 35,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 61,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 35,
+      "all_blocks": 96,
+      "all_justified": 96,
+      "first_rule": {
+        "duplicate_success": 4,
+        "final_turn": 5,
+        "unknown_tool": 15,
+        "repeat_after_permanent_error": 10,
+        "missing_required": 1
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 18,
+      "looping_episodes_intervened": 18,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_semantic_arguments": 49,
+        "incorrect_final_answer": 32,
+        "repeated_calls_after_success": 4,
+        "other": 2,
+        "premature_termination": 49,
+        "incorrect_tool_selection": 25,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 3,
+        "failure_to_continue_to_unseen_tool": 23
+      },
+      "failure_classes_intervened": {
+        "repeated_calls_after_success": 4,
+        "other": 2,
+        "incorrect_tool_selection": 12,
+        "incorrect_semantic_arguments": 3,
+        "premature_termination": 1,
+        "failure_to_continue_to_unseen_tool": 13
+      },
+      "coverage_by_class": {
+        "incorrect_semantic_arguments": 0.061,
+        "incorrect_final_answer": 0.0,
+        "repeated_calls_after_success": 1.0,
+        "other": 1.0,
+        "premature_termination": 0.02,
+        "incorrect_tool_selection": 0.48,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 0.0,
+        "failure_to_continue_to_unseen_tool": 0.565
+      }
+    },
+    "t3s43:plain": {
+      "episodes": 402,
+      "successful": 192,
+      "episodes_with_intervention": 41,
+      "first_justified": 41,
+      "first_unjustified": 0,
+      "later_would_be_blocks": 125,
+      "intervened_successful_episodes": 0,
+      "intervened_failed_episodes": 41,
+      "all_blocks": 166,
+      "all_justified": 166,
+      "first_rule": {
+        "duplicate_success": 19,
+        "unknown_tool": 10,
+        "repeat_after_permanent_error": 9,
+        "final_turn": 2,
+        "missing_required": 1
+      },
+      "first_intervention_false_positive_rate": 0.0,
+      "all_blocks_false_positive_rate": 0.0,
+      "looping_episodes": 33,
+      "looping_episodes_intervened": 33,
+      "loop_false_negative_rate": 0.0,
+      "failure_classes": {
+        "incorrect_semantic_arguments": 46,
+        "incorrect_final_answer": 38,
+        "premature_termination": 55,
+        "repeated_calls_after_success": 18,
+        "incorrect_tool_selection": 22,
+        "missing_required_information": 8,
+        "permanent_failure_handling": 8,
+        "other": 1,
+        "failure_to_continue_to_unseen_tool": 14
+      },
+      "failure_classes_intervened": {
+        "repeated_calls_after_success": 18,
+        "incorrect_tool_selection": 7,
+        "permanent_failure_handling": 8,
+        "other": 1,
+        "failure_to_continue_to_unseen_tool": 3,
+        "incorrect_semantic_arguments": 4
+      },
+      "coverage_by_class": {
+        "incorrect_semantic_arguments": 0.087,
+        "incorrect_final_answer": 0.0,
+        "premature_termination": 0.0,
+        "repeated_calls_after_success": 1.0,
+        "incorrect_tool_selection": 0.318,
+        "missing_required_information": 0.0,
+        "permanent_failure_handling": 1.0,
+        "other": 1.0,
+        "failure_to_continue_to_unseen_tool": 0.214
+      }
+    }
+  },
+  "reference_trajectories": {
+    "task_files": [
+      "data/processed/p3/tasks_full.jsonl",
+      "data/processed/p4f/confirm_tasks.jsonl",
+      "data/processed/p4g/dev_tasks.jsonl",
+      "data/processed/p4g/confirm_tasks.jsonl"
+    ],
+    "reference_calls": 3830,
+    "blocked": 134,
+    "by_rule": {
+      "repeat_after_permanent_error": 84,
+      "duplicate_success": 50
+    },
+    "breakdown": {
+      "oracle_paths_blocked": 0,
+      "alternative_paths_blocked": {
+        "G5_permanent_failure.one_retry_then_report (repeat_after_permanent_error, recorded error again)": 44,
+        "P12_permanent_new_tool.one_retry_then_report (repeat_after_permanent_error, recorded error again)": 40,
+        "H2_redundant_avoidance.repeat_search/repeated_lookup/repeated_query (duplicate_success, identical result)": 50
+      },
+      "necessary_calls_blocked": 0,
+      "note": "every blocked reference call is a tolerated-but-redundant step: its recorded observation equals an earlier one"
+    }
+  },
+  "notes": "first intervention per episode = divergence point; later would-be blocks are not counterfactual"
+}

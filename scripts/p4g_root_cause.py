@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.p3_evaluate import INVALID_CODES, attempts  # noqa: E402
 from src.environment import answer as A  # noqa: E402
-from src.environment.tools import TOOLS  # noqa: E402
+from src.environment.tools import ALL_TOOLS as TOOLS  # noqa: E402
 
 FREE_ARGS = {"query", "sender", "after", "before", "limit", "max_results", "note", "title", "text", "body",
              "location", "attendees", "duration_minutes", "window_minutes", "level", "tags", "status", "expression",
@@ -47,10 +47,15 @@ def key_of(tool, args):
     return (tool, json.dumps(args, sort_keys=True, default=str))
 
 
-def step_match(step, call):
-    if call["status"] != "ok" or call["tool"] != step["tool"]:
+def step_match(step, call, any_status=False):
+    if call["tool"] != step["tool"]:
         return False
-    eff = call.get("effective_arguments") or {}
+    if call["status"] != "ok":
+        # an executed call that failed counts only for a step that is expected to fail (e.g. NOT_FOUND), and
+        # never when the failure was a transient (retryable) one
+        if not (any_status or step.get("expect_error")) or (call.get("error") or {}).get("retryable") or not step.get("expect_error"):
+            return False
+    eff = call.get("effective_arguments") or call.get("arguments") or {}
     for k, x in step["arguments"].items():
         if k in FREE_ARGS:
             continue
@@ -59,13 +64,46 @@ def step_match(step, call):
     return True
 
 
+_PATHS: dict = {}
+
+
+def _clean(task, steps):
+    """Simulate a reference path once and drop steps that are not part of the information requirement:
+    transient-error attempts (their retry follows) and failing steps corrected by a later call of the same tool.
+    Failing steps with no later same-tool step (an expected NOT_FOUND) are kept and flagged `expect_error`."""
+    from src.environment.env import TaskStore, ToolEnv
+    env = ToolEnv(TaskStore([task]))
+    env.reset(task["task_id"], 0)
+    outs = []
+    for st in steps:
+        obs = env.execute_tool(st["tool"], st["arguments"])
+        outs.append(obs.get("error") if isinstance(obs, dict) and "error" in obs and isinstance(obs["error"], dict) else None)
+    keep = []
+    for k, (st, err) in enumerate(zip(steps, outs)):
+        if err is None:
+            keep.append(st)
+        elif err.get("retryable"):
+            continue
+        elif any(s2["tool"] == st["tool"] for s2 in steps[k + 1:]):
+            continue
+        else:
+            keep.append({**st, "expect_error": True})
+    return keep
+
+
 def paths(task):
-    h = task["hidden"]
-    return [h["oracle"]["steps"]] + [a["steps"] for a in h.get("alternatives", [])]
+    tid = task["task_id"]
+    if tid not in _PATHS:
+        h = task["hidden"]
+        raw = [h["oracle"]["steps"]] + [a["steps"] for a in h.get("alternatives", [])]
+        _PATHS[tid] = [_clean(task, p) for p in raw]
+    return _PATHS[tid]
 
 
-def state_after(task, ok_calls):
-    """Oracle-derived information state given the successful calls so far (diagnostic only)."""
+def state_after(task, ok_calls, any_status=False):
+    """Oracle-derived information state given the calls so far (diagnostic only). With any_status, executed
+    calls that returned an error also match oracle steps (oracle paths that contain an expected failure, e.g.
+    a transient error followed by its retry, or an expected NOT_FOUND)."""
     h = task["hidden"]
     if h["expected_decision"] == "clarify":
         return "NEED_USER"
@@ -75,7 +113,12 @@ def state_after(task, ok_calls):
     for p in paths(task):
         if not p:
             return "COMPLETE"
-        done = [any(step_match(s, c) for c in ok_calls) for s in p]
+        used, done = set(), []
+        for s in p:  # one-to-one matching, so k identical oracle steps (polling) need k successful calls
+            k = next((i for i, c in enumerate(ok_calls) if i not in used and step_match(s, c, any_status)), None)
+            done.append(k is not None)
+            if k is not None:
+                used.add(k)
         if all(done):
             return "COMPLETE"
         reads = [d for s, d in zip(p, done) if TOOLS[s["tool"]].read_only]

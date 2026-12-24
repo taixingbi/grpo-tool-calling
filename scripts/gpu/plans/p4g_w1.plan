@@ -1,0 +1,4 @@
+# Phase 4-G live window (D-061, run once, no training): s20w with the frozen judge (pair server), then T3s43 alone.
+# requires: scripts/gpu/serve_pair.sh scripts/gpu/serve_model.sh ckpt/p4e/S20w/merged/model.safetensors ckpt/p4f/T3s43/merged/model.safetensors
+p4g_w1_serve_s20w|5400|bash scripts/gpu/serve_pair.sh s20w ckpt/p4e/S20w/merged
+p4g_w1_serve_t3s43|2400|bash scripts/gpu/serve_model.sh t3s43 ckpt/p4f/T3s43/merged

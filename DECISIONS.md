@@ -696,3 +696,46 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Post-hoc tooling note:** the first run of `p4f_final_compare.py` passed `--pairs` in new:ref order (gate 9 null). It was rerun with ref:new, per `paired(A=ref, B=new)`. No data or thresholds changed.
 
 *Accepted.*
+
+**D-061 · 2026-12-24 · Phase 4-G design, evaluation sets and pre-registered controller gates (before any live controller run).**
+- **Scope:** an inference-time invocation controller only. No SFT, no GRPO, no weight changes, no larger model. Frozen references: base, E2, d020, s20w (primary execution model), T3s43 (termination-calibrated comparison).
+- **CPU findings that motivate it** (`P4G_root_cause_analysis.md`):
+  - after a successful call, s20w answers in 95% of states where the task is complete, but repeats an identical successful call in 48% of states where information is still insufficient;
+  - T3s43 instead answers in 45% of insufficient states;
+  - **P4-F erratum:** in X2 no model ever calls `convert_timezone`; s20w succeeds via `create_calendar_event`'s native `timezone` argument (29/30), and T3s43 drops that argument (7/30). The X2 loss is an omitted semantic argument, not a failure to continue to an unseen tool.
+- **Evaluation sets** (built and frozen before any controller run; `scripts/p4g_build_eval.py`, manifest `data/manifests/derived/p4g_eval.json`):
+  - P4-G dev: 192 tasks (sha a1a6cdc8…);
+  - P4-G confirm: 288 tasks (sha cf79f3a3…);
+  - 12 newly authored families, 4 new tools shown only in P4-G tasks, templates t0/t1 for dev and t2/t3 for confirm, separate seeds;
+  - 0 exact, 0 skeleton and 0 near-duplicate overlaps with every earlier training, dev, holdout and confirm corpus (`P4G_dataset_independence_audit.md`).
+  
+  Shared world fixtures, validators and the single author limit independence: the confirm set is independent at the prompt, template and tool level, not at the authorship level.
+- **Controllers:**
+  - C0: none;
+  - C1: deterministic guard (observable state only);
+  - C2: prompt-based judge using the frozen base Qwen2.5-1.5B-Instruct, soft veto, at most 1 objection per turn and 3 per episode;
+  - C3: hybrid, C1 plus C2 only on the first call and on answers;
+  - C4: C1 plus oracle decisions, a diagnostic upper bound that is not deployable.
+  
+  All are fixed before the live run. **No tuning:** dev and confirm run in the same window with the same configuration; dev is for diagnostics only.
+- **Offline screening** (`P4G_offline_replay.md`), on s20w's P4-F env traces:
+  - C1's first intervention is justified in 49/49 episodes, covering 43/43 looping episodes;
+  - it would not touch any successful episode;
+  - it blocks no oracle-trajectory call across 1,956 tasks.
+  
+  This justifies a bounded live evaluation.
+- **Gates** (P4-G confirm, env format, s20w + controller vs s20w C0, same window, same tasks and budgets):
+  1. task success ≥ C0 − 3 pp;
+  2. unseen-tool success (tasks requiring one of the 4 new tools) ≥ C0 − 5 pp;
+  3. multi-step completion ≥ C0 − 5 pp;
+  4. retry recovery ≥ C0 − 5 pp;
+  5. executed identical repeats of successful calls (polling tool excluded) per 100 episodes ≤ 50% of C0 (proposed repeats, including blocked ones, reported alongside);
+  6. unnecessary-call rate on no-tool tasks < C0 (if C0 is 0: not increased);
+  7. premature termination ≤ C0 + 3 pp;
+  8. no material external regression: BFCL MT (odd scenarios) accuracy ≥ C0 − 2 pp for C1; GSM8K with tools offered not ≤ −3 pp with p < 0.05.
+  
+  BFCL ST and GSM8K without tools are unaffected by construction for C1, since no execution loop is involved. C2/C3 are not run on BFCL ST, which is a stated limitation.
+- **Reporting:** paired template-clustered CIs and n for every comparison. Overhead (judge calls, tokens, latency, extra generations) is reported separately. C4 is reported as an upper bound only.
+- **Not relaxed after confirm results;** a failing controller is reported as a negative result.
+
+*Accepted.*

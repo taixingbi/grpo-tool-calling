@@ -1,0 +1,34 @@
+# model|command (workstation): P4-G live window, once (D-061). Order: no-judge controllers first.
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/dev_tasks.jsonl --model s20w --controller c0 --out results/p4g_runs/w1/s20w_c0_dev.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model s20w --controller c0 --out results/p4g_runs/w1/s20w_c0_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --format plain --model s20w --controller c0 --out results/p4g_runs/w1/s20w_c0_confirmplain.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model s20w --controller c0 --out results/p4g_runs/w1/s20w_c0_p4fconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model s20w --controller c0 --out results/p4g_runs/w1/s20w_c0_gsmconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_bfcl_mt_guard.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model s20w --controller c0 --out results/p4g_runs/w1/s20w_c0_bfcl_mt_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/dev_tasks.jsonl --model s20w --controller c1 --out results/p4g_runs/w1/s20w_c1_dev.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model s20w --controller c1 --out results/p4g_runs/w1/s20w_c1_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --format plain --model s20w --controller c1 --out results/p4g_runs/w1/s20w_c1_confirmplain.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model s20w --controller c1 --out results/p4g_runs/w1/s20w_c1_p4fconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model s20w --controller c1 --out results/p4g_runs/w1/s20w_c1_gsmconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_bfcl_mt_guard.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model s20w --controller c1 --out results/p4g_runs/w1/s20w_c1_bfcl_mt_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/dev_tasks.jsonl --model s20w --controller c4 --out results/p4g_runs/w1/s20w_c4_dev.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model s20w --controller c4 --out results/p4g_runs/w1/s20w_c4_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --format plain --model s20w --controller c4 --out results/p4g_runs/w1/s20w_c4_confirmplain.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model s20w --controller c4 --out results/p4g_runs/w1/s20w_c4_p4fconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model s20w --controller c4 --out results/p4g_runs/w1/s20w_c4_gsmconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/dev_tasks.jsonl --model s20w --controller c2 --out results/p4g_runs/w1/s20w_c2_dev.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model s20w --controller c2 --out results/p4g_runs/w1/s20w_c2_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --format plain --model s20w --controller c2 --out results/p4g_runs/w1/s20w_c2_confirmplain.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model s20w --controller c2 --out results/p4g_runs/w1/s20w_c2_p4fconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model s20w --controller c2 --out results/p4g_runs/w1/s20w_c2_gsmconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/dev_tasks.jsonl --model s20w --controller c3 --out results/p4g_runs/w1/s20w_c3_dev.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model s20w --controller c3 --out results/p4g_runs/w1/s20w_c3_confirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --format plain --model s20w --controller c3 --out results/p4g_runs/w1/s20w_c3_confirmplain.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model s20w --controller c3 --out results/p4g_runs/w1/s20w_c3_p4fconfirm.jsonl
+s20w|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model s20w --controller c3 --out results/p4g_runs/w1/s20w_c3_gsmconfirm.jsonl
+t3s43|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/dev_tasks.jsonl --model t3s43 --controller c0 --out results/p4g_runs/w1/t3s43_c0_dev.jsonl
+t3s43|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --model t3s43 --controller c0 --out results/p4g_runs/w1/t3s43_c0_confirm.jsonl
+t3s43|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4g/confirm_tasks.jsonl --format plain --model t3s43 --controller c0 --out results/p4g_runs/w1/t3s43_c0_confirmplain.jsonl
+t3s43|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/confirm_tasks.jsonl --model t3s43 --controller c0 --out results/p4g_runs/w1/t3s43_c0_p4fconfirm.jsonl
+t3s43|.venv/bin/python -I scripts/p4g_rollout.py --tasks data/processed/p4f/gsm_tools_tasks.jsonl --splits p4f_gsm_confirm --model t3s43 --controller c0 --out results/p4g_runs/w1/t3s43_c0_gsmconfirm.jsonl
+t3s43|.venv/bin/python -I scripts/p4g_bfcl_mt_guard.py --entries data/processed/p4f/bfcl_mt_confirm_entries.jsonl --model t3s43 --controller c0 --out results/p4g_runs/w1/t3s43_c0_bfcl_mt_confirm.jsonl
