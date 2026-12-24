@@ -35,7 +35,7 @@ log "plan checksum verified: ${ls_:0:16}"
 log "plan verified on node: $nl job lines"
 log "starting window $NAME plan $PLAN watchdog ${MIN} min"
 T0=$(date +%s)
-ssh "$HOST" "cd $RR && rm -f window/release_* && (setsid nohup bash scripts/gpu/p2_window.sh $MIN $PLAN >/dev/null 2>&1 </dev/null &)"
+ssh "$HOST" "cd $RR && rm -f window/release_* window/skip_* && (setsid nohup bash scripts/gpu/p2_window.sh $MIN $PLAN >/dev/null 2>&1 </dev/null &)"
 ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 18100:127.0.0.1:8100 "$HOST" &
 TUN=$!
 fail=0
@@ -47,10 +47,13 @@ for M in ${MODELS:-base e2}; do
     curl -s -m5 http://127.0.0.1:18100/v1/models 2>/dev/null | grep -q "\"id\":\"$M\"" && { ok=1; break; }
     sleep 5; k=$((k+1))
     # every minute: stop waiting if the node orchestrator has already exited (plan finished or aborted)
-    if (( k % 12 == 0 )) && ! ssh -o ConnectTimeout=15 "$HOST" "test -f $RR/window/orchestrator.pid" 2>/dev/null; then
-      log "node orchestrator is gone while waiting for $M"; break
+    if (( k % 12 == 0 )); then
+      st_=$(ssh -o ConnectTimeout=15 "$HOST" "test -f $RR/window/skip_$M && echo skip; test -f $RR/window/orchestrator.pid || echo gone" 2>/dev/null)
+      [[ "$st_" == *skip* ]] && { ok=2; log "node skipped model $M (plan marker)"; break; }
+      [[ "$st_" == *gone* ]] && { log "node orchestrator is gone while waiting for $M"; break; }
     fi
   done
+  [[ $ok == 2 ]] && continue
   [[ $ok == 1 ]] || { log "model $M not served in time"; fail=1; for X in ${MODELS:-base e2}; do release $X; done; break; }
   log "model $M is up"
   while IFS='|' read -r m cmd; do

@@ -1,0 +1,1 @@
+bash -c .venv-gpu/bin/python\ scripts/gpu/generate_vllm.py\ --prompts\ prompts/p1_prompts_native.jsonl\ --out\ runs/p4e_w1_bfclst_s20.jsonl\ --select\ dev\ --model\ ckpt/p4e/S20/merged 

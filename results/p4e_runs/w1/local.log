@@ -1,0 +1,40 @@
+[2026-12-24T02:22:16Z] preflight (read-only)
+[2026-12-23T21:22:17-05:00] open: preflight ok: health 200, running=0 waiting=0, api pid 443530, engine pids [ 443643 443644 ], GPU 20205 MiB, 0 %
+[2026-12-23T21:22:17-05:00] open: CHECK_ONLY: preflight passed, nothing stopped
+[2026-12-24T02:22:20Z] required files present on node: 14
+[2026-12-24T02:22:20Z] plan checksum verified: 8a1b620f0cd6c0f8
+[2026-12-24T02:22:20Z] plan verified on node: 9 job lines
+[2026-12-24T02:22:20Z] starting window w1 plan scripts/gpu/plans/p4e_w1_sft.plan watchdog 150 min
+[2026-12-24T02:22:20Z] waiting for model s10
+[2026-12-24T03:00:55Z] model s10 is up
+[2026-12-24T03:00:57Z] job[s10]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s10 --out results/p4e_runs/w1/s10_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "s10", "n_tasks": 192, "samples": 1, "wall_s": 30.9, "success_rate": 0.5781, "errors": 0}
+[2026-12-24T03:01:29Z] job[s10] rc=0 (32 s)
+[2026-12-24T03:01:29Z] job[s10]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w1/s10_general.jsonl --model s10
+{"model": "s10", "endpoint_models": ["s10"], "n": 700, "wall_s": 28.9, "output_tokens": 91858, "truncated": 22, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T03:01:59Z] job[s10] rc=0 (30 s)
+[2026-12-24T03:01:59Z] released s10
+[2026-12-24T03:01:59Z] waiting for model s20
+[2026-12-24T03:02:26Z] model s20 is up
+[2026-12-24T03:02:26Z] job[s20]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s20 --out results/p4e_runs/w1/s20_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "s20", "n_tasks": 192, "samples": 1, "wall_s": 10.3, "success_rate": 0.6042, "errors": 0}
+[2026-12-24T03:02:37Z] job[s20] rc=0 (11 s)
+[2026-12-24T03:02:37Z] job[s20]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w1/s20_general.jsonl --model s20
+{"model": "s20", "endpoint_models": ["s20"], "n": 700, "wall_s": 31.4, "output_tokens": 90172, "truncated": 20, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T03:03:09Z] job[s20] rc=0 (32 s)
+[2026-12-24T03:03:10Z] released s20
+[2026-12-24T03:03:10Z] waiting for model s30
+[2026-12-24T03:03:36Z] model s30 is up
+[2026-12-24T03:03:36Z] job[s30]: .venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s30 --out results/p4e_runs/w1/s30_dev.jsonl
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"model": "s30", "n_tasks": 192, "samples": 1, "wall_s": 31.2, "success_rate": 0.5625, "errors": 0}
+[2026-12-24T03:04:08Z] job[s30] rc=0 (32 s)
+[2026-12-24T03:04:08Z] job[s30]: .venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w1/s30_general.jsonl --model s30
+{"model": "s30", "endpoint_models": ["s30"], "n": 700, "wall_s": 27.2, "output_tokens": 88410, "truncated": 18, "errors": 0, "prompts_sha256": "012165699f57a6ad0ced0c212beed4f60014b4193e05c40087c4f608a976303f"}
+[2026-12-24T03:04:35Z] job[s30] rc=0 (27 s)
+[2026-12-24T03:04:36Z] released s30
+[2026-12-24T03:04:36Z] waiting for the window to close and the shared service to come back
+[2026-12-24T03:05:41Z] service health after window: 200 (local wall 2601 s)
+[2026-12-24T03:05:55Z] window w1 complete

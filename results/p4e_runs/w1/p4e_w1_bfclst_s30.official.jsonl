@@ -1,0 +1,300 @@
+{"id": "simple_python_0", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_3", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_7", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_17", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_26", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_39", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_75", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_83", "category": "simple_python", "valid": false, "error_type": "value_error:list/tuple", "error": "[\"Invalid value for parameter 'coord2': [34.0522, 118.2437]. Expected one of [[34.0522, -118.2437]].\"]"}
+{"id": "simple_python_88", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_95", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_97", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_115", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_119", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_139", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_158", "category": "simple_python", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'location': 'New York'. Expected one of ['New York, NY']. Case insensitive.\"]"}
+{"id": "simple_python_185", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_199", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_218", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_220", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_244", "category": "simple_python", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'work_title': 'The Mathematical Principles of Natural Philosophy'. Expected one of ['Law of Universal Gravitation', 'Universal Law of Gravitation', 'The law of universal gravitation']. Case insensitive.\"]"}
+{"id": "simple_python_255", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_267", "category": "simple_python", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'location': 'New York'. Expected one of ['New York City, NY']. Case insensitive.\"]"}
+{"id": "simple_python_302", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_313", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_321", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_327", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_340", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_341", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_347", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_359", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_370", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_373", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_379", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "simple_python_392", "category": "simple_python", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_3", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_5", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_25", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_46", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_62", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_72", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_76", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_87", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_90", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_103", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_124", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_145", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_159", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_166", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_168", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "multiple_196", "category": "multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_0-0-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_5-3-1", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_15-3-11", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_17-3-13", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_22-5-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_39-16-0", "category": "live_simple", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'longitude': 119.5383. Expected one of [-119.5383].\"]"}
+{"id": "live_simple_53-24-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_61-29-1", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_73-36-1", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_87-48-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_90-51-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_139-92-0", "category": "live_simple", "valid": false, "error_type": "value_error:dict_value", "error": "[\"Invalid value for parameter 'insightsGroup': 'network_performance'. Expected one of ['', 'defaultinsightsgroup'].\"]"}
+{"id": "live_simple_149-95-6", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_172-99-6", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_174-100-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_188-113-0", "category": "live_simple", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'start_available_date': '2024-02-21 00:00:00'. Expected one of ['', None].\"]"}
+{"id": "live_simple_197-116-5", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_207-116-15", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_215-117-7", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_243-126-1", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_simple_252-134-0", "category": "live_simple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_4-2-1", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'loc': '123 Hanoi Street, H\u00e0 N\u1ed9i, VN'. Expected one of ['123 Hanoi Street']. Case insensitive.\"]"}
+{"id": "live_multiple_19-4-11", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_20-4-12", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_21-4-13", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_32-10-2", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_33-10-3", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:wrong_func_name", "error": "[\"Function name 'multiply' not found in model output.\"]"}
+{"id": "live_multiple_52-21-1", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:wrong_func_name", "error": "[\"Function name 'inventory_management' not found in model output.\"]"}
+{"id": "live_multiple_55-22-2", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_76-35-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_96-42-0", "category": "live_multiple", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'include_hidden': True. Expected one of ['', False].\"]"}
+{"id": "live_multiple_100-42-4", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_105-43-3", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:wrong_func_name", "error": "[\"Function name 'dartfx_help' not found in model output.\"]"}
+{"id": "live_multiple_130-50-2", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:wrong_func_name", "error": "[\"Function name 'english_llm' not found in model output.\"]"}
+{"id": "live_multiple_140-54-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_143-55-1", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_144-56-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_173-71-2", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'include_past_technologies' not provided and not marked as optional.\"]"}
+{"id": "live_multiple_179-75-1", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_186-81-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_213-91-7", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_224-98-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_237-106-3", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_247-111-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_248-112-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_273-127-8", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_280-128-3", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_309-131-8", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'place_name': 'Berkeley'. Expected one of ['dontcare']. Case insensitive.\"]"}
+{"id": "live_multiple_340-133-4", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_342-133-6", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'artist': 'dontcare'. Expected one of ['Eric Church']. Case insensitive.\"]"}
+{"id": "live_multiple_344-133-8", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:wrong_func_name", "error": "[\"Function name 'Music_3_LookupMusic' not found in model output.\"]"}
+{"id": "live_multiple_346-133-10", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_376-135-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_397-139-1", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_403-139-7", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_405-140-1", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'destination': '123 Main St, Anytown'. Expected one of ['123 Main Street, Anytown']. Case insensitive.\"]"}
+{"id": "live_multiple_410-140-6", "category": "live_multiple", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'number_of_seats': 2. Expected one of [''].\"]"}
+{"id": "live_multiple_422-141-11", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_470-145-21", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_484-146-9", "category": "live_multiple", "valid": false, "error_type": "multiple_function_checker:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "live_multiple_510-149-7", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'number_of_tickets' not provided and not marked as optional.\"]"}
+{"id": "live_multiple_520-150-8", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'location': 'Saratoga'. Expected one of ['Saratoga, CA']. Case insensitive.\"]"}
+{"id": "live_multiple_531-151-7", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_543-152-5", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_570-155-10", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_581-157-2", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_596-158-2", "category": "live_multiple", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'number_of_rooms': '1'. Expected one of [1].\"]"}
+{"id": "live_multiple_604-158-10", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_614-159-7", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'date': '2023-04-15'. Expected one of ['', 'dontcare']. Case insensitive.\"]"}
+{"id": "live_multiple_615-159-8", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_638-161-6", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'artist' not provided and not marked as optional.\"]"}
+{"id": "live_multiple_644-161-12", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_647-161-15", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_651-161-19", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'track': 'Californication'. Expected one of ['The Getaway']. Case insensitive.\"]"}
+{"id": "live_multiple_657-161-25", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_677-163-2", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_689-164-5", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'cast': 'Rhys Ifan'. Expected one of ['Rhys Ifans']. Case insensitive.\"]"}
+{"id": "live_multiple_690-164-6", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_701-164-17", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'genre' not provided and not marked as optional.\"]"}
+{"id": "live_multiple_717-165-4", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'where_to': 'Kuala Lumpur, Malaysia'. Expected one of ['Kuala Lumpur, MY']. Case insensitive.\"]"}
+{"id": "live_multiple_728-166-3", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_729-167-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_745-169-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_754-169-9", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_760-169-15", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_780-173-2", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_805-175-11", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_807-175-13", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_828-178-3", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_830-178-5", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_836-178-11", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'artist': 'dontcare'. Expected one of ['', 'any']. Case insensitive.\"]"}
+{"id": "live_multiple_867-182-4", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_900-185-10", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_904-186-1", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_942-196-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_951-200-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_962-205-2", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'query': 'Columbia University'. Expected one of ['where is columbia university']. Case insensitive.\"]"}
+{"id": "live_multiple_968-210-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_976-215-0", "category": "live_multiple", "valid": false, "error_type": "value_error:others", "error": "[\"Invalid value for parameter 'min_age': 18. Expected one of ['', None].\"]"}
+{"id": "live_multiple_985-216-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_988-219-0", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'include_details' not provided and not marked as optional.\"]"}
+{"id": "live_multiple_993-224-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_994-225-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_997-228-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_1013-242-0", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'filter': 'alpha, beta, gamma'. Expected one of ['']. Case insensitive.\"]"}
+{"id": "live_multiple_1019-248-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_1024-253-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_1026-255-0", "category": "live_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_multiple_1038-265-0", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:missing_optional", "error": "[\"Optional parameter 'include_status' not provided and not marked as optional.\"]"}
+{"id": "live_multiple_1041-268-0", "category": "live_multiple", "valid": false, "error_type": "simple_function_checker:wrong_func_name", "error": "[\"Function name 'get_sensor_readings_history_by_interval' not found in model output.\"]"}
+{"id": "live_multiple_1050-277-0", "category": "live_multiple", "valid": false, "error_type": "value_error:string", "error": "[\"Invalid value for parameter 'city': 'Atlanta, GA'. Expected one of ['Atlanta']. Case insensitive.\"]"}
+{"id": "parallel_10", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_38", "category": "parallel", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Optional parameter 'shortest_route' not provided and not marked as optional.\"], 'sub_error_type': 'simple_function_checker:missing_optional', 'model_out"}
+{"id": "parallel_39", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_46", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_48", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_55", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_67", "category": "parallel", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Optional parameter 'unit' not provided and not marked as optional.\"], 'sub_error_type': 'simple_function_checker:missing_optional', 'model_output_item':"}
+{"id": "parallel_96", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_100", "category": "parallel", "valid": false, "error_type": "parallel_function_checker_no_order:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "parallel_117", "category": "parallel", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Invalid value for parameter 'land_area': 9597000000.0. Expected one of [9597000.0].\"], 'sub_error_type': 'value_error:others', 'model_output_item': {'ca"}
+{"id": "parallel_131", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_137", "category": "parallel", "valid": false, "error_type": "parallel_function_checker_no_order:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "parallel_158", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_160", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_173", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_174", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_180", "category": "parallel", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_11", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_17", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_22", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_82", "category": "parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "parallel_multiple_83", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_92", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_94", "category": "parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [1, 2, 3] of model output for index 1 of possible answers.', {'Model Result Index 1': {'sub_error': ['Invalid value for parameter \\'condition\\': \"starts with \\'b\\'\". Expected one of [\\'startswith(b)\\', \\'startwith(b)\\']. Case insensitive.'], 'sub_erro"}
+{"id": "parallel_multiple_112", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_127", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_128", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_130", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_135", "category": "parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 2] of model output for index 1 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Invalid value for parameter 'John': '2 of hearts, 3 of diamonds, 4 of spades, 5 of clubs, 6 of diamonds'. Expected one of [['2 of hearts', '3 of diamond"}
+{"id": "parallel_multiple_147", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_150", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_158", "category": "parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [2, 3] of model output for index 2 of possible answers.', {'Model Result Index 2': {'sub_error': [\"Optional parameter 'extra_info' not provided and not marked as optional.\"], 'sub_error_type': 'simple_function_checker:missing_optional', 'model_output_"}
+{"id": "parallel_multiple_188", "category": "parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "parallel_multiple_194", "category": "parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [2, 3] of model output for index 2 of possible answers.', {'Model Result Index 2': {'sub_error': [\"Optional parameter 'include_stats' not provided and not marked as optional.\"], 'sub_error_type': 'simple_function_checker:missing_optional', 'model_outp"}
+{"id": "live_parallel_0-0-0", "category": "live_parallel", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Invalid value for parameter 'location': '\u5317\u4eac, China'. Expected one of ['Beijing, China']. Case insensitive.\"], 'sub_error_type': 'value_error:string', 'm"}
+{"id": "live_parallel_5-2-0", "category": "live_parallel", "valid": true, "error_type": null, "error": null}
+{"id": "live_parallel_8-4-0", "category": "live_parallel", "valid": true, "error_type": null, "error": null}
+{"id": "live_parallel_11-7-0", "category": "live_parallel", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 1, 2, 3] of model output for index 0 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Invalid value for parameter 'food_name': 'mango'. Expected one of ['frozen mango']. Case insensitive.\"], 'sub_error_type': 'value_error:string', '"}
+{"id": "live_parallel_14-10-0", "category": "live_parallel", "valid": true, "error_type": null, "error": null}
+{"id": "live_parallel_multiple_0-0-0", "category": "live_parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_parallel_multiple_2-2-0", "category": "live_parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "live_parallel_multiple_10-9-0", "category": "live_parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:wrong_count", "error": "['Wrong number of functions.']"}
+{"id": "live_parallel_multiple_14-12-0", "category": "live_parallel_multiple", "valid": false, "error_type": "parallel_function_checker_no_order:cannot_find_match", "error": "['Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.', {'Model Result Index 0': {'sub_error': [\"Invalid value for parameter 'a': 36. Expected one of [48].\"], 'sub_error_type': 'value_error:others', 'model_output_item': {'math_gcd': {'a': 36, 'b': 4"}
+{"id": "live_parallel_multiple_15-13-0", "category": "live_parallel_multiple", "valid": true, "error_type": null, "error": null}
+{"id": "irrelevance_20", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_54", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_57", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_60", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_69", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_71", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_91", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_106", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_117", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_124", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_138", "category": "irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "irrelevance_139", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_169", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_175", "category": "irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "irrelevance_193", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_201", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_209", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_211", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "irrelevance_217", "category": "irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "irrelevance_224", "category": "irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_14-2-2", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_24-2-12", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_40-2-28", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_65-2-53", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_70-2-58", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_79-2-67", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_85-2-73", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_104-4-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_109-6-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_113-7-3", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_122-9-2", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_128-11-3", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_131-11-6", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_141-13-7", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_142-13-8", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_170-24-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_179-30-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_181-31-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_195-32-8", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_207-32-20", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_232-38-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_236-41-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_246-48-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_252-53-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_266-57-1", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_283-65-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_293-73-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_300-74-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_301-75-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_319-76-17", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_338-80-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_350-81-11", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_352-81-13", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_373-81-34", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_380-81-41", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_417-96-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_427-102-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_435-108-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_436-109-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_465-129-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_481-136-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_525-162-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_530-164-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_533-165-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_539-168-2", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_583-182-3", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_621-196-2", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_624-197-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_628-199-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_641-203-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_649-205-3", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_660-211-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_666-212-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_674-215-2", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_692-225-2", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_699-228-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_711-235-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_727-243-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_730-245-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_734-249-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_775-284-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_783-292-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_794-303-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_800-305-4", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_807-306-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_833-325-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_834-325-1", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_841-331-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_845-335-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_848-338-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_855-345-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_857-346-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_862-349-2", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}
+{"id": "live_irrelevance_864-351-0", "category": "live_irrelevance", "valid": false, "error_type": "irrelevance_error:decoder_success", "error": "['Valid syntax. Successfully decode AST when it should not.']"}
+{"id": "live_irrelevance_874-359-0", "category": "live_irrelevance", "valid": true, "error_type": null, "error": null}

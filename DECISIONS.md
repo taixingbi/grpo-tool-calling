@@ -514,3 +514,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Final evaluation:** one window. The selected checkpoints and the frozen Phase 4 references go through the confirmatory set (once), BFCL single-turn and multi-turn, and the general suite. The Phase 4 D-045 regression thresholds apply.
 
 *Accepted.*
+
+**D-053 · 2026-12-24 · Balanced-SFT round 1 fails the BFCL gate; round 2 with Phase 2 replay; fallback GRPO (pre-registered before round-2 results).**
+- **Round 1 (window 1, dev):**
+
+  | mixture | dev success | unnecessary calls | BFCL ST vs E2 | GSM8K vs E2 |
+  |---|---|---|---|---|
+  | mix10 | 57.8% | 33% | −21.3 pp | n.s. |
+  | mix20 | 60.4% | 33% | −17.7 pp | n.s. |
+  | mix30 | 56.3% | 63% | −17.7 pp | n.s. |
+
+  Original E for comparison: dev success 44.8%, unnecessary calls 83%, BFCL ST −24.3 pp.
+  - All three fail the BFCL single-turn gate. mix30 also fails the over-calling gate. No GRPO from round 1.
+  - Environment gains are large: mix20 solves C1 6/8 and G6 8/8 on dev, semantic arguments 100%, incorrect refusals 0.
+  - The BFCL loss is almost entirely irrelevance errors (72 vs E2's 23): environment-format no-tool demonstrations do not transfer to BFCL's format at any share tried.
+- **Round 2:** mix20 + 380 replayed Phase 2 training rows (`scripts/p4e_build_replay.py`), 60 steps.
+  - mix20r: replay sampled from E2's own mixture (95% xLAM / 5% When2Call).
+  - mix20w: 70% xLAM / 30% When2Call no-tool rows.
+  - Same D-052 gates and winner rule. No further SFT rounds in P4-E.
+- **Fallback GRPO from E2 with R4,** in the same window: the pre-registered fallback, which is also a reward ablation against Phase 4 arm D (R3).
+  - Smoke 5 steps, then a 20-step pilot (the brief's lower bound, set by time), with the D-052 learning-rate and stop rules.
+  - Checkpoints ge010 and ge020, selected on dev.
+
+*Accepted.*

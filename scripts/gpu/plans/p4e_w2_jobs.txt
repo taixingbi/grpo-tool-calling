@@ -1,0 +1,8 @@
+# model|command (workstation): P4-E window 2 dev selection
+s20r|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s20r --out results/p4e_runs/w2/s20r_dev.jsonl
+s20r|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w2/s20r_general.jsonl --model s20r
+s20w|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s20w --out results/p4e_runs/w2/s20w_dev.jsonl
+s20w|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w2/s20w_general.jsonl --model s20w
+ge010|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model ge010 --out results/p4e_runs/w2/ge010_dev.jsonl
+ge015|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model ge015 --out results/p4e_runs/w2/ge015_dev.jsonl
+ge020|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model ge020 --out results/p4e_runs/w2/ge020_dev.jsonl

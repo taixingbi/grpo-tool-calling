@@ -1,0 +1,1 @@
+bash -c bash\ scripts/gpu/serve_model.sh\ s20\ ckpt/p4e/S20/merged 

@@ -1,0 +1,23 @@
+{
+  "seed": 5301,
+  "env_rows": 570,
+  "replay_rows": 380,
+  "mixtures": {
+    "mix20r": {
+      "n": 950,
+      "sha256": "eb0f24b4fc919620ecfaeef763ecfd42e574fa2a0aa31c69321e5cf31a566be4",
+      "replay_when2call": 21,
+      "replay_xlam": 359,
+      "replay_tokens": 205358,
+      "env_tokens": 2069399
+    },
+    "mix20w": {
+      "n": 950,
+      "sha256": "277630abb5ca4ac0d6fa668a3216e8fcd887bee42172448c2f3d5e90a9a24d19",
+      "replay_when2call": 114,
+      "replay_xlam": 266,
+      "replay_tokens": 195129,
+      "env_tokens": 2069399
+    }
+  }
+}

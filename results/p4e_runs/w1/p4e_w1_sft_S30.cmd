@@ -1,0 +1,1 @@
+bash -c SFT_PROBE_ROWS=1\ SFT_PROBE_MAX_TOKENS=1024\ PYTORCH_ALLOC_CONF=expandable_segments:True\ .venv-gpu/bin/python\ src/training/sft_train.py\ --config\ configs/p4e_execsft.yaml\ --train\ data/processed/p4e/mix30_train.jsonl.gz\ --val-dir\ data/processed/p4e/valdir_mix30\ --out\ ckpt/p4e/S30\ --base-model\ ckpt/E2/merged\ --eval-steps\ 10\ --eval-before 
