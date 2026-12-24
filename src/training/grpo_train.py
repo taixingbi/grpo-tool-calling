@@ -98,6 +98,8 @@ def main() -> int:
     ap.add_argument("--cpu-test", action="store_true", help="tiny random model on CPU (pipeline test only)")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
+    RK = cfg.get("reward", "R3")  # reward configuration used for advantages (R3 in Phase 4; R4 in Phase 4-E)
+    assert RK in ("R1", "R2", "R3", "R4"), RK
     steps = a.steps or cfg["max_steps"]
     save_every = a.save_every or cfg.get("save_every", 10)
     out = Path(a.out)
@@ -159,10 +161,10 @@ def main() -> int:
         rw = []
         for e in eps:
             v = e.env.validate_task()
-            rw.append((v, reward(store[e.task_id], v, e.env.get_execution_trace())))
+            rw.append((v, reward(store[e.task_id], v, e.env.get_execution_trace(), e.env.final_answer)))
         adv = []
         for k in range(0, len(eps), G):
-            adv += advantages([r["R3"] for _, r in rw[k:k + G]], mode="center")
+            adv += advantages([r[RK] for _, r in rw[k:k + G]], mode=cfg.get("advantage", "center"))
         n_tok = sum(e.n_policy_tokens for e in eps)
         # old-policy and reference log-probs (no grad)
         t1 = time.time()
@@ -198,10 +200,13 @@ def main() -> int:
         opt.step()
         t_train = time.time() - t2
         succ = [r["success"] for _, r in rw]
-        groups = [[r["R3"] for _, r in rw[k:k + G]] for k in range(0, len(eps), G)]
+        groups = [[r[RK] for _, r in rw[k:k + G]] for k in range(0, len(eps), G)]
         rec = {"step": step, "stage": stage, "tasks": tids, "episodes": len(eps), "policy_tokens": n_tok,
                "success": round(sum(succ) / len(succ), 4), "R1": round(sum(r["R1"] for _, r in rw) / len(rw), 4),
-               "R3": round(sum(r["R3"] for _, r in rw) / len(rw), 4),
+               "R3": round(sum(r["R3"] for _, r in rw) / len(rw), 4), "reward_key": RK,
+               "R": round(sum(r[RK] for _, r in rw) / len(rw), 4),
+               "invented_optional_calls": sum(len(r.get("invented_optional", [])) for _, r in rw),
+               "id_copy_episodes": sum(bool(r.get("copied_ids")) for _, r in rw),
                "zero_variance_groups": sum(max(g) - min(g) < 1e-9 for g in groups), "groups": len(groups),
                "refusals": sum(r["penalties"]["incorrect_refusal"] > 0 for _, r in rw),
                "loss": round(loss_total, 6), "kl_per_token": round(kl_sum / max(1, n_tok), 6),
@@ -217,7 +222,7 @@ def main() -> int:
         log.write(json.dumps(rec) + "\n")
         log.flush()
         for e, (v, r), A in zip(eps, rw, adv):
-            eplog.write(json.dumps({"step": step, "task_id": e.task_id, "sample": e.sample, "success": r["success"], "R3": r["R3"],
+            eplog.write(json.dumps({"step": step, "task_id": e.task_id, "sample": e.sample, "success": r["success"], "R3": r["R3"], "R": r[RK],
                                     "progress": r["progress"], "adv": round(A, 4), "reason": e.reason, "n_turns": len(e.turns),
                                     "policy_tokens": e.n_policy_tokens, "trace": [(s["tool"], s["status"]) for s in e.env.get_execution_trace()],
                                     "final": (e.env.final_answer or "")[:300]}) + "\n")

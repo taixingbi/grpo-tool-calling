@@ -1,0 +1,19 @@
+{
+  "gen_seed": 6101,
+  "n": 402,
+  "sha256": "df62666429c26c5c21119b365bd865e897d50110cd6d2971d92bee9060ea98b1",
+  "by_split": {
+    "holdout_id": 192,
+    "holdout_unseen_family": 120,
+    "holdout_unseen_tool": 90
+  },
+  "templates": 52,
+  "independence": {
+    "same_templates_as_p3_holdouts": true,
+    "train_or_dev_templates": 0,
+    "worlds_shared_with_p3": 0,
+    "prompts_identical_to_a_p3_holdout_prompt": 161,
+    "prompts_identical_to_a_p3_train_or_dev_prompt": 0
+  },
+  "frozen_before_training": true
+}

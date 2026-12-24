@@ -1,0 +1,7 @@
+# model|command (workstation): dev selection for the balanced Execution-SFT pilots
+s10|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s10 --out results/p4e_runs/w1/s10_dev.jsonl
+s10|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w1/s10_general.jsonl --model s10
+s20|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s20 --out results/p4e_runs/w1/s20_dev.jsonl
+s20|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w1/s20_general.jsonl --model s20
+s30|.venv/bin/python -I scripts/p3_rollout.py --tasks data/processed/p3/tasks_full.jsonl --splits dev --model s30 --out results/p4e_runs/w1/s30_dev.jsonl
+s30|.venv/bin/python -I scripts/p3_generate.py data/processed/p3/general_prompts.jsonl results/p4e_runs/w1/s30_general.jsonl --model s30

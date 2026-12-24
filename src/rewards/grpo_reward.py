@@ -21,6 +21,20 @@ A successful episode gets progress 1 by definition, so alternative valid paths a
 to the oracle.  Ordering guarantee: min success reward = 1 + W_PROGRESS - MAX_SUCCESS_PENALTY >= 1.15 >
 max failure reward = W_PROGRESS = 0.3 (unit-tested).
 Cost and latency are deliberately not part of any configuration in Phase 4.
+
+Phase 4-E adds R4 = R3 - P_filter - P_idcopy (D-051; calibrated in scripts/p4e_reward_calibration.py):
+  * P_filter   (invented or incorrect optional argument) 0.05 per offending successful call, cap 0.10.
+               A successful call of tool T is judged only if T appears on a reference path (oracle or any
+               alternative). Each optional argument it sets must match, by value, some reference call of T
+               (free-text optionals such as a search query only need the key to be used by a reference call);
+               an explicitly passed schema default is allowed. Required arguments are not judged here
+               (the argument progress item and the validator already do).
+  * P_idcopy   (final answer copies an intermediate identifier) 0.15, failed episodes only: the answer
+               contains an id value returned by a tool (a result field named "id" or "*_id") that is not in
+               the prompt, not in the oracle or any alternative answer and not an expected-answer keyword.
+  * R3's incorrect-refusal penalty is not applied to validated successes (a correct "can't" after a
+    permanent failure, G5).
+Ordering: min success R4 >= 1 + W_PROGRESS - PEN_INVALID_CAP - PEN_FILTER_CAP = 1.05 > max failure 0.3.
 """
 from __future__ import annotations
 
@@ -36,6 +50,11 @@ PEN_INVALID_EACH, PEN_INVALID_CAP = 0.05, 0.15
 PEN_UNINTENDED = 0.3
 MAX_SUCCESS_PENALTY = PEN_INVALID_CAP  # a successful episode cannot refuse, over-clarify or change state unexpectedly
 CONFIGS = ("R1", "R2", "R3")
+PEN_FILTER_EACH, PEN_FILTER_CAP = 0.05, 0.10   # Phase 4-E (R4)
+PEN_IDCOPY = 0.15
+# optional arguments whose value is free text: judged by presence only (paraphrases are valid)
+FREE_TEXT_OPTIONAL = {("search_email", "query"), ("search_calendar", "query"), ("update_incident", "note")}
+CONFIGS_P4E = CONFIGS + ("R4",)
 
 
 def _attempts(trace):
@@ -94,6 +113,77 @@ def progress_items(task: dict, validation: dict, trace: list[dict]) -> dict[str,
     return items
 
 
+def _norm(v) -> str:
+    return json.dumps(v, sort_keys=True).strip().lower() if isinstance(v, (list, dict)) else str(v).strip().lower()
+
+
+def reference_calls(task: dict) -> dict[str, list[dict]]:
+    """tool -> argument dicts of every call on the oracle path and on every alternative path."""
+    h = task["hidden"]
+    out: dict[str, list[dict]] = {}
+    for steps in [h["oracle"]["steps"]] + [a["steps"] for a in h.get("alternatives", [])]:
+        for st in steps:
+            out.setdefault(st["tool"], []).append(st.get("arguments") or {})
+    return out
+
+
+def invented_optional_calls(task: dict, trace: list[dict]) -> list[dict]:
+    """Successful calls that set an optional argument no reference call of that tool sets to that value."""
+    refs = reference_calls(task)
+    bad = []
+    for s in _attempts(trace):
+        tool = s["tool"]
+        if s["status"] != "ok" or tool not in refs or tool not in TOOLS or not isinstance(s["arguments"], dict):
+            continue
+        schema = TOOLS[tool].parameters
+        required = set(schema.get("required", []))
+        props = schema["properties"]
+        offending = []
+        for k, v in s["arguments"].items():
+            if k in required:
+                continue
+            if "default" in props.get(k, {}) and _norm(v) == _norm(props[k]["default"]):
+                continue  # explicit default: harmless
+            if (tool, k) in FREE_TEXT_OPTIONAL and any(k in r for r in refs[tool]):
+                continue  # free-text optional (e.g. a search query): any wording is fine if the reference uses the key
+            if any(k in r and _norm(r[k]) == _norm(v) for r in refs[tool]):
+                continue  # grounded in a reference call
+            offending.append(k)
+        if offending:
+            bad.append({"i": s.get("i"), "tool": tool, "keys": offending})
+    return bad
+
+
+def _ids_in(obj, out: set):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if (k == "id" or k.endswith("_id")) and isinstance(v, (str, int)) and len(str(v)) >= 3:
+                out.add(str(v))
+            _ids_in(v, out)
+    elif isinstance(obj, list):
+        for x in obj:
+            _ids_in(x, out)
+
+
+def copied_intermediate_ids(task: dict, trace: list[dict], answer: str | None) -> list[str]:
+    """Ids returned by tools that the final answer repeats although nothing in the task expects them."""
+    if not answer:
+        return []
+    h = task["hidden"]
+    ids: set = set()
+    for s in _attempts(trace):
+        if s["status"] == "ok":
+            _ids_in(s["result"], ids)
+    expected = " ".join([task["prompt"], h["oracle"]["answer"] or ""] + [a.get("answer") or "" for a in h.get("alternatives", [])])
+    for c in h["checks"]:
+        for key in ("any_of", "all_of"):
+            if c.get("type", "").startswith("answer") and isinstance(c.get(key), list):
+                expected += " " + " ".join(str(x) for x in c[key])
+    expected = expected.lower()
+    a = answer.lower()
+    return sorted(i for i in ids if i.lower() in a and i.lower() not in expected)
+
+
 def incorrect_refusal(task, validation, trace) -> bool:
     h = task["hidden"]
     return (h["expected_decision"] == "tool" and validation["decision"] == "cannot"
@@ -107,8 +197,9 @@ def unnecessary_clarification(task, validation, trace) -> bool:
     return h["expected_decision"] == "tool" and validation["asked_question"] and not (req & okt if req else okt)
 
 
-def reward(task: dict, validation: dict, trace: list[dict]) -> dict:
-    """All three configurations plus their components for one episode."""
+def reward(task: dict, validation: dict, trace: list[dict], answer: str | None = None) -> dict:
+    """All configurations (R1-R3, and R4 from Phase 4-E) plus their components for one episode.
+    `answer` is the final answer text (needed by R4's intermediate-id term; R1-R3 do not use it)."""
     succ = int(validation["success"])
     items = progress_items(task, validation, trace)
     prog = 1.0 if succ else (sum(items.values()) / len(items) if items else 0.0)
@@ -121,8 +212,17 @@ def reward(task: dict, validation: dict, trace: list[dict]) -> dict:
             "invalid_calls": min(PEN_INVALID_CAP, PEN_INVALID_EACH * n_invalid),
             "unintended_state": PEN_UNINTENDED if validation["unintended_changes"] else 0.0}
     r3 = r2 - sum(pens.values())
-    return {"R1": r1, "R2": round(r2, 6), "R3": round(r3, 6), "success": succ, "progress": round(prog, 6),
-            "items": items, "n_items": len(items), "penalties": pens, "n_invalid": n_invalid}
+    inv = invented_optional_calls(task, trace)
+    cop = [] if succ else copied_intermediate_ids(task, trace, answer)
+    pens4 = {"invented_optional": min(PEN_FILTER_CAP, PEN_FILTER_EACH * len(inv)),
+             "intermediate_id_copy": PEN_IDCOPY if cop else 0.0}
+    # R4 also drops R3's refusal penalty on validated successes (G5: the correct answer to a permanent backend
+    # failure is a "can't", which R3 counted as an incorrect refusal; min success R3 = 1.0 in P4-A)
+    refusal_refund = pens["incorrect_refusal"] if succ else 0.0
+    r4 = r3 + refusal_refund - sum(pens4.values())
+    return {"R1": r1, "R2": round(r2, 6), "R3": round(r3, 6), "R4": round(r4, 6), "success": succ, "progress": round(prog, 6),
+            "items": items, "n_items": len(items), "penalties": pens, "penalties_r4": pens4, "n_invalid": n_invalid,
+            "invented_optional": inv, "copied_ids": cop}
 
 
 def advantages(rewards: list[float], mode: str = "center", eps: float = 1e-6, std_floor: float = 0.0) -> list[float]:

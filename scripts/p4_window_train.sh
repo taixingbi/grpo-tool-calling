@@ -10,6 +10,15 @@ ssh -o ConnectTimeout=15 "$HOST" "CHECK_ONLY=1 bash $RR/scripts/gpu/window_open.
 scp -q "$PLAN" "$HOST:grpo-tool-calling/$PLAN" || { log "could not copy plan to node"; exit 1; }
 nl=$(grep -cvE '^\s*(#|$)' "$PLAN"); nr=$(ssh "$HOST" "grep -cvE '^\s*(#|\$)' $RR/$PLAN" 2>/dev/null)
 [[ "$nl" -ge 1 && "$nl" == "$nr" ]] || { log "plan check failed (local $nl job lines, node ${nr:-none})"; exit 1; }
+ls_=$(shasum -a 256 "$PLAN" | cut -c1-64); rs_=$(ssh "$HOST" "sha256sum $RR/$PLAN" 2>/dev/null | cut -c1-64)
+[[ -n "$rs_" && "$ls_" == "$rs_" ]] || { log "plan checksum mismatch (local $ls_, node ${rs_:-none})"; exit 1; }
+req=$(grep -E '^# requires:' "$PLAN" | sed 's/^# requires://' | tr '\n' ' ')
+if [[ -n "${req// }" ]]; then
+  miss=$(ssh "$HOST" "cd $RR && for f in $req; do test -e \$f || echo \$f; done" 2>/dev/null)
+  [[ -z "$miss" ]] || { log "required files missing on node: $miss"; exit 1; }
+  log "required files present on node: $(echo $req | wc -w | tr -d ' ')"
+fi
+log "plan checksum verified: ${ls_:0:16}"
 log "starting window $NAME ($PLAN, watchdog $MIN min)"
 ssh "$HOST" "cd $RR && (setsid nohup bash scripts/gpu/p2_window.sh $MIN $PLAN >/dev/null 2>&1 </dev/null &)"
 sleep 30

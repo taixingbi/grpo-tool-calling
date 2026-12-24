@@ -1,0 +1,161 @@
+{
+  "gen_seed": 5201,
+  "n_total": 600,
+  "shares": [
+    10,
+    20,
+    30
+  ],
+  "unsupported_share_of_no_tool": 0.25,
+  "candidates": {
+    "tool": 540,
+    "direct": 180,
+    "unsupported": 60
+  },
+  "stats": {
+    "dropped_exact_duplicate": 46
+  },
+  "answers_rewritten": {
+    "D2_metrics_vs_logs": 8,
+    "C3_retrieve_then_update": 25,
+    "G2_invalid_arg_recovery": 10,
+    "F3_optional_missing": 25,
+    "E1_direct_answer": 20
+  },
+  "rewrite_failed_kept_original": {},
+  "checks": {
+    "dev_holdout_templates": 0,
+    "dev_holdout_confirm_prompts": 0,
+    "direct_vs_e1_eval_items": 0,
+    "direct_vs_general_suite": 0,
+    "prompts_shared_with_p4_demo_pool": 69
+  },
+  "mixtures": {
+    "mix10": {
+      "n": 600,
+      "train": 570,
+      "val": 30,
+      "content_sha256": {
+        "train": "3647c173b23bf1d38064f90c217cbb5e1cc17e9d5510debf15b13eb4bdf569df",
+        "val": "fbe1cd1260c0d32aafba3e38375c91f2ecb0a8769a0e94a93c74b288233f9384"
+      },
+      "no_tool": 60,
+      "clarification": 25,
+      "first_turn_tool_call": 515,
+      "multi_call": 225,
+      "mean_tokens": 3655.9,
+      "max_tokens": 4314,
+      "by_family": {
+        "A1_service_status": 15,
+        "A2_incident_lookup": 15,
+        "B1_unit_conversion": 11,
+        "B2_arithmetic": 15,
+        "B3_relative_date_event": 25,
+        "B4_metric_entity_resolution": 34,
+        "B5_email_filter_extraction": 25,
+        "C1_search_then_get": 50,
+        "C2_retrieve_then_calculate": 50,
+        "C3_retrieve_then_update": 30,
+        "D1_notes_vs_kb": 15,
+        "D2_metrics_vs_logs": 15,
+        "E1_direct_answer": 2,
+        "E1x_direct_general": 43,
+        "E2_no_suitable_tool": 15,
+        "F1_default_params": 20,
+        "F2_required_missing": 25,
+        "F3_optional_missing": 25,
+        "G1_transient_retry": 40,
+        "G2_invalid_arg_recovery": 20,
+        "G3_missing_record": 20,
+        "G5_permanent_failure": 20,
+        "G6_timeout_retry": 40,
+        "H1_cheap_vs_expensive": 15,
+        "H2_redundant_avoidance": 15
+      }
+    },
+    "mix20": {
+      "n": 600,
+      "train": 570,
+      "val": 30,
+      "content_sha256": {
+        "train": "4b734e24f0e01b8ff77682a92f0b8378aea304c202a84933f8323029a1445be5",
+        "val": "313bba483d5230bf6d4600ecefeb2f6915edcb6460bbce7db612423d779597c5"
+      },
+      "no_tool": 120,
+      "clarification": 22,
+      "first_turn_tool_call": 458,
+      "multi_call": 203,
+      "mean_tokens": 3632.5,
+      "max_tokens": 4314,
+      "by_family": {
+        "A1_service_status": 13,
+        "A2_incident_lookup": 13,
+        "B1_unit_conversion": 10,
+        "B2_arithmetic": 13,
+        "B3_relative_date_event": 22,
+        "B4_metric_entity_resolution": 30,
+        "B5_email_filter_extraction": 22,
+        "C1_search_then_get": 45,
+        "C2_retrieve_then_calculate": 45,
+        "C3_retrieve_then_update": 27,
+        "D1_notes_vs_kb": 13,
+        "D2_metrics_vs_logs": 13,
+        "E1_direct_answer": 11,
+        "E1x_direct_general": 79,
+        "E2_no_suitable_tool": 30,
+        "F1_default_params": 18,
+        "F2_required_missing": 22,
+        "F3_optional_missing": 22,
+        "G1_transient_retry": 36,
+        "G2_invalid_arg_recovery": 18,
+        "G3_missing_record": 18,
+        "G5_permanent_failure": 18,
+        "G6_timeout_retry": 36,
+        "H1_cheap_vs_expensive": 13,
+        "H2_redundant_avoidance": 13
+      }
+    },
+    "mix30": {
+      "n": 600,
+      "train": 570,
+      "val": 30,
+      "content_sha256": {
+        "train": "1486946017ba753f7bbc3333862950f3429141a81e5d8558e7518a43af3e5c48",
+        "val": "7582a8196d1697c1cfb0b5b02f40a58874b7cf9b19eba4144dec6afa01bf9106"
+      },
+      "no_tool": 180,
+      "clarification": 19,
+      "first_turn_tool_call": 401,
+      "multi_call": 175,
+      "mean_tokens": 3608.3,
+      "max_tokens": 4314,
+      "by_family": {
+        "A1_service_status": 12,
+        "A2_incident_lookup": 12,
+        "B1_unit_conversion": 9,
+        "B2_arithmetic": 12,
+        "B3_relative_date_event": 19,
+        "B4_metric_entity_resolution": 26,
+        "B5_email_filter_extraction": 19,
+        "C1_search_then_get": 39,
+        "C2_retrieve_then_calculate": 39,
+        "C3_retrieve_then_update": 23,
+        "D1_notes_vs_kb": 12,
+        "D2_metrics_vs_logs": 12,
+        "E1_direct_answer": 16,
+        "E1x_direct_general": 119,
+        "E2_no_suitable_tool": 45,
+        "F1_default_params": 16,
+        "F2_required_missing": 19,
+        "F3_optional_missing": 19,
+        "G1_transient_retry": 31,
+        "G2_invalid_arg_recovery": 15,
+        "G3_missing_record": 15,
+        "G5_permanent_failure": 16,
+        "G6_timeout_retry": 31,
+        "H1_cheap_vs_expensive": 12,
+        "H2_redundant_avoidance": 12
+      }
+    }
+  }
+}

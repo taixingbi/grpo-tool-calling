@@ -167,7 +167,14 @@ def main() -> int:
 
     # --- checkpoint loading check: reloaded adapter reproduces the trained model's logits
     model.eval()
-    probe = make_collator(tok.pad_token_id)([vals[next(iter(vals))][i] for i in range(2)])
+    probe_rows = int(os.environ.get("SFT_PROBE_ROWS", "2"))      # P4-E: 1 row x 1,024 tokens for 4k-token demos
+    probe_len = int(os.environ.get("SFT_PROBE_MAX_TOKENS", "0"))  # (the P4 arm E probe ran out of memory)
+    rows_ = [vals[next(iter(vals))][i] for i in range(probe_rows)]
+    if probe_len:
+        rows_ = [{k: (v[:probe_len] if isinstance(v, list) else v) for k, v in r.items()} for r in rows_]
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    probe = make_collator(tok.pad_token_id)(rows_)
     probe = {k: v.to(model.device) for k, v in probe.items()}
     with torch.no_grad():
         ref = model(input_ids=probe["input_ids"], attention_mask=probe["attention_mask"]).logits.float()
