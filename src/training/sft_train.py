@@ -86,6 +86,7 @@ def main() -> int:
     ap.add_argument("--revision", default=None)
     ap.add_argument("--eot", default="<|im_end|>", help="token that must end every supervised completion")
     ap.add_argument("--batch", type=int, default=None, help="per-device batch; accumulation is scaled to keep the effective batch")
+    ap.add_argument("--no-shuffle", action="store_true", help="train in file order (curriculum; N3, D-085)")
     ap.add_argument("--cpu-dry-run", action="store_true",
                     help="pre-window code check on CPU: 2 steps, accumulation 2, 4 val rows per set, fp32")
     args = ap.parse_args()
@@ -167,7 +168,14 @@ def main() -> int:
     print(f"effective batch = {targs.per_device_train_batch_size * targs.gradient_accumulation_steps}, "
           f"optimizer steps = {targs.max_steps}, samples = {targs.max_steps * targs.per_device_train_batch_size * targs.gradient_accumulation_steps}",
           flush=True)
-    trainer = Trainer(model=model, args=targs, train_dataset=Rows(train_rows), eval_dataset=vals,
+    TrainerCls = Trainer
+    if args.no_shuffle:
+        from torch.utils.data import SequentialSampler
+
+        class TrainerCls(Trainer):   # noqa: F811  (curriculum: keep the file order; one epoch)
+            def _get_train_sampler(self, *a, **k):
+                return SequentialSampler(self.train_dataset)
+    trainer = TrainerCls(model=model, args=targs, train_dataset=Rows(train_rows), eval_dataset=vals,
                       data_collator=make_collator(tok.pad_token_id), callbacks=[Mem()])
     if cuda:
         torch.cuda.reset_peak_memory_stats()

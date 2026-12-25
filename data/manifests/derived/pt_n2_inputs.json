@@ -1,0 +1,31 @@
+{
+ "decision": "D-085",
+ "max_len": 3072,
+ "files": {
+  "sft_hn.train.jsonl.gz": {
+   "rows": 4000,
+   "tokens_total": 2713826,
+   "mean_len": 678.5,
+   "max_len": 2434,
+   "sha256": "2303b07cdd0d911e30241313a32ccd5a82a5b0f3ada984e577b566945fdb7c22"
+  },
+  "sft_ctrl.train.jsonl.gz": {
+   "rows": 4000,
+   "tokens_total": 2642499,
+   "mean_len": 660.6,
+   "max_len": 2263,
+   "sha256": "9eb6483ef9efb4139dd4d419c67d43f739d2d5fb0dfc2248b527b23299b10545"
+  },
+  "sft_hn_cur.train.jsonl.gz": {
+   "rows": 4000,
+   "tokens_total": 2713826,
+   "mean_len": 678.5,
+   "max_len": 2434,
+   "sha256": "3ecd919e2833f4801d05fb9de5b57c4657b0eec2419f5dd35f28a116316f996a"
+  },
+  "grpo_pool_hn_rendered.jsonl": {
+   "prompts": 1200,
+   "sha256": "fa763edb83a56ca32ce84491fb6b212dcd250c8b3ba35575f697194d89127059"
+  }
+ }
+}

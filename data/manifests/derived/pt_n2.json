@@ -1,0 +1,160 @@
+{
+ "decision": "D-085",
+ "seed": 85001,
+ "k_weights": {
+  "5": 0.2,
+  "10": 0.3,
+  "20": 0.25,
+  "50": 0.15,
+  "100": 0.1
+ },
+ "cos_max": 0.88,
+ "cos_flag": 0.8,
+ "families": {
+  "k": 40,
+  "held_out_clusters": [
+   9,
+   20,
+   23,
+   29
+  ],
+  "held_out_tools": 1084,
+  "held_out_seen_tools": 756,
+  "held_names_sample": [
+   "get_id",
+   "basic_info",
+   "poor_backlinks",
+   "company_search",
+   "album_tracks",
+   "auto_complete",
+   "matchschedules",
+   "simulate_query_database",
+   "hashtag_feed_video_posts_v2",
+   "channel_shorts",
+   "facebook_ad_copy",
+   "search_team"
+  ]
+ },
+ "build_stats": {
+  "train_hn_skip_gold_not_trainable": 580,
+  "grpo_pool_hn_skip_gold_not_trainable": 193,
+  "eligible_seen_tool": 2655,
+  "eligible_unseen_tool": 2055,
+  "eligible_unseen_family": 740,
+  "eligible_nocall": 339
+ },
+ "files": {
+  "train_hn.jsonl": {
+   "n": 4000,
+   "sha256": "126669a63abba102d81ea0089e5ca41a12546b7d978bde2863469f8ea9991014",
+   "by_track_label": {
+    "nc_irrelevant:no_call": 1175,
+    "nc_removed:no_call": 538,
+    "similar:tool": 573,
+    "std:tool": 1714
+   },
+   "k": {
+    "5": 738,
+    "10": 1212,
+    "20": 985,
+    "50": 644,
+    "100": 421
+   },
+   "flag_ambiguous": 425,
+   "requests": 4000
+  },
+  "train_ctrl.jsonl": {
+   "n": 4000,
+   "sha256": "be6c2c847b99dc2cf2e0e24ea9d731f22dba8122b376125fb740853064de9112",
+   "by_track_label": {
+    "nc_irrelevant:no_call": 1175,
+    "nc_removed:no_call": 538,
+    "similar:tool": 573,
+    "std:tool": 1714
+   },
+   "k": {
+    "5": 738,
+    "10": 1212,
+    "20": 985,
+    "50": 644,
+    "100": 421
+   },
+   "flag_ambiguous": 8,
+   "requests": 4000
+  },
+  "train_hn_cur.jsonl": {
+   "n": 4000,
+   "sha256": "fed746047a42aa59927e51127c2ce76c8e9a4a7175bc75ebdeca73503b438845",
+   "by_track_label": {
+    "nc_irrelevant:no_call": 1175,
+    "nc_removed:no_call": 538,
+    "similar:tool": 573,
+    "std:tool": 1714
+   },
+   "k": {
+    "5": 738,
+    "10": 1212,
+    "20": 985,
+    "50": 644,
+    "100": 421
+   },
+   "flag_ambiguous": 425,
+   "requests": 4000
+  },
+  "grpo_pool_hn.jsonl": {
+   "n": 1200,
+   "sha256": "9662afdef8e59c81f9b5dc36c21094c234b52cabe5cd7f91c925679841d1dc95",
+   "by_track_label": {
+    "nc_irrelevant:no_call": 356,
+    "nc_removed:no_call": 172,
+    "similar:tool": 171,
+    "std:tool": 501
+   },
+   "k": {
+    "5": 234,
+    "10": 354,
+    "20": 310,
+    "50": 163,
+    "100": 139
+   },
+   "flag_ambiguous": 126,
+   "requests": 1200
+  },
+  "dev.jsonl": {
+   "n": 960,
+   "sha256": "0c34d5e7fb70869630ac581fc5785dd6c3dc29d6eb840fb82afef28cf8217cfa",
+   "by_track_label": {
+    "nocall:no_call": 240,
+    "seen_tool:tool": 240,
+    "unseen_family:tool": 240,
+    "unseen_tool:tool": 240
+   },
+   "k": {
+    "5": 320,
+    "20": 320,
+    "100": 320
+   },
+   "flag_ambiguous": 135,
+   "requests": 320
+  },
+  "eval.jsonl": {
+   "n": 3000,
+   "sha256": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637",
+   "by_track_label": {
+    "nocall:no_call": 750,
+    "seen_tool:tool": 750,
+    "unseen_family:tool": 750,
+    "unseen_tool:tool": 750
+   },
+   "k": {
+    "5": 600,
+    "10": 600,
+    "20": 600,
+    "50": 600,
+    "100": 600
+   },
+   "flag_ambiguous": 485,
+   "requests": 600
+  }
+ }
+}

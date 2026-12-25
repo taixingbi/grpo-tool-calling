@@ -1,0 +1,24 @@
+# Paper 1 / N3 (D-085): SFT on the N2 data (hard-negative, control, curriculum). pt_sft.yaml with only these changes:
+# max_seq_length 3,072 (K = 100 prompts), per-device batch 2 x accumulation 8 (same effective batch 16; memory),
+# 250 optimizer steps = one epoch over 4,000 examples.
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 3072
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 250
+logging_steps: 5
+loss_masking: completion_only

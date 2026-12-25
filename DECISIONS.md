@@ -1380,3 +1380,35 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Next:** manuscript preparation (`paper1-post-training/manuscript/paper1_draft.md`).
 
 *Accepted (pending review).*
+
+**D-084 · 2026-12-25 · Paper 1 methodological phase N1: literature, failure mechanisms, proposal (before any new training).**
+- **Not yet ready for submission:** the methodological contribution is judged insufficient. The current manuscript and results are kept as a milestone (`paper1-post-training/manuscript/paper1_draft.md`, v0.1).
+- **Literature (verified):** the proposed components already exist:
+  - dynamic sampling (DAPO, Reinforce-Rej, online difficulty filtering, PODS);
+  - rollout reallocation (Knapsack RL);
+  - off-policy guidance (LUFFY);
+  - curriculum (AdaRFT);
+  - graded tool rewards (ToolRL);
+  - functional hard negatives (tool-selection works).
+  - **Consequence:** "Difficulty-Aware GRPO" is a provisional name for a combination evaluated in a new controlled setting. No component is claimed as new.
+- **Mechanisms (existing data):**
+  - SFT hard errors are semantic near-misses: the chosen tool is the most gold-similar distractor in 53–58% of cases, versus 11% by chance.
+  - At K = 100 errors are diffuse, with a recency pull.
+  - The GRPO pool contained no hard items and no K > 20, although SFT has 37% mixed groups on hard dev items.
+- **Pre-registered gates:** `reports/PT_N1_method_proposal.md`.
+  - **Design limits:** graded partial credit for "related" tools is not run (no verifiable tool semantics; it would reward near-misses).
+
+*Accepted.*
+
+**D-085 · 2026-12-25 · Paper 1 N2 data and the N3 / N4 pilot window plan.**
+- **N2:**
+  - **Families:** bge-m3 k-means (k = 40); 4 clusters (1,084 tools, name-level) held out of all N2 training.
+  - **Training sets:** `train_hn` (4,000 requests; semantic / lexical / random distractors; K ∈ {5, 10, 20, 50, 100}), `train_ctrl` (the same requests / labels / K, random distractors), `train_hn_cur` (difficulty order), plus a 1,200-prompt GRPO pool.
+  - **Eval splits:** dev (320 requests × K 5 / 20 / 100) and a **sealed** eval (600 requests × 5 K: seen, unseen tools, held-out families, NO_CALL).
+  - **Audit:** passes (0 pid / text / skeleton / near-duplicate overlap; 0 unseen-tool or held-family leakage into N2 training).
+  - **Ambiguity:** 11–16% of items flagged (distractor cos 0.80–0.88), not relabelled.
+  - **Caveat:** held-family tools were in the ORIGINAL Paper 1 training, so that track is unseen only for N2-trained arms.
+- **Trainer options** (defaults unchanged): SFT `--no-shuffle` (curriculum); GRPO `dyn_oversample` (dynamic sampling) and `anchor` (label anchoring of all-wrong groups).
+- **Window plan** (`scripts/gpu/plans/pt_n4.plan`): three SFT arms (250 steps; batch 2 × 8; max length 3,072); three GRPO pilots from the dev-selected hard-negative SFT checkpoint, 30 min each.
+
+*Accepted.*

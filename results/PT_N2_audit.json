@@ -1,0 +1,109 @@
+{
+ "decision": "D-085",
+ "splits": {
+  "eval": {
+   "pid_vs_n2_train": 0,
+   "pid_vs_paper1_any": 0,
+   "pid_vs_baseline": 0,
+   "text_vs_any_train": 0,
+   "skeleton_vs_any_train": 0,
+   "skeleton_vs_paper1_eval": 0,
+   "near_dup_ge_0.6": 0
+  },
+  "dev": {
+   "pid_vs_n2_train": 0,
+   "pid_vs_paper1_any": 0,
+   "pid_vs_baseline": 0,
+   "text_vs_any_train": 0,
+   "skeleton_vs_any_train": 0,
+   "skeleton_vs_paper1_eval": 0,
+   "near_dup_ge_0.6": 0
+  },
+  "eval_vs_dev": {
+   "pid": 0,
+   "skeleton": 0
+  }
+ },
+ "tools": {
+  "eval": {
+   "unseen_tool_golds": 93,
+   "unseen_tool_gold_in_any_training_candidates": 0,
+   "unseen_family_golds": 103,
+   "unseen_family_gold_in_n2_training_candidates": 0,
+   "unseen_family_gold_in_paper1_training_candidates": 103
+  },
+  "dev": {
+   "unseen_tool_golds": 59,
+   "unseen_tool_gold_in_any_training_candidates": 0,
+   "unseen_family_golds": 67,
+   "unseen_family_gold_in_n2_training_candidates": 0,
+   "unseen_family_gold_in_paper1_training_candidates": 67
+  }
+ },
+ "labels": {
+  "violations": {},
+  "hn_vs_ctrl_same_requests": true,
+  "hn_vs_ctrl_label_k_gold_mismatch": 0,
+  "curriculum_is_permutation": true
+ },
+ "shortcuts": {
+  "train_hn": {
+   "mean_relative_gold_position_by_k": {
+    "5": 0.492,
+    "10": 0.487,
+    "20": 0.492,
+    "50": 0.511,
+    "100": 0.487
+   },
+   "no_call_share_by_k": {
+    "5": 0.43,
+    "10": 0.439,
+    "20": 0.426,
+    "50": 0.415,
+    "100": 0.42
+   }
+  },
+  "train_ctrl": {
+   "mean_relative_gold_position_by_k": {
+    "5": 0.497,
+    "10": 0.507,
+    "20": 0.499,
+    "50": 0.482,
+    "100": 0.534
+   },
+   "no_call_share_by_k": {
+    "5": 0.43,
+    "10": 0.439,
+    "20": 0.426,
+    "50": 0.415,
+    "100": 0.42
+   }
+  },
+  "eval": {
+   "mean_relative_gold_position_by_k": {
+    "5": 0.487,
+    "10": 0.479,
+    "20": 0.478,
+    "50": 0.51,
+    "100": 0.505
+   },
+   "no_call_share_by_k": {
+    "5": 0.25,
+    "10": 0.25,
+    "20": 0.25,
+    "50": 0.25,
+    "100": 0.25
+   }
+  }
+ },
+ "ambiguity_flags": {
+  "train_hn": 425,
+  "train_ctrl": 8,
+  "train_hn_cur": 425,
+  "grpo_pool_hn": 126,
+  "dev": 135,
+  "eval": 485
+ },
+ "violations": [],
+ "ok": true
+}

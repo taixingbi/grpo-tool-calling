@@ -100,15 +100,15 @@ def main() -> int:
         with cf.ThreadPoolExecutor(a.workers) as pool:
             rows = list(pool.map(lambda ex: one(model, ex), items))
         wall = time.perf_counter() - t0
-        for sc in ("dev", "test", "confirm"):
+        for sc in ("dev", "test", "confirm", "eval"):   # "eval" = the sealed N2 split (D-085)
             rs = [r for r in rows if r["split"] == sc]
             if not rs:
                 continue
-            p = (out / "sealed" if sc in ("test", "confirm") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
+            p = (out / "sealed" if sc in ("test", "confirm", "eval") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
             with open(p, "w") as f:
                 for r in rs:
                     f.write(json.dumps(r) + "\n")
-            if sc in ("test", "confirm"):
+            if sc in ("test", "confirm", "eval"):
                 reg = json.loads(seal_p.read_text()) if seal_p.exists() else {}
                 reg[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "n": len(rs),
                                "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

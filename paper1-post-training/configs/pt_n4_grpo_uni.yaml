@@ -1,0 +1,19 @@
+# Paper 1 / N4 pilot (D-085), derived from pt_grpo.yaml: 75 steps, save every 25; variant flags at the end.
+# Paper 1 / PT-E: single-decision routing GRPO pilot (frozen before training, D-073). Same config for arm C (from base)
+# and arm D (from the selected SFT checkpoint, merged). Reward: 1 = correct decision, 0 = otherwise (incl. invalid).
+method: grpo
+lora_rank: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.00001
+group_size: 8
+prompts_per_step: 8          # 64 rollouts per optimizer step
+max_steps: 75                # N4 pilot (D-085): 600 prompt groups
+save_every: 25
+clip_eps: 0.2
+kl_beta: 0.04                # k3 KL to the starting checkpoint (adapter disabled)
+max_grad_norm: 1.0
+max_new_tokens: 32
+gen_chunk: 64
+gradient_checkpointing: true
+seed: 42

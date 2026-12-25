@@ -35,6 +35,9 @@ from routing import conditions as C  # noqa: E402
 from routing.core import NO_CALL, outcome  # noqa: E402
 from src.training.grpo.loss import episode_loss, seq_logprobs  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "paper1-post-training/train"))
+from pt_make_sft import target as TARGET  # noqa: E402  (gold completion text for label anchoring)
+
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 
@@ -125,7 +128,10 @@ def main() -> int:
     stopped = None
     for step in range(start, steps + 1):
         ts = time.time()
-        idx = [order[((step - 1) * P + j) % len(order)] for j in range(P)]
+        # N4 (D-085): dyn_oversample > 1 draws P * dyn_oversample prompts and trains on P groups, preferring groups with
+        # reward variance (dynamic sampling, DAPO / Reinforce-Rej style); 1 = the original uniform sampling (unchanged)
+        OS = int(cfg.get("dyn_oversample", 1))
+        idx = [order[((step - 1) * P * OS + j) % len(order)] for j in range(P * OS)]
         exs = [pool[i] for i in idx]
         prompts = [tok(ex["prompt"], add_special_tokens=False)["input_ids"] for ex in exs]
         torch.manual_seed(cfg["seed"] * 1000 + step)
@@ -152,6 +158,28 @@ def main() -> int:
             ex = exs[k // G]
             r, pred, o = reward_of(tok.decode(c, skip_special_tokens=True), ex)
             eps.append({"ids": prompts[k // G] + c, "mask": [0] * len(prompts[k // G]) + [1] * len(c), "r": r, "pred": pred, "o": o, "ex": ex, "n": len(c)})
+        n_drawn_groups = len(eps) // G
+        info_drawn = sum(max(e["r"] for e in eps[k:k + G]) != min(e["r"] for e in eps[k:k + G]) for k in range(0, len(eps), G))
+        if OS > 1:   # keep P groups: informative (mixed) first, then the rest in draw order
+            gl = [eps[k:k + G] for k in range(0, len(eps), G)]
+            mixed = [g for g in gl if max(e["r"] for e in g) != min(e["r"] for e in g)]
+            rest = [g for g in gl if max(e["r"] for e in g) == min(e["r"] for e in g)]
+            gl = (mixed + rest)[:P]
+            eps = [e for g in gl for e in g]
+        n_anchor = 0
+        if cfg.get("anchor"):   # N4 (D-085): label anchoring -- an all-wrong group gets the gold decision as its last member
+            for k in range(0, len(eps), G):
+                g = eps[k:k + G]
+                if max(e["r"] for e in g) == 0.0:
+                    ex = g[-1]["ex"]
+                    gold_ids = tok(TARGET(ex, ex["cond"]), add_special_tokens=False)["input_ids"] + [eot[0]]
+                    plen = len(g[-1]["ids"]) - g[-1]["n"]
+                    pr = g[-1]["ids"][:plen]
+                    r, pred, o = reward_of(tok.decode(gold_ids, skip_special_tokens=True), ex)
+                    assert r == 1.0, (ex["id"], pred, o)
+                    eps[k + G - 1] = {"ids": pr + gold_ids, "mask": [0] * plen + [1] * len(gold_ids), "r": r, "pred": pred, "o": o,
+                                      "ex": ex, "n": len(gold_ids), "anchored": True}
+                    n_anchor += 1
         groups = [[e["r"] for e in eps[k:k + G]] for k in range(0, len(eps), G)]
         adv = []
         for g_ in groups:
@@ -187,7 +215,8 @@ def main() -> int:
         ncl = [e["r"] for e in eps if e["ex"]["label"] == "no_call"]
         rs = [e["r"] for e in eps]
         mean = sum(rs) / len(rs)
-        rec = {"step": step, "reward_mean": round(mean, 4), "reward_var": round(sum((x - mean) ** 2 for x in rs) / len(rs), 4),
+        rec = {"step": step, "drawn_groups": n_drawn_groups, "informative_drawn": info_drawn, "anchored_groups": n_anchor,
+               "reward_mean": round(mean, 4), "reward_var": round(sum((x - mean) ** 2 for x in rs) / len(rs), 4),
                "reward_tool_prompts": round(sum(tool) / len(tool), 4) if tool else None,
                "reward_nocall_prompts": round(sum(ncl) / len(ncl), 4) if ncl else None,
                "zero_variance_groups": sum(max(g_) - min(g_) < 1e-9 for g_ in groups), "groups": len(groups),
