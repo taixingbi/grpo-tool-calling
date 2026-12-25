@@ -47,3 +47,5 @@ results/p4h_runs/**/*.jsonl
 results/p4h_runs/**/*.gpu.csv
 results/p4h_runs/**/*.metrics.txt
 results/paper1_runs/
+# Paper 1 (post-training) per-item outputs, node logs and window logs (aggregates go to results/PT_*.json)
+results/pt_runs/

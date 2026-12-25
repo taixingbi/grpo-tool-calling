@@ -5,7 +5,7 @@
 | Unit | Scope | Status |
 |---|---|---|
 | Baseline — Tool Routing Baseline (formerly Paper 1) | routing benchmark; BM25 / embedding / frozen-LLM routing; NO_CALL calibration; position bias; scalability; exploratory hybrids; latency and cost | **Complete** (D-071): [BASELINE_final_summary.md](reports/BASELINE_final_summary.md). Not extended further |
-| **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (formerly Paper 2) | base vs SFT vs GRPO vs SFT → GRPO on an independent single-decision routing partition (seen / unseen tools, unseen request families, hard distractors, NO_CALL) | **Active** (D-073 onward): [paper1-post-training/](paper1-post-training), [PT_progress_report.md](reports/PT_progress_report.md) |
+| **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (formerly Paper 2) | base vs SFT vs GRPO vs SFT → GRPO on an independent single-decision routing partition (seen / unseen tools, unseen request families, hard distractors, NO_CALL) | **Active** (D-073 onward). First cycle complete (D-076): S1 SFT pass (+9.75 pp), S2 GRPO pass (+5.65 pp), S3 SFT → GRPO fail (−0.15 pp), S4 generalization pass. Next: seeds, longer GRPO, label audit. [PT_progress_report.md](reports/PT_progress_report.md) |
 | Paper 2 — Online Continual Learning for Tool Routing (formerly Paper 3) | feedback, online updates, new tools, drift, forgetting, regression prevention | Planned, **not started**: [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) |
 
 Naming map: [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md). Repository index: [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md).

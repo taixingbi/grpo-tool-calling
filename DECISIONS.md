@@ -1141,3 +1141,32 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Freeze:** after window 2, the freeze (`results/PT_protocol_freeze.json`) records every selection; then test is analysed once.
 
 *Accepted.*
+
+**D-076 · 2026-12-25 · Paper 1 first-cycle outcome (test analysed once, after the freeze `results/PT_protocol_freeze.json`; sealed hashes and selections verified).**
+- **Test primary composite** (2,000 items; R_name; greedy):
+
+  | Arm | Joint accuracy | 95% CI |
+  |---|---:|---|
+  | A base | 85.5 | [83.8, 86.9] |
+  | B SFT | **95.2** | [94.2, 96.1] |
+  | C GRPO from base (150 steps) | 91.1 | [89.8, 92.3] |
+  | D SFT → GRPO | 95.1 | [94.0, 95.9] |
+  | C-ext (300 steps; secondary) | 92.3 | |
+  | D2 (filtered pool; secondary) | 95.2 | |
+  | frozen 7B | 93.6 | |
+
+- **S1 PASS:** +9.75 pp [+8.25, +11.25]; no collapse; invalid 0.15%.
+- **S2 PASS:** +5.65 [+4.55, +6.75].
+- **S3 FAIL:** −0.15 [−0.50, +0.15]; Holm p = 0.55.
+- **S4 PASS for B and C** (unseen tools +5.7 / +4.5; unseen families +11.75 / +5.75).
+- **S2b pass** (+6.85); **S3b fail** (0.0).
+- **Descriptive:** SFT exceeds the frozen 7B by +1.55 [+0.55, +2.50]. Base inference-time calibration adds only +0.4 pp.
+- **Diagnosis of S3:** the SFT policy solves 87% of training prompts in all 8 samples (zero-variance GRPO groups). Difficulty filtering restores signal but not test gains.
+- **Compute:** windows 1 / 2, downtime 6,139 s / 4,724 s, both restores verified; ≈ 2.8 GPU-hours of training; peak 23.9 GB, ≤ 77 °C.
+- **Decision:**
+  - **Adopted:** SFT is the reference recipe for Paper 1.
+  - **Pilots, not conclusions:** GRPO results are single-seed pilots.
+  - **Next:** seeds and longer GRPO from base under the same frozen protocol. Any reward change needs a new pre-registration.
+- **Scope:** Paper 2 is not started.
+
+*Accepted.*

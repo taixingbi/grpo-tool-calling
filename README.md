@@ -18,7 +18,7 @@ The focus is training and evaluation, not a new agent framework.
 
 | Unit | Status | Where |
 |---|---|---|
-| **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (formerly "Paper 2"): can post-training improve a small LLM's routing accuracy, NO_CALL decisions and generalization? Base vs SFT vs GRPO vs SFT + GRPO | **active** | [paper1-post-training/](paper1-post-training) |
+| **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (formerly "Paper 2"): can post-training improve a small LLM's routing accuracy, NO_CALL decisions and generalization? Base vs SFT vs GRPO vs SFT + GRPO | **active**; first cycle done (D-076): on the sealed test, SFT 95.2% vs base 85.5% (+9.75 pp), GRPO from base 91.1% (+5.65), SFT → GRPO 95.1% (no gain over SFT), frozen 7B 93.6%. [PT_comparison.md](reports/PT_comparison.md) | [paper1-post-training/](paper1-post-training) |
 | Baseline — Tool Routing Baseline (formerly "Paper 1"): benchmark, lexical / embedding / frozen-LLM routing, NO_CALL calibration, position, scalability, exploratory hybrids, cost | complete (preparatory, not a paper) | [baseline/](baseline), [summary](reports/BASELINE_final_summary.md) |
 | Paper 2 — Online Continual Learning for Tool Routing (formerly "Paper 3") | planned, not started | [paper2-online-continual-learning/](paper2-online-continual-learning) |
 | Historical Agent Execution Research (Phases 0–4H) | archived | [archive/historical-agent-execution/](archive/historical-agent-execution) |

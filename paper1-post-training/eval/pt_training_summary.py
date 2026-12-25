@@ -63,7 +63,7 @@ def grpo(d):
 def main() -> int:
     tmp = W / "node_logs"
     fetch("ckpt/pt/sft/run_summary.json", tmp / "sft_run_summary.json")
-    for arm in ("grpoC", "grpoD"):
+    for arm in ("grpoC", "grpoD", "grpoD2"):
         fetch(f"ckpt/pt/{arm}/train_log.jsonl", tmp / arm / "train_log.jsonl")
         fetch(f"ckpt/pt/{arm}/run_summary.json", tmp / arm / "run_summary.json")
     fetch("ckpt/pt/sft_sel_merged/merge_info.json", tmp / "merge_info.json")
@@ -82,12 +82,15 @@ def main() -> int:
         if rep:
             out["sft"]["train_tokens_epoch"] = man[rep]["sft_tokens_total"]
             out["sft"]["supervised_tokens_epoch"] = man[rep]["sft_supervised_tokens"]
-    for arm in ("grpoC", "grpoD"):
+    for arm in ("grpoC", "grpoD", "grpoD2"):
         out[arm] = grpo(tmp / arm)
+    pf = ROOT / "data/processed/pt/grpo_R_name_D2.jsonl.stats.json"
+    if pf.exists():
+        out["grpoD2"]["filtered_pool"] = json.loads(pf.read_text())
     if (tmp / "merge_info.json").exists():
         out["sft_selected_merge"] = json.loads((tmp / "merge_info.json").read_text())
-    out["gpu"] = {p.name.replace(".gpu.csv", ""): gpu_stats(p) for p in sorted(W.glob("pt_w1_*.gpu.csv"))}
-    out["job_wall_s"] = {p.name.replace(".wall_s", ""): float(p.read_text().strip() or 0) for p in sorted(W.glob("pt_w1_*.wall_s"))}
+    out["gpu"] = {p.name.replace(".gpu.csv", ""): gpu_stats(p) for p in sorted(list(W.glob("pt_w1_*.gpu.csv")) + list(W.glob("pt_w2_*.gpu.csv")))}
+    out["job_wall_s"] = {p.name.replace(".wall_s", ""): float(p.read_text().strip() or 0) for p in sorted(list(W.glob("pt_w1_*.wall_s")) + list((W.parent / "w2").glob("pt_w2_*.wall_s")))}
     (W / "training_summary.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: (v if k in ("job_wall_s", "gpu") else "ok") for k, v in out.items()}, indent=0)[:3000])
     return 0
