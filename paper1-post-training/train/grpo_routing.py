@@ -11,7 +11,9 @@ Per optimizer step:
      one on-policy pass (src/training/grpo/loss.py); gradient clipping; AdamW.
 Monitoring per step (train_log.jsonl): reward mean / variance, class rewards (tool vs NO_CALL prompts), zero-variance groups,
 valid-output rate, NO_CALL output rate, KL per token, entropy estimate (mean sampled-token NLL), gradient norm, clip
-fraction, GPU memory, timings. Checkpoints every `save_every` steps: LoRA adapter + optimizer + RNG state (--resume).
+fraction, GPU memory, timings. N4-G (D-087) adds group-type counts (all-correct / all-wrong / mixed; drawn, pre-anchor and
+trained, by prompt label), non-zero advantages, within-group reward variance and learning signal per GPU-minute; and
+--gen-chunk / --preflight (memory only: rollouts, rewards, advantages and the objective are unchanged). Checkpoints every `save_every` steps: LoRA adapter + optimizer + RNG state (--resume).
 """
 from __future__ import annotations
 
@@ -64,10 +66,18 @@ def main() -> int:
     ap.add_argument("--revision", default=REVISION)
     ap.add_argument("--eot", default="<|im_end|>,<|endoftext|>", help="end-of-turn tokens (first = pad unless --pad)")
     ap.add_argument("--pad", default="<|endoftext|>")
+    # N4-G (D-087): memory-only options. --gen-chunk overrides the config's generation chunk (how many rollouts are generated
+    # in one HF generate call); it does not change the rollouts per step, the group size or the objective.
+    # --preflight runs one full step (rollouts, reference pass, backward, optimizer step) on the P * dyn_oversample prompts
+    # with the longest token length (K = 100), writes the peak memory to the given JSON file and exits without saving.
+    ap.add_argument("--gen-chunk", type=int, default=None)
+    ap.add_argument("--preflight", default=None, metavar="JSON")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
     if a.seed is not None:
         cfg["seed"] = a.seed
+    if a.gen_chunk is not None:
+        cfg["gen_chunk"] = a.gen_chunk
     steps = a.steps or cfg["max_steps"]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -116,6 +126,10 @@ def main() -> int:
     order = list(range(len(pool)))
     rng.shuffle(order)                                  # epoch order fixed by the seed; resume continues the same order
     P, G = cfg["prompts_per_step"], cfg["group_size"]
+    if a.preflight:   # worst case for memory: the longest prompts of the pool, one step only
+        lens = [len(tok(ex["prompt"], add_special_tokens=False)["input_ids"]) for ex in pool]
+        order = sorted(range(len(pool)), key=lambda i: -lens[i])
+        steps, start = 1, 1
     eot = [tok.convert_tokens_to_ids(t) for t in a.eot.split(",")]
     pad = tok.convert_tokens_to_ids(a.pad)
     assert all(isinstance(t, int) and t >= 0 for t in eot + [pad]), (a.eot, a.pad)
@@ -125,6 +139,18 @@ def main() -> int:
         torch.cuda.reset_peak_memory_stats()
     tw = time.time()
     tokens_total = rollouts_total = 0
+    sig = {"mixed_groups": 0, "nonzero_adv": 0, "gpu_min": 0.0, "drawn_mixed": 0, "drawn_groups": 0}
+
+    def gtypes(gs, prefix):   # group-type counts for a list of groups (each a list of episodes)
+        d = {f"{prefix}all_correct": 0, f"{prefix}all_wrong": 0, f"{prefix}mixed": 0}
+        for lab in ("tool", "no_call"):
+            d.update({f"{prefix}{lab}_all_correct": 0, f"{prefix}{lab}_all_wrong": 0, f"{prefix}{lab}_mixed": 0})
+        for g in gs:
+            rr = [e["r"] for e in g]
+            t = "mixed" if max(rr) != min(rr) else ("all_correct" if rr[0] == 1.0 else "all_wrong")
+            d[f"{prefix}{t}"] += 1
+            d[f"{prefix}{g[0]['ex']['label']}_{t}"] += 1
+        return d
     stopped = None
     for step in range(start, steps + 1):
         ts = time.time()
@@ -159,6 +185,7 @@ def main() -> int:
             r, pred, o = reward_of(tok.decode(c, skip_special_tokens=True), ex)
             eps.append({"ids": prompts[k // G] + c, "mask": [0] * len(prompts[k // G]) + [1] * len(c), "r": r, "pred": pred, "o": o, "ex": ex, "n": len(c)})
         n_drawn_groups = len(eps) // G
+        gt_drawn = gtypes([eps[k:k + G] for k in range(0, len(eps), G)], "drawn_")
         info_drawn = sum(max(e["r"] for e in eps[k:k + G]) != min(e["r"] for e in eps[k:k + G]) for k in range(0, len(eps), G))
         if OS > 1:   # keep P groups: informative (mixed) first, then the rest in draw order
             gl = [eps[k:k + G] for k in range(0, len(eps), G)]
@@ -167,6 +194,7 @@ def main() -> int:
             gl = (mixed + rest)[:P]
             eps = [e for g in gl for e in g]
         n_anchor = 0
+        gt_pre = gtypes([eps[k:k + G] for k in range(0, len(eps), G)], "pre_anchor_")   # trained groups before anchoring
         if cfg.get("anchor"):   # N4 (D-085): label anchoring -- an all-wrong group gets the gold decision as its last member
             for k in range(0, len(eps), G):
                 g = eps[k:k + G]
@@ -185,6 +213,9 @@ def main() -> int:
         for g_ in groups:
             m = sum(g_) / len(g_)
             adv += [x - m for x in g_]
+        gt_train = gtypes([eps[k:k + G] for k in range(0, len(eps), G)], "train_")
+        n_nonzero_adv = sum(abs(x) > 1e-9 for x in adv)
+        within_var = sum(sum((x - sum(g_) / len(g_)) ** 2 for x in g_) / len(g_) for g_ in groups) / len(groups)
         n_tok = sum(e["n"] for e in eps)
         t1 = time.time()
         lp_ref = []
@@ -211,6 +242,13 @@ def main() -> int:
         t_train = time.time() - t2
         tokens_total += sum(len(e["ids"]) for e in eps)
         rollouts_total += len(eps)
+        step_min = (time.time() - ts) / 60
+        sig["mixed_groups"] += gt_train["train_mixed"]
+        sig["nonzero_adv"] += n_nonzero_adv
+        sig["gpu_min"] += step_min
+        sig["drawn_mixed"] += gt_drawn["drawn_mixed"]
+        sig["drawn_groups"] += n_drawn_groups
+        tool_eps = [e for e in eps if e["ex"]["label"] == "tool"]
         tool = [e["r"] for e in eps if e["ex"]["label"] == "tool"]
         ncl = [e["r"] for e in eps if e["ex"]["label"] == "no_call"]
         rs = [e["r"] for e in eps]
@@ -220,6 +258,10 @@ def main() -> int:
                "reward_tool_prompts": round(sum(tool) / len(tool), 4) if tool else None,
                "reward_nocall_prompts": round(sum(ncl) / len(ncl), 4) if ncl else None,
                "zero_variance_groups": sum(max(g_) - min(g_) < 1e-9 for g_ in groups), "groups": len(groups),
+               **gt_drawn, **gt_pre, **gt_train, "nonzero_adv": n_nonzero_adv, "within_group_reward_var": round(within_var, 4),
+               "mixed_groups_per_gpu_min": round(gt_train["train_mixed"] / max(1e-9, step_min), 3),
+               "nonzero_adv_per_gpu_min": round(n_nonzero_adv / max(1e-9, step_min), 2),
+               "tool_prompt_nocall_rate": round(sum(e["pred"] == NO_CALL for e in tool_eps) / len(tool_eps), 4) if tool_eps else None,
                "valid_rate": round(sum(e["o"] != "invalid_output" for e in eps) / len(eps), 4),
                "nocall_output_rate": round(sum(e["pred"] == NO_CALL for e in eps) / len(eps), 4),
                "outcomes": {o: sum(e["o"] == o for e in eps) for o in ("correct_tool", "correct_no_call", "unnecessary_call", "missed_call", "wrong_tool", "invalid_output")},
@@ -234,6 +276,15 @@ def main() -> int:
         log.flush()
         print(json.dumps({k: rec[k] for k in ("step", "reward_mean", "reward_tool_prompts", "reward_nocall_prompts", "zero_variance_groups",
                                               "valid_rate", "nocall_output_rate", "kl_per_token", "grad_norm", "t_step_s", "gpu_max_reserved_gb")}), flush=True)
+        if a.preflight:
+            pf = {"ok": True, "gen_chunk": cfg.get("gen_chunk", 64), "prompts": len(exs), "rollouts_generated": len(comps),
+                  "k_of_prompts": sorted({ex["k"] for ex in exs}), "max_prompt_tokens": max(map(len, prompts)),
+                  "gpu_max_alloc_gb": rec["gpu_max_alloc_gb"], "gpu_max_reserved_gb": rec["gpu_max_reserved_gb"],
+                  "gpu_total_gb": round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2) if cuda else None,
+                  "t_step_s": rec["t_step_s"], "config": a.config}
+            Path(a.preflight).write_text(json.dumps(pf, indent=2) + "\n")
+            print(json.dumps(pf), flush=True)
+            return 0
         over = a.max_minutes and (time.time() - tw) / 60 > a.max_minutes
         if step % cfg["save_every"] == 0 or step == steps or over:
             d = out / f"step{step:03d}"
@@ -247,7 +298,11 @@ def main() -> int:
                "load_s": round(load_s, 1), "train_wall_s": round(time.time() - tw, 1), "pool": a.pool,
                "pool_sha256": hashlib.sha256(open(a.pool, "rb").read()).hexdigest(), "gpu": torch.cuda.get_device_name(0) if cuda else "cpu",
                "gpu_max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2) if cuda else None,
-               "trainable_params": sum(p.numel() for p in params), "rollouts": rollouts_total, "tokens_processed": tokens_total}
+               "trainable_params": sum(p.numel() for p in params), "rollouts": rollouts_total, "tokens_processed": tokens_total,
+               "signal": {**sig, "gpu_min": round(sig["gpu_min"], 2),
+                          "mixed_groups_per_gpu_min": round(sig["mixed_groups"] / max(1e-9, sig["gpu_min"]), 3),
+                          "nonzero_adv_per_gpu_min": round(sig["nonzero_adv"] / max(1e-9, sig["gpu_min"]), 2),
+                          "drawn_mixed_ratio": round(sig["drawn_mixed"] / max(1, sig["drawn_groups"]), 4)}}
     (out / "run_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return 0
 

@@ -1441,3 +1441,18 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Plan:** `reports/PT_N6_followup_plan.md`, awaiting approval.
 
 *Accepted (pending review).*
+
+**D-087 · 2026-12-25 · Paper 1 N4-G: complete the registered GRPO pilot (approved window, ~2 h).**
+- **Scope:** the three registered arms of D-085 (G-HN-uni, G-HN-dyn, G-HN-anchor) from the frozen start checkpoint `ckpt/pt/n3/hn_merged` (= dev-selected `hn248`, D-086 freeze). Same pool, configs, G = 8, 8 trained groups per step, 75 steps, save every 25, 30-min time limit per arm, same reward and objective.
+- **Memory-only deviations (registered before training):**
+  - generation chunk 64 → **16** (`gen_chunk` in the three configs); the window preflight (`scripts/gpu/pt_n4g_preflight.sh`, one full step on the 16 longest K = 100 prompts with the dyn config) may lower it to 8 or 4 (first chunk with peak reserved ≤ 21 GiB);
+  - `PYTORCH_ALLOC_CONF=expandable_segments:True`;
+  - side effect: the sampled rollouts differ from what a 64-chunk run would have drawn (different RNG consumption); the step-1 log of the failed run is not reused.
+- **Logging added (no effect on training):** per step, group types (all-correct / all-wrong / mixed) for drawn, pre-anchor and trained groups, by prompt label; non-zero advantages; within-group reward variance; mixed groups and non-zero advantages per GPU-minute; NO_CALL rate on tool prompts (missed-call tendency).
+- **Checkpoints served:** step025, step050 and the last saved step (`last`; step075 unless the time limit stops a run earlier; missing step dirs link to `last`).
+- **Selection:** dev only, the unchanged `pt_r_select.py` rule.
+- **Evaluation status:** the N2 eval split was inspected in D-086, so it is **no longer a sealed confirmatory set**. It is used for the registered pilot comparison only; any confirmatory claim needs a fresh confirmation set.
+- **Gates:** G1–G5 of `reports/PT_N1_method_proposal.md`, unchanged; the primary comparison is the best GRPO arm vs S-HN (its start). Tool-item accuracy and NO_CALL accuracy are reported separately as secondary analyses (the D-086 abstention-shift mechanism).
+- **Not in scope:** no new methods, reward changes, SFT runs, annotation, Bedrock calls or Paper 2.
+
+*Accepted (user approval of the window).*

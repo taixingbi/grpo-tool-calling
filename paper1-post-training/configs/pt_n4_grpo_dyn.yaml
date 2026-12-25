@@ -14,7 +14,7 @@ clip_eps: 0.2
 kl_beta: 0.04                # k3 KL to the starting checkpoint (adapter disabled)
 max_grad_norm: 1.0
 max_new_tokens: 32
-gen_chunk: 64
+gen_chunk: 16                # N4-G (D-087): was 64 (CUDA OOM on K = 100 prompts); memory only, rollouts per step unchanged
 gradient_checkpointing: true
 seed: 42
 dyn_oversample: 2            # N4-A dynamic sampling: draw 16 prompts, train on 8 groups (mixed first)
