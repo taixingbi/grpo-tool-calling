@@ -1,3 +1,5 @@
+> **ARCHIVED milestone (2026-12-25, D-084).** It is not a submission draft: the methodological contribution was judged insufficient. The empirical results it reports remain valid and are preserved unchanged. Further work: phases N1–N5 (`reports/PT_N*`).
+
 # Small Specialised Tool Routers: SFT Matches a Frontier LLM on Standard Routing at a Fraction of the Cost, and GRPO Does Not Help
 
 *Draft v0.1 (2026-12-25).*
