@@ -370,15 +370,16 @@ def e3(C, P):
     byb = collections.defaultdict(dict)
     for e in rot:
         byb[e["base_id"]][e["variant"]] = e
-    specs = [("R_id", "greedy", "rot"), ("R_id", "constrained", "rot"), ("R_id", "thr", "rot"),
-             ("N_name", "greedy", "rot"), ("N_name", "constrained", "rot"), ("N_name", "thr", "rot"),
-             ("R_id_pn", "greedy", "rot_pn"), ("R_id_pn", "constrained", "rot_pn")]
-    for cond, meth, suite in specs:
+    specs = [("1.5b", "R_id", "greedy", "rot"), ("1.5b", "R_id", "constrained", "rot"), ("1.5b", "R_id", "thr", "rot"),
+             ("1.5b", "N_name", "greedy", "rot"), ("1.5b", "N_name", "constrained", "rot"), ("1.5b", "N_name", "thr", "rot"),
+             ("1.5b", "R_id_pn", "greedy", "rot_pn"), ("1.5b", "R_id_pn", "constrained", "rot_pn"),
+             ("7b", "R_id", "greedy", "rot")]                      # 7B: descriptive only (never selected)
+    for model, cond, meth, suite in specs:
         tau = P["llm_tau"].get(cond, 0.5)
         dec = {}
         for b in bases:
             for v, e in byb[b].items():
-                r = C.row("1.5b", suite, cond, e["id"])
+                r = C.row(model, suite, cond, e["id"])
                 if r is not None:
                     dec[(b, v)] = (llm_decide(r, meth, tau), e)
         if not dec:
@@ -432,11 +433,13 @@ def e3(C, P):
                     cc.append((b, X.correct(X.outcome_x(pick, dec[(b, vs[0])][1]))))
                 accs.append(cc)
             # position of the gold in the FIRST voted order is s for tool items -> worst start = worst position
-            per_start = [round(float(np.mean([c for b, c in cc if b in set(tool_b)])), 4) for cc in accs]
+            tset = set(tool_b)
+            per_start = [round(float(np.mean([c for b, c in cc if b in tset])), 4) for cc in accs]
+            res[f"_vote{m}_tool"] = {s_: [c for b, c in accs[s_] if b in tset] for s_ in range(10)}
             res[f"vote{m}"] = {"tool_per_start": per_start, "tool_avg": round(float(np.mean(per_start)), 4), "tool_worst": min(per_start),
                                "first_minus_last": round(per_start[0] - per_start[9], 4),
                                "all_avg_joint": round(float(np.mean([c for cc in accs for _, c in cc])), 4), "llm_calls_per_request": cost}
-        out[f"{cond}:{meth}"] = res
+        out[f"{cond}:{meth}" if model == "1.5b" else f"7b:{cond}:{meth}"] = res
     return out
 
 
@@ -737,6 +740,93 @@ def pareto(points, xk, yk):
     return out
 
 
+E4_CORRECT = {}
+
+
+def gates(C, out, E1, E3, sel):
+    """pre-registered gates (D-070). sel: frozen selections (confirm) or None -> dev preview with the same rules"""
+    sys.path.insert(0, str(ROOT / "paper1-tool-routing/scripts"))
+    import p1e_freeze as FZ
+    if sel is None:
+        e3b, e3s = FZ.select_e3(out["E3"]) if out["E3"] else (None, None)
+        sel = {"E1": FZ.select_e1(out["E1"]["methods"]), "E1_baseline": FZ.BASE_E1, "E1_secondary_baseline": FZ.BASE_E1_SECONDARY,
+               "E3": e3b, "E3_single_prompt": e3s, "E3_baseline": FZ.BASE_E3, "E4": "H_acc"}
+    G = {"selected": sel}
+    core = C.sets["core"]
+    cl = [e["provenance"]["pid"] for e in core]
+    nc_idx = [i for i, e in enumerate(core) if e["label"] == "no_call"]
+    M = out["E1"]["methods"]
+    for base_key in ("E1_baseline", "E1_secondary_baseline"):
+        m, b = sel["E1"], sel[base_key]
+        if not m or m not in E1["methods"]:
+            continue
+        cm, cb = E1["methods"][m]["_correct"], E1["methods"][b]["_correct"]
+        mm, bb = M[m]["core"], M[b]["core"]
+        nc_d = X.paired_bootstrap([cm[i] for i in nc_idx], [cb[i] for i in nc_idx], [cl[i] for i in nc_idx])
+        jd = X.paired_bootstrap(cm, cb, cl)
+        r = {"method": m, "baseline": b, "joint": {"method": mm["joint_accuracy"], "baseline": bb["joint_accuracy"], **jd, "mcnemar": X.mcnemar(cm, cb)},
+             "no_call_accuracy": {"method": mm["no_call_accuracy"], "baseline": bb["no_call_accuracy"], **nc_d},
+             "call_on_nocall_rate_reduction_pp": round(100 * (mm["no_call_accuracy"] - bb["no_call_accuracy"]), 2),
+             "tool_call_recall_drop_pp": round(100 * (bb["tool_call_recall"] - mm["tool_call_recall"]), 2),
+             "correct_tool_accuracy_drop_pp": round(100 * (bb["correct_tool_accuracy"] - mm["correct_tool_accuracy"]), 2),
+             "false_positive_call_rate": {"method": mm["false_positive_call_rate"], "baseline": bb["false_positive_call_rate"]},
+             "wrong_tool_rate": {"method": mm["wrong_tool_rate"], "baseline": bb["wrong_tool_rate"]}}
+        r["pass"] = {"a": r["call_on_nocall_rate_reduction_pp"] >= 15 and nc_d["ci95"][0] > 0,
+                     "b": jd["delta"] >= 0.03 and jd["ci95"][0] > 0,
+                     "c": r["tool_call_recall_drop_pp"] <= 3, "d": r["correct_tool_accuracy_drop_pp"] <= 3}
+        r["pass"]["all"] = all(r["pass"].values())
+        G["G1" if base_key == "E1_baseline" else "G1_vs_secondary_baseline"] = r
+    # G2 position
+    def per_base(name):
+        parts = name.split(":")
+        k = ":".join(parts[:2])
+        if k not in E3:
+            return None
+        v = E3[k]
+        if len(parts) == 3:
+            byp = v[f"_{parts[2]}_tool"]
+        else:
+            byp = v["_tool_correct_by_pos"]
+        n = len(v["_tool_bases"])
+        avg = [float(np.mean([byp[r_][i] for r_ in range(10)])) for i in range(n)]
+        gap = [byp[0][i] - byp[9][i] for i in range(n)]
+        return avg, gap
+    for key in ("E3", "E3_single_prompt"):
+        if sel.get(key) and per_base(sel[key]) and per_base(sel["E3_baseline"]):
+            (am, gm), (ab, gb) = per_base(sel[key]), per_base(sel["E3_baseline"])
+            gd = X.paired_bootstrap(gm, gb)
+            ad = X.paired_bootstrap(am, ab)
+            red = 1 - (np.mean(gm) / np.mean(gb)) if np.mean(gb) else None
+            prompts = int(sel[key].split("vote")[1]) if "vote" in sel[key] else 1
+            r = {"method": sel[key], "baseline": sel["E3_baseline"], "gap_method": round(float(np.mean(gm)), 4), "gap_baseline": round(float(np.mean(gb)), 4),
+                 "gap_reduction": round(float(red), 4) if red is not None else None, "gap_difference": gd, "avg_tool_accuracy_difference": ad,
+                 "avg_tool_accuracy": {"method": round(float(np.mean(am)), 4), "baseline": round(float(np.mean(ab)), 4)},
+                 "prompts_per_request": prompts, "llm_requests_per_request": prompts * (1 if sel[key].split(":")[1] == "greedy" else 2)}
+            r["pass"] = {"a": red is not None and red >= 0.5 and (gd["ci95"][1] < 0 or gd["ci95"][0] > 0), "b": ad["ci95"][0] > -0.02}
+            r["pass"]["all"] = all(r["pass"].values())
+            G["G2" if key == "E3" else "G2_single_prompt"] = r
+    # G3 hybrid
+    E4c = out["E4"].get("core", {})
+    if "H_acc" in E4c.get("selected_eval", {}) and "7b:R_id:greedy" in M:
+        h = E4c["selected_eval"]["H_acc"]
+        s7 = M["7b:R_id:greedy"]
+        f7 = E4c["fixed"].get("full>7b:R_id:greedy", {})
+        vs = E4c["vs_7b"]["H_acc"]
+        r = {"hybrid": {k: h[k] for k in ("joint_accuracy", "no_call_accuracy", "correct_tool_accuracy", "wrong_tool_rate", "rate_7b", "rate_1p5b",
+                                          "direct_coverage", "llm_fallback_rate", "usd_per_1k_illustrative", "latency_p50_ms", "latency_p95_ms", "latency_p99_ms")},
+             "seven_b": {"joint_accuracy": s7["core"]["joint_accuracy"], "no_call_accuracy": s7["core"]["no_call_accuracy"],
+                         "usd_per_1k_illustrative": f7.get("usd_per_1k_illustrative"), "latency_p50_ms": f7.get("latency_p50_ms"),
+                         "latency_p95_ms": f7.get("latency_p95_ms"), "xdomain_joint": (s7.get("xdomain") or {}).get("joint_accuracy")},
+             "difference_vs_7b": vs, "hybrid_xdomain_joint": (h.get("xdomain") or {}).get("joint_accuracy")}
+        r["pass"] = {"a": vs["ci95"][0] > -0.02, "b": h["rate_7b"] <= 0.5,
+                     "c": f7.get("usd_per_1k_illustrative") is not None and h["usd_per_1k_illustrative"] < f7["usd_per_1k_illustrative"],
+                     "d": h["no_call_accuracy"] >= s7["core"]["no_call_accuracy"] - 0.05,
+                     "e": r["hybrid_xdomain_joint"] is not None and r["seven_b"]["xdomain_joint"] is not None and r["hybrid_xdomain_joint"] >= r["seven_b"]["xdomain_joint"] - 0.05}
+        r["pass"]["all"] = all(r["pass"].values())
+        G["G3"] = r
+    return G
+
+
 # ------------------------------------------------------------------ main
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -766,6 +856,7 @@ def main() -> int:
                  "calibration": E1["calibration"], "pr_curves": E1["pr_curves"]}
     E3 = e3(C, P)
     out["E3"] = {k: {kk: vv for kk, vv in v.items() if not kk.startswith("_")} for k, v in E3.items()}
+    E1_full, E3_full = E1, E3
     # paired position comparisons (clustered by base request): avg tool accuracy over rotations, mitigation vs R_id greedy
     pc = []
     for k, v in E3.items():
@@ -785,6 +876,8 @@ def main() -> int:
     ref7_dev = None
     devM = E1["methods"].get("7b:R_id:greedy")
     E4 = {"core": {}, "scale": {}}
+    global E4_CORRECT
+    E4_CORRECT = {}
     if ("7b", "main", "R_id") in C.dev_llm:
         d7 = [X.correct(X.outcome_x(llm_decide(C.row("7b", "main", "R_id", e["id"], dev=True), "greedy"), e)) for e in C.dev_core]
         ref7_dev = float(np.mean(d7))
@@ -818,6 +911,7 @@ def main() -> int:
             ref = E1["methods"]["7b:R_id:greedy"]["_correct"]
             cl = [e["provenance"]["pid"] for e in C.sets["core"]]
             E4["core"]["vs_7b"] = {k: X.paired_bootstrap(v["_correct"], ref, cl) for k, v in E4["core"]["selected_eval"].items()}
+            E4_CORRECT.update({k: v["_correct"] for k, v in E4["core"]["selected_eval"].items()})
             for k in E4["core"]["selected_eval"]:
                 E4["core"]["selected_eval"][k].pop("_correct", None)
         # registry sizes
@@ -904,6 +998,7 @@ def main() -> int:
         if len(ds) == 1 and not X.correct(X.outcome_x(b, e)):
             scr[f"{e['track']}:agree_against_label"] += 1
     out["label_screen"] = dict(sorted(scr.items()))
+    out["gates"] = gates(C, out, E1_full, E3_full, frozen["selected"] if a.split == "confirm" else None)
     if a.split == "confirm":
         out["frozen_selection_check"] = {"hybrid": {k: v for k, v in E4["core"].get("selected", {}).items()} == frozen.get("hybrid_selected"),
                                          "params": public(P) == frozen.get("params_dev_fit")}

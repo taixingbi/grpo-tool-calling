@@ -966,3 +966,56 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - retrieval → LLM and confidence-gated hybrids with 1.5B / 7B fallback.
 
 *Accepted.*
+
+**D-070 · 2026-12-25 · P1-E protocol freeze: selection rules, gates and statistics, fixed on dev before the sealed confirmation outputs are read.**
+- **Freeze record:** `results/P1E_protocol_freeze.json` (01:23 UTC). It holds:
+  - data hashes;
+  - sha256 of all 24 sealed confirm output files (1.5B window, 7B shared service, CPU);
+  - analysis-code hashes;
+  - every dev-fitted threshold and gate;
+  - the selections below.
+- **Confirm analysis guard:** `p1e_analyze.py --split confirm` refuses to run if a sealed hash changed or if the dev-derived selections differ from the frozen ones.
+- **Amendments recorded before unsealing (dev only):**
+  1. **Lexical shortcut:** the fresh sets do not remove it. BM25 top-1 equals the gold in 92–98% of std / similar / lex_trap dev tool items; only cross-domain (50%) and lex_low (78%) are lexically hard.
+     - **Cause:** the label-safety rule removes lexically competitive distractors.
+     - **Consequence:** lex_trap is reinterpreted as "lexically near" (provisional). A **lexically-hard stratum** is added: core tool items whose gold is not BM25's top-1, plus NO_CALL items whose top BM25 score passes the dev BM25 threshold. It serves LLM-vs-LLM comparisons only.
+  2. **The LR call gates** (8 parameters) are scored on dev by 5-fold cross-fitting.
+- **Selection rules** (implemented in `p1e_freeze.py`):
+  - **E1:** the 1.5B method with the highest dev core joint accuracy whose dev tool-call recall and correct-tool accuracy are each ≥ the baseline − 2 pp.
+    - **Primary baseline:** the stronger original 1.5B interface, native greedy (dev 78.1%). Routing greedy (72.6%) is the secondary baseline.
+    - **Selected:** `N_name_nc:thr_rc`, native template + explicit NO_CALL instruction + recall-constrained P(call) threshold 0.894.
+    - **Dev:** 87.0%, NO_CALL 74.0%, recall −0.9 pp, correct tool −1.9 pp.
+  - **E3:** the highest dev rotation joint accuracy with ≤ 5 prompts per request, a gap ≤ 40% of the baseline's, and average accuracy ≥ baseline − 1 pp.
+    - **Baseline:** routing greedy (dev gap 32 pp).
+    - **Selected:** 5-permutation majority vote of the thresholded routing router (`R_id:thr:vote5`): dev gap 2 pp, average tool accuracy 89.1% vs 78.2%, 5 prompts / 10 requests per routing.
+    - **Single-prompt alternative (reported):** native thresholded (`N_name:thr`).
+  - **E4:**
+    - **H_acc:** the highest dev accuracy with ≤ 50% 7B use.
+      - **Selected:** BM25 gate (direct top-1 if the BM25 top score ≥ 9.87, otherwise escalate) → 1.5B native + NO_CALL instruction, accepted if max(P(call), 1 − P(call)) ≥ 0.99 → otherwise 7B.
+      - **Dev:** 91.8% vs 7B 87.5%; 7B use 25%.
+    - **H_cost (reported):** the cheapest configuration within 1 pp of the dev 7B.
+    - **H_no7b (reported):** the best BM25 gate → 1.5B configuration.
+- **Gates on the confirm core composite** (targets set from the dev results above; they are not relaxed later):
+  - **G1 (vs native greedy):**
+    - (a) call-on-NO_CALL rate −15 pp or more, with the NO_CALL-accuracy CI above 0;
+    - (b) joint +3 pp or more, with the CI lower bound above 0;
+    - (c) tool-call recall drop ≤ 3 pp;
+    - (d) correct-tool accuracy drop ≤ 3 pp.
+  - **G2 (vs routing greedy, rotation items):**
+    - (a) first–last gap −50% or more, with the paired CI excluding 0;
+    - (b) average tool accuracy non-inferior (CI lower bound > −2 pp);
+    - (c) cost reported.
+  - **G3 (H_acc vs 7B):**
+    - (a) non-inferior (CI lower bound > −2 pp);
+    - (b) 7B use ≤ 50%;
+    - (c) illustrative cost below the 7B alone;
+    - (d) NO_CALL accuracy ≥ 7B − 5 pp;
+    - (e) cross-domain joint ≥ 7B − 5 pp.
+  - **Dev preview:** G1 and G2 pass; G3 fails (d) on dev (NO_CALL 83.9 vs 93.2%).
+- **Statistics:**
+  - paired cluster bootstrap (4,000 resamples, 95% percentile CI; clusters = source row, or base request for rotations);
+  - exact McNemar as secondary;
+  - Wilson CIs for single proportions;
+  - the three gates are separate pre-specified hypotheses, with no multiplicity adjustment.
+
+*Accepted.*
