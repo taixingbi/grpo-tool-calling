@@ -98,3 +98,26 @@ SFT's scale advantage is not explained by trained tools.
    - **Limits of the comparison:** that run used the Tool-ID prompt, so SFT − Kimi is **not a paired same-interface comparison.**
    - **Still,** the gap at K = 100 (≈ 11 pp) is too large to attribute to the interface alone; the 7B's own Tool-ID → name difference is +5 pp.
    - **Implication:** for registries of 50–100 tools the small router needs help, e.g. retrieval to a shortlist. The Baseline found BM25 top-k → LLM effective. Training at larger K is untested.
+
+## Matched-interface Kimi K3.1 run: registered protocol (D-083, before any request)
+
+**Approval:** approved by the user with a **$15 hard cap**. Identity: `research-user` (least-privilege policy `ToolRoutingKimiK31Invoke`). Implementation: bedrock-runtime `benchmarks/tool_routing` (`config_paper1.yaml`, split `scale`).
+
+**Items and interface:**
+- **Items:** the 1,500 Baseline scale items (300 requests × K = 5, 10, 20, 50, 100; P1-B confirm sha256 `46803f49`, track `scale`). These are the same items as `data/processed/pt/f_scale.jsonl`, used for the local routers.
+- **Interface:** **identical to the local routers**:
+  - the Paper 1 R_name prompt (tool names as identifiers, descriptions truncated at 400 characters, original candidate order);
+  - `parse_greedy` + `outcome`.
+
+**Comparisons:**
+- **Methods:** Kimi vs Base 1.5B, SFT (3 seeds, seed-averaged per item), GRPO (3 seeds), SFT → GRPO and the frozen 7B, all with matched predictions on these items.
+- **Statistics:** paired differences with 95% CIs from a **cluster bootstrap by underlying request** (300 clusters), per K and for all K pooled.
+- **Equivalence (pre-defined):** claimed only if the **90% clustered CI of the pooled difference lies within ±2 pp** (TOST, α = 0.05). Per-K differences are descriptive. A non-significant difference is not called equivalent.
+
+**Position sensitivity:**
+- **What it uses:** the gold-first / gold-last variants (`f_scale_position.jsonl`), run only with the budget left after the 1,500 items.
+- **Order:** K = 20 (420 items) first, then K = 100 if the remaining cap allows. Anything not run is reported as not run.
+
+**Preserved separately:** the earlier, unmatched Kimi scale numbers (D-080 run, Tool-ID prompt) stay in the tables as "descriptive, Tool-ID prompt".
+
+**Cost estimate:** $10.60 (dry run with the Paper 1 prompts; the measured Tool-ID-prompt run on these items cost $11.12).
