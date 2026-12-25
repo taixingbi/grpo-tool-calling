@@ -1,0 +1,475 @@
+{
+  "seed": 21001,
+  "counts_target": {
+    "std_seen": [
+      150,
+      300
+    ],
+    "std_unseen": [
+      150,
+      300
+    ],
+    "nc_irrelevant": [
+      100,
+      200
+    ],
+    "nc_removed": [
+      60,
+      120
+    ],
+    "nc_near_miss": [
+      60,
+      120
+    ],
+    "similar": [
+      100,
+      200
+    ],
+    "lex_low": [
+      80,
+      160
+    ],
+    "lex_trap": [
+      100,
+      200
+    ],
+    "equiv": [
+      60,
+      120
+    ],
+    "family": [
+      150,
+      300
+    ],
+    "scale": [
+      100,
+      200
+    ]
+  },
+  "provisional_tracks": [
+    "equiv",
+    "lex_trap",
+    "nc_near_miss"
+  ],
+  "core_tracks": [
+    "std",
+    "nc_irrelevant",
+    "nc_removed",
+    "similar",
+    "lex_low",
+    "family"
+  ],
+  "build_stats": {
+    "excluded_region_train": 25280,
+    "excluded_used_in_p1b": 8434,
+    "excluded_p1b_skeleton": 1067,
+    "excluded_region_excluded_train_template": 724,
+    "dropped_near_duplicate_of_p1b": 748,
+    "distractor_dropped_could_satisfy": 115,
+    "nc_removed_to_ambiguous": 31,
+    "nc_near_miss_to_ambiguous": 6,
+    "family_excluded_paper2_tool": 620
+  },
+  "eligible_rows": {
+    "family:confirm": 910,
+    "family:dev": 463,
+    "nc:confirm": 689,
+    "nc:dev": 342,
+    "seen:confirm": 2446,
+    "seen:dev": 1235,
+    "unseen:confirm": 710,
+    "unseen:dev": 370
+  },
+  "files": {
+    "dev": {
+      "path": "data/processed/paper1/bench_e/dev.jsonl",
+      "sha256": "285af5a064a06d752492fa7605a1f4de9b9d1c8150e8ffcb5a92cf9d13dede52",
+      "n": 1437,
+      "by_track_label": {
+        "ambiguous:no_call": 14,
+        "equiv:tool": 35,
+        "family:no_call": 43,
+        "family:tool": 59,
+        "lex_low:tool": 80,
+        "lex_trap:tool": 100,
+        "nc_irrelevant:no_call": 100,
+        "nc_near_miss:no_call": 57,
+        "nc_removed:no_call": 49,
+        "scale:no_call": 150,
+        "scale:tool": 350,
+        "similar:tool": 100,
+        "std:tool": 300
+      },
+      "by_source": {
+        "xlam60k": 1085,
+        "xlam_irrelevance": 156,
+        "when2call_train": 92,
+        "glaive_v2": 2,
+        "bfcl_simple_python": 12,
+        "bfcl_parallel": 4,
+        "bfcl_multiple": 5,
+        "bfcl_irrelevance": 12,
+        "bfcl_live_irrelevance": 16,
+        "bfcl_live_simple": 1,
+        "bfcl_live_multiple": 4,
+        "bfcl_live_parallel_multiple": 1,
+        "when2call_test": 47
+      },
+      "multi_gold": 35,
+      "k_distribution": {
+        "1": 65,
+        "2": 17,
+        "3": 10,
+        "4": 5,
+        "5": 104,
+        "8": 1,
+        "10": 935,
+        "20": 100,
+        "50": 100,
+        "100": 100
+      }
+    },
+    "confirm": {
+      "path": "data/processed/paper1/bench_e/confirm.jsonl",
+      "sha256": "7f157a735ca8a6d591db2dcc4abac69e4f7f7e7f02d2b17adc7204cb0703e706",
+      "n": 2908,
+      "by_track_label": {
+        "ambiguous:no_call": 23,
+        "equiv:tool": 77,
+        "family:no_call": 101,
+        "family:tool": 130,
+        "lex_low:tool": 160,
+        "lex_trap:tool": 200,
+        "nc_irrelevant:no_call": 200,
+        "nc_near_miss:no_call": 117,
+        "nc_removed:no_call": 100,
+        "scale:no_call": 300,
+        "scale:tool": 700,
+        "similar:tool": 200,
+        "std:tool": 600
+      },
+      "by_source": {
+        "xlam60k": 2177,
+        "xlam_irrelevance": 266,
+        "when2call_train": 231,
+        "glaive_v2": 3,
+        "bfcl_irrelevance": 21,
+        "bfcl_simple_python": 33,
+        "bfcl_multiple": 3,
+        "bfcl_parallel": 23,
+        "bfcl_parallel_multiple": 1,
+        "bfcl_live_irrelevance": 36,
+        "bfcl_live_multiple": 2,
+        "bfcl_live_simple": 5,
+        "bfcl_live_parallel": 1,
+        "bfcl_live_parallel_multiple": 1,
+        "when2call_test": 105
+      },
+      "multi_gold": 77,
+      "k_distribution": {
+        "1": 160,
+        "2": 28,
+        "3": 27,
+        "4": 7,
+        "5": 202,
+        "7": 4,
+        "8": 1,
+        "9": 2,
+        "10": 1877,
+        "20": 200,
+        "50": 200,
+        "100": 200
+      }
+    }
+  },
+  "independence": {
+    "dev_confirm_shared_skeletons": 0,
+    "shared_skeletons_with_p1b": 0,
+    "shared_pids_with_p1b": 0,
+    "paper2_reserved_rows_used": 0
+  },
+  "audit_packet": {
+    "n": 150,
+    "by_track": {
+      "ambiguous": 25,
+      "nc_removed": 20,
+      "nc_near_miss": 20,
+      "nc_irrelevant": 15,
+      "equiv": 15,
+      "lex_trap": 15,
+      "similar": 15,
+      "lex_low": 10,
+      "family": 10,
+      "std": 5
+    },
+    "item_ids_sha256": "c178854adfef2e9f84ab5a139c61969b81ee63b791bf1b331e264e886adbe2e4",
+    "path": "data/processed/paper1/audit/p1e_audit_packet.csv"
+  },
+  "xdomain": {
+    "seed": 31001,
+    "domains": {
+      "cloud_monitoring": "confirm",
+      "calendar": "dev",
+      "document_retrieval": "confirm",
+      "inventory": "dev",
+      "customer_support": "confirm",
+      "data_analytics": "confirm"
+    },
+    "tool_novelty": {
+      "get_cpu_utilization": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.158,
+        "novel_function": true
+      },
+      "get_memory_usage": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.118,
+        "novel_function": true
+      },
+      "list_active_alerts": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.188,
+        "novel_function": true
+      },
+      "acknowledge_alert": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.1,
+        "novel_function": true
+      },
+      "create_alert_rule": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.333,
+        "novel_function": false
+      },
+      "query_service_logs": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.267,
+        "novel_function": true
+      },
+      "get_service_uptime": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.188,
+        "novel_function": true
+      },
+      "silence_alerts": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.077,
+        "novel_function": true
+      },
+      "create_event": {
+        "name_in_registry": true,
+        "max_desc_jaccard": 0.6,
+        "novel_function": false
+      },
+      "find_free_slots": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.231,
+        "novel_function": true
+      },
+      "list_events": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.333,
+        "novel_function": false
+      },
+      "cancel_event": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.25,
+        "novel_function": true
+      },
+      "reschedule_event": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.3,
+        "novel_function": false
+      },
+      "set_out_of_office": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.133,
+        "novel_function": true
+      },
+      "get_timezone_offset": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.385,
+        "novel_function": false
+      },
+      "book_meeting_room": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.25,
+        "novel_function": true
+      },
+      "search_documents": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.176,
+        "novel_function": true
+      },
+      "get_document": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.333,
+        "novel_function": false
+      },
+      "summarize_document": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.273,
+        "novel_function": true
+      },
+      "list_recent_documents": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.167,
+        "novel_function": true
+      },
+      "share_document": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.167,
+        "novel_function": true
+      },
+      "get_document_versions": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.111,
+        "novel_function": true
+      },
+      "find_similar_documents": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.222,
+        "novel_function": true
+      },
+      "extract_tables": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.111,
+        "novel_function": true
+      },
+      "get_stock_level": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.143,
+        "novel_function": true
+      },
+      "reserve_stock": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.1,
+        "novel_function": true
+      },
+      "create_purchase_order": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.143,
+        "novel_function": true
+      },
+      "transfer_stock": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.273,
+        "novel_function": true
+      },
+      "list_low_stock_items": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.125,
+        "novel_function": true
+      },
+      "record_stock_adjustment": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.125,
+        "novel_function": true
+      },
+      "get_supplier_lead_time": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.222,
+        "novel_function": true
+      },
+      "lookup_product": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.222,
+        "novel_function": true
+      },
+      "create_ticket": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.167,
+        "novel_function": true
+      },
+      "get_ticket_status": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.286,
+        "novel_function": true
+      },
+      "escalate_ticket": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.125,
+        "novel_function": true
+      },
+      "issue_refund": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.154,
+        "novel_function": true
+      },
+      "lookup_order": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.25,
+        "novel_function": true
+      },
+      "search_help_articles": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.222,
+        "novel_function": true
+      },
+      "update_customer_email": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.286,
+        "novel_function": true
+      },
+      "send_customer_survey": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.125,
+        "novel_function": true
+      },
+      "run_sql_query": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.083,
+        "novel_function": true
+      },
+      "get_metric_summary": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.105,
+        "novel_function": true
+      },
+      "create_chart": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.133,
+        "novel_function": true
+      },
+      "list_datasets": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.125,
+        "novel_function": true
+      },
+      "describe_table": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.125,
+        "novel_function": true
+      },
+      "schedule_report": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.143,
+        "novel_function": true
+      },
+      "detect_anomalies": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.154,
+        "novel_function": true
+      },
+      "export_to_csv": {
+        "name_in_registry": false,
+        "max_desc_jaccard": 0.2,
+        "novel_function": true
+      }
+    },
+    "files": {
+      "dev": {
+        "path": "data/processed/paper1/bench_e/xdomain_dev.jsonl",
+        "sha256": "9d4d8a7c5e15b6c68394323598e4679c6dd01fd69b3c21df5c91b24ea2a6beed",
+        "n": 100,
+        "n_no_call": 20
+      },
+      "confirm": {
+        "path": "data/processed/paper1/bench_e/xdomain_confirm.jsonl",
+        "sha256": "9a2daf90c2d3655aadeb7ded75d2734d065b8e3c95af4ffb370e511f23100c96",
+        "n": 200,
+        "n_no_call": 40
+      }
+    }
+  }
+}

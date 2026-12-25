@@ -1,0 +1,5 @@
+# Paper 1 / P1-E window 1 (D-069): bge-m3 embeddings of the new P1-E texts, then frozen Qwen2.5-1.5B-Instruct served for
+# the P1-E prompt conditions (main, position, BM25 retrieval, scale, latency, regression, embedding retrieval). No training.
+# requires: data/processed/paper1/p1e_embed_texts.jsonl scripts/gpu/embed_bge.py scripts/gpu/serve_model.sh
+p1e_w1_embed|1200|.venv-gpu/bin/python scripts/gpu/embed_bge.py data/processed/paper1/p1e_embed_texts.jsonl runs/p1e_w1_embeddings.npz
+p1e_w1_serve_base|9000|bash scripts/gpu/serve_model.sh base base

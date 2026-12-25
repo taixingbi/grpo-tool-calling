@@ -928,3 +928,41 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Scope:** no SFT or GRPO was run, and Paper 2 / Paper 3 are not started.
 
 *Accepted.*
+
+**D-069 · 2026-12-25 · P1-E0: fresh evaluation sets, label-quality rules and sealed confirmation (before any P1-E method is run).**
+- **Why:** the P1-B confirm set was inspected in P1-C / P1-D. From now on it is a **historical benchmark and regression set** only. It is not changed, and no P1-E method is selected on it.
+- **Fresh sets** (`paper1-tool-routing/scripts/p1e_build.py`, freeze record `data/manifests/derived/paper1e_bench.json`):
+
+  | Set | Items | sha256 prefix |
+  |---|---:|---|
+  | dev | 1,437 | 285af5a0 |
+  | confirm | 2,908 | 7f157a73 |
+  | cross-domain dev (calendar, inventory) | 100 | 9d4d8a7c |
+  | cross-domain confirm (cloud monitoring, document retrieval, customer support, data analytics) | 200 | 9a2daf90 |
+
+  - **Independence:** 0 shared skeletons dev–confirm; 0 skeletons, pids or near duplicates (trigram Jaccard ≥ 0.6) shared with any P1-B split; 0 Paper 2 reserved rows.
+  - **Tracks:**
+    - core, the primary composite: std, nc_irrelevant, nc_removed, similar, lex_low, family;
+    - provisional, reported separately: nc_near_miss, lex_trap, equiv;
+    - also: scale, ambiguous, cross-domain.
+  - **Label checks:**
+    - a gold-removed NO_CALL is kept only if no remaining candidate could satisfy the request (heuristic `could_satisfy`); otherwise the item goes to `ambiguous`;
+    - equivalent tools are all accepted.
+  - **Human audit:** a 150-item stratified packet is prepared (local, gitignored). **No human labels exist**, so label-dependent findings are provisional.
+- **Correction to P1-B (found while building P1-E0):**
+  - **The leak:** the P1-B unseen-family track used original candidate sets that contain tool names from the Paper 2 tool group: 278 dev / 664 confirm items, 53 / 120 of them with such a gold tool. P1-B claimed that never happened.
+  - **Kept as is:** the P1-B results are left unchanged and remain valid as routing measurements.
+  - **For Paper 2:** the Paper 2 reservation must treat BFCL / When2Call-test / environment tool names that appear in P1-B items as exposed. The 10,327 reserved pool rows were never used.
+  - **Fresh sets:** they exclude every row with a reserved-group tool.
+- **Collection before the freeze, analysis after:**
+  - **One run:** LLM outputs for dev and confirm are collected in one GPU window, to keep downtime short.
+  - **Sealing:** confirm outputs are written to `sealed/` with their sha256 recorded when they are collected.
+  - **Analysis order:** the analysis reads only dev until the selection rules, thresholds, gates and statistics are frozen in D-070; then confirm is analysed once.
+- **Pre-declared method families (no training):**
+  - LLM prompt conditions R_id, R_id_nc, R_id_pn, R_name, RJ_name, N_name, N_id, N_name_nc (`routing/conditions.py`);
+  - each with unconstrained greedy and forced-choice decoding, plus first-token P(call);
+  - BM25 / embedding thresholds and margins;
+  - two-stage gates;
+  - retrieval → LLM and confidence-gated hybrids with 1.5B / 7B fallback.
+
+*Accepted.*

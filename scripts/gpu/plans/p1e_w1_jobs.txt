@@ -1,0 +1,10 @@
+# model|command (workstation): Paper 1 / P1-E window 1 (D-069). Order = priority; embedding-retrieval last.
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite main --conds R_id,R_id_nc,R_name,RJ_name,N_name,N_id,N_name_nc
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite rot --conds R_id,N_name
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite rot --conds R_id_pn --variants rot0,rot1,rot2,rot3,rot4,rot5,rot6,rot7,rot8,rot9 --tag rot_pn
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite ret_bm25 --conds R_id,N_name
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite scale --conds R_id,N_name
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite latency --conds R_id,N_name --latency
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite regress --conds R_id,N_name
+base|scp -q gpu-node-1:grpo-tool-calling/runs/p1e_w1_embeddings.npz data/processed/paper1/p1e_embeddings.npz </dev/null && .venv/bin/python -I paper1-tool-routing/scripts/p1e_items.py --emb data/processed/paper1/embeddings.npz,data/processed/paper1/p1e_embeddings.npz --only ret_emb
+base|.venv/bin/python -I paper1-tool-routing/scripts/p1e_llm.py --model base --out-dir results/paper1_runs/p1e/w1 --suite ret_emb --conds R_id,N_name
