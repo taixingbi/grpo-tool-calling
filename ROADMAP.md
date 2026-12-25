@@ -1,14 +1,16 @@
 # Roadmap
 
-## Current roadmap (D-065, 2026-12-24): three papers
+## Current roadmap (D-072, 2026-12-25): Baseline + two papers
 
-| Paper | Scope | Status |
+| Unit | Scope | Status |
 |---|---|---|
-| **1. Specialized Tool Routing** | request + tool registry → `NO_CALL` or one Tool ID; dataset audit, frozen benchmark (seen / unseen tools, unseen families, hard distractors, K = 5–100), baselines (lexical, embedding, supervised reference, frozen 1.5B / 7B LLMs), robustness, latency and cost | **Active**: [PAPER1_RESEARCH_PLAN.md](reports/PAPER1_RESEARCH_PLAN.md), [P1_progress_report.md](reports/P1_progress_report.md), [P1E_final_comparison.md](reports/P1E_final_comparison.md). P1-E done (D-071): CONDITIONAL GO for the manuscript, pending (1) human audit of the 150-item label packet and (2) replication on a second frozen model family |
-| 2. Tool-routing post-training | Base vs SFT, Base vs GRPO, SFT vs SFT + GRPO on the Paper 1 benchmark's reserved split | Not started; **needs approval**. Evaluation data reserved (D-066) |
-| 3. Online continual learning for routing | human feedback, tool reselection, dynamic registration, continual SFT / GRPO, forgetting, drift detection, regression testing, versioning / rollback | Not started; **needs approval** |
+| Baseline — Tool Routing Baseline (formerly Paper 1) | routing benchmark; BM25 / embedding / frozen-LLM routing; NO_CALL calibration; position bias; scalability; exploratory hybrids; latency and cost | **Complete** (D-071): [BASELINE_final_summary.md](reports/BASELINE_final_summary.md). Not extended further |
+| **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (formerly Paper 2) | base vs SFT vs GRPO vs SFT → GRPO on an independent single-decision routing partition (seen / unseen tools, unseen request families, hard distractors, NO_CALL) | **Active** (D-073 onward): [paper1-post-training/](paper1-post-training), [PT_progress_report.md](reports/PT_progress_report.md) |
+| Paper 2 — Online Continual Learning for Tool Routing (formerly Paper 3) | feedback, online updates, new tools, drift, forgetting, regression prevention | Planned, **not started**: [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) |
 
-## Archived: agent-execution line (Phases 0–4H)
+Naming map: [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md). Repository index: [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md).
+
+## Archived: Historical Agent Execution Research (Phases 0–4H)
 
 Historical research outside the Paper 1 scope. Preserved unchanged and reproducible. Each phase below was started only after the previous one had been reviewed and approved.
 

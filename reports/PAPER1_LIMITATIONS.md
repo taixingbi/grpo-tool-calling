@@ -1,3 +1,5 @@
+> **Naming (D-072):** "Paper 1" in this document means the work now called the **Baseline** (tool-routing baseline; complete). It is preparatory work, not a standalone paper. The current Paper 1 is post-training: [paper1-post-training/](../paper1-post-training).
+
 # Paper 1 — Limitations (as of P1-E, D-071)
 
 ## Labels and evaluation data

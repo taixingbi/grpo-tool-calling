@@ -1059,3 +1059,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - the P1-B family-track reservation leak (D-069).
 
 *Accepted.*
+
+**D-072 · 2026-12-25 · Naming migration: one preparatory stage (Baseline) and two papers.**
+- **New names:**
+
+  | Old name | New name |
+  |---|---|
+  | Paper 1 (specialized tool routing) | **Baseline — Tool Routing Baseline** (complete, preparatory, not a standalone paper; not extended) |
+  | Paper 2 (post-training) | **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (active) |
+  | Paper 3 | **Paper 2 — Online Continual Learning for Tool Routing** (planned, not started) |
+  | Phases 0–4H | **Historical Agent Execution Research** (archived) |
+
+- **What was kept unchanged:**
+  - **Physical layout and identifiers:** no files, experiment IDs (P1-A … P1-E5, P0 … P4H), hashes, decision records or Git history were changed or moved.
+  - **The Baseline code stays in `paper1-tool-routing/`.** The D-070 freeze pins its code hashes by path, and scripts derive the repository root from their location.
+- **What was added:**
+  - index directories: `baseline/`, `paper1-post-training/`, `paper2-online-continual-learning/`, `archive/historical-agent-execution/`;
+  - `REPOSITORY_INDEX.md` and `reports/MIGRATION_MAP.md`;
+  - status banners on the former Paper 1 drafts and on the agent-execution paper drafts.
+- **Archived:** the unfinished `PROJECT_FINAL_EVIDENCE.md` draft is moved to the archive and marked INCOMPLETE.
+- **The former "Paper 2 reservation" is treated as partially exposed** (D-069). The new Paper 1 evaluation partition is rebuilt independently (D-073).
+- **New Paper 1 identifiers:** PT-A to PT-E.
+
+*Accepted.*

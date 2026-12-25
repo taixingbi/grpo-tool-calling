@@ -1,3 +1,5 @@
+> **Naming (D-072):** "Paper 1" in this document means the work now called the **Baseline** (tool-routing baseline; complete). It is preparatory work, not a standalone paper. The current Paper 1 is post-training: [paper1-post-training/](../paper1-post-training).
+
 # Paper 1 — Specialized Tool Routing: research plan
 
 **Decision:** D-065 (roadmap reset) and D-066 (frozen benchmark and protocol). **Workspace:** [`paper1-tool-routing/`](../paper1-tool-routing).

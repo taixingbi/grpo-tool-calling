@@ -14,15 +14,18 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Status (2026-12-24): roadmap reset (D-065).** The project is now organised as three papers:
+**Status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md).
 
-1. **Specialized Tool Routing** (request + tool registry → `NO_CALL` or one Tool ID). **Active.** See [paper1-tool-routing/](paper1-tool-routing) and [PAPER1_RESEARCH_PLAN.md](reports/PAPER1_RESEARCH_PLAN.md).
-2. Tool-routing post-training (Base vs SFT vs GRPO). Future; needs approval.
-3. Online continual learning for routing. Future; needs approval.
+| Unit | Status | Where |
+|---|---|---|
+| **Paper 1 — Tool Routing Post-Training with SFT and GRPO** (formerly "Paper 2"): can post-training improve a small LLM's routing accuracy, NO_CALL decisions and generalization? Base vs SFT vs GRPO vs SFT + GRPO | **active** | [paper1-post-training/](paper1-post-training) |
+| Baseline — Tool Routing Baseline (formerly "Paper 1"): benchmark, lexical / embedding / frozen-LLM routing, NO_CALL calibration, position, scalability, exploratory hybrids, cost | complete (preparatory, not a paper) | [baseline/](baseline), [summary](reports/BASELINE_final_summary.md) |
+| Paper 2 — Online Continual Learning for Tool Routing (formerly "Paper 3") | planned, not started | [paper2-online-continual-learning/](paper2-online-continual-learning) |
+| Historical Agent Execution Research (Phases 0–4H) | archived | [archive/historical-agent-execution/](archive/historical-agent-execution) |
 
-**Archived:** Phases 0–4H below (agent execution: argument filling, multi-step execution, retry, termination calibration, controllers) are preserved as **historical research outside the Paper 1 scope**. Their code, reports and results are unchanged and reproducible. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
+**Archived:** Phases 0–4H below (agent execution: argument filling, multi-step execution, retry, termination calibration, controllers) are preserved as **Historical Agent Execution Research**, outside the current scope. Their code, reports and results are unchanged and reproducible. See [ROADMAP.md](ROADMAP.md) and [DECISIONS.md](DECISIONS.md).
 
-**Paper 1 initial results** (frozen benchmark: 4,100 confirm requests over seen / unseen tools, unseen request families and hard distractors, plus K = 5–100 scale sets; D-066 / D-068):
+**Baseline results** (formerly "Paper 1 initial results"; frozen benchmark: 4,100 confirm requests over seen / unseen tools, unseen request families and hard distractors, plus K = 5–100 scale sets; D-066 / D-068):
 - **Frozen Qwen2.5-7B (zero-shot):** **83.4%** joint routing accuracy, best uncontaminated (+5.9 pp vs BM25).
 - **BM25 (CPU, about 0.07 ms):** 77.5%.
 - **Frozen Qwen2.5-1.5B:** 67.6% with a routing prompt and 76.4% in its native tool-calling format. It over-calls (NO_CALL accuracy 43%) and is strongly position-biased (37-pp swing).
@@ -30,17 +33,17 @@ The focus is training and evaluation, not a new agent framework.
 
 Details: [P1_progress_report.md](reports/P1_progress_report.md).
 
-**Paper 1, P1-E** (fresh sealed benchmark, 1,491 core confirm requests + cross-domain set; protocol frozen before unsealing; D-069 to D-071):
+**Baseline, P1-E** (fresh sealed benchmark, 1,491 core confirm requests + cross-domain set; protocol frozen before unsealing; D-069 to D-071):
 - **Calibration:** calibrating the frozen 1.5B's call decision (native format + NO_CALL instruction + dev-fitted P(call) threshold) raises NO_CALL accuracy by 33 pp and joint accuracy by 6.6 pp (83.4%). Correct-tool accuracy drops 3.2 pp, so gate G1 fails by 0.2 pp.
 - **Native vs routing:** the native-format advantage is entirely the **identifier**. Writing tool names instead of opaque IDs adds +10.7 pp; schema and chat template add nothing.
 - **Position:** the 42-pp last-position collapse is specific to opaque IDs. 5-permutation voting removes it (G2 passes); name-based / native interfaces avoid it.
 - **Hybrid:** BM25 → 1.5B → 7B beats the 7B (89.6 vs 85.9%, +3.8 [+2.0, +5.4]) with 26% 7B use and about 55% lower illustrative cost, but loses 12 pp of NO_CALL accuracy (G3 fails). BM25 top-3 → 7B keeps 92–95% from K = 5 to 100.
 - **Cross-domain (synthetic):** BM25 51.5% (17% on paraphrases); 7B 82.0%; the best 1.5B variants 76–78%.
-- **Decision:** CONDITIONAL GO for manuscript preparation, pending a human label audit and a second model family.
+- **Outcome:** the Baseline is complete (D-071, D-072). It is not a standalone paper; its findings and open label / model-family questions carry into Paper 1.
 
 Details: [P1E_final_comparison.md](reports/P1E_final_comparison.md).
 
-> Everything from here down to "Paper 1" is the archived agent-execution line (Phases 0–4H).
+> Everything from here down to "Baseline" is the archived Historical Agent Execution Research (Phases 0–4H).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
 
@@ -206,7 +209,7 @@ bash scripts/p4g_window_local.sh w1 scripts/gpu/plans/p4g_w1.plan 150 scripts/gp
 python scripts/p4g_compare.py                                            # D-061 gates -> results/P4G_comparison.json
 ```
 
-## Paper 1 — specialized tool routing (active)
+## Baseline — tool routing baseline (complete; code in `paper1-tool-routing/`)
 
 ```bash
 python paper1-tool-routing/scripts/p1a_convert_audit.py   # P1-A: dataset audit + standard routing pool (CPU)

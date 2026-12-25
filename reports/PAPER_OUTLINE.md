@@ -1,3 +1,5 @@
+> **Status: historical draft (Historical Agent Execution Research, Phases 0–4H; archived by D-065, renamed in D-072).** Not part of the current papers.
+
 # Paper outline — Agent Tool Calling Post-Training with SFT and GRPO
 
 **Working title** (kept): *Agent Tool Calling Post-Training with SFT and GRPO*.

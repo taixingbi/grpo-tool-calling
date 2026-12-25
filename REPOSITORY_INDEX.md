@@ -1,0 +1,25 @@
+# Repository index
+
+| Research unit | Status | Index | Code | Reports | Results | Decisions |
+|---|---|---|---|---|---|---|
+| **Paper 1 — Tool Routing Post-Training (SFT, GRPO)** | **active** | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
+| Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
+| Paper 2 — Online Continual Learning | planned | [paper2-online-continual-learning/README.md](paper2-online-continual-learning/README.md) | — | [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) | — | — |
+| Historical Agent Execution Research (Phases 0–4H) | archived | [archive/historical-agent-execution/README.md](archive/historical-agent-execution/README.md) | `src/`, `scripts/p1_*`–`p4h_*`, `configs/` | `reports/P0_*` … `P4H_*` | `results/` (phase files) | D-001 to D-064, D-067 |
+
+**Shared infrastructure:**
+
+| Path | Contents |
+|---|---|
+| `scripts/gpu/` | window drivers, serving, embedding |
+| `scripts/p4g_window_local.sh` | workstation side of a GPU window |
+| `scripts/check_artifacts.py` | publication guard |
+| `src/inference/` | vLLM client |
+| `tests/` | all units |
+
+**Data:**
+- `data/raw/` (sources, gitignored)
+- `data/processed/` (derived, gitignored)
+- `data/manifests/` (committed hashes and counts)
+
+**Naming history:** [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md).

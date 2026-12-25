@@ -1,3 +1,5 @@
+> **Status: historical draft (Historical Agent Execution Research, Phases 0–4H; archived by D-065, renamed in D-072).** Not part of the current papers.
+
 # Reproducibility checklist
 
 **Scope:** the whole project, Phases 0 to 4-H. For each item: what is pinned, where it is recorded, and what can and cannot be reproduced from the public repository.

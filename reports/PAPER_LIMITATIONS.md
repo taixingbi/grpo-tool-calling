@@ -1,3 +1,5 @@
+> **Status: historical draft (Historical Agent Execution Research, Phases 0–4H; archived by D-065, renamed in D-072).** Not part of the current papers.
+
 # Paper limitations
 
 **Scope:** the whole project, Phases 0 to 4-H. Each limitation says what it affects and how the paper should word claims because of it. Phase-specific details are in the phase reports.
