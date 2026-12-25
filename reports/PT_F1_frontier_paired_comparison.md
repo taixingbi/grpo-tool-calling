@@ -76,6 +76,26 @@ The same wording applies to GRPO, SFT → GRPO and the 7B.
 3. run `python -m benchmarks.tool_routing.runner --config benchmarks/tool_routing/config_paper1.yaml --split confirm --yes`;
 4. run `pt_f_analyze.py --kimi-confirm <run_dir>`.
 
+### 2.1b Status after the user's approval (2026-12-25)
+
+**Approval:** the user approved the run with a **$10 hard cap**, now set in `config_paper1.yaml`. The dry run gives an estimate of $6.13 for 1,688 requests.
+
+**Identity still missing:** `research-user` still has no `bedrock:InvokeModel`. The least-privilege policy and setup instructions are in bedrock-runtime `docs/iam/` (commit `19d4505`) and await the user's approval / application. Root and admin identities are not used.
+
+**Composition check (1,688 vs 1,388):**
+- **Total:** the confirm split has **1,688 items = 1,388 primary + 300 hard**.
+
+  | Track | Items |
+  |---|---:|
+  | Seen tools | 400 |
+  | Unseen tools | 500 |
+  | NO_CALL | 400 |
+  | Unseen families (44 tool + 44 NO_CALL) | 88 |
+  | **Primary composite** | **1,388** |
+  | Hard (provisional labels) | 300 |
+
+- **Reporting:** the primary composite is the pre-registered headline metric. Hard items are reported separately. Kimi is run on **all 1,688**, and both subsets are reported.
+
 ### 2.2 Local methods on identical items (measured; Kimi column pending)
 
 See §2 of [PT_final_evidence_summary.md](PT_final_evidence_summary.md) and `results/PT_F_comparison.json`.
