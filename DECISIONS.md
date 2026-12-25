@@ -1170,3 +1170,18 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Scope:** Paper 2 is not started.
 
 *Accepted.*
+
+**D-077 · 2026-12-25 · Paper 1 window 3: descriptive secondary metrics (protocol §4; no gate, no selection).**
+- **Window:** one short window; downtime 207 s; restore verified.
+- **Candidate order:** on test seen / unseen-tool items with the gold moved first vs last:
+
+  | Arm | Gap, seen (pp) | Gap, unseen (pp) |
+  |---|---:|---:|
+  | Base (R_name) | +21.0 | +22.8 |
+  | SFT | −0.6 | −0.8 (CIs include 0) |
+  | GRPO-C, 150 / 300 steps | +8.2 / +5.4 | +7.3 / +6.2 |
+
+- **Single-stream P50:** base 77 ms; LoRA adapters 83–85 ms (unmerged serving overhead).
+- **Results:** `results/PT_secondary_position_latency.json`.
+
+*Accepted.*

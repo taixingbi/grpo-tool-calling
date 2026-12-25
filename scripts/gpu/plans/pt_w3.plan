@@ -1,0 +1,4 @@
+# Paper 1 (post-training) window 3: descriptive secondary metrics only (protocol section 4: candidate-order robustness and
+# inference latency of the selected arms; no gate, no selection). Base + selected SFT / GRPO-C / C-ext adapters.
+# requires: ckpt/pt/sft/selected/adapter_model.safetensors ckpt/pt/grpoC/step150/adapter_model.safetensors ckpt/pt/grpoC/step300/adapter_model.safetensors scripts/gpu/serve_lora.sh
+pt_w3_serve|1500|bash scripts/gpu/serve_lora.sh base base sftsel=ckpt/pt/sft/selected gC150=ckpt/pt/grpoC/step150 gC300=ckpt/pt/grpoC/step300

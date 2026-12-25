@@ -1,0 +1,137 @@
+{
+ "position_gold_first_vs_last": {
+  "base": {
+   "seen_tool": {
+    "gold_first": 0.992,
+    "gold_last": 0.782,
+    "gap": {
+     "delta": 0.21,
+     "ci95": [
+      0.176,
+      0.246
+     ],
+     "n_items": 500,
+     "n_clusters": 500
+    }
+   },
+   "unseen_tool": {
+    "gold_first": 0.995,
+    "gold_last": 0.7667,
+    "gap": {
+     "delta": 0.2283,
+     "ci95": [
+      0.195,
+      0.2617
+     ],
+     "n_items": 600,
+     "n_clusters": 600
+    }
+   }
+  },
+  "sftsel": {
+   "seen_tool": {
+    "gold_first": 0.984,
+    "gold_last": 0.99,
+    "gap": {
+     "delta": -0.006,
+     "ci95": [
+      -0.016,
+      0.002
+     ],
+     "n_items": 500,
+     "n_clusters": 500
+    }
+   },
+   "unseen_tool": {
+    "gold_first": 0.97,
+    "gold_last": 0.9783,
+    "gap": {
+     "delta": -0.0083,
+     "ci95": [
+      -0.0217,
+      0.005
+     ],
+     "n_items": 600,
+     "n_clusters": 600
+    }
+   }
+  },
+  "gC150": {
+   "seen_tool": {
+    "gold_first": 0.99,
+    "gold_last": 0.908,
+    "gap": {
+     "delta": 0.082,
+     "ci95": [
+      0.058,
+      0.11
+     ],
+     "n_items": 500,
+     "n_clusters": 500
+    }
+   },
+   "unseen_tool": {
+    "gold_first": 0.9867,
+    "gold_last": 0.9133,
+    "gap": {
+     "delta": 0.0733,
+     "ci95": [
+      0.0533,
+      0.095
+     ],
+     "n_items": 600,
+     "n_clusters": 600
+    }
+   }
+  },
+  "gC300": {
+   "seen_tool": {
+    "gold_first": 0.988,
+    "gold_last": 0.934,
+    "gap": {
+     "delta": 0.054,
+     "ci95": [
+      0.034,
+      0.076
+     ],
+     "n_items": 500,
+     "n_clusters": 500
+    }
+   },
+   "unseen_tool": {
+    "gold_first": 0.99,
+    "gold_last": 0.9283,
+    "gap": {
+     "delta": 0.0617,
+     "ci95": [
+      0.0433,
+      0.0817
+     ],
+     "n_items": 600,
+     "n_clusters": 600
+    }
+   }
+  }
+ },
+ "latency_single_stream": {
+  "base": {
+   "n": 100,
+   "p50_ms": 76.9,
+   "p95_ms": 97.6,
+   "p99_ms": 111.2
+  },
+  "sftsel": {
+   "n": 100,
+   "p50_ms": 84.9,
+   "p95_ms": 108.9,
+   "p99_ms": 122.2
+  },
+  "gC300": {
+   "n": 100,
+   "p50_ms": 83.0,
+   "p95_ms": 107.4,
+   "p99_ms": 120.4
+  }
+ },
+ "note": "descriptive secondary metrics (protocol section 4); window 3; no gate; R_name; test seen/unseen tool items with the gold moved to the first or last of 10 positions"
+}

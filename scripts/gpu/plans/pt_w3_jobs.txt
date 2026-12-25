@@ -1,0 +1,3 @@
+# model|command (workstation): Paper 1 window 3 (descriptive position robustness and latency)
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w3 --items data/processed/pt/test_position.jsonl --cond R_name --models base,sftsel,gC150,gC300 --tag position
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w3 --items data/processed/pt/latency100.jsonl --cond R_name --models base,sftsel,gC300 --tag latency --workers 1

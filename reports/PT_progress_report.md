@@ -74,7 +74,11 @@ Details: [PT_sft_results.md](PT_sft_results.md), [PT_grpo_results.md](PT_grpo_re
 
 Total ≈ 2.8 GPU-hours of training on one RTX 3090. Peak memory 23.9 GB (SFT) / 22.2 GB (GRPO); temperature ≤ 77 °C.
 
-**Restores:** both verified (health 200, 7B listed, test inference answered). gpu-node-2 was never contacted.
+**Window 3** (position robustness and latency, descriptive): **207 s** downtime.
+
+**Secondary result:** SFT removes the base model's 21–23-pp last-position bias (gap −0.6 / −0.8 pp). GRPO reduces it to 5–6 pp. See [PT_comparison.md](PT_comparison.md) §5.
+
+**Restores:** all verified (health 200, 7B listed, test inference answered). gpu-node-2 was never contacted.
 
 **7B reference:** ran read-only on the shared service at 6 concurrent requests (≈ 12 min).
 
@@ -82,5 +86,5 @@ Total ≈ 2.8 GPU-hours of training on one RTX 3090. Peak memory 23.9 GB (SFT) /
 
 1. **Recommended next experiment:** **3 seeds each of SFT (arm B) and GRPO from base (arm C) at matched compute**, plus **a longer GRPO-from-base run** (for example 1,000 steps) on the same frozen partition and protocol. It would establish seed variance and whether GRPO alone can reach SFT.
 2. **Why GRPO after SFT adds nothing:** run a human audit of SFT's residual errors (are they label noise or ambiguity?) and the stratified label audit.
-3. **Candidate-order robustness of the trained arms:** the Baseline showed a 42-pp position effect for opaque IDs.
+3. **Position robustness:** measured for the trained arms in window 3. It remains open whether GRPO from base removes the bias with longer training.
 4. **A second frozen model family** for generality.

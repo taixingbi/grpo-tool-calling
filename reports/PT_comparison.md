@@ -104,11 +104,36 @@
 |---|---|
 | Window-2 arms | C-ext and D2 were added after window 1 (D-075), on dev and training-log evidence only, before any test output was read. They are reported as secondary, outside the Holm family. |
 | Dev shortfalls | dev unseen-tool (161), hard (75) and family (101) are smaller than targeted. Test is complete. |
-| Not run | candidate-order robustness of the trained arms; single-stream latency of the trained arms; multiple seeds |
+| Not run | multiple seeds; position robustness of arm D (its adapter sits on the merged SFT model; its test accuracy equals SFT's) |
 
-**Inference cost:** the trained arms have the base model's inference cost. LoRA adapters merged or served by vLLM ran at 76 req/s batched, the same as the base (57–75 req/s).
+## 5. Secondary: candidate-order robustness and latency (window 3, descriptive, no gate)
 
-## 5. Reproduce
+**Data:** [`results/PT_secondary_position_latency.json`](../results/PT_secondary_position_latency.json). Test seen- and unseen-tool items (1,100), each shown with the gold first and with the gold last of the 10 candidates, otherwise identical.
+
+| Arm | Seen: gold first / last | Gap (pp, 95% CI) | Unseen: gold first / last | Gap (pp, 95% CI) |
+|---|---|---|---|---|
+| Base | 99.2 / 78.2 | **+21.0** [+17.6, +24.6] | 99.5 / 76.7 | **+22.8** [+19.5, +26.2] |
+| **SFT** | 98.4 / 99.0 | **−0.6** [−1.6, +0.2] | 97.0 / 97.8 | **−0.8** [−2.2, +0.5] |
+| GRPO, 150 steps | 99.0 / 90.8 | +8.2 [+5.8, +11.0] | 98.7 / 91.3 | +7.3 [+5.3, +9.5] |
+| GRPO, 300 steps | 98.8 / 93.4 | +5.4 [+3.4, +7.6] | 99.0 / 92.8 | +6.2 [+4.3, +8.2] |
+
+- **The frozen 1.5B keeps a strong last-position bias** even with tool names (about 22 pp).
+- **SFT removes it.** Its training candidates were shuffled per example.
+- **GRPO reduces it by about two thirds** at 300 steps.
+
+**Single-stream latency** (100 requests, one RTX 3090, vLLM):
+
+| Arm | P50 | P95 | P99 |
+|---|---:|---:|---:|
+| Base | 77 ms | 98 ms | 111 ms |
+| SFT adapter | 85 ms | 109 ms | 122 ms |
+| GRPO adapter | 83 ms | 107 ms | 120 ms |
+
+- **LoRA serving overhead:** about 8 ms, because the adapters are unmerged.
+- **Merged weights** (as used for arm D) have the base model's cost.
+- **Batched throughput:** 71–81 req/s for all arms.
+
+## 6. Reproduce
 
 ```bash
 python paper1-post-training/data/pt_build.py && python paper1-post-training/data/pt_audit.py
