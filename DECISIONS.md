@@ -1283,3 +1283,37 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not resumed:** no training without the user's decision.
 
 *Accepted (pending the user's decision on continuation).*
+
+**D-081 · 2026-12-25 · Paper 1 PT-F round: paired frontier comparison (blocked), scalability, automated failure analysis, accuracy–latency–cost. No training.**
+- **Kimi K3.1 on the Paper 1 confirm split: NOT RUN.**
+  - **Identity:** the default AWS identity is root (forbidden this round); the `research-user` IAM user lacks `bedrock:InvokeModel`; the admin role is not least-privilege.
+  - **Budget:** no new budget was authorised.
+  - **Ready:** the protocol (`PT_F1`), the R_name interface in bedrock-runtime (`4b36c4b`) and `config_paper1.yaml` (budget 0); dry-run estimate $6.13.
+- **Hygiene:** bedrock-runtime `models.json` was sanitised (`ca963bf`). The historical exposure is documented in `SECURITY_NOTES.md`; history was not rewritten.
+- **Window F1** (inference only): downtime 1,233 s; release signals succeeded first time (the driver now retries); restore verified twice; gpu-node-2 not contacted.
+- **Scale benchmark (P1-B):**
+  - no request-level overlap with Paper 1 training;
+  - half the gold tools were trained.
+
+  | Method | K = 5 | K = 100 |
+  |---|---:|---:|
+  | SFT (3 seeds) | 86.6 | 71.9 |
+  | 7B | 85.3 | 68.0 |
+  | Base | 76.7 | 50.7 |
+  | Kimi (Tool-ID prompt, descriptive) | 89.3 | 82.7 |
+
+  - **SFT − 7B, all K:** +3.0 [+0.6, +5.5].
+  - **Position collapse at K = 100:** base +51 pp; SFT none.
+- **Paper 1 confirm vs the 7B:** SFT +2.8 [+1.7, +3.9]; GRPO 0.0.
+- **Perturbations:** under name masking SFT −0.9 pp vs base −15.5; under lexical-overlap removal SFT −5.0 vs 7B −9.9.
+- **Labels:** 12 possibly ambiguous NO_CALL labels, provisional.
+- **Efficiency:**
+  - **Latency, SFT vs Kimi (same 200 items):** 118 vs 661 ms P50.
+  - **Cost per 1,000 decisions:** $0.0066 (assumed $0.50 / GPU-h at 30% utilisation) vs $3.63–7.42 (estimated).
+  - **Pareto set:** {Base, SFT}.
+- **Recommendation:**
+  - **CONDITIONAL GO** for the manuscript (efficient specialised routing; GRPO as a negative result).
+  - **Blocking:** the paired Kimi run.
+  - **Not started:** no training, Granite, annotation or Paper 2 without the user's decision.
+
+*Accepted (pending review).*

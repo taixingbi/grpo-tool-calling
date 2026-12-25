@@ -27,3 +27,13 @@
 ## External repository
 
 `bedrock-runtime` (private; canonical name; `benchmark-bedrock` appears to be its former name): the Bedrock Converse runtime and benchmarks. `benchmarks/tool_routing/` runs a frozen Bedrock model on the Baseline P1-B benchmark, importing the prompt, scorer and frozen data from this repository (D-080).
+
+## Paper 1 evaluation round PT-F (D-081)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/PT_F1_frontier_paired_comparison.md` (protocol + blocker), `PT_F2_candidate_scalability.md`, `PT_F3_automated_failure_analysis.md`, `PT_F4_accuracy_latency_cost.md`, `PT_final_evidence_summary.md`, `PT_manuscript_outline.md` |
+| Results | `results/PT_F_comparison.json` (aggregates), `results/PT_F2_scale_audit.json` |
+| Code | `paper1-post-training/data/pt_f2_scale_audit.py`, `pt_f_items.py`; `paper1-post-training/eval/pt_f_analyze.py` |
+| Figures | `reports/figures/pt_f_scalability.svg`, `pt_f_accuracy_cost.svg` |
+| Deferred audit | `paper1-post-training/annotation/pt_f_flags.json` (ids only) |
