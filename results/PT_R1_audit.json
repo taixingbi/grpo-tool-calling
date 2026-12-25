@@ -1,0 +1,946 @@
+{
+ "decision": "D-078",
+ "note": "descriptive audit of the opened test split; no selection",
+ "distributions": {
+  "test": {
+   "track_label": {
+    "family:no_call": 186,
+    "family:tool": 214,
+    "hard:tool": 400,
+    "nocall:no_call": 500,
+    "seen_tool:tool": 500,
+    "unseen_tool:tool": 600
+   },
+   "nocall_kind": {
+    "family:irrelevant": 186,
+    "nocall:gold_removed": 200,
+    "nocall:irrelevant": 300
+   },
+   "unseen_func_tier": {
+    "near": 251,
+    "novel": 165,
+    "alias": 184
+   },
+   "unseen_name_similar": 229,
+   "k": {
+    "1": 241,
+    "2": 61,
+    "3": 46,
+    "4": 16,
+    "5": 17,
+    "6": 1,
+    "7": 5,
+    "8": 6,
+    "9": 4,
+    "10": 2003
+   },
+   "lexical_router_acc_tool_items": {
+    "seen_tool": 0.944,
+    "unseen_tool": 0.9533,
+    "family": 0.8551,
+    "hard": 0.2125
+   }
+  },
+  "confirm": {
+   "track_label": {
+    "family:no_call": 44,
+    "family:tool": 44,
+    "hard:tool": 300,
+    "nocall:no_call": 400,
+    "seen_tool:tool": 400,
+    "unseen_tool:tool": 500
+   },
+   "nocall_kind": {
+    "family:irrelevant": 44,
+    "nocall:gold_removed": 160,
+    "nocall:irrelevant": 240
+   },
+   "unseen_func_tier": {
+    "alias": 157,
+    "near": 229,
+    "novel": 114
+   },
+   "unseen_name_similar": 230,
+   "k": {
+    "1": 63,
+    "2": 13,
+    "3": 7,
+    "4": 2,
+    "5": 2,
+    "10": 1601
+   },
+   "lexical_router_acc_tool_items": {
+    "seen_tool": 0.975,
+    "unseen_tool": 0.936,
+    "family": 0.7955,
+    "hard": 0.22
+   },
+   "region": {
+    "family:reserved": 88,
+    "hard:reserved": 150,
+    "hard:train_region": 150,
+    "nocall:reserved": 161,
+    "nocall:train_region": 239,
+    "seen_tool:reserved": 305,
+    "seen_tool:train_region": 95,
+    "unseen_tool:reserved": 500
+   }
+  }
+ },
+ "arms_on_test": {
+  "A_base": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.92,
+    "ci95": [
+     0.8955,
+     0.9391
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9135,
+    "ci95": [
+     0.8825,
+     0.9368
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.9348,
+    "ci95": [
+     0.8895,
+     0.9623
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.9348,
+    "ci95": [
+     0.8895,
+     0.9623
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9163,
+    "ci95": [
+     0.8755,
+     0.9446
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9091,
+    "ci95": [
+     0.8554,
+     0.9441
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.8,
+    "ci95": [
+     0.7511,
+     0.8413
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.83,
+    "ci95": [
+     0.7718,
+     0.8757
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9534,
+    "ci95": [
+     0.9304,
+     0.969
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.8214,
+    "ci95": [
+     0.6441,
+     0.9212
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.9283,
+    "ci95": [
+     0.9042,
+     0.9467
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.75,
+    "ci95": [
+     0.5664,
+     0.8732
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.7882,
+    "ci95": [
+     0.6899,
+     0.8616
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.5587,
+    "ci95": [
+     0.5035,
+     0.6125
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.6169,
+    "ci95": [
+     0.5685,
+     0.6631
+    ]
+   }
+  },
+  "B_sft": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.9767,
+    "ci95": [
+     0.9612,
+     0.9861
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9784,
+    "ci95": [
+     0.9594,
+     0.9886
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.9728,
+    "ci95": [
+     0.938,
+     0.9883
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.9728,
+    "ci95": [
+     0.938,
+     0.9883
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9681,
+    "ci95": [
+     0.9384,
+     0.9838
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9939,
+    "ci95": [
+     0.9665,
+     0.9989
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.9933,
+    "ci95": [
+     0.976,
+     0.9982
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.995,
+    "ci95": [
+     0.9722,
+     0.9991
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9958,
+    "ci95": [
+     0.9847,
+     0.9988
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.9286,
+    "ci95": [
+     0.7735,
+     0.9802
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.986,
+    "ci95": [
+     0.9726,
+     0.9929
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.7857,
+    "ci95": [
+     0.6046,
+     0.8979
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.9059,
+    "ci95": [
+     0.8251,
+     0.9515
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.6698,
+    "ci95": [
+     0.6161,
+     0.7195
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.709,
+    "ci95": [
+     0.6627,
+     0.7512
+    ]
+   }
+  },
+  "C_grpo": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.965,
+    "ci95": [
+     0.9471,
+     0.977
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9567,
+    "ci95": [
+     0.9326,
+     0.9725
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.9837,
+    "ci95": [
+     0.9532,
+     0.9944
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.9837,
+    "ci95": [
+     0.9532,
+     0.9944
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9482,
+    "ci95": [
+     0.9134,
+     0.9695
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9697,
+    "ci95": [
+     0.931,
+     0.987
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.9033,
+    "ci95": [
+     0.8646,
+     0.9319
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.93,
+    "ci95": [
+     0.8859,
+     0.9578
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9809,
+    "ci95": [
+     0.9642,
+     0.9899
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.7857,
+    "ci95": [
+     0.6046,
+     0.8979
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.972,
+    "ci95": [
+     0.955,
+     0.9827
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.8214,
+    "ci95": [
+     0.6441,
+     0.9212
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.8353,
+    "ci95": [
+     0.7423,
+     0.8993
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.6,
+    "ci95": [
+     0.545,
+     0.6526
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.6517,
+    "ci95": [
+     0.6039,
+     0.6967
+    ]
+   }
+  },
+  "D_sft_grpo": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.9683,
+    "ci95": [
+     0.9511,
+     0.9796
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9712,
+    "ci95": [
+     0.9503,
+     0.9834
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.962,
+    "ci95": [
+     0.9236,
+     0.9815
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.962,
+    "ci95": [
+     0.9236,
+     0.9815
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9641,
+    "ci95": [
+     0.9333,
+     0.981
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9818,
+    "ci95": [
+     0.9479,
+     0.9938
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.9933,
+    "ci95": [
+     0.976,
+     0.9982
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.995,
+    "ci95": [
+     0.9722,
+     0.9991
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9958,
+    "ci95": [
+     0.9847,
+     0.9988
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.9286,
+    "ci95": [
+     0.7735,
+     0.9802
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.979,
+    "ci95": [
+     0.9637,
+     0.988
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.75,
+    "ci95": [
+     0.5664,
+     0.8732
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.9059,
+    "ci95": [
+     0.8251,
+     0.9515
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.6603,
+    "ci95": [
+     0.6064,
+     0.7104
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.6965,
+    "ci95": [
+     0.6499,
+     0.7394
+    ]
+   }
+  },
+  "Cx_grpo300": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.9617,
+    "ci95": [
+     0.9431,
+     0.9743
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9543,
+    "ci95": [
+     0.9298,
+     0.9706
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.9783,
+    "ci95": [
+     0.9454,
+     0.9915
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.9783,
+    "ci95": [
+     0.9454,
+     0.9915
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9482,
+    "ci95": [
+     0.9134,
+     0.9695
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9636,
+    "ci95": [
+     0.9229,
+     0.9832
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.9533,
+    "ci95": [
+     0.9232,
+     0.972
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.96,
+    "ci95": [
+     0.9231,
+     0.9796
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9852,
+    "ci95": [
+     0.9697,
+     0.9928
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.75,
+    "ci95": [
+     0.5664,
+     0.8732
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.972,
+    "ci95": [
+     0.955,
+     0.9827
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.75,
+    "ci95": [
+     0.5664,
+     0.8732
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.8706,
+    "ci95": [
+     0.783,
+     0.9262
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.6,
+    "ci95": [
+     0.545,
+     0.6526
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.6443,
+    "ci95": [
+     0.5963,
+     0.6895
+    ]
+   }
+  },
+  "D2_filtered": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.9717,
+    "ci95": [
+     0.9551,
+     0.9822
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9736,
+    "ci95": [
+     0.9533,
+     0.9852
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.9674,
+    "ci95": [
+     0.9307,
+     0.985
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.9674,
+    "ci95": [
+     0.9307,
+     0.985
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9681,
+    "ci95": [
+     0.9384,
+     0.9838
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9818,
+    "ci95": [
+     0.9479,
+     0.9938
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.9933,
+    "ci95": [
+     0.976,
+     0.9982
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.995,
+    "ci95": [
+     0.9722,
+     0.9991
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9958,
+    "ci95": [
+     0.9847,
+     0.9988
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.9286,
+    "ci95": [
+     0.7735,
+     0.9802
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.9825,
+    "ci95": [
+     0.9681,
+     0.9905
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.75,
+    "ci95": [
+     0.5664,
+     0.8732
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.9059,
+    "ci95": [
+     0.8251,
+     0.9515
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.6571,
+    "ci95": [
+     0.6031,
+     0.7074
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.694,
+    "ci95": [
+     0.6473,
+     0.7371
+    ]
+   }
+  },
+  "ref_7b": {
+   "unseen_all": {
+    "n": 600,
+    "acc": 0.9583,
+    "ci95": [
+     0.9392,
+     0.9716
+    ]
+   },
+   "unseen_excl_alias": {
+    "n": 416,
+    "acc": 0.9567,
+    "ci95": [
+     0.9326,
+     0.9725
+    ]
+   },
+   "unseen_alias_only": {
+    "n": 184,
+    "acc": 0.962,
+    "ci95": [
+     0.9236,
+     0.9815
+    ]
+   },
+   "unseen_tier_alias": {
+    "n": 184,
+    "acc": 0.962,
+    "ci95": [
+     0.9236,
+     0.9815
+    ]
+   },
+   "unseen_tier_near": {
+    "n": 251,
+    "acc": 0.9522,
+    "ci95": [
+     0.9183,
+     0.9724
+    ]
+   },
+   "unseen_tier_novel": {
+    "n": 165,
+    "acc": 0.9636,
+    "ci95": [
+     0.9229,
+     0.9832
+    ]
+   },
+   "nocall_irrelevant": {
+    "n": 300,
+    "acc": 0.98,
+    "ci95": [
+     0.9571,
+     0.9908
+    ]
+   },
+   "nocall_gold_removed": {
+    "n": 200,
+    "acc": 0.985,
+    "ci95": [
+     0.9568,
+     0.9949
+    ]
+   },
+   "seen_tool_lex_right": {
+    "n": 472,
+    "acc": 0.9767,
+    "ci95": [
+     0.9588,
+     0.9869
+    ]
+   },
+   "seen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.9643,
+    "ci95": [
+     0.8229,
+     0.9937
+    ]
+   },
+   "unseen_tool_lex_right": {
+    "n": 572,
+    "acc": 0.9598,
+    "ci95": [
+     0.9404,
+     0.9731
+    ]
+   },
+   "unseen_tool_lex_wrong": {
+    "n": 28,
+    "acc": 0.9286,
+    "ci95": [
+     0.7735,
+     0.9802
+    ]
+   },
+   "hard_lex_right": {
+    "n": 85,
+    "acc": 0.8,
+    "ci95": [
+     0.7028,
+     0.8712
+    ]
+   },
+   "hard_lex_wrong": {
+    "n": 315,
+    "acc": 0.6476,
+    "ci95": [
+     0.5934,
+     0.6983
+    ]
+   },
+   "tool_items_lex_wrong_all_tracks": {
+    "n": 402,
+    "acc": 0.699,
+    "ci95": [
+     0.6525,
+     0.7418
+    ]
+   }
+  }
+ }
+}
