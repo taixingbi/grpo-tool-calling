@@ -1,0 +1,22 @@
+# model|command (workstation): Paper 1 replication window R1 (D-078)
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/test.jsonl --models base --forced --tag regress
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/test.jsonl --models sftsel,gC150 --tag regress
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/confirm.jsonl --models base --forced --tag conf
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/confirm.jsonl --models sftsel,gC100,gC150,gC300 --tag conf
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/test.jsonl --models sft125,sft250,sft375,gC050,gC100,gC200,gC250 --tag curve
+base|for m in base sftsel gC050 gC150 gC300; do .venv/bin/python -I paper1-post-training/eval/pt_reward_probe.py --model $m --pool data/processed/pt/grpo_R_name.jsonl --out results/pt_runs/r1/probe/$m.pool.jsonl || exit 1; done
+base|for m in base sftsel gC150 gC300; do .venv/bin/python -I paper1-post-training/eval/pt_reward_probe.py --model $m --items data/processed/pt/dev.jsonl --out results/pt_runs/r1/probe/$m.dev.jsonl || exit 1; done
+r1D|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/test_position.jsonl --models r1D,gD050,gD2050 --tag position
+r1D|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/confirm.jsonl --models gD050,gD2050 --tag conf
+r1D|for m in r1D gD050 gD2050; do .venv/bin/python -I paper1-post-training/eval/pt_reward_probe.py --model $m --pool data/processed/pt/grpo_R_name.jsonl --out results/pt_runs/r1/probe/$m.pool.jsonl || exit 1; done
+r1sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/dev.jsonl --models s43_125,s43_250,s43_375,s43_500,s44_125,s44_250,s44_375,s44_500 --tag sftR_dev
+r1sft|.venv/bin/python -I paper1-post-training/eval/pt_r_select.py --dir results/pt_runs/r1 --tag sftR_dev --stage sft_s43 --models s43_125,s43_250,s43_375,s43_500
+r1sft|.venv/bin/python -I paper1-post-training/eval/pt_r_select.py --dir results/pt_runs/r1 --tag sftR_dev --stage sft_s44 --models s44_125,s44_250,s44_375,s44_500
+r1sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/test.jsonl --models $(cat results/pt_runs/r1/sel_sft_s43.txt),$(cat results/pt_runs/r1/sel_sft_s44.txt),s43_500,s44_500 --tag rep_test
+r1sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/confirm.jsonl --models $(cat results/pt_runs/r1/sel_sft_s43.txt),$(cat results/pt_runs/r1/sel_sft_s44.txt),s43_500,s44_500 --tag conf
+r1sft|for m in $(cat results/pt_runs/r1/sel_sft_s43.txt) $(cat results/pt_runs/r1/sel_sft_s44.txt); do .venv/bin/python -I paper1-post-training/eval/pt_reward_probe.py --model $m --pool data/processed/pt/grpo_R_name.jsonl --out results/pt_runs/r1/probe/$m.pool.jsonl || exit 1; done
+r1grpo|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/dev.jsonl --models g43_050,g43_100,g43_150,g44_050,g44_100,g44_150,sP1200,sP2400 --tag grpoR_dev
+r1grpo|.venv/bin/python -I paper1-post-training/eval/pt_r_select.py --dir results/pt_runs/r1 --tag grpoR_dev --stage grpo_s43 --models g43_050,g43_100,g43_150
+r1grpo|.venv/bin/python -I paper1-post-training/eval/pt_r_select.py --dir results/pt_runs/r1 --tag grpoR_dev --stage grpo_s44 --models g44_050,g44_100,g44_150
+r1grpo|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/test.jsonl --models $(cat results/pt_runs/r1/sel_grpo_s43.txt),$(cat results/pt_runs/r1/sel_grpo_s44.txt),g43_100,g44_100,sP1200,sP2400 --tag rep_test
+r1grpo|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/r1 --cond R_name --items data/processed/pt/confirm.jsonl --models $(cat results/pt_runs/r1/sel_grpo_s43.txt),$(cat results/pt_runs/r1/sel_grpo_s44.txt),g43_100,g44_100,sP1200,sP2400 --tag conf

@@ -1185,3 +1185,34 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Results:** `results/PT_secondary_position_latency.json`.
 
 *Accepted.*
+
+**D-078 · 2026-12-25 · Paper 1 replication session: protocol and integrity (PT-R1), committed before any replication training.**
+- **Integrity (verified, `results/PT_R1_integrity.json`):**
+  - the frozen splits and training inputs match their sha256 on the workstation and the node;
+  - the frozen splits rebuilt from scratch are byte-identical;
+  - the 9 sealed test outputs are unchanged;
+  - the 18 served checkpoints match their recorded hashes;
+  - the test analysis re-run reproduces `PT_comparison.json` exactly.
+- **Opened test (2,400):** used only for regression, seed replication and fixed-list descriptive curves. Never used for selection.
+- **Fresh sealed `confirm` split:**
+  - 1,688 items, seed 41002, sha256 `b0f05dbd`;
+  - drawn from rows the frozen pipeline left unused, with no pid, skeleton, text or near-duplicate overlap with train, dev or test;
+  - unseen families: 88 items, a documented shortfall;
+  - 334 rows come from the training region but were never trained on (recorded per item).
+- **Pre-registered:**
+  - Q1–Q5: Holm family on confirm;
+  - Q6: D − SFT equivalence, ±1 pp TOST;
+  - G1–G3: Granite family;
+  - the PT-R4 rule: resume to 400; continue to 500 only if dev gain ≥ 0.5 pp and stability holds; cap 500.
+  - Details: `reports/PT_R1_replication_protocol.md`.
+- **Second family:**
+  - Llama 3.2 3B is gated with no access on this account (HTTP 401); no mirror is used to bypass the licence.
+  - **IBM Granite 3.1 2B Instruct** (Apache-2.0, revision `bbc2aed5`) is chosen on access, licence, size and LoRA support only, before any evaluation.
+- **Code:**
+  - backward-compatible `--seed` / `--model` / `--eot` options for the trainers;
+  - Granite options in the merge and serve scripts;
+  - `pt_eval.py`: `--tokenizer`, the confirm split and de-duplicated model lists;
+  - frozen first-cycle code remains at `9a9cb3d`.
+- **Human labels:** none. The annotation packet is prepared (1,060 items, no labels); hard and gold-removed NO_CALL results stay provisional.
+
+*Accepted.*

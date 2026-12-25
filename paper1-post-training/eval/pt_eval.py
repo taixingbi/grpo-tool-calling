@@ -55,9 +55,10 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=48)
     ap.add_argument("--forced", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--tokenizer", default=str(ROOT / "data/raw/qwen25_1p5b_tokenizer"), help="chat template used to render prompts (PT-R5: Granite)")
     a = ap.parse_args()
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(str(ROOT / "data/raw/qwen25_1p5b_tokenizer"))
+    tok = AutoTokenizer.from_pretrained(a.tokenizer)
     items = [json.loads(l) for l in open(a.items)][: a.limit]
     url = a.endpoint.rstrip("/") + "/v1/completions"
     out = Path(a.out_dir)
@@ -91,7 +92,7 @@ def main() -> int:
     seal_p = out / "sealed" / "SEALED.json"
     with urllib.request.urlopen(a.endpoint.rstrip("/") + "/v1/models", timeout=30) as r:
         served = {m["id"] for m in json.loads(r.read())["data"]}
-    for model in [m for m in a.models.split(",") if m]:
+    for model in dict.fromkeys(m for m in a.models.split(",") if m):   # de-duplicated, order kept
         if model not in served:
             print(json.dumps({"model": model, "skipped": "not served"}), flush=True)
             continue
@@ -99,15 +100,15 @@ def main() -> int:
         with cf.ThreadPoolExecutor(a.workers) as pool:
             rows = list(pool.map(lambda ex: one(model, ex), items))
         wall = time.perf_counter() - t0
-        for sc in ("dev", "test"):
+        for sc in ("dev", "test", "confirm"):
             rs = [r for r in rows if r["split"] == sc]
             if not rs:
                 continue
-            p = (out / "sealed" if sc == "test" else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
+            p = (out / "sealed" if sc in ("test", "confirm") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
             with open(p, "w") as f:
                 for r in rs:
                     f.write(json.dumps(r) + "\n")
-            if sc == "test":
+            if sc in ("test", "confirm"):
                 reg = json.loads(seal_p.read_text()) if seal_p.exists() else {}
                 reg[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "n": len(rs),
                                "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

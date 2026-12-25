@@ -9,6 +9,9 @@ cd "$R"
 if [[ "$MODEL" == base ]]; then
   MARGS=(--model Qwen/Qwen2.5-1.5B-Instruct --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
          --tokenizer-revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306)
+elif [[ "$MODEL" == granite ]]; then   # Paper 1 PT-R5 (D-078): second model family, pinned revision
+  MARGS=(--model ibm-granite/granite-3.1-2b-instruct --revision bbc2aed595bd38bd770263dc3ab831db9794441d
+         --tokenizer-revision bbc2aed595bd38bd770263dc3ab831db9794441d)
 else
   MARGS=(--model "$MODEL")
   sha256sum "$MODEL/model.safetensors" | tee "runs/serve_$NAME.weights_sha256"
@@ -19,7 +22,7 @@ for kv in "$@"; do   # adapters that do not exist (e.g. a GRPO run stopped by it
 done
 if [[ ${#OK[@]} -gt 0 ]]; then
   sha256sum $(for kv in "${OK[@]}"; do echo "${kv#*=}/adapter_model.safetensors"; done) | tee "runs/serve_$NAME.adapters_sha256"
-  LARGS=(--enable-lora --max-lora-rank 16 --max-loras 4 --lora-modules "${OK[@]}")
+  LARGS=(--enable-lora --max-lora-rank 16 --max-loras 4 --max-cpu-loras 16 --lora-modules "${OK[@]}")
 fi
 .venv-gpu/bin/python -m vllm.entrypoints.openai.api_server "${MARGS[@]}" "${LARGS[@]}" --served-model-name "$NAME" \
   --host 127.0.0.1 --port 8100 --dtype bfloat16 --max-model-len 8192 --gpu-memory-utilization 0.85 \

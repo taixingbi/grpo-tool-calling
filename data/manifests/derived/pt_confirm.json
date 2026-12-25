@@ -1,0 +1,102 @@
+{
+  "decision": "D-078",
+  "seed": 41002,
+  "pipeline_seed": 41001,
+  "counts_target": {
+    "seen_tool": 400,
+    "unseen_tool": 500,
+    "nocall": 400,
+    "family": 250,
+    "hard": 300
+  },
+  "shortfall": {
+    "seen_tool": 0,
+    "unseen_tool": 0,
+    "nocall": 0,
+    "family": 162,
+    "hard": 0
+  },
+  "available_unused_rows": {
+    "seen": 8877,
+    "test_unseen": 4815,
+    "nc": 2029,
+    "family": 263
+  },
+  "rows_from_reserved_region": 1204,
+  "rows_from_training_region_never_trained": 484,
+  "by_track_region": {
+    "family:reserved": 88,
+    "hard:reserved": 150,
+    "hard:train_region": 150,
+    "nocall:reserved": 161,
+    "nocall:train_region": 239,
+    "seen_tool:reserved": 305,
+    "seen_tool:train_region": 95,
+    "unseen_tool:reserved": 500
+  },
+  "verified_frozen_splits": {
+    "train_sft": "7ddc29f418494299f6b0e8f242a8fa3e85014db132740f634814abee0de46be6",
+    "train_grpo": "56ba691dde3162ff3f6c6bf52eda89a74c41dc4a30cb7a44f7c170f7ebcb6e7d",
+    "dev": "070e20e619dc12417cde37d83a2b3e93b33d79631344bbfa99775eb46c356781",
+    "test": "cf5cadb740217ea037b6b5e9bf6ea3b7615a0d7da7f1af0627167e13b2ec2a69"
+  },
+  "build_stats_confirm": {
+    "confirm_skeleton_or_used": 574,
+    "confirm_dropped_near_duplicate_of_train": 374,
+    "confirm_dropped_duplicate_text_or_baseline_template": 59,
+    "confirm_gold_removed_quarantined_ambiguous": 25
+  },
+  "overlap": {
+    "pid_with_any_frozen_split": 0,
+    "skeleton_with_any_frozen_split": 0,
+    "confirm_gold_tool_names_also_gold_in_test": 838,
+    "confirm_tool_items": 1244
+  },
+  "file": {
+    "path": "data/processed/pt/confirm.jsonl",
+    "sha256": "b0f05dbdc0521f48bb7e0cf2cf2810772a443db50a309f407fd06618db5ee495",
+    "n": 1688,
+    "by_track_label": {
+      "family:no_call": 44,
+      "family:tool": 44,
+      "hard:tool": 300,
+      "nocall:no_call": 400,
+      "seen_tool:tool": 400,
+      "unseen_tool:tool": 500
+    },
+    "by_subtype": {
+      "family:None": 88,
+      "hard:hard": 300,
+      "nocall:nc_irrelevant": 240,
+      "nocall:nc_removed": 160,
+      "seen_tool:seen_tool": 400,
+      "unseen_tool:unseen_tool": 500
+    },
+    "by_source": {
+      "xlam60k": 1360,
+      "xlam_irrelevance": 128,
+      "when2call_train": 106,
+      "glaive_v2": 6,
+      "bfcl_irrelevance": 7,
+      "bfcl_live_irrelevance": 30,
+      "bfcl_simple_python": 13,
+      "bfcl_parallel": 8,
+      "when2call_test": 17,
+      "bfcl_live_multiple": 5,
+      "bfcl_live_simple": 3,
+      "bfcl_multiple": 4,
+      "bfcl_parallel_multiple": 1
+    },
+    "k": {
+      "1": 63,
+      "2": 13,
+      "3": 7,
+      "4": 2,
+      "5": 2,
+      "10": 1601
+    },
+    "alias_tagged_unseen": 157,
+    "provisional": 300,
+    "used_in_historical_sft": 1386
+  }
+}

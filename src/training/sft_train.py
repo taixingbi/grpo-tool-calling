@@ -80,12 +80,25 @@ def main() -> int:
     ap.add_argument("--base-model", default=None,
                     help="local merged checkpoint to fine-tune (Phase 4 execution SFT from E2); default: pinned base")
     ap.add_argument("--eval-before", action="store_true", help="evaluate val losses before training (base model)")
+    # Paper 1 PT-R2 / PT-R5 (D-078): replication seeds and a second model family; defaults unchanged
+    ap.add_argument("--seed", type=int, default=None, help="override the config seed")
+    ap.add_argument("--model", default=None, help="hub model id (default: the pinned Qwen base)")
+    ap.add_argument("--revision", default=None)
+    ap.add_argument("--eot", default="<|im_end|>", help="token that must end every supervised completion")
+    ap.add_argument("--batch", type=int, default=None, help="per-device batch; accumulation is scaled to keep the effective batch")
     ap.add_argument("--cpu-dry-run", action="store_true",
                     help="pre-window code check on CPU: 2 steps, accumulation 2, 4 val rows per set, fp32")
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text())
     if args.max_steps:
         cfg["max_steps"] = args.max_steps
+    if args.seed is not None:
+        cfg["seed"] = args.seed
+    if args.batch:
+        eff = cfg["per_device_train_batch_size"] * cfg["gradient_accumulation_steps"]
+        assert eff % args.batch == 0
+        cfg["per_device_train_batch_size"], cfg["gradient_accumulation_steps"] = args.batch, eff // args.batch
+    mname, mrev = (args.model or MODEL), (args.revision if args.model else REVISION)
     dry = args.cpu_dry_run
     if dry:
         cfg.update(max_steps=2, gradient_accumulation_steps=2)
@@ -101,16 +114,16 @@ def main() -> int:
 
     set_seed(cfg["seed"])
     t0 = time.time()
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+    tok = AutoTokenizer.from_pretrained(mname, revision=mrev)
     train_rows = read_gz(Path(args.train))
     vals = {p.name.replace(".jsonl.gz", ""): Rows(read_gz(p)[: 4 if dry else None])
             for p in sorted(Path(args.val_dir).glob("val_*.jsonl.gz"))}
     for r in train_rows[:50]:  # sanity: masking present and terminator supervised
         sup = [i for i, l in zip(r["input_ids"], r["labels"]) if l != IGNORE]
-        assert sup and sup[-1] == tok.convert_tokens_to_ids("<|im_end|>") and len(r["input_ids"]) <= cfg["max_seq_length"]
+        assert sup and sup[-1] == tok.convert_tokens_to_ids(args.eot) and len(r["input_ids"]) <= cfg["max_seq_length"]
 
     src_kw = {"pretrained_model_name_or_path": args.base_model} if args.base_model else \
-        {"pretrained_model_name_or_path": MODEL, "revision": REVISION}
+        {"pretrained_model_name_or_path": mname, "revision": mrev}
     model = AutoModelForCausalLM.from_pretrained(**src_kw, torch_dtype=dtype, attn_implementation="sdpa")
     model.config.use_cache = False
     lcfg = LoraConfig(r=cfg["lora_rank"], lora_alpha=cfg["lora_alpha"], lora_dropout=cfg["lora_dropout"],
@@ -231,7 +244,7 @@ def main() -> int:
     summary = {
         "host": platform.node(), "gpu": torch.cuda.get_device_name(0) if cuda else "cpu (dry run)",
         "torch": torch.__version__, "cpu_dry_run": dry,
-        "model": args.base_model or MODEL, "revision": None if args.base_model else REVISION, "config": cfg, "train_file": Path(args.train).name,
+        "model": args.base_model or mname, "revision": None if args.base_model else mrev, "config": cfg, "train_file": Path(args.train).name,
         "train_content_sha256": content_sha(Path(args.train)), "train_rows": len(train_rows),
         "val_sets": {k: len(v) for k, v in vals.items()},
         "trainable_params": n_train, "all_params": n_all, "trainable_frac": n_train / n_all,

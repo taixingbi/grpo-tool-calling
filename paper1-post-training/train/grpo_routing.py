@@ -55,8 +55,16 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--max-minutes", type=float, default=0, help="save and stop after this wall time (0 = off)")
     ap.add_argument("--cpu-test", action="store_true", help="tiny random model on CPU (pipeline test only)")
+    # PT-R2 / PT-R5 (D-078): replication seeds and a second model family. Defaults reproduce the frozen seed-42 Qwen run exactly.
+    ap.add_argument("--seed", type=int, default=None, help="override the config seed; also seeds the LoRA initialisation")
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--revision", default=REVISION)
+    ap.add_argument("--eot", default="<|im_end|>,<|endoftext|>", help="end-of-turn tokens (first = pad unless --pad)")
+    ap.add_argument("--pad", default="<|endoftext|>")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
+    if a.seed is not None:
+        cfg["seed"] = a.seed
     steps = a.steps or cfg["max_steps"]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -65,7 +73,7 @@ def main() -> int:
     cuda = torch.cuda.is_available() and not a.cpu_test
     device = torch.device("cuda" if cuda else "cpu")
     tok = AutoTokenizer.from_pretrained(str(ROOT / "data/raw/qwen25_1p5b_tokenizer")) if a.cpu_test else \
-        AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+        AutoTokenizer.from_pretrained(a.model, revision=a.revision)
     t0 = time.time()
     if a.cpu_test:
         from transformers import Qwen2Config, Qwen2ForCausalLM
@@ -74,7 +82,7 @@ def main() -> int:
                                              tie_word_embeddings=True))
         init_desc = "tiny-random"
     else:
-        kw = {"pretrained_model_name_or_path": MODEL, "revision": REVISION} if a.init == "base" else {"pretrained_model_name_or_path": a.init}
+        kw = {"pretrained_model_name_or_path": a.model, "revision": a.revision} if a.init == "base" else {"pretrained_model_name_or_path": a.init}
         model = AutoModelForCausalLM.from_pretrained(**kw, torch_dtype=torch.bfloat16, attn_implementation="sdpa")
         init_desc = a.init
         if a.init != "base" and (Path(a.init) / "model.safetensors").exists():
@@ -83,12 +91,14 @@ def main() -> int:
     lcfg = LoraConfig(r=cfg["lora_rank"], lora_alpha=cfg["lora_alpha"], lora_dropout=0.0,
                       target_modules=cfg["lora_target_modules"], bias="none", task_type="CAUSAL_LM")
     start = 1
-    ckpts = sorted(out.glob("step*/adapter_model.safetensors")) if a.resume else []
+    ckpts = sorted(out.glob("step*/adapter_model.safetensors"), key=lambda q: int(q.parent.name[4:])) if a.resume else []
     if ckpts:
         last = ckpts[-1].parent
         model = PeftModel.from_pretrained(model, str(last), is_trainable=True)
         start = int(last.name[4:]) + 1
     else:
+        if a.seed is not None:
+            torch.manual_seed(a.seed)                   # seeded LoRA-A initialisation (replication seeds)
         model = get_peft_model(model, lcfg)
     if cfg.get("gradient_checkpointing", True):
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -103,8 +113,9 @@ def main() -> int:
     order = list(range(len(pool)))
     rng.shuffle(order)                                  # epoch order fixed by the seed; resume continues the same order
     P, G = cfg["prompts_per_step"], cfg["group_size"]
-    eot = [tok.convert_tokens_to_ids("<|im_end|>"), tok.convert_tokens_to_ids("<|endoftext|>")]
-    pad = tok.convert_tokens_to_ids("<|endoftext|>")
+    eot = [tok.convert_tokens_to_ids(t) for t in a.eot.split(",")]
+    pad = tok.convert_tokens_to_ids(a.pad)
+    assert all(isinstance(t, int) and t >= 0 for t in eot + [pad]), (a.eot, a.pad)
     log = open(out / "train_log.jsonl", "a")
     load_s = time.time() - t0
     if cuda:
@@ -203,7 +214,7 @@ def main() -> int:
         if over:
             stopped = {"step": step, "reason": f"time limit {a.max_minutes} min"}
             break
-    summary = {"init": init_desc, "config": cfg, "steps_planned": steps, "start_step": start, "stopped_early": stopped,
+    summary = {"init": init_desc, "model": a.model, "revision": a.revision, "seed_override": a.seed, "config": cfg, "steps_planned": steps, "start_step": start, "stopped_early": stopped,
                "load_s": round(load_s, 1), "train_wall_s": round(time.time() - tw, 1), "pool": a.pool,
                "pool_sha256": hashlib.sha256(open(a.pool, "rb").read()).hexdigest(), "gpu": torch.cuda.get_device_name(0) if cuda else "cpu",
                "gpu_max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2) if cuda else None,

@@ -1,0 +1,70 @@
+{
+  "decision": "D-078",
+  "grpo_pool_sha256": "852b4fb1fa5dc5d0149b93719aba4677c18e84956b042df0a663c85f27ad01ba",
+  "P1200": {
+    "grpo_steps_matched": 150,
+    "file": "sft_R_name_P1200.train.jsonl.gz",
+    "sha256": "03014ae258484613d2e1566c90690fa8e458305152d2a2ad67e2471d10664e18",
+    "first_ids": [
+      "pt.train_grpo.nc_removed.p050637",
+      "pt.train_grpo.std.p006594",
+      "pt.train_grpo.nc_removed.p049038"
+    ],
+    "by_label": {
+      "tool": 692,
+      "no_call": 508
+    },
+    "rows": 1200,
+    "tokens_total": 457029,
+    "supervised_tokens": 4442,
+    "mean_len": 380.9,
+    "max_len": 673
+  },
+  "P2400": {
+    "grpo_steps_matched": 300,
+    "file": "sft_R_name_P2400.train.jsonl.gz",
+    "sha256": "0846adabbc9df65dbf251df36f5e52241deba34065f40d49a2950dca91f7e2a8",
+    "first_ids": [
+      "pt.train_grpo.nc_removed.p050637",
+      "pt.train_grpo.std.p006594",
+      "pt.train_grpo.nc_removed.p049038"
+    ],
+    "by_label": {
+      "tool": 1430,
+      "no_call": 970
+    },
+    "rows": 2400,
+    "tokens_total": 908119,
+    "supervised_tokens": 8905,
+    "mean_len": 378.4,
+    "max_len": 673
+  },
+  "granite": {
+    "model": "ibm-granite/granite-3.1-2b-instruct",
+    "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+    "eot": "<|end_of_text|>",
+    "sft": {
+      "file": "sft_R_name_granite.train.jsonl.gz",
+      "sha256": "4d08ae297fc83f1c56231c724a11cb12ce068c221fffbb4fd3dc0e7b716a974d",
+      "rows": 8000,
+      "tokens_total": 3401973,
+      "supervised_tokens": 40640,
+      "mean_len": 425.2,
+      "max_len": 827
+    },
+    "val": {
+      "sha256": "a41cc737f9c345f54ca64be4c6cab92d9c4beb7628bac4c1c98f6e69ff0587d4",
+      "rows": 300,
+      "tokens_total": 108717,
+      "supervised_tokens": 1575,
+      "mean_len": 362.4,
+      "max_len": 502
+    },
+    "grpo": {
+      "file": "grpo_R_name_granite.jsonl",
+      "sha256": "6ba8733f5dfbf6d601b2b241cd42c3fb4c6603c0c18ddedd3884704c602be739",
+      "prompts": 3000
+    },
+    "example_prompt_prefix": "<|start_of_role|>system<|end_of_role|>You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools"
+  }
+}

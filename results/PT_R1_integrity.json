@@ -1,0 +1,49 @@
+{
+ "decision": "D-078",
+ "ok": true,
+ "checks": {
+  "data_workstation": {
+   "ok": true,
+   "files": 6
+  },
+  "data_node": {
+   "ok": true,
+   "checked": [
+    "data/processed/pt/sft_R_name.train.jsonl.gz",
+    "data/processed/pt/grpo_R_name.jsonl"
+   ],
+   "node_has_eval_splits": [
+    "data/processed/pt/dev.jsonl",
+    "data/processed/pt/grpo_R_name.jsonl",
+    "data/processed/pt/sft_R_name.train.jsonl.gz",
+    "data/processed/pt/test.jsonl",
+    "data/processed/pt/train_grpo.jsonl",
+    "data/processed/pt/train_sft.jsonl"
+   ]
+  },
+  "confirm_split": {
+   "ok": true,
+   "sha256": "b0f05dbdc0521f48",
+   "n": 1688
+  },
+  "sealed_test_outputs": {
+   "ok": true,
+   "files": 9,
+   "changed": []
+  },
+  "checkpoints_node": {
+   "ok": true,
+   "files": 18,
+   "mismatch": {}
+  },
+  "analysis_reproduced": {
+   "ok": true,
+   "primary_joint": {
+    "A_base": 0.8545,
+    "B_sft": 0.952,
+    "C_grpo": 0.911,
+    "D_sft_grpo": 0.9505
+   }
+  }
+ }
+}
