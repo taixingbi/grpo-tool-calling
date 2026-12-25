@@ -983,7 +983,7 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Selection rules** (implemented in `p1e_freeze.py`):
   - **E1:** the 1.5B method with the highest dev core joint accuracy whose dev tool-call recall and correct-tool accuracy are each ≥ the baseline − 2 pp.
     - **Primary baseline:** the stronger original 1.5B interface, native greedy (dev 78.1%). Routing greedy (72.6%) is the secondary baseline.
-    - **Selected:** `N_name_nc:thr_rc`, native template + explicit NO_CALL instruction + recall-constrained P(call) threshold 0.894.
+    - **Selected:** `N_name_nc:thr_rc`, native template + explicit NO_CALL instruction + recall-constrained P(call) threshold 0.875 (value from the freeze record, which is authoritative).
     - **Dev:** 87.0%, NO_CALL 74.0%, recall −0.9 pp, correct tool −1.9 pp.
   - **E3:** the highest dev rotation joint accuracy with ≤ 5 prompts per request, a gap ≤ 40% of the baseline's, and average accuracy ≥ baseline − 1 pp.
     - **Baseline:** routing greedy (dev gap 32 pp).
