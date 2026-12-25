@@ -1,0 +1,137 @@
+{
+ "decision": "D-074",
+ "frozen_utc": "2026-12-25T05:30:57Z",
+ "data": {
+  "train_sft": "7ddc29f418494299f6b0e8f242a8fa3e85014db132740f634814abee0de46be6",
+  "train_grpo": "56ba691dde3162ff3f6c6bf52eda89a74c41dc4a30cb7a44f7c170f7ebcb6e7d",
+  "dev": "070e20e619dc12417cde37d83a2b3e93b33d79631344bbfa99775eb46c356781",
+  "test": "cf5cadb740217ea037b6b5e9bf6ea3b7615a0d7da7f1af0627167e13b2ec2a69"
+ },
+ "selections": {
+  "rep": {
+   "stage": "rep",
+   "selected": "R_name",
+   "dev_joint": {
+    "R_id": 0.675,
+    "R_name": 0.8088
+   },
+   "n_dev": 837,
+   "utc": "2026-12-25T02:28:16Z"
+  },
+  "sft": {
+   "stage": "sft",
+   "selected": "sft500",
+   "dev_joint": {
+    "sft125": 0.9188,
+    "sft250": 0.9152,
+    "sft375": 0.9247,
+    "sft500": 0.9295
+   },
+   "n_dev": 837,
+   "utc": "2026-12-25T02:51:57Z"
+  },
+  "grpoC": {
+   "stage": "grpoC",
+   "selected": "gC150",
+   "dev_joint": {
+    "gC050": 0.8507,
+    "gC100": 0.8746,
+    "gC150": 0.8805
+   },
+   "n_dev": 837,
+   "utc": "2026-12-25T03:30:03Z"
+  },
+  "grpoD": {
+   "stage": "grpoD",
+   "selected": "gD050",
+   "dev_joint": {
+    "gD050": 0.9331,
+    "gD100": 0.9295,
+    "gD150": 0.9295
+   },
+   "n_dev": 837,
+   "utc": "2026-12-25T04:08:35Z"
+  },
+  "grpoCx": {
+   "stage": "grpoCx",
+   "selected": "gC300",
+   "dev_joint": {
+    "gC150": 0.8805,
+    "gC200": 0.8865,
+    "gC250": 0.8901,
+    "gC300": 0.8913
+   },
+   "n_dev": 837,
+   "utc": "2026-12-25T05:27:10Z"
+  },
+  "grpoD2": {
+   "stage": "grpoD2",
+   "selected": "gD2050",
+   "dev_joint": {
+    "gD2050": 0.9319,
+    "gD2100": 0.9295,
+    "gD2150": 0.9307
+   },
+   "n_dev": 837,
+   "utc": "2026-12-25T05:28:48Z"
+  }
+ },
+ "sealed": {
+  "base_test.base.R_id.test.jsonl": {
+   "sha256": "ebc58f1426cf0eb2a0cfe5fed1676a0e738e7a977f7cf1183352beeb61d93450",
+   "n": 2400,
+   "collected_utc": "2026-12-25T02:28:59Z"
+  },
+  "base_test.base.R_name.test.jsonl": {
+   "sha256": "d17e109c4e5c03dc7219b43fdac3bf67b9b1bf392e17c8d8bad2379e2e257910",
+   "n": 2400,
+   "collected_utc": "2026-12-25T02:29:32Z"
+  },
+  "final_test.sftsel.R_name.test.jsonl": {
+   "sha256": "47cdb93fd9ed4c001fd4324c54a666b4baef50517be4985e9bdca8e6afd4d49e",
+   "n": 2400,
+   "collected_utc": "2026-12-25T03:30:36Z"
+  },
+  "final_test.gC150.R_name.test.jsonl": {
+   "sha256": "5c75e7dc1b842b76bcd263f1509a511968603bbaa67174b5f9279cfff75b525c",
+   "n": 2400,
+   "collected_utc": "2026-12-25T03:31:06Z"
+  },
+  "final_test.gD050.R_name.test.jsonl": {
+   "sha256": "e5ade1648053cf91e755b692a89e93a7531f897f3d2319d7c40cbf65aa5b1db3",
+   "n": 2400,
+   "collected_utc": "2026-12-25T04:09:07Z"
+  },
+  "ext_test.gC300.R_name.test.jsonl": {
+   "sha256": "7ff4cf9798626a7df29af4027cda7430212fa64adabb2c8ee924189b0e2f7b81",
+   "n": 2400,
+   "collected_utc": "2026-12-25T05:27:42Z"
+  },
+  "ext_test.gD2050.R_name.test.jsonl": {
+   "sha256": "94a99867f4dc5e17e7ad7843aec478c489b40911508f559fa7c8bbb47b9c71f3",
+   "n": 2400,
+   "collected_utc": "2026-12-25T05:29:19Z"
+  }
+ },
+ "sealed_7b": {
+  "ref7b_test.Qwen2.5-7B-Instruct.R_id.test.jsonl": {
+   "sha256": "1a0fe5c426158c1ae1d7666cec9fd8128c8546ed8076f900ec820a9796504e71",
+   "n": 2400,
+   "collected_utc": "2026-12-25T02:23:00Z"
+  },
+  "ref7b_test.Qwen2.5-7B-Instruct.R_name.test.jsonl": {
+   "sha256": "cdf360e6483d00f47ad0a38aaa7d48032bb1534289f04d51a6698c2be852c12c",
+   "n": 2400,
+   "collected_utc": "2026-12-25T02:26:58Z"
+  }
+ },
+ "protocol_sha256": "8047161a2d1c56d69129b0872cffffeb1ac0b03eb258a607d228f3c612ecf17a",
+ "code_sha256": {
+  "paper1-post-training/eval/pt_analyze.py": "c45985fd23aa6b495fb4a86e5171559bc0f4081a925c63be8020a9328a06bcc0",
+  "paper1-post-training/eval/pt_eval.py": "75b39bc2788d5cf046747673c6434d6cb8bd012046cfb4ce671a4be8fadb00bb",
+  "paper1-post-training/eval/pt_select.py": "a8224a8569be8c9b95f809bfd1ce0a11223de6a7b3d4ccf6f9c36fba31eb5630",
+  "paper1-post-training/train/grpo_routing.py": "01ce7a462004c17f0956bd503b874f3d42ee5eb0d92cfb4acf5030fd4789c033",
+  "paper1-post-training/configs/pt_sft.yaml": "e7b5c5cb2324acebaa0c2eb1712275cd0a8b07e4c35542da305aee142dd8fa3e",
+  "paper1-post-training/configs/pt_grpo.yaml": "c153fc36551216c408cab575b36b9d17100c67ae7934c8846ea5e91858f9f155"
+ }
+}
