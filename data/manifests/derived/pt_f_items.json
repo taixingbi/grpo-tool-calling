@@ -1,0 +1,26 @@
+{
+ "decision": "D-081",
+ "seed": 81001,
+ "files": {
+  "f_scale.jsonl": {
+   "n": 1500,
+   "sha256": "8e198f351b9acfbc6de9835d0eb5a109ce3ef599c115d6d2825ed23f6268ad38"
+  },
+  "f_scale_position.jsonl": {
+   "n": 840,
+   "sha256": "33f4e07d4c8fd552aaface244f6531a3be08ba971c211c1057aff38373391c97"
+  },
+  "f_perturb.jsonl": {
+   "n": 5064,
+   "sha256": "0e9644425c9e75a0e4111e95200001abd7acb2ef23b21198c86ac812b59c9232"
+  },
+  "f_latency.jsonl": {
+   "n": 200,
+   "sha256": "bf8a9a50b6ae6bc753eea8440080a8c4eb70e44602e5b54a321e1ecd7c7139a7"
+  }
+ },
+ "sources": {
+  "p1b_confirm_sha256": "46803f49b8bc5ef1f8df097727e91e5441a1ba69ec2a542592acdee09d833121",
+  "pt_confirm_sha256": "b0f05dbdc0521f48bb7e0cf2cf2810772a443db50a309f407fd06618db5ee495"
+ }
+}

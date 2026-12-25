@@ -1,0 +1,8 @@
+# model|command (workstation): Paper 1 PT-F window (D-081), inference only
+fbase|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_scale.jsonl --models fbase,sft42,sft43,sft44,g42,g43,g44 --tag fscale
+fbase|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_scale_position.jsonl --models fbase,sft42,g42 --tag fpos
+fbase|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_perturb.jsonl --models fbase,sft42,g42 --tag fpert
+fbase|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_latency.jsonl --models fbase,sft42,g42 --workers 1 --tag flat
+fD|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_scale.jsonl --models gD050 --tag fscale
+fD|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_scale_position.jsonl --models gD050 --tag fpos
+fD|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/f1 --cond R_name --items data/processed/pt/f_perturb.jsonl --models gD050 --tag fpert

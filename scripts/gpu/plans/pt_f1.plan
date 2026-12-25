@@ -1,0 +1,6 @@
+# Paper 1 PT-F window (D-081): INFERENCE ONLY with existing checkpoints (no training). Baseline scale items (Paper 1 R_name
+# interface), scale position variants, controlled perturbations of the Paper 1 confirm split, single-stream latency.
+# Serve jobs have short limits (1,500 s / 900 s) so that a lost release signal cannot extend the downtime much.
+# requires: ckpt/pt/sft/selected/adapter_model.safetensors ckpt/pt/r/sft_s43/trainer/checkpoint-500/adapter_model.safetensors ckpt/pt/r/sft_s44/trainer/checkpoint-500/adapter_model.safetensors ckpt/pt/grpoC/step150/adapter_model.safetensors ckpt/pt/r/grpoC_s43/step150/adapter_model.safetensors ckpt/pt/r/grpoC_s44/step150/adapter_model.safetensors ckpt/pt/grpoD/step050/adapter_model.safetensors ckpt/pt/sft_sel_merged/model.safetensors scripts/gpu/serve_lora.sh
+pt_f1_serve_base|1500|bash scripts/gpu/serve_lora.sh fbase base sft42=ckpt/pt/sft/selected sft43=ckpt/pt/r/sft_s43/trainer/checkpoint-500 sft44=ckpt/pt/r/sft_s44/trainer/checkpoint-500 g42=ckpt/pt/grpoC/step150 g43=ckpt/pt/r/grpoC_s43/step150 g44=ckpt/pt/r/grpoC_s44/step150
+pt_f1_serve_D|900|bash scripts/gpu/serve_lora.sh fD ckpt/pt/sft_sel_merged gD050=ckpt/pt/grpoD/step050

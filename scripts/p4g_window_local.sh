@@ -12,7 +12,14 @@ NAME="$1"; PLAN="$2"; MIN="$3"; JOBS="$4"
 HOST=gpu-node-1; RR='$HOME/grpo-tool-calling'
 OUT="${OUT_ROOT:-results/p3_runs}/$NAME"; mkdir -p "$OUT"; LOG="$OUT/local.log"
 log(){ echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
-release(){ ssh -o ConnectTimeout=15 "$HOST" "touch $RR/window/release_$1" && log "released $1"; }
+# release a served model; retried (D-081: a single failed ssh left a serve job running until its time limit in window R1)
+release(){
+  for a in 1 2 3 4 5 6; do
+    ssh -o ConnectTimeout=15 -o BatchMode=yes "$HOST" "touch $RR/window/release_$1 && test -f $RR/window/release_$1" && { log "released $1 (attempt $a)"; return 0; }
+    log "release $1 attempt $a failed; retrying"; sleep $((a * 10))
+  done
+  log "ERROR: could not release $1 after 6 attempts (the node serve job ends at its plan time limit; the EXIT trap restores the service)"; return 1
+}
 TUN=""
 cleanup(){ [[ -n "$TUN" ]] && kill "$TUN" 2>/dev/null; }
 trap cleanup EXIT
@@ -69,7 +76,7 @@ for M in ${MODELS:-base e2}; do
 done
 cleanup; TUN=""
 log "waiting for the window to close and the shared service to come back"
-for _ in $(seq 1 120); do
+for _ in $(seq 1 ${CLOSE_WAIT_LOOPS:-240}); do
   st=$(ssh -o ConnectTimeout=15 "$HOST" "test -f $RR/window/state/closed && curl -s -m5 -o /dev/null -w '%{http_code}' localhost:8000/health" 2>/dev/null)
   [[ "$st" == "200" ]] && break
   sleep 10

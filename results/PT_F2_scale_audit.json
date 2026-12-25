@@ -1,0 +1,34 @@
+{
+ "decision": "D-081",
+ "requests": 300,
+ "items": 1500,
+ "k_values": [
+  5,
+  10,
+  20,
+  50,
+  100
+ ],
+ "by_label": {
+  "tool": 210,
+  "no_call": 90
+ },
+ "exact_overlap": 0,
+ "pid_overlap": 0,
+ "template_overlap": 0,
+ "near_duplicate_ge_0.6": 0,
+ "near_dup_max_jaccard_p95": 0.421,
+ "gold_tool_is_training_tool": {
+  "n_tool_requests": 210,
+  "trained": 105
+ },
+ "mean_candidate_share_trained_tools_by_k": {
+  "5": 0.761,
+  "10": 0.782,
+  "20": 0.807,
+  "50": 0.819,
+  "100": 0.822
+ },
+ "same_requests_at_every_k": true,
+ "verdict": "no request-level overlap (exact / source row / template / near duplicate) with Paper 1 training data"
+}
