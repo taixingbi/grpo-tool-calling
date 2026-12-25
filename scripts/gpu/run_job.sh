@@ -9,7 +9,7 @@ R="$HOME/grpo-tool-calling"; W="$R/window"; S="$W/state"; O="$R/runs"; mkdir -p 
 printf '%q ' "$@" > "$O/$NAME.cmd"
 setsid bash -c "
   cd '$R'
-  nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv,noheader -lms 1000 > '$O/$NAME.gpu.csv' &
+  nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw,temperature.gpu --format=csv,noheader -lms 1000 > '$O/$NAME.gpu.csv' &
   SMI=\$!
   start=\$(date +%s)
   bash '$O/$NAME.cmd' > '$O/$NAME.log' 2>&1
