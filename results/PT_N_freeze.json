@@ -1,0 +1,149 @@
+{
+ "decision": "D-086",
+ "frozen_utc": "2026-12-25T21:06:19Z",
+ "selections": [
+  {
+   "stage": "n3_hn",
+   "selected": "hn248",
+   "dev_joint": {
+    "hn124": 0.6573,
+    "hn186": 0.7031,
+    "hn248": 0.7167
+   },
+   "n_dev": 960,
+   "candidates": [
+    "hn124",
+    "hn186",
+    "hn248"
+   ],
+   "utc": "2026-12-25T20:43:54Z"
+  },
+  {
+   "stage": "n3_ctrl",
+   "selected": "ctrl248",
+   "dev_joint": {
+    "ctrl124": 0.6115,
+    "ctrl186": 0.6094,
+    "ctrl248": 0.6135
+   },
+   "n_dev": 960,
+   "candidates": [
+    "ctrl124",
+    "ctrl186",
+    "ctrl248"
+   ],
+   "utc": "2026-12-25T20:43:54Z"
+  },
+  {
+   "stage": "n3_cur",
+   "selected": "cur186",
+   "dev_joint": {
+    "cur124": 0.5583,
+    "cur186": 0.5656,
+    "cur248": 0.4635
+   },
+   "n_dev": 960,
+   "candidates": [
+    "cur124",
+    "cur186",
+    "cur248"
+   ],
+   "utc": "2026-12-25T20:43:54Z"
+  }
+ ],
+ "sealed": {
+  "final_eval.n3sft.R_name.eval.jsonl": {
+   "sha256": "d9a6889f004d3b948854379cc43b4e6d5244852f0f15320d1feadd2bde636914",
+   "n": 3000,
+   "collected_utc": "2026-12-25T20:45:52Z"
+  },
+  "final_eval.sftconv.R_name.eval.jsonl": {
+   "sha256": "cb38d4708caf3ae300a3fa90e3a6cf8c3c13e2fca231a6dc80286c5045b5fced",
+   "n": 3000,
+   "collected_utc": "2026-12-25T20:48:04Z"
+  },
+  "final_eval.grpoconv.R_name.eval.jsonl": {
+   "sha256": "d3a76dc96830e6998d4101600f374d1bbdcff378572be8478921a3fbf0b27192",
+   "n": 3000,
+   "collected_utc": "2026-12-25T20:50:16Z"
+  },
+  "final_eval.hn248.R_name.eval.jsonl": {
+   "sha256": "827e1d38df2dd7a2640189865e65d85c1842a5f94c7047921dae04cc586cb689",
+   "n": 3000,
+   "collected_utc": "2026-12-25T20:52:27Z"
+  },
+  "final_eval.ctrl248.R_name.eval.jsonl": {
+   "sha256": "ac8e2f289ffd63dac7524c3ddcfc47302ddc8b97ca8b62543d56c68c847e17d5",
+   "n": 3000,
+   "collected_utc": "2026-12-25T20:54:39Z"
+  },
+  "final_eval.cur186.R_name.eval.jsonl": {
+   "sha256": "3c496d97815b5aa4aa70ef717721b82e31bc7afbc1777538bbbf95c4ec5135f9",
+   "n": 3000,
+   "collected_utc": "2026-12-25T20:56:51Z"
+  },
+  "final_fscale.n3sft.R_name.confirm.jsonl": {
+   "sha256": "e4ec2d8a85f0a1a521c8336b8e68862b35b104a0d3612af403c475db75743a06",
+   "n": 600,
+   "collected_utc": "2026-12-25T20:57:37Z"
+  },
+  "final_fscale.sftconv.R_name.confirm.jsonl": {
+   "sha256": "702961ab254e31abac2b1bbf8688b171479499f38c6158c085fe0a4da87c4b36",
+   "n": 600,
+   "collected_utc": "2026-12-25T20:58:29Z"
+  },
+  "final_fscale.grpoconv.R_name.confirm.jsonl": {
+   "sha256": "04c4656d12fd62fd53041ac2a4bd98187527ac92ae8c32d5d9cd91a94ec63d5b",
+   "n": 600,
+   "collected_utc": "2026-12-25T20:59:20Z"
+  },
+  "final_fscale.hn248.R_name.confirm.jsonl": {
+   "sha256": "40b34c3111210cb76c9aa997b9c85ea7cd49d32b2e3bd4c49f30b4ec6daf90b8",
+   "n": 600,
+   "collected_utc": "2026-12-25T21:00:11Z"
+  },
+  "final_fscale.ctrl248.R_name.confirm.jsonl": {
+   "sha256": "ab9fecb7ae3f64230a8ea46fff67f4b527a97dea0dc3bb4634a5ff8d9d0b3e84",
+   "n": 600,
+   "collected_utc": "2026-12-25T21:01:03Z"
+  },
+  "final_fscale.cur186.R_name.confirm.jsonl": {
+   "sha256": "397dfa1ae9ce50b13b854d152de7704398647c9b335720ec6d94bcf7e7117e95",
+   "n": 600,
+   "collected_utc": "2026-12-25T21:01:54Z"
+  },
+  "final_fhard.n3sft.R_name.confirm.jsonl": {
+   "sha256": "e484d8f0c7f0dfb441c31218da9ea0343d88559a02530218dee47efc270b1288",
+   "n": 300,
+   "collected_utc": "2026-12-25T21:01:59Z"
+  },
+  "final_fhard.sftconv.R_name.confirm.jsonl": {
+   "sha256": "d06a2494bcaa8105377a39d8e86a9c0cb3a62d6760ca0f65235b6a7241c82a56",
+   "n": 300,
+   "collected_utc": "2026-12-25T21:02:03Z"
+  },
+  "final_fhard.grpoconv.R_name.confirm.jsonl": {
+   "sha256": "6eb66e41af3b67326dac938539f4145fc43f2b5093e2d121954fb5a47e76d20e",
+   "n": 300,
+   "collected_utc": "2026-12-25T21:02:08Z"
+  },
+  "final_fhard.hn248.R_name.confirm.jsonl": {
+   "sha256": "73d79a6261167f9db0517b0e57ee842f6054310d23fbcdc0332067fbc9bc351a",
+   "n": 300,
+   "collected_utc": "2026-12-25T21:02:13Z"
+  },
+  "final_fhard.ctrl248.R_name.confirm.jsonl": {
+   "sha256": "67ed272a7b3d0136da8429c34121c4588448aaf0fef766f39b2ee601945c9b87",
+   "n": 300,
+   "collected_utc": "2026-12-25T21:02:18Z"
+  },
+  "final_fhard.cur186.R_name.confirm.jsonl": {
+   "sha256": "6baea858092a13d0f6087bb4fa98c8bd0f62eb75fe988d95d23f4b1aede2a1ef",
+   "n": 300,
+   "collected_utc": "2026-12-25T21:02:23Z"
+  }
+ },
+ "eval_sha256": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637",
+ "code_sha256": "53b8114cdf5432d43982103100aa8ea2e3acf15d612b805af004adb1a2a099be",
+ "gates": "PT_N1_method_proposal.md + docstring mapping"
+}

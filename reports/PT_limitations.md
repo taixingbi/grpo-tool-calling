@@ -60,3 +60,12 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
 15. **Scale-benchmark tool overlap.** Half of the scale gold tools (105 / 210) and about 80% of candidates are Paper 1 training tools. There is no request overlap. Scale results are "unseen requests over a mostly trained registry".
 16. **Functional equivalence is not measured.** Hard distractors were built dissimilar to the gold, so confusion between genuinely equivalent tools is untested. Paraphrase perturbations were not run (they would need an LLM rewriter).
 17. **Latency setups differ.** Local latencies come from a dedicated RTX 3090; 7B latency from a shared service; Kimi latency from Bedrock at concurrency 4. Local GPU costs rest on stated assumptions ($0.25–2.00 per GPU-hour, 10–100% utilisation).
+
+## Methodological phase (D-086)
+
+18. **N3 / N4 are single-seed pilots.** The N4 GRPO arms did not run (OOM), so no GRPO conclusion exists.
+19. **N2 labels are rule-derived:**
+    - **Ambiguity:** 16% of eval items are flagged (a distractor at cosine 0.80–0.88 to the gold).
+    - **NO_CALL track:** dataset-irrelevance labels with plausible tools; the very low NO_CALL accuracy of earlier models may partly reflect label ambiguity.
+    - **No human annotation.**
+20. **Held-out families:** the held-out-family track is unseen only for N2-trained arms (the original checkpoints saw those tools).

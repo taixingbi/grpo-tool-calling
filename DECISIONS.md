@@ -1412,3 +1412,32 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Window plan** (`scripts/gpu/plans/pt_n4.plan`): three SFT arms (250 steps; batch 2 × 8; max length 3,072); three GRPO pilots from the dev-selected hard-negative SFT checkpoint, 30 min each.
 
 *Accepted.*
+
+**D-086 · 2026-12-25 · Paper 1 N3 / N4 pilot window: SFT arms complete; GRPO arms failed (OOM); decision.**
+- **Window n4:**
+  - **SFT arms:** S-HN, S-ctrl and S-HN-cur trained (1,087–1,428 s each; ≤ 23.5 GB; ≤ 73 °C).
+  - **Selection and evaluation:** dev selection; final sealed N2-eval evaluation.
+  - **GRPO failure:** the first GRPO job (uniform) hit **CUDA OOM** in rollout generation (64 × ~2.4k-token K = 100 prompts), so the plan aborted and **G-uni, G-dyn and G-anchor did not run.**
+  - **Service:** restored and verified twice; downtime 5,729 s; gpu-node-2 not contacted.
+  - **Not restarted:** the configuration was not changed and the jobs were not rerun (per instruction).
+- **Freeze:** `results/PT_N_freeze.json` (21:06:19 UTC), written before any sealed output was read.
+- **Results (sealed N2 eval):**
+
+  | Arm | Joint [95% CI] |
+  |---|---|
+  | S-HN | 71.9 [70.2, 73.5] |
+  | S-conv | 64.5 |
+  | S-ctrl | 61.1 |
+  | S-HN-cur | 57.3 |
+  | Base | 50.8 |
+
+  - **S-HN − S-ctrl:** +10.7 overall, but **tool items −3.7 [−6.0, −1.5]**: an abstention shift (NO_CALL 73.9 vs 19.7; missed calls +7.2; wrong tool −3.2).
+  - **Earlier hard benchmark:** S-HN 49.0 vs S-conv 77.7 (Kimi 90.7).
+  - **Curriculum:** harmful (label-order confound).
+- **Decision:**
+  - **CONDITIONAL GO** to complete the registered GRPO pilot with a memory fix (`gen_chunk` 16) and group-type logging;
+  - **NO-GO for larger-scale experiments;**
+  - no claims about GRPO.
+- **Plan:** `reports/PT_N6_followup_plan.md`, awaiting approval.
+
+*Accepted (pending review).*

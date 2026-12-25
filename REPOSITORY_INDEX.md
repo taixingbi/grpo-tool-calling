@@ -38,3 +38,14 @@
 | Figures | `reports/figures/pt_f_scalability.svg`, `pt_f_accuracy_cost.svg` |
 | Deferred audit | `paper1-post-training/annotation/pt_f_flags.json` (ids only) |
 | Manuscript | `paper1-post-training/manuscript/archive/paper1_draft_v0.1_2026-12-25.md` (archived v0.1) |
+
+## Paper 1 methodological phase N1–N6 (D-084 to D-086)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/PT_N1_literature_review.md`, `PT_N1_failure_mechanisms.md`, `PT_N1_method_proposal.md`, `PT_N2_dataset_construction.md`, `PT_N2_contamination_audit.md`, `PT_N3_sft_pilot_results.md`, `PT_N4_grpo_pilot_results.md`, `PT_N4_learning_signal_analysis.md`, `PT_N5_controlled_comparison.md`, `PT_N5_research_decision.md`, `PT_N6_followup_plan.md` |
+| Code | `paper1-post-training/data/pt_n2_build.py`, `pt_n2_audit.py`; `train/pt_n2_make_inputs.py`; `eval/pt_n1_failure.py`, `pt_n_analyze.py`, `pt_n_figures.py` |
+| Configs | `paper1-post-training/configs/pt_n3_sft.yaml`, `pt_n4_grpo_{uni,dyn,anchor}.yaml` |
+| Results | `results/PT_N1_failure_mechanisms.json`, `PT_N2_audit.json`, `PT_N_freeze.json`, `PT_N_comparison.json` |
+| Figures | `reports/figures/pt_n_*.svg` |
+| Manifests | `data/manifests/derived/pt_n2.json`, `pt_n2_inputs.json` |

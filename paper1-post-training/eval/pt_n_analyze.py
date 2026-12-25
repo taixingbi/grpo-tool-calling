@@ -113,8 +113,25 @@ def main() -> int:
         for fl in (True, False):
             ii = [i for i in ids if ev[i]["provenance"]["flag_ambiguous"] is fl and ev[i]["label"] == "tool"]
             d[f"tool_items_flagged_{fl}"] = {"n": len(ii), "acc": round(float(cv(rr, ev, ii).mean()), 4)}
+            ii = [i for i in ids if ev[i]["provenance"]["flag_ambiguous"] is fl]
+            d[f"all_items_flagged_{fl}"] = {"n": len(ii), "acc": round(float(cv(rr, ev, ii).mean()), 4)}
+        # position sensitivity: accuracy by relative gold position (tool items), K = 20 and 100 (order is random per item)
+        for K in (20, 100):
+            q = collections.defaultdict(list)
+            for i in ids:
+                e = ev[i]
+                if e["label"] == "tool" and e["k"] == K:
+                    gp = next(j for j, c in enumerate(e["candidates"]) if c["tool_id"] in e["gold"]) / (K - 1)
+                    q["first_quarter" if gp < .25 else ("last_quarter" if gp >= .75 else "middle")].append(int(X.correct(X.outcome_x(rr[i]["pred"], e))))
+            d[f"gold_position_K{K}"] = {b: {"n": len(v), "acc": round(sum(v) / len(v), 4)} for b, v in q.items()}
         res[name] = d
     OUT["n2_eval"] = res
+    # semantic-confusion taxonomy on N2 eval (N1 method): is the chosen wrong tool the most gold-similar distractor?
+    sys.path.insert(0, str(ROOT / "paper1-post-training/eval"))
+    import pt_n1_failure as N1
+    E = N1.emb()
+    OUT["n2_eval_near_miss"] = {name: {f"K{K}": N1.analyse_errors(name, rr, {i: e for i, e in ev.items() if e["k"] == K}, E) for K in (5, 20, 100)}
+                                for name, rr in R.items()}
 
     def pair(x, y, f):
         ii = [i for i in ids if f(ev[i])]
@@ -196,6 +213,13 @@ def main() -> int:
                                "reward_mean_first10_last10": [round(statistics.mean(r["reward_mean"] for r in L[:10]), 3), round(statistics.mean(r["reward_mean"] for r in L[-10:]), 3)],
                                "kl_last10": round(statistics.mean(r["kl_per_token"] for r in L[-10:]), 5), "entropy_first_last": [L[0]["entropy_est"], L[-1]["entropy_est"]],
                                "valid_rate_min": min(r["valid_rate"] for r in L), "peak_reserved_gb": max(r["gpu_max_reserved_gb"] or 0 for r in L)}
+    for k, v in TC.items():
+        if k.startswith("GRPO"):
+            v["informative_trained_per_gpu_minute"] = round(v["informative_groups_per_step_trained"] / v["s_per_step"] * 60, 2)
+            v["informative_drawn_per_gpu_minute"] = round(v["informative_groups_per_step_drawn"] / v["s_per_step"] * 60, 2)
+    # dev accuracy over training progress (selection data)
+    OUT["dev_progress"] = {arm: {st: OUT["dev_joint"].get(f"{pre}{st}") for st in ("025", "050", "075")} for arm, pre in (("uni", "uni"), ("dyn", "dyn"), ("anchor", "anc"))}
+    OUT["dev_progress"].update({arm: {st: OUT["dev_joint"].get(f"{arm}{st}") for st in ("124", "186", "248")} for arm in ("hn", "ctrl", "cur")})
     OUT["training"] = TC
     if "GRPO uni" in TC:
         for k in ("dyn", "anchor"):
