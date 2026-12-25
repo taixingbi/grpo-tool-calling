@@ -54,6 +54,43 @@
 - **B:** reframe Paper 1 as efficient specialised small-model routing (accuracy–latency–cost trade-off); test whether SFT alone suffices.
 - **C:** categorise the failure modes; resume targeted Paper 1 experiments only where post-training can plausibly address them.
 
-## 2. Outcome
+## 2. Outcome (measured; details in [BASELINE_frontier_model.md](BASELINE_frontier_model.md))
 
-*To be filled after the run* (see [BASELINE_frontier_model.md](BASELINE_frontier_model.md)).
+| Criterion | Threshold (A / C) | Kimi K3.1 | Status |
+|---|---|---:|---|
+| Core joint accuracy | ≥ 97 / < 90 | 93.8 [93.1, 94.5] | between |
+| Hard | ≥ 95 / < 85 | 89.5 [86.8, 91.7] | between |
+| **NO_CALL (core)** | ≥ 95 / < 90 | **85.2** [83.0, 87.1] | **C triggered** |
+| Unseen families | ≥ 95 / < 85 | 89.7 [88.1, 91.2] | between |
+| **K = 100** | ≥ 95 / < 85 | **82.7** [78.0, 86.5] | **C triggered** |
+| Latency P50 / P95 (total) | ≤ 300 / ≤ 1,000 ms | 620 / 3,077 ms | limit exceeded |
+| Cost per 1,000 decisions | ≤ $0.50 | $4.48 | limit exceeded |
+
+### Pre-registered outcome: **C — significant routing problems remain**, with two qualifications
+
+1. **The large-candidate-set failure is real.**
+   - **Errors:** wrong-tool choices among 50–100 candidates (108 scale wrong-tool errors; K = 100 at 82.7%), plus wrong tools on hard lexical distractors (89.5%).
+   - **Labels:** these are tool-selection errors on items with a single dataset gold.
+   - **Comparison:** the frontier model is much better here than any Baseline router (+20 pp over the 7B at K = 100), but not near-perfect.
+2. **The NO_CALL shortfall is partly inconclusive.**
+   - **No better than the 7B:** Kimi K3.1 is **not better than the frozen Qwen2.5-7B** on NO_CALL (+0.4 pp [−1.6, +2.4]).
+   - **Where the errors fall:** its unnecessary calls concentrate on dataset-supplied irrelevance labels (82.0% correct on 644 such items), which no human has verified.
+   - **Two readings remain possible:** these items may contain label ambiguity (a listed tool that arguably fits), or genuine over-calling. Without human annotation this component is **inconclusive**.
+3. **Even where accuracy is strong, the efficiency limits for an inline router are exceeded.** P50 is 620 ms and P95 3.1 s including throttling retries, at $4.48 per 1,000 decisions, against about 85 ms locally for a 1.5B router (illustrative, different configuration).
+
+**Answer to "Has tool routing already been solved by a strong frontier LLM?"** **No**, not on this benchmark:
+- **Where it stands:** a strong frontier model closes most of the gap on ordinary, hard and unseen-family items (93.8% core).
+- **What remains open:** NO_CALL decisions (no better than a 7B) and very large candidate sets.
+- **Cost:** it does so at 7× the latency and a non-trivial per-decision cost.
+
+### Recommendation (from the pre-registered outcome mapping)
+
+1. **Paper 1 stays scientifically justified, but reframed:**
+   - **from** "can post-training improve routing accuracy?" (largely yes, D-076 / D-079)
+   - **to** "**can a small specialised router match or beat a frontier LLM on the routing decisions that remain hard (NO_CALL, large candidate sets, semantic distractors) at a fraction of the latency and cost?**"
+   - **Method:** SFT is the primary method. GRPO is not assumed necessary: it added nothing after SFT in Paper 1.
+2. **Required before any frontier-vs-trained claim: a paired comparison on the same items.**
+   - **What:** a separately registered evaluation of Kimi K3.1 on the Paper 1 confirm split (1,688 items; about $8 at the measured cost), and/or the trained Paper 1 routers on P1-B. This has **not** been run.
+   - **Why it matters:** raw percentages across different datasets (Paper 1 SFT 97.3% on PT confirm vs Kimi 93.8% on P1-B core) are **not comparable**.
+3. **Human annotation of the NO_CALL and hard items** (the packet exists) is needed to separate label noise from model error, for the frontier model and the trained routers alike.
+4. **No training is resumed automatically.** Granite, longer GRPO, additional SFT and Paper 2 wait for the user's decision.

@@ -1246,3 +1246,40 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Recommendation:** CONDITIONAL GO for Paper 1, pending a second family, human labels and the frontier-model baseline.
 
 *Accepted.*
+
+**D-080 · 2026-12-25 · Baseline: frontier-model routing baseline (Kimi K3.1 on Bedrock); research decision.**
+- **Priority update:** frontier-model baseline first. Window R2 is cancelled (D-079).
+- **Repository:** `bedrock-runtime` is the canonical Bedrock repository (the only checkout; its origin already uses that name). The new module `benchmarks/tool_routing/` reuses `converse()` and imports the original Baseline prompt / scorer / frozen data.
+- **Model:**
+  - **Kimi K3.1** (`us.moonshotai.kimi-k3.1`), selected before any benchmark request;
+  - Anthropic Claude Fable 5.2 / Opus 5.6 are listed but AccessDenied for this account;
+  - temperature / topP are rejected by the model, so decoding is not deterministic.
+- **Criteria:** pre-registered and committed before the run (`reports/BASELINE_research_decision.md` §1).
+- **Run:** P1-B confirm, 5,600 / 5,600 successful; cost $25.10 at Kimi K3 standard prices (cap $60); 780 throttled attempts recovered.
+
+  | Track | Accuracy |
+  |---|---:|
+  | Core | 93.8 [93.1, 94.5] |
+  | Hard | 89.5 |
+  | Unseen families | 89.7 |
+  | Core NO_CALL | 85.2 |
+  | K = 100 | 82.7 |
+
+  | Paired vs Qwen2.5-7B | Δ (pp) | 95% CI |
+  |---|---:|---|
+  | Core | +10.4 | [+9.3, +11.5] |
+  | NO_CALL | +0.4 | [−1.6, +2.4], n.s. |
+  | K = 100 | +20.0 | — |
+
+  - **Efficiency:** latency P50 / P95 620 / 3,077 ms (including retries); $4.48 per 1,000 decisions.
+- **Outcome:** **C, significant problems remain** (NO_CALL < 90, K = 100 < 85); both efficiency limits are also exceeded.
+  - **Qualification:** the NO_CALL part is partly inconclusive (unverified dataset labels; errors shared with the 7B).
+- **Classification:** a descriptive comparison on an already-inspected split.
+- **Decision recommended to the user:**
+  - continue Paper 1 **reframed** as efficient specialised routing on the decisions that remain hard;
+  - SFT first, GRPO not assumed;
+  - a separately registered paired frontier evaluation on the Paper 1 split is required before any trained-vs-frontier claim;
+  - human annotation of NO_CALL / hard items.
+- **Not resumed:** no training without the user's decision.
+
+*Accepted (pending the user's decision on continuation).*

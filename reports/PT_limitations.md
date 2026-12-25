@@ -44,3 +44,10 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
 ## Scope
 
 12. **Single-decision routing only.** No argument generation, tool execution, multi-turn or multi-tool calls, and no online learning (Paper 2, not started).
+
+## Frontier comparison (D-080)
+
+13. **No paired frontier comparison on the Paper 1 split.**
+    - **What exists:** the frontier model (Kimi K3.1) was evaluated on the Baseline P1-B benchmark only.
+    - **Consequence:** trained-router vs frontier statements need a separately registered evaluation on identical items.
+    - **Frontier-run caveats:** that run is non-deterministic (temperature unsupported), and its cost is estimated at Kimi K3 prices.

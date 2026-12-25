@@ -23,3 +23,7 @@
 - `data/manifests/` (committed hashes and counts)
 
 **Naming history:** [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md).
+
+## External repository
+
+`bedrock-runtime` (private; canonical name; `benchmark-bedrock` appears to be its former name): the Bedrock Converse runtime and benchmarks. `benchmarks/tool_routing/` runs a frozen Bedrock model on the Baseline P1-B benchmark, importing the prompt, scorer and frozen data from this repository (D-080).
