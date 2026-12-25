@@ -1019,3 +1019,43 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - the three gates are separate pre-specified hypotheses, with no multiplicity adjustment.
 
 *Accepted.*
+
+**D-071 · 2026-12-25 · P1-E outcome (confirm analysed once, after D-070; selections re-derived exactly; sealed hashes verified).**
+- **Confirm core composite** (1,491 requests, K = 10):
+
+  | Router | Joint accuracy |
+  |---|---:|
+  | Hybrid H_acc | **89.6** [88.0, 91.1] |
+  | BM25 top-3 → 7B (ungated, descriptive) | 88.5 |
+  | Frozen 7B | 85.9 |
+  | 1.5B calibrated (E1) | 83.4 |
+  | BM25 | 79.3 |
+  | 1.5B native greedy | 76.8 |
+  | 1.5B routing greedy | 68.3 |
+
+- **G1 (NO_CALL calibration): FAIL.**
+  - NO_CALL accuracy +33.2 pp, joint +6.6 [+4.4, +8.7], recall −2.5 pp;
+  - but correct-tool accuracy −3.2 pp against a 3-pp limit;
+  - vs the P1-C routing prompt all criteria pass (+15.0 pp).
+- **G2 (position): PASS.** The 5-permutation vote cuts the first–last gap 42.0 → 0.8 pp and raises average tool accuracy by 7.6 [+5.6, +9.6] pp, at 5 prompts per decision.
+- **G3 (hybrid vs 7B): FAIL.**
+  - superior on joint accuracy (+3.8 [+2.0, +5.4]), with 7B use 25.9% and cost −55%;
+  - cross-domain within tolerance (81.5 vs 82.0);
+  - but NO_CALL 75.8 vs 88.0.
+- **Mechanism (E2):**
+  - the native-format gain (+8.5 pp) is explained by tool-name identifiers (+10.7 pp in the routing prompt);
+  - schema (−1.1) and chat template (−1.2) are n.s.;
+  - native with opaque IDs −20.3 pp.
+- **Cross-domain (synthetic):** BM25 51.5%; 7B 82.0%; the best 1.5B variants 76.5–77.5%.
+- **Regression on P1-B:** the P1-C pipeline is reproduced exactly (identical accuracy), so the previously reported results are unchanged.
+- **Label screen:** 1.7% of core items flagged by model agreement. No human labels.
+- **GPU:** one window, downtime 2,218 s, restore verified; 7B read-only at ≤ 6 workers for about 28 min; gpu-node-2 untouched; no training.
+- **Decision:** **CONDITIONAL GO** for Paper 1 manuscript preparation.
+  - **Conditions:** (1) human audit of the 150-item packet and a re-score; (2) replication of E1–E3 on a second frozen model family.
+  - **Scope:** no new training, and Paper 2 / Paper 3 are not started.
+- **Corrections disclosed:**
+  - D-070 text transcription error (threshold 0.875);
+  - P1-E0 report arithmetic (core composite 1,491, not 1,391);
+  - the P1-B family-track reservation leak (D-069).
+
+*Accepted.*

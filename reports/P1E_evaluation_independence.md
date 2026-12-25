@@ -64,7 +64,7 @@ Eligible rows after filtering:
 | scale | registry size | 500 (100 bases) | 1,000 (200 bases) | nested K = 5 / 10 / 20 / 50 / 100 |
 | cross-domain | E5 | 100 | 200 | authored synthetic domains (§6) |
 
-- **Primary composite:** the six core tracks (dev 731 items, confirm 1,391).
+- **Primary composite:** the six core tracks (dev 731 items, confirm 1,491; an earlier draft said 1,391, an arithmetic error).
 - **Excluded from the primary metric:** provisional tracks, `ambiguous`, scale and cross-domain are reported separately.
 
 **Sources** (confirm):
@@ -98,17 +98,17 @@ The project's synthetic environment does **not** appear in the fresh family trac
 
 The share of tool items whose gold is BM25's top-1 candidate is a data property. It was measured on **dev only**, before any analysis.
 
-| Set (dev) | Gold = BM25 top-1 |
-|---|---:|
-| P1-B seen / unseen tool (for reference) | 96.0 / 92.3% |
-| P1-B hard / unseen family | 74.7 / 74.5% |
-| P1-E std | 91.7% |
-| P1-E similar | 97.0% |
-| P1-E lex_trap | 98.0% |
-| P1-E family | 91.5% |
-| P1-E lex_low | 77.5% |
-| P1-E scale (K = 5 … 100) | 94–99% |
-| **Cross-domain (synthetic)** | **50.0%** |
+| Set | Gold = BM25 top-1, dev | Confirm (computed after unsealing) |
+|---|---:|---:|
+| P1-B seen / unseen tool (for reference) | 96.0 / 92.3% | — |
+| P1-B hard / unseen family | 74.7 / 74.5% | — |
+| P1-E std | 91.7% | 94.3% |
+| P1-E similar | 97.0% | 94.5% |
+| P1-E lex_trap | 98.0% | 95.0% |
+| P1-E family | 91.5% | 90.8% |
+| P1-E lex_low | 77.5% | 74.4% |
+| P1-E scale (K = 5 … 100) | 94–99% | 96–99% |
+| **Cross-domain (synthetic)** | **50.0%** | **55.0%** |
 
 1. **The label-safety rule and lexical traps conflict.**
    - **The rule:** to avoid false labels, `could_satisfy` rejects any distractor whose lexical match to the request is ≥ 0.8 × the gold's.

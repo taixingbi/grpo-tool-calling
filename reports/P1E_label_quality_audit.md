@@ -75,7 +75,7 @@ The rules are used in three ways:
 
 ## 4. Model-agreement screen (automatic, not ground truth)
 
-A cheap signal of possibly wrong labels: items where three independent routers agree with each other and disagree with the label. The routers are BM25 (dev-fitted threshold), the frozen 7B and the frozen 1.5B with its native format. The counts are in [P1E_final_comparison.md](P1E_final_comparison.md) §8.
+A cheap signal of possibly wrong labels: items where three independent routers agree with each other and disagree with the label. The routers are BM25 (dev-fitted threshold), the frozen 7B and the frozen 1.5B with its native format. The counts are in [P1E_final_comparison.md](P1E_final_comparison.md) §6. On confirm, 25 of 1,491 core items (1.7%) are flagged, 20 of them in the family track.
 
 Such items are candidates for review, not errors. Agreement among models is not correctness.
 

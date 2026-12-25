@@ -30,6 +30,16 @@ The focus is training and evaluation, not a new agent framework.
 
 Details: [P1_progress_report.md](reports/P1_progress_report.md).
 
+**Paper 1, P1-E** (fresh sealed benchmark, 1,491 core confirm requests + cross-domain set; protocol frozen before unsealing; D-069 to D-071):
+- **Calibration:** calibrating the frozen 1.5B's call decision (native format + NO_CALL instruction + dev-fitted P(call) threshold) raises NO_CALL accuracy by 33 pp and joint accuracy by 6.6 pp (83.4%). Correct-tool accuracy drops 3.2 pp, so gate G1 fails by 0.2 pp.
+- **Native vs routing:** the native-format advantage is entirely the **identifier**. Writing tool names instead of opaque IDs adds +10.7 pp; schema and chat template add nothing.
+- **Position:** the 42-pp last-position collapse is specific to opaque IDs. 5-permutation voting removes it (G2 passes); name-based / native interfaces avoid it.
+- **Hybrid:** BM25 → 1.5B → 7B beats the 7B (89.6 vs 85.9%, +3.8 [+2.0, +5.4]) with 26% 7B use and about 55% lower illustrative cost, but loses 12 pp of NO_CALL accuracy (G3 fails). BM25 top-3 → 7B keeps 92–95% from K = 5 to 100.
+- **Cross-domain (synthetic):** BM25 51.5% (17% on paraphrases); 7B 82.0%; the best 1.5B variants 76–78%.
+- **Decision:** CONDITIONAL GO for manuscript preparation, pending a human label audit and a second model family.
+
+Details: [P1E_final_comparison.md](reports/P1E_final_comparison.md).
+
 > Everything from here down to "Paper 1" is the archived agent-execution line (Phases 0–4H).
 
 **Baseline result (P1):** Qwen2.5-1.5B-Instruct scores **70.3%** official BFCL v4 single-turn accuracy on the frozen holdout (n = 3,175; 95% CI [68.7, 71.9]). Its main weaknesses are unnecessary tool calls on no-tool prompts and wrong argument values. Details: [P1_baseline.md](reports/P1_baseline.md).
@@ -205,6 +215,16 @@ python paper1-tool-routing/scripts/p1b_audit.py           # independence + short
 python paper1-tool-routing/scripts/p1c_baselines.py --emb data/processed/paper1/embeddings.npz   # CPU baselines
 bash scripts/p4g_window_local.sh w1b scripts/gpu/plans/p1_w1b.plan 150 scripts/gpu/plans/p1_w1b_jobs.txt   # frozen LLM routers
 python paper1-tool-routing/scripts/p1_compare.py          # -> results/P1_routing_comparison.json
+# P1-E (D-069 / D-070): fresh sealed sets, calibration, interface factors, position, hybrid, cross-domain
+python paper1-tool-routing/scripts/p1e_build.py           # fresh dev / confirm + label rules + audit packet
+python paper1-tool-routing/scripts/p1e_xdomain.py         # authored cross-domain set
+python paper1-tool-routing/scripts/p1e_items.py           # LLM suites (main, rot, ret_bm25, scale, latency, regress)
+bash scripts/p4g_window_local.sh p1e_w1 scripts/gpu/plans/p1e_w1.plan 170 scripts/gpu/plans/p1e_w1_jobs.txt   # 1.5B window
+python paper1-tool-routing/scripts/p1e_cpu.py --emb data/processed/paper1/embeddings.npz,data/processed/paper1/p1e_embeddings.npz
+python paper1-tool-routing/scripts/p1e_analyze.py --split dev      # fit + select on dev only
+python paper1-tool-routing/scripts/p1e_freeze.py                   # -> results/P1E_protocol_freeze.json (once)
+python paper1-tool-routing/scripts/p1e_analyze.py --split confirm  # sealed outputs, verified against the freeze
+python paper1-tool-routing/scripts/p1e_gates.py && python paper1-tool-routing/scripts/p1e_figures.py --split confirm
 ```
 
 Reports:
@@ -216,6 +236,19 @@ Reports:
 - [robustness](reports/P1D_routing_robustness.md)
 - [production efficiency](reports/P1_production_efficiency.md)
 - [progress report](reports/P1_progress_report.md)
+- **P1-E:**
+  - [evaluation independence](reports/P1E_evaluation_independence.md)
+  - [label quality](reports/P1E_label_quality_audit.md)
+  - [NO_CALL calibration](reports/P1E_nocall_calibration.md)
+  - [native format](reports/P1E_native_format_analysis.md)
+  - [position](reports/P1E_position_robustness.md)
+  - [hybrid routing](reports/P1E_hybrid_routing.md)
+  - [cross-domain](reports/P1E_cross_domain_generalization.md)
+  - [accuracy / cost](reports/P1E_accuracy_cost_tradeoff.md)
+  - [GPU execution](reports/P1E_gpu_execution.md)
+  - [final comparison](reports/P1E_final_comparison.md)
+  - [outline](reports/PAPER1_OUTLINE.md)
+  - [limitations](reports/PAPER1_LIMITATIONS.md)
 
 ## Layout
 
