@@ -1082,3 +1082,32 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **New Paper 1 identifiers:** PT-A to PT-E.
 
 *Accepted.*
+
+**D-073 · 2026-12-25 · Paper 1 (post-training): independent data partition and pre-registered protocol, before any training.**
+- **Data (PT-A):** `pt_bench` v1 (seed 41001; `data/manifests/derived/pt_bench.json`).
+
+  | Split | Items | sha256 prefix |
+  |---|---:|---|
+  | train_sft | 8,000 | 7ddc29f4 |
+  | train_grpo | 3,000 | 56ba691d |
+  | dev | 837 | 070e20e6 |
+  | test | 2,400 | cf5cadb7 |
+
+  - **Tools:** training uses seen-group tools only. Unseen test tools come from the reserved group minus the 11 names exposed in Baseline files.
+  - **Test rows** come from the former reservation only.
+  - **Independence:** 0 template or exact overlap with train, dev or Baseline evaluation; 0 near duplicates; 0 tool-name leakage.
+  - **Functional aliases** (184 / 600 unseen test golds) are tagged.
+  - **Hard track:** BM25 top-1 equals the gold only 19% of the time; its labels are provisional.
+  - **No human labels.**
+- **Protocol (PT-B):** `reports/PT_evaluation_protocol.md`.
+  - **Arms:** A base, B LoRA SFT (500 × 16), C GRPO from base (pilot, 150 × 64 rollouts), D GRPO from the selected SFT.
+  - **Reward:** 1 for a correct decision, 0 otherwise.
+  - **Representation:** R_id vs R_name, chosen on dev from the frozen base; tie → R_id.
+  - **Checkpoint selection:** dev joint accuracy; tie → earliest.
+  - **Test:** sealed at collection.
+  - **Success criteria:** S1 (B − A ≥ 5 pp, CI > 0, no collapse, invalid ≤ 2%); S2 (C − A > 0); S3 (D − B > 0); S4 (no unseen-tool / family degradation, CI lower > −3 pp).
+  - **Statistics:** Holm across S1–S3.
+- **Configurations:** `paper1-post-training/configs/pt_sft.yaml` and `pt_grpo.yaml` are frozen as committed with this decision.
+- **Compute:** one GPU window on gpu-node-1, following the established procedure.
+
+*Accepted.*

@@ -1,0 +1,30 @@
+{
+  "R_id": {
+    "sft_rows": 8000,
+    "sft_dropped_over_len": 0,
+    "val_rows": 300,
+    "grpo_prompts": 3000,
+    "sft_tokens_total": 3607631,
+    "sft_supervised_tokens": 39114,
+    "max_len": 842,
+    "mean_len": 451.0,
+    "sha256": {
+      "sft": "10f128d44e28bf6b42b7e5af212576b6c05b39891169bdea55acce2ac07eec2b",
+      "grpo": "dfe57c304ace494d52bfb826372090df60af651b15e8dbfa57e1aec047225578"
+    }
+  },
+  "R_name": {
+    "sft_rows": 8000,
+    "sft_dropped_over_len": 0,
+    "val_rows": 300,
+    "grpo_prompts": 3000,
+    "sft_tokens_total": 3014044,
+    "sft_supervised_tokens": 30606,
+    "max_len": 781,
+    "mean_len": 376.8,
+    "sha256": {
+      "sft": "3c1928e0bd5be724761d34e9855cddc11fb4a166de615d8c759e1e63aff2d364",
+      "grpo": "852b4fb1fa5dc5d0149b93719aba4677c18e84956b042df0a663c85f27ad01ba"
+    }
+  }
+}

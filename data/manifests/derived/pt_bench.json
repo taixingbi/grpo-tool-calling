@@ -1,0 +1,185 @@
+{
+  "seed": 41001,
+  "train_mix": {
+    "std": 0.45,
+    "similar": 0.15,
+    "nc_irrelevant": 0.25,
+    "nc_removed": 0.15
+  },
+  "eval_counts_target": {
+    "dev": {
+      "seen_tool": 250,
+      "unseen_tool": 250,
+      "nocall": 250,
+      "family": 150,
+      "hard": 150
+    },
+    "test": {
+      "seen_tool": 500,
+      "unseen_tool": 600,
+      "nocall": 500,
+      "family": 400,
+      "hard": 400
+    }
+  },
+  "available_rows": {
+    "dev:dev_unseen": 184,
+    "dev:family": 109,
+    "dev:nc": 490,
+    "dev:seen": 2178,
+    "test:dev_unseen": 831,
+    "test:family": 663,
+    "test:nc": 488,
+    "test:seen": 1291,
+    "test:test_unseen": 5815,
+    "train:nc": 4591,
+    "train:seen": 16536
+  },
+  "build_stats": {
+    "excluded_used_by_baseline_eval": 16870,
+    "excluded_no_split": 1110,
+    "excluded_exposed_reserved_tool": 307,
+    "excluded_offers_exposed_tool": 1534,
+    "train_sft_gold_removed_quarantined_ambiguous": 344,
+    "train_grpo_gold_removed_quarantined_ambiguous": 118,
+    "dev_dropped_near_duplicate_of_train": 321,
+    "dev_dropped_duplicate_text_or_baseline_template": 90,
+    "dev_skeleton_or_used": 922,
+    "dev_gold_removed_quarantined_ambiguous": 16,
+    "test_dropped_near_duplicate_of_train": 211,
+    "test_dropped_duplicate_text_or_baseline_template": 443,
+    "test_skeleton_or_used": 276,
+    "test_gold_removed_quarantined_ambiguous": 14
+  },
+  "exposed_tool_names_excluded": 170,
+  "files": {
+    "train_sft": {
+      "path": "data/processed/pt/train_sft.jsonl",
+      "sha256": "7ddc29f418494299f6b0e8f242a8fa3e85014db132740f634814abee0de46be6",
+      "n": 8000,
+      "by_track_label": {
+        "nc_irrelevant:no_call": 2000,
+        "nc_removed:no_call": 1200,
+        "similar:tool": 1200,
+        "std:tool": 3600
+      },
+      "by_source": {
+        "xlam60k": 6000,
+        "when2call_train": 980,
+        "xlam_irrelevance": 948,
+        "glaive_v2": 72
+      },
+      "k": {
+        "5": 1641,
+        "10": 3235,
+        "15": 1591,
+        "20": 1533
+      },
+      "used_in_historical_sft": 6248
+    },
+    "train_grpo": {
+      "path": "data/processed/pt/train_grpo.jsonl",
+      "sha256": "56ba691dde3162ff3f6c6bf52eda89a74c41dc4a30cb7a44f7c170f7ebcb6e7d",
+      "n": 3000,
+      "by_track_label": {
+        "nc_irrelevant:no_call": 750,
+        "nc_removed:no_call": 450,
+        "similar:tool": 450,
+        "std:tool": 1350
+      },
+      "by_source": {
+        "xlam60k": 2250,
+        "when2call_train": 368,
+        "xlam_irrelevance": 357,
+        "glaive_v2": 25
+      },
+      "k": {
+        "5": 590,
+        "10": 1221,
+        "15": 556,
+        "20": 633
+      },
+      "used_in_historical_sft": 2348
+    },
+    "dev": {
+      "path": "data/processed/pt/dev.jsonl",
+      "sha256": "070e20e619dc12417cde37d83a2b3e93b33d79631344bbfa99775eb46c356781",
+      "n": 837,
+      "by_track_label": {
+        "family:no_call": 69,
+        "family:tool": 32,
+        "hard:tool": 75,
+        "nocall:no_call": 250,
+        "seen_tool:tool": 250,
+        "unseen_tool:tool": 161
+      },
+      "by_source": {
+        "xlam60k": 586,
+        "when2call_train": 57,
+        "xlam_irrelevance": 92,
+        "glaive_v2": 1,
+        "bfcl_live_irrelevance": 65,
+        "when2call_test": 13,
+        "bfcl_live_multiple": 11,
+        "bfcl_live_simple": 6,
+        "bfcl_simple_python": 1,
+        "bfcl_live_parallel": 2,
+        "bfcl_multiple": 1,
+        "bfcl_irrelevance": 2
+      },
+      "k": {
+        "1": 66,
+        "2": 11,
+        "3": 6,
+        "4": 7,
+        "5": 8,
+        "8": 1,
+        "9": 1,
+        "10": 736,
+        "12": 1
+      },
+      "used_in_historical_sft": 594
+    },
+    "test": {
+      "path": "data/processed/pt/test.jsonl",
+      "sha256": "cf5cadb740217ea037b6b5e9bf6ea3b7615a0d7da7f1af0627167e13b2ec2a69",
+      "n": 2400,
+      "by_track_label": {
+        "family:no_call": 186,
+        "family:tool": 214,
+        "hard:tool": 400,
+        "nocall:no_call": 500,
+        "seen_tool:tool": 500,
+        "unseen_tool:tool": 600
+      },
+      "by_source": {
+        "xlam60k": 1700,
+        "when2call_train": 147,
+        "xlam_irrelevance": 150,
+        "glaive_v2": 3,
+        "bfcl_live_irrelevance": 86,
+        "when2call_test": 159,
+        "bfcl_multiple": 18,
+        "bfcl_simple_python": 54,
+        "bfcl_live_simple": 6,
+        "bfcl_live_multiple": 11,
+        "bfcl_irrelevance": 28,
+        "bfcl_parallel": 36,
+        "bfcl_live_parallel": 2
+      },
+      "k": {
+        "1": 241,
+        "2": 61,
+        "3": 46,
+        "4": 16,
+        "5": 17,
+        "6": 1,
+        "7": 5,
+        "8": 6,
+        "9": 4,
+        "10": 2003
+      },
+      "used_in_historical_sft": 1727
+    }
+  }
+}

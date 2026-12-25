@@ -1,0 +1,282 @@
+{
+ "sizes": {
+  "train_sft": 8000,
+  "train_grpo": 3000,
+  "dev": 837,
+  "test": 2400
+ },
+ "exact_overlap": {
+  "train_sft|dev": 0,
+  "train_sft|test": 0,
+  "train_grpo|dev": 0,
+  "train_grpo|test": 0,
+  "dev|test": 0,
+  "train_sft|train_grpo": 176,
+  "test|baseline_eval": 0,
+  "dev|baseline_eval": 0,
+  "train_sft|baseline_eval": 0
+ },
+ "skeleton_overlap": {
+  "train_sft|dev": 0,
+  "train_sft|test": 0,
+  "train_grpo|dev": 0,
+  "train_grpo|test": 0,
+  "dev|test": 0,
+  "train_sft|train_grpo": 384,
+  "test|baseline_eval": 0,
+  "dev|baseline_eval": 141,
+  "train_sft|baseline_eval": 0
+ },
+ "within_split_duplicates": {
+  "train_sft": 233,
+  "train_grpo": 42,
+  "dev": 0,
+  "test": 0
+ },
+ "near_duplicates_of_train_j60": {
+  "dev": 0,
+  "test": 0
+ },
+ "unseen_tool_leakage": {
+  "dev:unseen_tool": {
+   "n": 161,
+   "gold_name_in_train": 0,
+   "gold_functional_alias_in_train_desc_j50": 44
+  },
+  "dev:hard": {
+   "n": 0,
+   "gold_name_in_train": 0,
+   "gold_functional_alias_in_train_desc_j50": 0
+  },
+  "test:unseen_tool": {
+   "n": 600,
+   "gold_name_in_train": 0,
+   "gold_functional_alias_in_train_desc_j50": 184
+  },
+  "test:hard": {
+   "n": 200,
+   "gold_name_in_train": 0,
+   "gold_functional_alias_in_train_desc_j50": 56
+  }
+ },
+ "family_test": {
+  "n": 400,
+  "sources": {
+   "bfcl_live_irrelevance": 86,
+   "when2call_test": 159,
+   "bfcl_multiple": 18,
+   "bfcl_simple_python": 54,
+   "bfcl_live_simple": 6,
+   "bfcl_live_multiple": 11,
+   "bfcl_irrelevance": 28,
+   "bfcl_parallel": 36,
+   "bfcl_live_parallel": 2
+  },
+  "items_with_any_candidate_name_in_train": 60,
+  "train_sources": {
+   "xlam60k": 8250,
+   "when2call_train": 1348,
+   "xlam_irrelevance": 1305,
+   "glaive_v2": 97
+  }
+ },
+ "nocall_composition": {
+  "train_sft": {
+   "nc_irrelevant:dataset_irrelevant": 2000,
+   "nc_removed:gold_removed_checked": 1200
+  },
+  "train_grpo": {
+   "nc_irrelevant:dataset_irrelevant": 750,
+   "nc_removed:gold_removed_checked": 450
+  },
+  "dev": {
+   "nocall:dataset_irrelevant": 150,
+   "nocall:gold_removed_checked": 100,
+   "family:dataset_irrelevant": 67,
+   "family:gold_removed_by_dataset": 2
+  },
+  "test": {
+   "nocall:dataset_irrelevant": 300,
+   "nocall:gold_removed_checked": 200,
+   "family:dataset_irrelevant": 114,
+   "family:gold_removed_by_dataset": 72
+  }
+ },
+ "lexical_shortcut_gold_is_bm25_top1": {
+  "train_sft": {
+   "std": 0.961,
+   "similar": 0.953
+  },
+  "train_grpo": {
+   "std": 0.946,
+   "similar": 0.964
+  },
+  "dev": {
+   "seen_tool": 0.972,
+   "unseen_tool": 0.944,
+   "family": 0.875,
+   "hard": 0.16
+  },
+  "test": {
+   "seen_tool": 0.958,
+   "unseen_tool": 0.963,
+   "family": 0.921,
+   "hard": 0.193
+  }
+ },
+ "gold_position_decile": {
+  "train_sft": {
+   "std": {
+    "0": 456,
+    "1": 264,
+    "2": 482,
+    "3": 271,
+    "4": 455,
+    "5": 263,
+    "6": 432,
+    "7": 269,
+    "8": 447,
+    "9": 261
+   },
+   "similar": {
+    "0": 172,
+    "1": 80,
+    "2": 170,
+    "3": 80,
+    "4": 143,
+    "5": 92,
+    "6": 160,
+    "7": 89,
+    "8": 148,
+    "9": 66
+   }
+  },
+  "train_grpo": {
+   "std": {
+    "0": 166,
+    "1": 110,
+    "2": 187,
+    "3": 93,
+    "4": 160,
+    "5": 85,
+    "6": 185,
+    "7": 91,
+    "8": 182,
+    "9": 91
+   },
+   "similar": {
+    "0": 56,
+    "1": 44,
+    "2": 50,
+    "3": 34,
+    "4": 68,
+    "5": 29,
+    "6": 54,
+    "7": 36,
+    "8": 43,
+    "9": 36
+   }
+  },
+  "dev": {
+   "seen_tool": {
+    "0": 14,
+    "1": 23,
+    "2": 48,
+    "3": 21,
+    "4": 25,
+    "5": 22,
+    "6": 27,
+    "7": 24,
+    "8": 26,
+    "9": 20
+   },
+   "unseen_tool": {
+    "0": 17,
+    "1": 16,
+    "2": 19,
+    "3": 17,
+    "4": 17,
+    "5": 16,
+    "6": 13,
+    "7": 12,
+    "8": 22,
+    "9": 12
+   },
+   "family": {
+    "0": 21,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 4,
+    "6": 1
+   },
+   "hard": {
+    "0": 9,
+    "1": 7,
+    "2": 4,
+    "3": 8,
+    "4": 4,
+    "5": 12,
+    "6": 9,
+    "7": 5,
+    "8": 4,
+    "9": 13
+   }
+  },
+  "test": {
+   "seen_tool": {
+    "0": 54,
+    "1": 47,
+    "2": 52,
+    "3": 60,
+    "4": 61,
+    "5": 50,
+    "6": 51,
+    "7": 46,
+    "8": 32,
+    "9": 47
+   },
+   "unseen_tool": {
+    "0": 48,
+    "1": 57,
+    "2": 68,
+    "3": 60,
+    "4": 51,
+    "5": 73,
+    "6": 62,
+    "7": 67,
+    "8": 60,
+    "9": 54
+   },
+   "family": {
+    "0": 155,
+    "2": 6,
+    "3": 7,
+    "4": 3,
+    "5": 21,
+    "6": 16,
+    "7": 4,
+    "8": 2
+   },
+   "hard": {
+    "0": 50,
+    "1": 37,
+    "2": 34,
+    "3": 43,
+    "4": 36,
+    "5": 42,
+    "6": 39,
+    "7": 44,
+    "8": 42,
+    "9": 33
+   }
+  }
+ },
+ "historical_sft_overlap_rows": {
+  "train_sft": 6248,
+  "train_grpo": 2348,
+  "dev": 594,
+  "test": 1727
+ },
+ "licenses": "xLAM-60k CC-BY-4.0, xLAM-irrelevance CC-BY-4.0, When2Call CC-BY-4.0, Glaive v2 Apache-2.0, BFCL v4 Apache-2.0 (P1-A audit); nothing redistributed"
+}

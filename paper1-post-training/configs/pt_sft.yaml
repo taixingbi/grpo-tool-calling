@@ -1,0 +1,23 @@
+# Paper 1 / PT-D: routing LoRA SFT (frozen before training, D-073). Base Qwen2.5-1.5B-Instruct @ 989aa79.
+# One epoch over the 8,000-row SFT split (500 optimizer steps x effective batch 16); checkpoints every 125 steps.
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 2048
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 500
+logging_steps: 5
+loss_masking: completion_only   # prompt tokens -100; the decision tokens + <|im_end|> supervised

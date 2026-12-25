@@ -1,0 +1,14 @@
+# model|command (workstation): Paper 1 (post-training) window 1 (D-073)
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond R_id --models base --forced --tag base_dev
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond R_name --models base --forced --tag base_dev
+base|.venv/bin/python -I paper1-post-training/eval/pt_select.py --dir results/pt_runs/w1 --stage rep
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/test.jsonl --cond R_id --models base --forced --tag base_test
+base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/test.jsonl --cond R_name --models base --forced --tag base_test
+sftsrv|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond $(cat results/pt_runs/w1/sel_rep.txt) --models sft125,sft250,sft375,sft500 --tag sft_dev
+sftsrv|.venv/bin/python -I paper1-post-training/eval/pt_select.py --dir results/pt_runs/w1 --stage sft --models sft125,sft250,sft375,sft500
+srvC|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond $(cat results/pt_runs/w1/sel_rep.txt) --models gC050,gC100,gC150,sftsel --tag grpoC_dev
+srvC|.venv/bin/python -I paper1-post-training/eval/pt_select.py --dir results/pt_runs/w1 --stage grpoC --models gC050,gC100,gC150
+srvC|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/test.jsonl --cond $(cat results/pt_runs/w1/sel_rep.txt) --models sftsel,$(cat results/pt_runs/w1/sel_grpoC.txt) --tag final_test
+srvD|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond $(cat results/pt_runs/w1/sel_rep.txt) --models srvD,gD050,gD100,gD150 --tag grpoD_dev
+srvD|.venv/bin/python -I paper1-post-training/eval/pt_select.py --dir results/pt_runs/w1 --stage grpoD --models gD050,gD100,gD150
+srvD|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/test.jsonl --cond $(cat results/pt_runs/w1/sel_rep.txt) --models $(cat results/pt_runs/w1/sel_grpoD.txt) --tag final_test

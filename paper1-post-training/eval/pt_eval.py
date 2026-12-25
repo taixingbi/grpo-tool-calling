@@ -1,0 +1,125 @@
+"""Paper 1 / PT-C to PT-E: evaluate served routers (vLLM OpenAI server) on the PT dev / test splits.
+
+  python paper1-post-training/eval/pt_eval.py --items data/processed/pt/dev.jsonl --cond R_id --models base,sft125 \
+      --out-dir results/pt_runs/w1 --tag dev [--forced] [--endpoint http://127.0.0.1:18100]
+Request A: greedy (temperature 0), top-20 first-token log-probs -> decision, P(call). With --forced, request B: decoding
+constrained to the candidate identifiers (Baseline routing/conditions.py) -> forced tool choice; used only for the
+frozen-base inference-time references (constrained decoding, dev-fitted P(call) threshold).
+Rows from the test split are written under <out-dir>/sealed/ with their sha256 recorded at collection; nothing about
+test accuracy is printed. Per-item outputs are gitignored.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import hashlib
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "paper1-tool-routing"))
+from routing import conditions as C  # noqa: E402
+from routing.core import outcome  # noqa: E402
+
+
+def post(url, body, timeout=600, retries=4):
+    data = json.dumps(body).encode()
+    last = None
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}), timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()[:300]
+            if e.code == 400:
+                return {"error": msg}
+            last = f"HTTP {e.code} {msg}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            last = repr(e)
+        time.sleep(2 * (i + 1))
+    raise RuntimeError(last)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--items", required=True)
+    ap.add_argument("--cond", required=True)
+    ap.add_argument("--models", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--endpoint", default="http://127.0.0.1:18100")
+    ap.add_argument("--workers", type=int, default=48)
+    ap.add_argument("--forced", action="store_true")
+    ap.add_argument("--limit", type=int, default=None)
+    a = ap.parse_args()
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(str(ROOT / "data/raw/qwen25_1p5b_tokenizer"))
+    items = [json.loads(l) for l in open(a.items)][: a.limit]
+    url = a.endpoint.rstrip("/") + "/v1/completions"
+    out = Path(a.out_dir)
+    (out / "sealed").mkdir(parents=True, exist_ok=True)
+    cond = a.cond
+    prompts = {ex["id"]: C.render(tok, ex, cond) for ex in items}
+
+    def one(model, ex):
+        p = prompts[ex["id"]]
+        t0 = time.perf_counter()
+        r = post(url, {"model": model, "prompt": p, "max_tokens": 32, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 20})
+        lat = time.perf_counter() - t0
+        row = {"id": ex["id"], "split": ex["split"], "track": ex["track"], "label": ex["label"], "k": ex["k"], "cond": cond, "model": model,
+               "provisional": ex["provenance"].get("provisional", False), "alias": ex["provenance"].get("gold_alias_of_train_tool"),
+               "subtype": ex.get("subtype")}
+        if "error" in r:
+            return dict(row, pred="SKIPPED", outcome="skipped", error=r["error"][:120])
+        ch = r["choices"][0]
+        top = (ch.get("logprobs") or {}).get("top_logprobs") or [None]
+        pc, pn, _ = C.first_token_probs(top[0], ex, cond)
+        pred = C.parse_greedy(ch["text"], ex, cond)
+        row.update(raw=ch["text"][:120], pred=pred, outcome=outcome(pred, ex), p_call=pc, p_nc=pn, n_prompt=r["usage"]["prompt_tokens"],
+                   n_out=r["usage"]["completion_tokens"], latency_a=round(lat, 4))
+        if a.forced:
+            idmap = C.identifiers(ex, cond)
+            rb = post(url, {"model": model, "prompt": p, "max_tokens": 64, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 1,
+                            "structured_outputs": {"choice": list(idmap)}})
+            row["forced"] = idmap.get(rb["choices"][0]["text"].strip(), "INVALID") if "error" not in rb else "INVALID"
+        return row
+
+    seal_p = out / "sealed" / "SEALED.json"
+    with urllib.request.urlopen(a.endpoint.rstrip("/") + "/v1/models", timeout=30) as r:
+        served = {m["id"] for m in json.loads(r.read())["data"]}
+    for model in [m for m in a.models.split(",") if m]:
+        if model not in served:
+            print(json.dumps({"model": model, "skipped": "not served"}), flush=True)
+            continue
+        t0 = time.perf_counter()
+        with cf.ThreadPoolExecutor(a.workers) as pool:
+            rows = list(pool.map(lambda ex: one(model, ex), items))
+        wall = time.perf_counter() - t0
+        for sc in ("dev", "test"):
+            rs = [r for r in rows if r["split"] == sc]
+            if not rs:
+                continue
+            p = (out / "sealed" if sc == "test" else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
+            with open(p, "w") as f:
+                for r in rs:
+                    f.write(json.dumps(r) + "\n")
+            if sc == "test":
+                reg = json.loads(seal_p.read_text()) if seal_p.exists() else {}
+                reg[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "n": len(rs),
+                               "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                seal_p.write_text(json.dumps(reg, indent=1) + "\n")
+        dev = [r for r in rows if r["split"] == "dev"]
+        msg = {"model": model, "cond": cond, "n": len(rows), "wall_s": round(wall, 1), "rows_per_s": round(len(rows) / wall, 1),
+               "skipped": sum(r["outcome"] == "skipped" for r in rows)}
+        if dev:
+            msg["dev_joint"] = round(sum(r["outcome"] in ("correct_tool", "correct_no_call") for r in dev) / len(dev), 4)
+        print(json.dumps(msg), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
