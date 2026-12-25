@@ -98,6 +98,9 @@ def main() -> int:
         for k, st in (("C_grpo", "grpoC"), ("D_sft_grpo", "grpoD")):
             if st in sel:
                 arms[k] = ("greedy", rows(W / "sealed" / f"final_test.{sel[st]['selected']}.{rep}.test.jsonl"))
+        for k, st in (("Cx_grpo_ext", "grpoCx"), ("D2_sft_grpo_filtered", "grpoD2")):      # window 2 (D-075), secondary
+            if st in sel:
+                arms[k] = ("greedy", rows(W / "sealed" / f"ext_test.{sel[st]['selected']}.{rep}.test.jsonl"))
     else:
         for m in ("sft125", "sft250", "sft375", "sft500"):
             arms[f"B_{m}"] = ("greedy", rows(W / f"sft_dev.{m}.{rep}.dev.jsonl"))
@@ -105,6 +108,10 @@ def main() -> int:
             arms[f"C_{m}"] = ("greedy", rows(W / f"grpoC_dev.{m}.{rep}.dev.jsonl"))
         for m in ("srvD", "gD050", "gD100", "gD150"):
             arms[f"D_{m}"] = ("greedy", rows(W / f"grpoD_dev.{m}.{rep}.dev.jsonl"))
+        for m in ("gC150", "gC200", "gC250", "gC300"):
+            arms[f"Cx_{m}"] = ("greedy", rows(W / f"grpoCx_dev.{m}.{rep}.dev.jsonl"))
+        for m in ("gD2050", "gD2100", "gD2150"):
+            arms[f"D2_{m}"] = ("greedy", rows(W / f"grpoD2_dev.{m}.{rep}.dev.jsonl"))
     ids = sorted(items)
     prim = [i for i in ids if items[i]["track"] in PRIMARY]
     res, corr = {}, {}
@@ -145,6 +152,15 @@ def main() -> int:
             P[f"{arm}_vs_A_thr"] = pair(arm, "A_base_thr", PRIMARY)
             P[f"{arm}_vs_7b"] = pair(arm, "ref_7b", PRIMARY)
         P["D_vs_C"] = pair("D_sft_grpo", "C_grpo", PRIMARY)
+        # window 2 (D-075, secondary; not part of the Holm family)
+        P["S2b_Cx_vs_A"] = pair("Cx_grpo_ext", "A_base", PRIMARY)
+        P["S3b_D2_vs_B"] = pair("D2_sft_grpo_filtered", "B_sft", PRIMARY)
+        P["Cx_vs_C"] = pair("Cx_grpo_ext", "C_grpo", PRIMARY)
+        P["Cx_vs_B"] = pair("Cx_grpo_ext", "B_sft", PRIMARY)
+        for arm in ("Cx_grpo_ext", "D2_sft_grpo_filtered"):
+            for t in ("unseen_tool", "family", "hard", "nocall", "seen_tool"):
+                P[f"{arm}_vs_A_{t}"] = pair(arm, "A_base", (t,))
+            P[f"{arm}_vs_7b"] = pair(arm, "ref_7b", PRIMARY)
         # Holm over S1-S3 (exact McNemar p)
         ps = sorted([(k, P[k]["mcnemar"]["p"]) for k in ("S1_B_vs_A", "S2_C_vs_A", "S3_D_vs_B") if P.get(k)], key=lambda x: x[1])
         holm, m = {}, len(ps)
@@ -165,10 +181,13 @@ def main() -> int:
             if P.get(cmp_):
                 G[key] = {"delta": P[cmp_]["delta"], "ci95": P[cmp_]["ci95"], "pass": P[cmp_]["delta"] > 0 and P[cmp_]["ci95"][0] > 0}
         G["S4"] = {}
-        for arm, key in (("B_sft", "S1"), ("C_grpo", "S2"), ("D_sft_grpo", "S3")):
+        for arm, key in (("B_sft", "S1"), ("C_grpo", "S2"), ("D_sft_grpo", "S3"), ("Cx_grpo_ext", "S2b"), ("D2_sft_grpo_filtered", "S3b")):
             if G.get(key, {}).get("pass"):
                 G["S4"][arm] = {t: {"delta": P[f"{arm}_vs_A_{t}"]["delta"], "ci95": P[f"{arm}_vs_A_{t}"]["ci95"],
                                     "pass": P[f"{arm}_vs_A_{t}"]["ci95"][0] > -0.03} for t in ("unseen_tool", "family")}
+        for key, cmp_ in (("S2b", "S2b_Cx_vs_A"), ("S3b", "S3b_D2_vs_B")):
+            if P.get(cmp_):
+                G[key] = {"delta": P[cmp_]["delta"], "ci95": P[cmp_]["ci95"], "pass": P[cmp_]["delta"] > 0 and P[cmp_]["ci95"][0] > 0}
         A["criteria"] = G
     else:
         for name in res:

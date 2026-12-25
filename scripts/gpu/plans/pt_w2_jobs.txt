@@ -1,0 +1,8 @@
+# model|command (workstation): Paper 1 (post-training) window 2 (D-075)
+srvS|.venv/bin/python -I paper1-post-training/train/pt_filter_pool.py --pool data/processed/pt/grpo_R_name.jsonl --model srvS --out data/processed/pt/grpo_R_name_D2.jsonl
+srvCx|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond R_name --models gC150,gC200,gC250,gC300 --tag grpoCx_dev
+srvCx|.venv/bin/python -I paper1-post-training/eval/pt_select.py --dir results/pt_runs/w1 --stage grpoCx --models gC150,gC200,gC250,gC300
+srvCx|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/test.jsonl --cond R_name --models $(cat results/pt_runs/w1/sel_grpoCx.txt) --tag ext_test
+srvD2|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/dev.jsonl --cond R_name --models gD2050,gD2100,gD2150 --tag grpoD2_dev
+srvD2|.venv/bin/python -I paper1-post-training/eval/pt_select.py --dir results/pt_runs/w1 --stage grpoD2 --models gD2050,gD2100,gD2150
+srvD2|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/w1 --items data/processed/pt/test.jsonl --cond R_name --models $(cat results/pt_runs/w1/sel_grpoD2.txt) --tag ext_test

@@ -1111,3 +1111,33 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Compute:** one GPU window on gpu-node-1, following the established procedure.
 
 *Accepted.*
+
+**D-074 · 2026-12-25 · Paper 1 window 1 completed; dev-only selections, recorded before any test output is read.**
+- **Window:** one GPU window on gpu-node-1; downtime 6,139 s; restore verified (health 200 after 30 s, `/v1/models` serves the 7B, test inference answered).
+- **Representation** (frozen-base dev joint, all 837 items): R_name 80.9% vs R_id 67.5% → **R_name** for all arms.
+- **SFT** (LoRA, 500 steps × 16, 1,253 s, peak 23.9 GB): dev joint 91.9 / 91.5 / 92.5 / **93.0** at steps 125–500 → step 500 selected.
+- **GRPO from base (C):** 150 steps, 9,600 rollouts, 2,188 s. Dev 85.1 / 87.5 / **88.1** at 50 / 100 / 150 → step 150 selected (still rising).
+- **GRPO from SFT (D):** dev **93.3** / 93.0 / 93.0 → step 50 selected.
+  - **Signal was near zero:** 7.2–7.3 of 8 groups had zero reward variance on every step, and KL stayed ≤ 0.004 per token.
+- **Test inference:** done for base (both representations), SFT, C and D, and sealed (sha256 in `results/pt_runs/w1/sealed/SEALED.json`); not analysed.
+- **7B reference:** collected on the shared service before the window (test sealed).
+
+*Accepted.*
+
+**D-075 · 2026-12-25 · Paper 1 window 2 pre-registration (from dev and training logs only; no test result has been read).**
+- **Motivation:**
+  - **Arm C:** dev accuracy was still rising at the end of the 150-step pilot.
+  - **Arm D:** received almost no GRPO signal, because the SFT policy solves about 90% of training groups perfectly (zero variance).
+- **C-ext:** resume run C from step 150 to step 300 with the identical config (resumed optimizer state, same prompt order). Checkpoints 200 / 250 / 300; the selection among 150–300 uses the D-073 dev rule.
+- **D2:** GRPO from the selected SFT checkpoint on an **offline difficulty-filtered** prompt pool.
+  - **Filter:** keep training prompts where n = 8 samples of the SFT policy at T = 1 are neither all correct nor all wrong, scored by the unchanged reward.
+  - **Everything else:** the same config, reward and 150-step budget; checkpoints 50 / 100 / 150; dev rule.
+  - **Scope:** only training prompts are filtered.
+- **Reporting:** both are **secondary, pre-registered arms**:
+  - S2b: C-ext − A > 0, CI lower bound > 0;
+  - S3b: D2 − B > 0, CI lower bound > 0.
+
+  They are outside the Holm family of S1–S3, and the window-1 arms C and D remain the registered S2 / S3 tests.
+- **Freeze:** after window 2, the freeze (`results/PT_protocol_freeze.json`) records every selection; then test is analysed once.
+
+*Accepted.*

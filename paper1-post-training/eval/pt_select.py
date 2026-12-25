@@ -27,7 +27,7 @@ def joint(p):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["rep", "sft", "grpoC", "grpoD"])
+    ap.add_argument("--stage", required=True, choices=["rep", "sft", "grpoC", "grpoD", "grpoCx", "grpoD2"])
     ap.add_argument("--dir", required=True)
     ap.add_argument("--models", default="")
     ap.add_argument("--no-node", action="store_true")

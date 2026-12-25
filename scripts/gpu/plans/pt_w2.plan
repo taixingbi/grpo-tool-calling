@@ -1,0 +1,10 @@
+# Paper 1 (post-training) window 2 (D-075, pre-registered on dev only before any test analysis): C-ext continues GRPO-C
+# from step 150 to 300 (identical config, resumed optimizer state); D2 = GRPO from the selected SFT on a prompt pool filtered
+# to prompts with mixed SFT outcomes (n = 8 samples, unchanged reward). Dev-only selection; sealed test.
+# requires: ckpt/pt/grpoC/step150/adapter_model.safetensors ckpt/pt/sft_sel_merged/model.safetensors paper1-post-training/train/grpo_routing.py paper1-post-training/configs/pt_grpo.yaml data/processed/pt/grpo_R_name.jsonl scripts/gpu/serve_lora.sh
+pt_w2_clean|60|rm -f window/pt_grpoCx.txt window/pt_grpoD2.txt data/processed/pt/grpo_R_name_D2.jsonl
+pt_w2_serve_S|1800|bash scripts/gpu/serve_lora.sh srvS ckpt/pt/sft_sel_merged
+pt_w2_grpoD2|3600|test -s data/processed/pt/grpo_R_name_D2.jsonl && .venv-gpu/bin/python paper1-post-training/train/grpo_routing.py --config paper1-post-training/configs/pt_grpo.yaml --init ckpt/pt/sft_sel_merged --pool data/processed/pt/grpo_R_name_D2.jsonl --out ckpt/pt/grpoD2 --max-minutes 45
+pt_w2_grpoCx|3600|.venv-gpu/bin/python paper1-post-training/train/grpo_routing.py --config paper1-post-training/configs/pt_grpo.yaml --init base --pool data/processed/pt/grpo_R_name.jsonl --out ckpt/pt/grpoC --resume --steps 300 --max-minutes 45
+pt_w2_serve_C|2400|bash scripts/gpu/serve_lora.sh srvCx base gC150=ckpt/pt/grpoC/step150 gC200=ckpt/pt/grpoC/step200 gC250=ckpt/pt/grpoC/step250 gC300=ckpt/pt/grpoC/step300
+pt_w2_serve_D2|2400|bash scripts/gpu/serve_lora.sh srvD2 ckpt/pt/sft_sel_merged gD2050=ckpt/pt/grpoD2/step050 gD2100=ckpt/pt/grpoD2/step100 gD2150=ckpt/pt/grpoD2/step150
