@@ -51,7 +51,12 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **What exists:** the frontier model (Kimi K3.1) was evaluated on the Baseline P1-B benchmark only.
     - **Consequence:** trained-router vs frontier statements need a separately registered evaluation on identical items.
     - **Frontier-run caveats:** that run is non-deterministic (temperature unsupported), and its cost is estimated at Kimi K3 prices.
-14. **The paired Kimi run on the Paper 1 split is still missing** (D-081). Bedrock is blocked: no least-privilege identity, no authorised budget. SFT-vs-Kimi accuracy is therefore unresolved. Scale comparisons with Kimi use a different prompt interface (Tool IDs vs names).
+14. **The paired Kimi comparison is one non-deterministic run** (D-082).
+    - **Run:** Kimi K3.1 on the Paper 1 confirm split. Temperature cannot be set, so repeated runs can differ (dev smoke tests differed by 2.5 pp on 40 items).
+    - **Not a sealed confirmation:** the split had been analysed before.
+    - **Cost:** estimated at Kimi K3 prices.
+    - **Scale comparisons** with Kimi still use a different prompt interface (Tool IDs vs names).
+    - **Generality:** one frontier model only; claims do not extend to "frontier LLMs" in general.
 15. **Scale-benchmark tool overlap.** Half of the scale gold tools (105 / 210) and about 80% of candidates are Paper 1 training tools. There is no request overlap. Scale results are "unseen requests over a mostly trained registry".
 16. **Functional equivalence is not measured.** Hard distractors were built dissimilar to the gold, so confusion between genuinely equivalent tools is untested. Paraphrase perturbations were not run (they would need an LLM rewriter).
 17. **Latency setups differ.** Local latencies come from a dedicated RTX 3090; 7B latency from a shared service; Kimi latency from Bedrock at concurrency 4. Local GPU costs rest on stated assumptions ($0.25–2.00 per GPU-hour, 10–100% utilisation).

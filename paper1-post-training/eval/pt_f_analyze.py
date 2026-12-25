@@ -165,7 +165,7 @@ def main() -> int:
     for name in runs:
         if name == ref:
             continue
-        for sub_name, sub in (("primary", prim), ("hard", [i for i in ids if items[i]["track"] == "hard"]),
+        for sub_name, sub in (("primary", prim), ("all_1688", ids), ("hard", [i for i in ids if items[i]["track"] == "hard"]),
                               ("nocall", [i for i in ids if items[i]["track"] == "nocall"])):
             d = avgvec(name, sub) - avgvec(ref, sub)
             dm, ci = boot(d)
@@ -366,7 +366,15 @@ def main() -> int:
                 "Qwen2.5-7B": grid.get("Qwen2.5-7B (shared service, indicative)", {}).get("$0.50/h @ 30% util")}
     pts = {n: {"accuracy": acc[n], "usd_per_1000_ref": ref_cost.get(n)} for n in acc if ref_cost.get(n) is not None}
     if "Kimi K3.1" in acc:
-        pts["Kimi K3.1"] = {"accuracy": acc["Kimi K3.1"], "usd_per_1000_ref": F4["cost_model"]["kimi_estimated_paper1_confirm_usd_per_1000"]}
+        kcost = round(1000 * sum(v["cost_usd"] or 0 for v in kc.values()) / len(kc), 3)     # measured tokens x Kimi K3 prices
+        F4["cost_model"]["kimi_measured_paper1_confirm_usd_per_1000"] = kcost
+        pts["Kimi K3.1"] = {"accuracy": acc["Kimi K3.1"], "usd_per_1000_ref": kcost}
+        L = [kc[i]["latency_ms"] for i in ids]
+        Tt = [kc[i]["total_ms"] for i in ids]
+        F4["kimi_latency_paper1_confirm"] = {"p50": float(np.percentile(L, 50)), "p95": float(np.percentile(L, 95)), "p99": float(np.percentile(L, 99)),
+                                             "total_p50": float(np.percentile(Tt, 50)), "total_p95": float(np.percentile(Tt, 95)), "total_p99": float(np.percentile(Tt, 99))}
+        for name in runs:   # all-1,688 joint accuracy per method (seed mean)
+            F1["methods"][name]["all_1688_mean"] = round(float(np.mean([correct_vec(rr, items, ids).mean() for rr in runs[name]])), 4)
     for n, v in pts.items():
         v["pareto"] = not any(o["accuracy"] >= v["accuracy"] and o["usd_per_1000_ref"] <= v["usd_per_1000_ref"] and
                               (o["accuracy"] > v["accuracy"] or o["usd_per_1000_ref"] < v["usd_per_1000_ref"]) for m, o in pts.items() if m != n)

@@ -1317,3 +1317,29 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - **Not started:** no training, Granite, annotation or Paper 2 without the user's decision.
 
 *Accepted (pending review).*
+
+**D-082 · 2026-12-25 · Paper 1: paired Kimi K3.1 comparison on the Paper 1 confirm split (PT-F1 executed).**
+- **Authorisation:**
+  - the user approved the $10 cap and applying the least-privilege policy `ToolRoutingKimiK31Invoke` (`bedrock:InvokeModel` on the Kimi K3.1 us inference profile and its foundation models only, profile-conditioned) to `research-user`;
+  - applied once through `research-admin`; root keys were not used.
+- **Run:**
+  - 1,688 / 1,688 successful; 0 truncated; 0 invalid;
+  - 202 throttled attempts recovered;
+  - $5.31 (+ $0.05 dev smoke) estimated at Kimi K3 prices;
+  - P50 586 ms.
+- **Composition:** 1,688 = 1,388 primary + 300 hard (verified), reported separately.
+- **Results** (identical prompt, candidates, parser):
+
+  | Comparison | Primary 1,388 | NO_CALL track | Hard | All 1,688 |
+  |---|---|---|---|---|
+  | **SFT − Kimi** | **+0.2 [−0.7, +1.1]: non-inferior within 1 pp** | +3.3 [+1.3, +5.4] | **−13.9 [−18.6, −9.6]** | −2.3 [−3.5, −1.2] |
+  | GRPO − Kimi | −2.7 [−3.8, −1.6] | — | — | — |
+  | 7B − Kimi | −2.7 [−3.9, −1.4] | — | — | — |
+
+- **Efficiency:** SFT about 5× faster (P50) and about 480× cheaper per decision ($0.0066 vs $3.14 per 1,000, stated assumptions).
+- **Answer:** the specialised 1.5B SFT router **matches** Kimi K3.1 on standard routing at far lower latency and cost. It does **not** match it on hard semantic distractors or very large registries. GRPO adds no value.
+- **Recommendation:** **GO** for Paper 1 manuscript preparation, with the stated limitations.
+- **Not run:** the matched-interface Kimi scale benchmark (estimate $10.60; recommended cap $15).
+- **Not started:** no training, Granite, annotation or Paper 2.
+
+*Accepted (pending review).*

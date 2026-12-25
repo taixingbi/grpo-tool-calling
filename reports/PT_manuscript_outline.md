@@ -4,9 +4,9 @@
 
 ## Working title
 
-*Small, specialised tool routers: SFT beats GRPO and a 7B model at a fraction of a frontier model's latency and cost*
+*Small, specialised tool routers: SFT matches a frontier LLM on standard routing at a fraction of the cost (and GRPO does not help)*
 
-The title is provisional and must be changed if the paired Kimi run contradicts it.
+The title follows the paired Kimi result (D-082).
 
 ## 1. Introduction
 
@@ -59,7 +59,7 @@ Tool-use benchmarks (BFCL, When2Call, xLAM), tool retrieval, RL for LLMs (GRPO),
 | 5.4 GRPO after SFT | equivalent within ±1 pp; reward-signal analysis (saturation, unlearnable all-wrong prompts) | PT-R6 |
 | 5.5 Scalability | degradation with K, position collapse removed by SFT | PT-F2 |
 | 5.6 Robustness | name masking, order, lexical-overlap removal | PT-F3 |
-| 5.7 Paired frontier comparison | **[pending: Kimi on the Paper 1 confirm split]** | PT-F1 |
+| 5.7 Paired frontier comparison | SFT ≈ Kimi on the primary composite (+0.2 [−0.7, +1.1]); SFT > Kimi on NO_CALL; Kimi ≫ SFT on hard (−13.9) | PT-F1 |
 | 5.8 Accuracy–latency–cost and Pareto set | measured | PT-F4 |
 
 ## 6. Discussion
@@ -85,6 +85,6 @@ Tool-use benchmarks (BFCL, When2Call, xLAM), tool retrieval, RL for LLMs (GRPO),
 
 ## 8. Open before submission
 
-1. The paired Kimi K3.1 run on the Paper 1 confirm split (blocked: credentials and budget). Optionally the name-interface scale run.
+1. ~~Paired Kimi K3.1 run~~ **done** (D-082). Optional: the name-interface Kimi scale run (estimate $10.60).
 2. A decision on a targeted human audit (materials prepared).
 3. Optionally a second model family (deferred) and retrieval-to-shortlist at K ≥ 50.

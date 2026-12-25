@@ -11,7 +11,10 @@
 - `results/PT_F_comparison.json` (`F3`);
 - `paper1-post-training/annotation/pt_f_flags.json` (item ids only, deferred audit list).
 
-**Reference router:** **Kimi K3.1 was not run** on the Paper 1 confirm split (Bedrock blocked), so the frozen Qwen2.5-7B serves as the reference in the SFT-vs-reference analysis. The same script produces the SFT-vs-Kimi analysis once the Kimi run exists (`--kimi-confirm`).
+**Reference routers:**
+- §1–§4 below use the frozen Qwen2.5-7B as the reference (the analysis was written before the Kimi run).
+- **§1b** adds the **SFT vs Kimi K3.1** analysis on identical items (Kimi run `20261225T174347Z-56167f`, D-082).
+- **Kimi perturbations were not run:** each would be a further paid Bedrock run, and none was authorised.
 
 ## 1. Who is right where (Paper 1 confirm, 1,688 items; SFT = majority of 3 seeds)
 
@@ -31,6 +34,42 @@
 | NO_CALL | 5 | 3 | 4 |
 
 **Where the failures concentrate:** shared failures sit in the **hard track (50 of 73)** and in unseen-family items (11).
+
+## 1b. SFT vs Kimi K3.1 (Paper 1 confirm, 1,688 items; SFT = majority of 3 seeds)
+
+| | Kimi correct | Kimi wrong |
+|---|---:|---:|
+| **SFT correct** | 1,552 | **34** |
+| **SFT wrong** | **68** | 34 (shared failures) |
+
+**By track** (SFT-only correct / Kimi-only correct / both wrong):
+
+| Track | SFT only | Kimi only | Both wrong |
+|---|---:|---:|---:|
+| **Hard** | 10 | **49** | 18 |
+| NO_CALL | **16** | 3 | 4 |
+| Unseen tools | 4 | 12 | 0 |
+| Families | 4 | 1 | 11 |
+| Seen | 0 | 3 | 1 |
+
+**Kimi's failure taxonomy** (68 errors on 1,688):
+
+| Failure mode | Count |
+|---|---:|
+| Hard: wrong tool (BM25 also wrong) | 21 |
+| Hard: missed call | 5 |
+| Unnecessary call on NO_CALL items (dataset irrelevance 14 + gold removal 6) | 20 |
+| Unnecessary call on unseen-family items (dataset irrelevance) | 13 |
+| Other | 9 |
+
+**Contrast:**
+- **SFT:** fails mostly on hard tool selection.
+- **Kimi:** over-calls on NO_CALL items, like on the Baseline (D-080), but is far better on hard distractors.
+- **Shared failures:** they concentrate on unseen-family items (11 of 34) and hard items (18).
+
+**Possibly ambiguous NO_CALL labels** (rule now including Kimi: SFT × 3, 7B and Kimi all call the same tool):
+- **Count:** still the **same 12 items** (9 unseen-family, 3 NO_CALL track).
+- **Status:** provisional flags, not relabelled. They are listed in `pt_f_flags.json`, which now records SFT-vs-Kimi disagreement lists.
 
 ## 2. Failure taxonomy (seed 42 SFT and 7B; all tracks)
 

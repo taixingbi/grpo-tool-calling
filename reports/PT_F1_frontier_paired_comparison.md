@@ -55,47 +55,68 @@ The same wording applies to GRPO, SFT → GRPO and the 7B.
 
 ## 2. Results
 
-### 2.1 Kimi K3.1: NOT RUN (blocked)
+### 2.1 Run (measured, 2026-12-25)
 
-**Identity:**
-- **Default identity:** the AWS root user, which this round's instructions forbid.
-- **IAM user `research-user`:** lacks `bedrock:InvokeModel` (AccessDenied).
-- **`research-admin`:** an administrator role, not least-privilege; not used.
+**Identity and authorisation:**
+- **Identity:** `research-user`, now with the least-privilege policy `ToolRoutingKimiK31Invoke` (`bedrock:InvokeModel` on the Kimi K3.1 us inference profile and its foundation models only). The user approved it; it was applied once through the `research-admin` role. Root keys were not used.
+- **Budget:** $10 cap.
 
-**Budget:** the round's instructions state that the earlier $60 cap does not authorise new work; no new budget has been given.
+**Run:**
+- **Dev smoke test:** 14 items, all correct, $0.05.
+- **Confirm run:** `20261225T174347Z-56167f`.
+  - **Requests:** 1,688 / 1,688 successful; no truncation; 0 invalid outputs.
+  - **Throttling:** 202 throttled attempts, all recovered.
+  - **Latency** (total including retries): P50 601 ms, P95 2.9 s.
+  - **Cost:** **$5.31** (estimated at Kimi K3 standard prices; K3.1 is unlisted). Smoke + run = **$5.36 of the $10 cap.**
 
-**What is ready:**
-- the protocol (above);
-- Paper 1 interface support in bedrock-runtime (commit `4b36c4b`, tests pass);
-- `config_paper1.yaml`;
-- the dry-run estimate.
+**Interface:** identical to the local models, as registered:
+- **Prompt and parser:** the same R_name prompt (pinned by a unit test against `conditions.render`), and `parse_greedy` + `outcome`.
+- **Items:** the same 1,688 items, candidate lists and order.
 
-**To run:**
-1. grant `research-user` (or a dedicated IAM user) `bedrock:InvokeModel` on `arn:aws:bedrock:us-east-1:<account>:inference-profile/us.moonshotai.kimi-k3.1` and the underlying `foundation-model/moonshotai.kimi-k3.1` ARNs in the Regions the profile routes to;
-2. set `budget_usd` (≥ $10 recommended for confirm; ≥ $25 with the scale items);
-3. run `python -m benchmarks.tool_routing.runner --config benchmarks/tool_routing/config_paper1.yaml --split confirm --yes`;
-4. run `pt_f_analyze.py --kimi-confirm <run_dir>`.
+**Composition:** 1,688 = **1,388 primary composite** (seen 400, unseen tools 500, NO_CALL 400, unseen families 88) **+ 300 hard** (provisional labels). Both are reported separately below.
 
-### 2.1b Status after the user's approval (2026-12-25)
+### 2.2 Results (identical items; multi-seed methods = per-item seed average; paired item bootstrap)
 
-**Approval:** the user approved the run with a **$10 hard cap**, now set in `config_paper1.yaml`. The dry run gives an estimate of $6.13 for 1,688 requests.
+| Method | **Primary 1,388** | Hard 300 | All 1,688 | NO_CALL acc. | Correct-tool acc. | False calls | Missed calls | Wrong tool | Invalid | API failure |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Base 1.5B | 90.2 | 56.3 | 84.2 | 82.9 | 93.6 | 16.2 | 4.6 | 1.5 | 0.5 | — |
+| **SFT 1.5B** (3 seeds: 97.7 / 97.5 / 96.7) | **97.3 ± 0.5** | 76.8 | 93.6 | **96.1** | 97.9 | **3.9** | 1.9 | 0.1 | 0.1 | — |
+| GRPO 1.5B (3 seeds) | 94.4 ± 0.6 | 63.6 | 88.9 | 91.9 | 95.6 | 7.9 | 3.1 | 1.1 | 0.2 | — |
+| SFT → GRPO | 97.3 | 78.3 | 93.9 | 96.6 | 97.6 | 3.4 | 2.2 | 0.1 | 0.1 | — |
+| Frozen Qwen2.5-7B | 94.5 | 70.3 | 90.2 | 95.5 | 94.0 | 4.5 | 5.5 | 0.5 | 0.0 | — |
+| **Kimi K3.1** | **97.1** | **90.7** | **96.0** | 92.6 | **99.3** | 7.4 | 0.4 | 0.3 | 0.0 | 0.0 |
 
-**Identity still missing:** `research-user` still has no `bedrock:InvokeModel`. The least-privilege policy and setup instructions are in bedrock-runtime `docs/iam/` (commit `19d4505`) and await the user's approval / application. Root and admin identities are not used.
+**Columns:**
+- the rate columns (NO_CALL accuracy to invalid) refer to the primary composite, in %;
+- false calls are a share of NO_CALL items; missed calls and wrong tools a share of tool items.
 
-**Composition check (1,688 vs 1,388):**
-- **Total:** the confirm split has **1,688 items = 1,388 primary + 300 hard**.
+**By track** (seen / unseen tools / NO_CALL track / unseen families):
 
-  | Track | Items |
-  |---|---:|
-  | Seen tools | 400 |
-  | Unseen tools | 500 |
-  | NO_CALL | 400 |
-  | Unseen families (44 tool + 44 NO_CALL) | 88 |
-  | **Primary composite** | **1,388** |
-  | Hard (provisional labels) | 300 |
+| Method | Seen | Unseen tools | NO_CALL track | Unseen families |
+|---|---:|---:|---:|---:|
+| SFT | 98.8 | 97.3 | 98.3 | 85.6 |
+| Kimi | 99.8 | 99.2 | 95.0 | 83.0 |
+| 7B | 95.8 | 93.0 | 97.8 | 81.8 |
 
-- **Reporting:** the primary composite is the pre-registered headline metric. Hard items are reported separately. Kimi is run on **all 1,688**, and both subsets are reported.
+**Paired differences vs Kimi K3.1** (pp, 95% CI; pre-registered wording):
 
-### 2.2 Local methods on identical items (measured; Kimi column pending)
+| Comparison | Primary 1,388 | Hard 300 | All 1,688 | NO_CALL track 400 |
+|---|---|---|---|---|
+| **SFT − Kimi** | **+0.2 [−0.7, +1.1]: non-inferior within 1 pp** | **−13.9 [−18.6, −9.6]: Kimi better** | −2.3 [−3.5, −1.2]: Kimi better | **+3.3 [+1.3, +5.4]: SFT better** |
+| SFT per seed (primary) | +0.6 [−0.4, +1.5] / +0.4 [−0.6, +1.2] / −0.4 [−1.5, +0.7] | | | |
+| SFT → GRPO − Kimi | +0.1 [−0.9, +1.2]: non-inferior | −12.3 [−17.3, −7.7] | −2.1 [−3.3, −0.9] | +3.8 [+1.8, +6.0] |
+| GRPO − Kimi | −2.7 [−3.8, −1.6]: Kimi better (every seed) | −27.1 [−32.4, −22.1] | −7.0 [−8.4, −5.7] | −0.8 [−3.4, +1.7] |
+| 7B − Kimi | −2.7 [−3.9, −1.4] | −20.3 [−25.7, −15.3] | −5.8 [−7.3, −4.4] | +2.8 [+0.5, +5.0] |
+| Base − Kimi | −6.9 [−8.5, −5.4] | −34.3 [−40.3, −28.7] | −11.8 [−13.6, −10.1] | −10.3 [−14.0, −6.5] |
 
-See §2 of [PT_final_evidence_summary.md](PT_final_evidence_summary.md) and `results/PT_F_comparison.json`.
+**Reading:**
+1. **Primary composite:** on the pre-registered headline items, the **SFT 1.5B router matches Kimi K3.1** (non-inferior within 1 pp; it is not "outperforms", since the CI includes 0). Each seed is individually within ±1.5 pp.
+2. **Error profiles differ:**
+   - **SFT:** better on NO_CALL decisions (false-call rate 3.9 vs 7.4%).
+   - **Kimi:** better at picking the right tool when one is needed (missed + wrong 0.7% vs 2.0%).
+3. **Hard distractors:** Kimi is far better (90.7 vs 76.8%). This is where specialised training on this pool did not reach; hard labels are rule-based and provisional.
+4. **GRPO** is below Kimi everywhere except NO_CALL (n.s.). **SFT → GRPO** behaves like SFT.
+
+**Classification:** this is a retrospective paired comparison on an already-analysed split, with one non-deterministic Kimi run. It is not a sealed confirmation.
+
+**Data:** `results/PT_F_comparison.json` (`F1`); bedrock-runtime `results/tool_routing/20261225T174347Z-56167f/summary.json`.

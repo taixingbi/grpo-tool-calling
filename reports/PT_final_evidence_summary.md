@@ -1,72 +1,88 @@
-# Paper 1 — Final evidence summary (after PT-F, D-081)
+# Paper 1 — Final evidence summary (D-082)
 
-**Scope:** single-decision tool routing (request + candidates → NO_CALL or one tool).
+**Scope:** single-decision tool routing (request + candidate tools → NO_CALL or one tool).
 
-**Training:** none was run in this round. All results use existing frozen checkpoints and datasets. No human annotation exists.
+**This round:**
+- **No training.** All results use existing frozen checkpoints and datasets.
+- **No human annotation.** Hard and some NO_CALL labels are rule-derived (provisional).
+- **Comparisons:** retrospective (every split was analysed before). Kimi K3.1 is a single non-deterministic run.
 
 ## Main question
 
 **Can the specialised 1.5B router match or outperform Kimi K3.1 on identical routing tasks at substantially lower latency and cost?**
 
-- **Latency and cost: yes (measured).** On the same 200 items, SFT 1.5B is 5.6× faster at P50 and about 11× faster at P95 than Kimi K3.1, and it is about 500–1,100× cheaper per decision under documented GPU-hour assumptions (Kimi cost estimated at Kimi K3 prices).
-- **Accuracy on identical items: not yet established.**
-  - **Paper 1 confirm split:** the paired run is blocked by credentials and budget. Protocol and code are ready; the estimated cost is $6.13.
-  - **Baseline scale items:** Kimi is clearly more accurate at large candidate sets (82.7% vs 71.9% at K = 100), under a different prompt interface.
-  - **Indirect evidence for the Paper 1 split:** SFT beats the frozen 7B there by +2.8 pp [+1.7, +3.9], and the 7B is 10.4 pp below Kimi on the Baseline core. This does **not** establish an SFT vs Kimi ordering.
+**On the pre-registered headline items it matches Kimi, at about 5× lower latency and about 480× lower cost. It does not match Kimi on hard semantic distractors or on very large candidate sets.**
 
-## Evidence table (identical items within each block)
+**Identical items, prompt and scoring** (Paper 1 confirm; SFT = 3 seeds):
 
-**Paper 1 confirm** (1,388 primary items; retrospective):
+| Subset | SFT 1.5B | Kimi K3.1 | SFT − Kimi [95% CI] | Verdict |
+|---|---:|---:|---|---|
+| **Primary composite** (1,388: seen, unseen tools, NO_CALL, unseen families) | **97.3 ± 0.5** | 97.1 | **+0.2 [−0.7, +1.1]** | **non-inferior within 1 pp** (not superior) |
+| NO_CALL track (400) | 98.3 | 95.0 | +3.3 [+1.3, +5.4] | SFT better |
+| **Hard semantic distractors** (300, provisional labels) | 76.8 | **90.7** | **−13.9 [−18.6, −9.6]** | **Kimi better** |
+| All 1,688 | 93.6 | **96.0** | −2.3 [−3.5, −1.2] | Kimi better (driven by hard) |
 
-| Method | Joint accuracy | Hard | NO_CALL | Δ vs frozen 7B [95% CI] |
-|---|---:|---:|---:|---|
-| Base 1.5B | 90.2 | 56.3 | 82.9 | −4.3 [−6.0, −2.7] |
-| **SFT 1.5B** (3 seeds) | **97.3 ± 0.5** | **76.8** | **96.4** | **+2.8 [+1.7, +3.9]** (every seed > 0) |
-| GRPO 1.5B (3 seeds) | 94.4 ± 0.6 | 63.6 | 91.0 | 0.0 [−1.3, +1.2] |
-| SFT → GRPO | 97.3 | 78.3 | 96.6 | +2.8 [+1.6, +4.0] |
-| Frozen 7B | 94.5 | 70.3 | 95.5 | — |
-| Kimi K3.1 | **not measured** | | | |
+**Efficiency:**
 
-**Baseline scale benchmark** (300 requests × 5 K; no request overlap with training):
+| Measure | SFT 1.5B | Kimi K3.1 |
+|---|---|---|
+| Latency P50 / P95 | 118 / 228 ms (single stream, RTX 3090) | 586 / 1,040 ms (2,921 incl. retries) |
+| Cost per 1,000 decisions | $0.0066 (at an assumed $0.50 / GPU-h, 30% utilisation; $0.001–0.08 over the sensitivity range) | $3.14 (measured tokens × Kimi K3 prices; estimate, not an invoice) |
 
-| Method | K = 5 | K = 100 | Drop | Position gap at K = 100 |
-|---|---:|---:|---:|---:|
-| SFT (3 seeds) | 86.6 | 71.9 | −14.7 | −1.4 |
-| Frozen 7B | 85.3 | 68.0 | −17.3 | — |
-| Base | 76.7 | 50.7 | −26.0 | +51.4 |
-| GRPO | 81.1 | 57.4 | −23.7 | +42.4 |
-| *Kimi (Tool-ID prompt)* | *89.3* | *82.7* | *−6.7* | — |
+**Candidate scale** (Baseline scale benchmark, 300 requests × K = 5–100):
 
-**Earlier evidence** (D-079 / D-080):
-- SFT > GRPO at matched compute (+3.1 pp).
-- SFT → GRPO is equivalent to SFT within ±1 pp.
-- Kimi on the Baseline core: 93.8% (NO_CALL 85.2%, no better than the 7B).
+| Router | K = 5 | K = 100 |
+|---|---:|---:|
+| SFT | 86.6 | 71.9 |
+| Kimi (Tool-ID prompt, not paired by interface) | 89.3 | 82.7 |
+
+- **SFT vs the 7B:** +3.0 pp [+0.6, +5.5] on identical items.
 
 ## Answers to the manuscript questions
 
-1. **Have frontier models solved tool routing?** **No** (D-080). Kimi K3.1 reaches 93.8% on the Baseline core, but 85% on NO_CALL and 83% at K = 100, at 620 ms P50 and about $4.5 per 1,000 decisions.
+1. **Have frontier models solved tool routing?**
+   - **No.** On the Baseline, Kimi reaches 93.8% core but 85% on NO_CALL and 83% at K = 100 (D-080).
+   - **On the Paper 1 split** it reaches 97.1%, yet over-calls on 7.4% of NO_CALL items.
 2. **Is specialised small-model routing still necessary?**
-   - **For accuracy:** open until the paired run.
-   - **For latency and cost:** the case is strong.
-3. **Can SFT match or outperform a frontier model?** **Not established.** It outperforms the frozen 7B on every Paper 1 track measured, and on scale overall. At K ≥ 50 it is well behind Kimi's (unpaired) numbers.
-4. **Does GRPO add measurable value beyond SFT?** **No** (negative result kept): +0.0 pp vs the 7B from base, and SFT → GRPO is equivalent to SFT.
-5. **Scalability:** the small router degrades with registry size (−14.7 pp from K = 5 to 100). SFT removes the base model's position collapse. Large registries likely need retrieval.
-6. **Trade-offs:** {Base, SFT} is the measured Pareto set; Kimi's position depends on the missing accuracy measurement.
+   - **Not for raw accuracy on ordinary routing:** a frontier model is as accurate there.
+   - **It is the efficient option:** the same headline accuracy at about 480× lower cost and 5× lower latency, with better NO_CALL behaviour.
+   - **Where it is not enough:** for hard distractors and very large registries the frontier model remains clearly better.
+3. **Can SFT match or outperform a frontier model?**
+   - **It matches** on the primary composite (non-inferior within 1 pp).
+   - **It outperforms only on NO_CALL** decisions.
+   - **It underperforms** on hard distractors (−13.9 pp).
+4. **Does GRPO add measurable value beyond SFT?** **No** (negative result):
+   - GRPO from base is below SFT (−2.9 pp) and below Kimi (−2.7 pp);
+   - SFT → GRPO equals SFT.
+5. **Scalability:** the small routers degrade with registry size (SFT −14.7 pp from K = 5 to 100; Kimi −6.7 pp). SFT removes the base model's position collapse. Retrieval to a shortlist is the likely remedy (untested here).
+6. **Trade-offs:** see the Pareto sets below.
 7. **Generalisation and failure modes:**
-   - **Generalisation:** SFT is independent of tool names (−0.9 pp under name masking) and robust to order.
-   - **Remaining weakness:** it still loses 5 pp when lexical overlap is removed.
-   - **Residual errors:** concentrate on hard distractors and unseen-family over-calls.
-   - **Labels:** 12 NO_CALL labels look possibly ambiguous (provisional).
+   - **Robust to:** name masking (−0.9 pp) and candidate order.
+   - **Sensitive to lexical overlap:** −5 pp when it is removed.
+   - **SFT's errors:** hard tool selection.
+   - **Kimi's errors:** over-calling.
+   - **Labels:** 12 possibly ambiguous NO_CALL labels (provisional).
 
-## Recommendation: **CONDITIONAL GO** for the Paper 1 manuscript
+**Pareto sets:**
+- **Primary items:** {Base, SFT}.
+- **All items including hard:** {Base, SFT, SFT → GRPO, Kimi}.
 
-**Framing:** efficient specialised routing.
-- SFT is the method; GRPO is a documented negative result.
-- The frontier model is the accuracy reference at large K.
+## Recommendation: **GO** for Paper 1 manuscript preparation (with stated limitations)
 
-**Blocking condition before submission:** the **paired Kimi K3.1 run on the Paper 1 confirm split.** It needs a least-privilege Bedrock identity and a budget (≈ $6; ≈ $16 with the name-interface scale run).
+**Framing:** a specialised SFT router reaches frontier-level accuracy on standard routing at a fraction of the cost and latency. GRPO adds nothing. Hard semantic distractors and large registries remain open problems where frontier models lead.
 
-**Other open items:**
-- **Second model family:** deferred.
-- **Human audit:** deferred until the manuscript is substantially complete; materials are prepared.
-- **Retrieval-to-shortlist evaluation** for K ≥ 50: a possible addition.
+**Limitations to state:**
+- no human annotation;
+- one model family;
+- one GRPO recipe;
+- one non-deterministic Kimi run;
+- Kimi cost estimated at K3 prices;
+- retrospective split reuse;
+- a lexical shortcut on ordinary tracks;
+- scale comparison with Kimi not interface-matched.
+
+**Optional before submission** (not started):
+- the matched-interface Kimi scale run (estimate **$10.60**, recommended cap $15);
+- a targeted human audit of the hard and flagged NO_CALL items;
+- a second model family;
+- retrieval-to-shortlist at K ≥ 50.

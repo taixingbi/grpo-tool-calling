@@ -21,7 +21,7 @@
 | GRPO 1.5B (3 seeds) | 94.4 ± 0.6 | 91.0 | 63.6 | 57.4 |
 | SFT + GRPO 1.5B | 97.3 | 96.6 | 78.3 | 71.3 |
 | Frozen 7B | 94.5 | 95.5 | 70.3 | 68.0 |
-| Kimi K3.1 | **not measured** (blocked) | — | — | *82.7 (Tool-ID prompt, descriptive)* |
+| **Kimi K3.1** (measured, D-082) | **97.1** | 92.6 | **90.7** | *82.7 (Tool-ID prompt, descriptive)* |
 
 **Where the numbers come from:**
 - NO_CALL accuracy: primary-composite NO_CALL items.
@@ -63,7 +63,7 @@
 | GRPO 1.5B | $0.0013 | $0.0088 | $0.0175 | $0.105 |
 | SFT + GRPO | $0.0010 | $0.0069 | $0.0137 | $0.082 |
 | 7B (throughput indicative) | $0.0040 | $0.0263 | $0.0526 | $0.316 |
-| **Kimi K3.1** (Bedrock, estimated at Kimi K3 standard prices) | — | **$3.63** (Paper 1 prompts, dry-run) / $4.48 (P1-B, measured tokens) / $7.42 (scale items) | — | — |
+| **Kimi K3.1** (Bedrock, measured tokens × Kimi K3 standard prices) | — | **$3.14** (Paper 1 confirm, measured) / $4.48 (P1-B) / $7.42 (scale items) | — | — |
 
 **Deployment:**
 
@@ -73,16 +73,18 @@
 | 7B | about 15 GB weights (the shared service uses about 20 GB with KV cache) |
 | Kimi | Bedrock access, network egress, per-token billing, a quota (1 M tokens / min), non-deterministic decoding |
 
-**Pareto set** (accuracy on Paper 1 confirm vs reference cost): **{Base, SFT}**.
+**Pareto set:**
+- **On the primary 1,388 items vs reference cost: {Base, SFT}.** SFT (97.3%, $0.0066 / 1k) dominates Kimi (97.1%, $3.14 / 1k), but the accuracy difference is within CI (+0.2 [−0.7, +1.1]).
+- **On all 1,688 items (including hard): {Base, SFT, SFT → GRPO, Kimi}.** Kimi is the most accurate (96.0 vs 93.6%) at about 480× the cost.
 - **Dominated:** GRPO, SFT + GRPO and the 7B are dominated by SFT; SFT + GRPO only by a hair (−0.03 pp at +4% cost).
-- **Kimi:** cannot be placed on this frontier until its accuracy on these items is measured. At a ≥ 500× higher estimated cost per decision, it would be Pareto-efficient only if it is more accurate than SFT (97.3%).
 
-## 4. Answer (provisional, pending the paired Kimi run)
+**Kimi latency on the Paper 1 confirm items:** P50 586 ms (601 ms including retries), P95 1,040 ms (2,921 ms), P99 3.0 s (6.7 s), at concurrency 4.
 
-**Measured:**
-- **Cost:** the specialised 1.5B SFT router is **500–1,100× cheaper per decision** than Kimi at the reference assumptions ($0.0066 vs $3.63–7.42 per 1,000).
-- **Latency:** it is **about 5.6× faster** at P50 (118 vs 661 ms) and **about 11× faster at P95** on the same 200 items.
+## 4. Answer (measured, D-082)
 
-**Accuracy against Kimi on identical routing tasks: open.**
-- **On the Baseline scale items:** Kimi is clearly ahead at large K (82.7% vs 71.9% at K = 100, with an interface difference).
-- **On the Paper 1 confirm split:** no Kimi measurement exists. SFT beats the frozen 7B there (+2.8 pp [+1.7, +3.9]), and the 7B was 10 pp below Kimi on the Baseline core.
+**On identical Paper 1 routing tasks (1,388 primary items), the specialised SFT 1.5B router matches Kimi K3.1:**
+- **Accuracy:** 97.3 vs 97.1%, Δ +0.2 [−0.7, +1.1], non-inferior within 1 pp.
+- **Latency:** about **5×** lower at P50 (118 vs 586–661 ms).
+- **Cost:** about **480×** lower per decision ($0.0066 vs $3.14 per 1,000 at the reference assumptions).
+
+**It does not match Kimi** on hard semantic distractors (76.8 vs 90.7%) or on large candidate sets (K = 100: 71.9 vs 82.7%, unpaired interface). Those remain the cases where the frontier model's extra capability pays.
