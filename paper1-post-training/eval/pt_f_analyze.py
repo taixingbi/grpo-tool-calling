@@ -58,7 +58,9 @@ def kimi_rows(run_dir):
             out[r["id"]] = r
     man = json.loads((Path(run_dir) / "manifest.json").read_text())
     return {i: {"pred": (r["pred"] if r["ok"] else "INVALID"), "api_failure": not r["ok"], "latency_ms": r.get("latency_ms"),
-                "total_ms": r.get("total_ms"), "cost_usd": r.get("cost_usd")} for i, r in out.items()}, man
+                "total_ms": r.get("total_ms"), "cost_usd": r.get("cost_usd"), "output_tokens": r.get("output_tokens"),
+                "n_prompt": (r.get("input_tokens") or 0) + (r.get("cache_read_input_tokens") or 0) + (r.get("cache_write_input_tokens") or 0)}
+            for i, r in out.items()}, man
 
 
 def boot(d, clusters=None, B=4000, seed=0):
@@ -125,6 +127,7 @@ def main() -> int:
     ap.add_argument("--kimi-confirm")
     ap.add_argument("--kimi-scale")
     ap.add_argument("--kimi-p1b", default=None, help="the D-080 P1-B run (Tool-ID prompt); scale items reused descriptively")
+    ap.add_argument("--kimi-position", default=None, help="matched-interface Kimi run on f_scale_position (optional, partial)")
     a = ap.parse_args()
     OUT = {"decision": "D-081", "classification": "retrospective / descriptive (all splits analysed before)"}
     FR = json.loads((ROOT / "results/PT_R_freeze_r1.json").read_text())
@@ -182,8 +185,9 @@ def main() -> int:
     f = lambda m, tag="fscale", d="f1": R / d / "sealed" / f"{tag}.{m}.R_name.confirm.jsonl"  # noqa: E731
     srun = {"Base": [load(f("fbase"))], "SFT": [load(f(m)) for m in SEEDED["SFT"]], "GRPO": [load(f(m)) for m in SEEDED["GRPO"]],
             "SFT+GRPO": [load(f("gD050"))], "Qwen2.5-7B": [load(f("Qwen2.5-7B-Instruct", "fscale7b", "shared7b"))]}
-    ks, _ = kimi_rows(a.kimi_scale)
+    ks, ksman = kimi_rows(a.kimi_scale)
     if ks:
+        assert ksman["config"]["prompt_mode"] == "R_name" and ksman["dataset"]["sha256"].startswith("46803f49")
         srun["Kimi K3.1"] = [ks]
     # descriptive extra rows with the Baseline Tool-ID prompt (not the trained interface)
     desc = {}
@@ -236,7 +240,27 @@ def main() -> int:
         d = np.mean([correct_vec(rr, sc, sids) for rr in srun[name]], axis=0) - np.mean([correct_vec(rr, sc, sids) for rr in srun[sref]], axis=0)
         dm, ci = boot(d, clusters=[pid(i) for i in sids])
         SP[f"{name} - {sref} | all K (clustered by request)"] = {"delta": dm, "ci95": ci}
+        # pre-registered equivalence (D-083): 90% clustered CI of the pooled difference within +-2 pp
+        if sref == "Kimi K3.1":
+            ds = np.mean([correct_vec(rr, sc, sids) for rr in srun[name]], axis=0) - correct_vec(srun[sref][0], sc, sids)
+            keys = {}
+            cid = np.array([keys.setdefault(pid(i), len(keys)) for i in sids])
+            G = len(keys)
+            sums, cnts = np.bincount(cid, weights=ds, minlength=G), np.bincount(cid, minlength=G).astype(float)
+            dr = np.random.default_rng(0).integers(0, G, size=(4000, G))
+            m = sums[dr].sum(1) / cnts[dr].sum(1)
+            ci90 = [round(float(np.quantile(m, 0.05)), 4), round(float(np.quantile(m, 0.95)), 4)]
+            SP[f"{name} - {sref} | all K (clustered by request)"].update(ci90=ci90, equivalent_within_2pp=bool(ci90[0] > -0.02 and ci90[1] < 0.02))
     F2["paired"] = SP
+    if ks:   # Kimi efficiency per K (measured tokens, latency, estimated cost)
+        F2["kimi_per_k"] = {str(K): {"latency_ms_p50": float(np.percentile([ks[i]["latency_ms"] for i in sids if sc[i]["k"] == K], 50)),
+                                     "latency_ms_p95": float(np.percentile([ks[i]["latency_ms"] for i in sids if sc[i]["k"] == K], 95)),
+                                     "total_ms_p95": float(np.percentile([ks[i]["total_ms"] for i in sids if sc[i]["k"] == K], 95)),
+                                     "mean_prompt_tokens": round(statistics.mean(ks[i]["n_prompt"] for i in sids if sc[i]["k"] == K), 1),
+                                     "mean_output_tokens": round(statistics.mean(ks[i]["output_tokens"] or 0 for i in sids if sc[i]["k"] == K), 1),
+                                     "usd_per_1000": round(1000 * statistics.mean(ks[i]["cost_usd"] or 0 for i in sids if sc[i]["k"] == K), 3)}
+                            for K in (5, 10, 20, 50, 100)}
+        F2["kimi_scale_cost_usd"] = round(sum(ks[i]["cost_usd"] or 0 for i in sids), 4)
     pos = {e["id"]: e for e in map(json.loads, open(PT / "f_scale_position.jsonl"))}
     PS = {}
     for m, name in (("fbase", "Base"), ("sft42", "SFT s42"), ("g42", "GRPO s42"), ("gD050", "SFT+GRPO")):
@@ -250,6 +274,18 @@ def main() -> int:
             dm, ci = boot(d)
             PS[f"{name} | K={K}"] = {"first": round(float(correct_vec(rr, pos, fi).mean()), 4), "last": round(float(correct_vec(rr, pos, la).mean()), 4),
                                      "gap": dm, "ci95": ci, "n": len(fi)}
+    kpos, _ = kimi_rows(a.kimi_position)
+    if kpos:
+        for K in (20, 100):
+            fi = sorted(i for i in pos if pos[i]["k"] == K and pos[i]["variant"] == "gold_first" and i in kpos and i.replace("::gold_first", "::gold_last") in kpos)
+            if not fi:
+                PS[f"Kimi K3.1 | K={K}"] = "not run (budget)"
+                continue
+            la = [i.replace("::gold_first", "::gold_last") for i in fi]
+            d = correct_vec(kpos, pos, fi) - correct_vec(kpos, pos, la)
+            dm, ci = boot(d)
+            PS[f"Kimi K3.1 | K={K}"] = {"first": round(float(correct_vec(kpos, pos, fi).mean()), 4), "last": round(float(correct_vec(kpos, pos, la).mean()), 4),
+                                         "gap": dm, "ci95": ci, "n": len(fi)}
     F2["position_gold_first_minus_last"] = PS
     OUT["F2"] = F2
     # ------------------------------------------------------------------ F3 automated failure analysis (Paper 1 confirm)
@@ -402,6 +438,14 @@ def main() -> int:
                   "text": ["Kimi: not measured"], "color": "#999"})
     plot(S, FIG / "pt_f_accuracy_cost.svg", "Paper 1 confirm (1,388 primary items): accuracy vs estimated cost per 1,000 decisions (local: $0.50 per GPU-h, 30% utilisation)",
          "USD per 1,000 routing decisions (log scale)", "joint routing accuracy", xlog=True, ylim=(0.84, 1.0))
+    lat = {"Base": F4["latency_single_stream_ms"].get("Base", {}).get("p50"), "SFT": F4["latency_single_stream_ms"].get("SFT s42", {}).get("p50"),
+           "GRPO": F4["latency_single_stream_ms"].get("GRPO s42", {}).get("p50"),
+           "Qwen2.5-7B": F4["latency_single_stream_ms"].get("Qwen2.5-7B (shared service)", {}).get("p50"),
+           "Kimi K3.1": (F4.get("kimi_latency_paper1_confirm") or {}).get("p50")}
+    S = [{"label": f"{n} ({'$%.4f' % pts[n]['usd_per_1000_ref'] if n in pts else 'n/a'} per 1k)", "x": [lat[n]], "y": [acc[n]], "mode": "scatter", "text": [n]}
+         for n in lat if lat[n] and n in acc]
+    plot(S, FIG / "pt_f_accuracy_latency.svg", "Paper 1 confirm (1,388 primary items): accuracy vs P50 latency (legend: estimated cost per 1,000 decisions)",
+         "P50 latency, ms (log scale; local single stream vs Bedrock)", "joint routing accuracy", xlog=True, ylim=(0.88, 1.0))
     print(json.dumps({"F1": {k: (v["mean"], v["joint_per_seed"]) for k, v in F1["methods"].items()},
                       "F2_K100": {k: v["100"]["joint"] for k, v in F2["methods"].items()}}, indent=1))
     return 0

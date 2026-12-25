@@ -37,3 +37,4 @@
 | Code | `paper1-post-training/data/pt_f2_scale_audit.py`, `pt_f_items.py`; `paper1-post-training/eval/pt_f_analyze.py` |
 | Figures | `reports/figures/pt_f_scalability.svg`, `pt_f_accuracy_cost.svg` |
 | Deferred audit | `paper1-post-training/annotation/pt_f_flags.json` (ids only) |
+| Manuscript | `paper1-post-training/manuscript/paper1_draft.md` (draft v0.1) |

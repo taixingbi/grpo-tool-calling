@@ -29,14 +29,16 @@
 | Latency P50 / P95 | 118 / 228 ms (single stream, RTX 3090) | 586 / 1,040 ms (2,921 incl. retries) |
 | Cost per 1,000 decisions | $0.0066 (at an assumed $0.50 / GPU-h, 30% utilisation; $0.001–0.08 over the sensitivity range) | $3.14 (measured tokens × Kimi K3 prices; estimate, not an invoice) |
 
-**Candidate scale** (Baseline scale benchmark, 300 requests × K = 5–100):
+**Candidate scale** (Baseline scale benchmark, 300 requests × K = 5–100; **matched prompts**, D-083):
 
 | Router | K = 5 | K = 100 |
 |---|---:|---:|
 | SFT | 86.6 | 71.9 |
-| Kimi (Tool-ID prompt, not paired by interface) | 89.3 | 82.7 |
+| Kimi | 89.7 | 82.3 |
 
-- **SFT vs the 7B:** +3.0 pp [+0.6, +5.5] on identical items.
+- **SFT − Kimi:** −3.1 [−6.3, +0.2] at K = 5, −10.4 [−15.4, −5.7] at K = 100, pooled −6.6 [−9.7, −3.6]. **Not equivalent** (±2 pp margin).
+- **Kimi's advantage** is tool selection; SFT keeps better NO_CALL accuracy at every K.
+- **SFT vs the 7B:** +3.0 pp [+0.6, +5.5].
 
 ## Answers to the manuscript questions
 
@@ -54,7 +56,7 @@
 4. **Does GRPO add measurable value beyond SFT?** **No** (negative result):
    - GRPO from base is below SFT (−2.9 pp) and below Kimi (−2.7 pp);
    - SFT → GRPO equals SFT.
-5. **Scalability:** the small routers degrade with registry size (SFT −14.7 pp from K = 5 to 100; Kimi −6.7 pp). SFT removes the base model's position collapse. Retrieval to a shortlist is the likely remedy (untested here).
+5. **Scalability:** the small routers degrade with registry size (SFT −14.7 pp from K = 5 to 100; Kimi −7.3 pp, matched). The gap to Kimi grows from about 3 to about 10 pp. SFT removes the base model's position collapse. Retrieval to a shortlist is the likely remedy (untested here).
 6. **Trade-offs:** see the Pareto sets below.
 7. **Generalisation and failure modes:**
    - **Robust to:** name masking (−0.9 pp) and candidate order.
@@ -79,10 +81,10 @@
 - Kimi cost estimated at K3 prices;
 - retrospective split reuse;
 - a lexical shortcut on ordinary tracks;
-- scale comparison with Kimi not interface-matched.
+- hard and NO_CALL labels unverified;
+- the Kimi K = 100 position variants not run (budget).
 
 **Optional before submission** (not started):
-- the matched-interface Kimi scale run (estimate **$10.60**, recommended cap $15);
 - a targeted human audit of the hard and flagged NO_CALL items;
 - a second model family;
 - retrieval-to-shortlist at K ≥ 50.

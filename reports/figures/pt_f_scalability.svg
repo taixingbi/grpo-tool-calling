@@ -62,20 +62,28 @@
 <circle cx="520.0" cy="197.7" r="4" fill="#ea580c"/>
 <rect x="532" y="117" width="12" height="12" fill="#ea580c"/>
 <text x="550" y="127">Qwen2.5-7B</text>
-<polyline fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="5,4" points="70.0,120.5 174.1,148.4 278.2,184.6 415.9,209.2 520.0,224.0"/>
-<circle cx="70.0" cy="120.5" r="4" fill="#0891b2"/>
-<circle cx="174.1" cy="148.4" r="4" fill="#0891b2"/>
-<circle cx="278.2" cy="184.6" r="4" fill="#0891b2"/>
-<circle cx="415.9" cy="209.2" r="4" fill="#0891b2"/>
-<circle cx="520.0" cy="224.0" r="4" fill="#0891b2"/>
+<polyline fill="none" stroke="#0891b2" stroke-width="2" points="70.0,90.9 174.1,94.2 278.2,100.8 415.9,122.2 520.0,127.1"/>
+<circle cx="70.0" cy="90.9" r="4" fill="#0891b2"/>
+<circle cx="174.1" cy="94.2" r="4" fill="#0891b2"/>
+<circle cx="278.2" cy="100.8" r="4" fill="#0891b2"/>
+<circle cx="415.9" cy="122.2" r="4" fill="#0891b2"/>
+<circle cx="520.0" cy="127.1" r="4" fill="#0891b2"/>
 <rect x="532" y="135" width="12" height="12" fill="#0891b2"/>
-<text x="550" y="145">Qwen2.5-7B (Tool-ID prompt</text>
-<polyline fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="5,4" points="70.0,92.6 174.1,97.5 278.2,99.1 415.9,118.9 520.0,125.4"/>
-<circle cx="70.0" cy="92.6" r="4" fill="#4b5563"/>
-<circle cx="174.1" cy="97.5" r="4" fill="#4b5563"/>
-<circle cx="278.2" cy="99.1" r="4" fill="#4b5563"/>
-<circle cx="415.9" cy="118.9" r="4" fill="#4b5563"/>
-<circle cx="520.0" cy="125.4" r="4" fill="#4b5563"/>
+<text x="550" y="145">Kimi K3.1</text>
+<polyline fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="5,4" points="70.0,120.5 174.1,148.4 278.2,184.6 415.9,209.2 520.0,224.0"/>
+<circle cx="70.0" cy="120.5" r="4" fill="#4b5563"/>
+<circle cx="174.1" cy="148.4" r="4" fill="#4b5563"/>
+<circle cx="278.2" cy="184.6" r="4" fill="#4b5563"/>
+<circle cx="415.9" cy="209.2" r="4" fill="#4b5563"/>
+<circle cx="520.0" cy="224.0" r="4" fill="#4b5563"/>
 <rect x="532" y="153" width="12" height="12" fill="#4b5563"/>
-<text x="550" y="163">Kimi K3.1 (Tool-ID prompt,</text>
+<text x="550" y="163">Qwen2.5-7B (Tool-ID prompt</text>
+<polyline fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4" points="70.0,92.6 174.1,97.5 278.2,99.1 415.9,118.9 520.0,125.4"/>
+<circle cx="70.0" cy="92.6" r="4" fill="#ca8a04"/>
+<circle cx="174.1" cy="97.5" r="4" fill="#ca8a04"/>
+<circle cx="278.2" cy="99.1" r="4" fill="#ca8a04"/>
+<circle cx="415.9" cy="118.9" r="4" fill="#ca8a04"/>
+<circle cx="520.0" cy="125.4" r="4" fill="#ca8a04"/>
+<rect x="532" y="171" width="12" height="12" fill="#ca8a04"/>
+<text x="550" y="181">Kimi K3.1 (Tool-ID prompt,</text>
 </svg>

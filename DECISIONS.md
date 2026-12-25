@@ -1343,3 +1343,40 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not started:** no training, Granite, annotation or Paper 2.
 
 *Accepted (pending review).*
+
+**D-083 · 2026-12-25 · Paper 1: matched-interface Kimi K3.1 scalability run (PT-F2 completed).**
+- **Authorisation:** the user approved a $15 cap. Identity `research-user` (least-privilege). Protocol registered before the run (PT-F2), including an equivalence margin of ±2 pp on the pooled 90% clustered CI.
+- **Runs:**
+
+  | Run | Result | Cost |
+  |---|---|---:|
+  | Scale | 1,500 / 1,500 successful | $9.59 |
+  | K = 20 position variants | 420 / 420 successful | $1.91 |
+  | **Total** | | **$11.51** |
+
+  The K = 100 position variants were not run: their cost would exceed the cap.
+- **Results** (same 300 requests at K = 5–100, identical name prompts):
+
+  | Router | K = 5 → K = 100 |
+  |---|---|
+  | Kimi | 89.7 → 82.3 |
+  | SFT | 86.6 → 71.9 |
+  | 7B | 85.3 → 68.0 |
+
+  | SFT − Kimi | Δ (pp) | 95% CI |
+  |---|---:|---|
+  | K = 5 | −3.1 | [−6.3, +0.2] |
+  | K = 100 | −10.4 | [−15.4, −5.7] |
+  | Pooled | −6.6 | [−9.7, −3.6] |
+
+  - **Equivalence:** not equivalent.
+  - **Error profiles:** Kimi's wrong-tool rate is half of SFT's; SFT's NO_CALL accuracy is higher at every K.
+  - **Position, Kimi K = 20:** +4.8 pp.
+  - **Kimi cost:** $3.07 → $12.19 per 1,000 decisions from K = 5 to 100.
+- **Consolidated conclusion:**
+  - **Standard routing (~K = 10):** the specialised SFT router matches the frontier model at far lower latency and cost.
+  - **Where the frontier model leads:** hard semantic distractors (−13.9 pp) and large registries (−10 pp at K = 100).
+  - **GRPO:** adds no value.
+- **Next:** manuscript preparation (`paper1-post-training/manuscript/paper1_draft.md`).
+
+*Accepted (pending review).*

@@ -55,7 +55,7 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Run:** Kimi K3.1 on the Paper 1 confirm split. Temperature cannot be set, so repeated runs can differ (dev smoke tests differed by 2.5 pp on 40 items).
     - **Not a sealed confirmation:** the split had been analysed before.
     - **Cost:** estimated at Kimi K3 prices.
-    - **Scale comparisons** with Kimi still use a different prompt interface (Tool IDs vs names).
+    - **Scale comparison:** now interface-matched (D-083). The Kimi K = 100 position variants were not run (budget).
     - **Generality:** one frontier model only; claims do not extend to "frontier LLMs" in general.
 15. **Scale-benchmark tool overlap.** Half of the scale gold tools (105 / 210) and about 80% of candidates are Paper 1 training tools. There is no request overlap. Scale results are "unseen requests over a mostly trained registry".
 16. **Functional equivalence is not measured.** Hard distractors were built dissimilar to the gold, so confusion between genuinely equivalent tools is untested. Paraphrase perturbations were not run (they would need an LLM rewriter).

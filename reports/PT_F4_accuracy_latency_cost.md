@@ -21,7 +21,7 @@
 | GRPO 1.5B (3 seeds) | 94.4 ± 0.6 | 91.0 | 63.6 | 57.4 |
 | SFT + GRPO 1.5B | 97.3 | 96.6 | 78.3 | 71.3 |
 | Frozen 7B | 94.5 | 95.5 | 70.3 | 68.0 |
-| **Kimi K3.1** (measured, D-082) | **97.1** | 92.6 | **90.7** | *82.7 (Tool-ID prompt, descriptive)* |
+| **Kimi K3.1** (measured, D-082 / D-083) | **97.1** | 92.6 | **90.7** | **82.3** (matched prompt) |
 
 **Where the numbers come from:**
 - NO_CALL accuracy: primary-composite NO_CALL items.
@@ -87,4 +87,6 @@
 - **Latency:** about **5×** lower at P50 (118 vs 586–661 ms).
 - **Cost:** about **480×** lower per decision ($0.0066 vs $3.14 per 1,000 at the reference assumptions).
 
-**It does not match Kimi** on hard semantic distractors (76.8 vs 90.7%) or on large candidate sets (K = 100: 71.9 vs 82.7%, unpaired interface). Those remain the cases where the frontier model's extra capability pays.
+**It does not match Kimi** on hard semantic distractors (76.8 vs 90.7%) or on large candidate sets (K = 100: 71.9 vs 82.3%, matched prompt, −10.4 pp [−15.4, −5.7]). Those remain the cases where the frontier model's extra capability pays.
+
+**Kimi cost and latency by K** (matched scale run, D-083): $3.07 → $12.19 per 1,000 decisions and P50 596 → 768 ms from K = 5 to 100. See PT-F2.
