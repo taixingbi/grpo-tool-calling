@@ -1,0 +1,46 @@
+# Paper 1 — Limitations (status after the replication session, D-078)
+
+This lists what prevents stronger conclusions from the Paper 1 evidence. Every limitation below is a property of the measured experiments, not a proposed remedy.
+
+## Data and labels
+
+1. **No human annotation.**
+   - **Rule-labelled items:** hard-track labels (the gold kept by rule against lexically competitive distractors) and gold-removed NO_CALL labels (the `could_satisfy` rule) are not human-verified.
+   - **Affected results:** all hard-track results, and NO_CALL results on gold-removed items, are **provisional**.
+   - **Annotation packet:** prepared, but no labels exist (`paper1-post-training/annotation/`).
+2. **Strong lexical shortcut.**
+   - **How strong:** a per-item BM25 router already picks the gold on 94–98% of seen- and unseen-tool items, test and confirm (`results/PT_R1_audit.json`).
+   - **Consequence:** those tracks mostly measure NO_CALL decisions and the residual non-lexical cases.
+   - **Where routing is not keyword-solvable:** only the hard track (BM25 21–22% correct) and the items where BM25 is wrong; these are smaller and provisional.
+3. **Functional aliases.**
+   - **How many:** 184 / 600 test and 157 / 500 confirm unseen-tool items have a gold whose description is near-identical (token Jaccard ≥ 0.5) to a trained tool under another name.
+   - **How results are reported:** with and without them, plus a "novel functionality" tier (Jaccard < 0.3; 165 test and 114 confirm items).
+   - **Caveat:** token Jaccard is a proxy for functional novelty, not a semantic judgement.
+4. **Small unseen-family track on confirm.** Only 88 unused BFCL / When2Call-test rows remained (target 250), so family CIs on confirm are wide.
+5. **Confirm composition.**
+   - **Source region:** 334 of 1,688 confirm rows come from the training region (never trained on; same skeleton and near-duplicate exclusions), because the reserved region was exhausted for seen-tool and dataset-irrelevance rows.
+   - **Check:** results are also reported on the reserved rows only.
+6. **Synthetic, public tool registry.**
+   - **What the registry is:** xLAM / Glaive / BFCL / When2Call descriptions, a mostly single-sentence style, and candidate sets of K ≤ 20.
+   - **Consequence:** no claim about enterprise tool registries, long descriptions, or hundreds of candidates.
+
+## Design
+
+7. **Seeds.**
+   - **What exists:** three seeds for Qwen SFT and GRPO from base; one seed for D (SFT → GRPO), C-ext and the exposure-matched SFT; one seed for every Granite arm.
+   - **Statistics:** seed spread is reported, but three seeds give only a rough estimate of training variance.
+   - **Interpretation:** the confirm CIs are evaluation uncertainty conditional on those seeds.
+8. **Two model families, both small.** Qwen2.5-1.5B and Granite 3.1 2B. Llama 3.2 3B (preferred) was not accessible (gated). Results may not transfer to larger models or other families.
+9. **One GRPO recipe.**
+   - **What was fixed:** a binary decision reward, lr 1e-5, β 0.04, G = 8, LoRA r16.
+   - **Consequence:** no claim that GRPO *cannot* match SFT; only that this recipe did not, at the measured budgets.
+   - **Untested:** larger learning rates, other KL coefficients, larger groups, curriculum or hard-item pools.
+10. **Compute matching is approximate.**
+    - **SFT checkpoint times:** SFT GPU time per checkpoint assumes linear time in steps.
+    - **GRPO token counts:** approximate (prompt tokens estimated with the pool mean).
+    - **What is reported:** wall-clock on one RTX 3090 (GRPO includes rollout generation with HF `generate`, not vLLM). A faster rollout engine would shift the GRPO curve left.
+11. **Reused test split.** The original test split has been opened. In this session it serves only regression, seed replication and fixed-list curves, but its numbers are no longer blind; the fresh confirm split carries the new confirmatory claims.
+
+## Scope
+
+12. **Single-decision routing only.** No argument generation, tool execution, multi-turn or multi-tool calls, and no online learning (Paper 2, not started).

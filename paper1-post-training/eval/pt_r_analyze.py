@@ -316,7 +316,7 @@ def position():
             for tr in ("seen_tool", "unseen_tool"):
                 acc = {}
                 for v in ("order_gold_first", "order_gold_last"):
-                    ii = [i for i in items if items[i]["track"] == tr and items[i]["variant"] == v and i in rr]
+                    ii = [i for i in items if items[i]["track"].split(":")[0] == tr and items[i]["variant"] == v and i in rr]
                     acc[v] = (np.array([int(X.correct(X.outcome_x(rr[i]["pred"], items[i]))) for i in ii]), ii)
                 f, l_ = acc["order_gold_first"], acc["order_gold_last"]
                 base_ids = [i.split("::")[0] for i in f[1]]

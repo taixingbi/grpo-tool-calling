@@ -1216,3 +1216,33 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Human labels:** none. The annotation packet is prepared (1,060 items, no labels); hard and gold-removed NO_CALL results stay provisional.
 
 *Accepted.*
+
+**D-079 · 2026-12-25 · Paper 1 replication outcome (window R1, freeze r1); window R2 cancelled by the research-priority update.**
+- **Outcome on the fresh sealed confirm split** (1,388 primary items; Holm over Q1–Q5):
+
+  | Test | Δ (pp) | 95% CI | Verdict |
+  |---|---:|---|---|
+  | Q1 SFT − base (3 seeds) | +7.08 | [+5.69, +8.57] | PASS |
+  | Q2 GRPO − base | +4.23 | [+3.15, +5.36] | PASS |
+  | Q3 SFT − GRPO | +2.86 | [+1.95, +3.79] | PASS |
+  | Q4 compute-matched | +3.12 | [+2.16, +4.13] | PASS |
+  | Q5 exposure-matched | +0.72 | [−0.29, +1.73] | inconclusive |
+  | Q6 (SFT → GRPO) − SFT | −0.43 | 90% CI [−0.79, −0.14] | equivalent within ±1 pp |
+
+  - **Seed variability:** SFT 97.3 ± 0.5, GRPO 94.4 ± 0.6.
+  - **Consistency:** every seed's paired CI excludes 0 for Q1–Q3.
+  - **Opened test replicates the first cycle:** SFT − base +9.25 pp; GRPO − base +6.05 pp.
+  - **Serving regression:** agreement ≥ 99.5%.
+- **Mechanism (PT-R6):**
+  - GRPO from base saturates its own pool as well: informative groups fall from 39.5% to 7.6%;
+  - prompts that are always wrong (5.7–7.1%) cannot be learned by this reward; SFT cuts them to 1.7%;
+  - D2 restored signal without a test gain.
+- **Position (arm D, now measured):** SFT → GRPO keeps SFT's robustness (gap −0.6 / −0.8 pp).
+- **Compute:**
+  - training 2.08 GPU-h;
+  - shared-service downtime 11,058 s, about 23 minutes of it from a lost release signal (see `reports/PT_progress.md`);
+  - restore verified twice.
+- **Cancelled:** window R2 (Granite, GRPO beyond 300 steps, K-scaling) is **not launched**, per the research-priority update ("frontier model baseline first"). Granite, longer GRPO, more SFT / GRPO and Paper 2 are deferred until the user decides.
+- **Recommendation:** CONDITIONAL GO for Paper 1, pending a second family, human labels and the frontier-model baseline.
+
+*Accepted.*

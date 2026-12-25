@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="720" height="440" fill="white"/>
+<text x="295.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">Joint accuracy by arm and seed (x: 0=A_base, 1=B_sft, 2=C_grpo, 3=B_sft500, 4=C_grpo100, 5=P1200_sft_exposure, 6=D_sft_grpo, 7=D2_filtered, 8=Cx_selected, 9=ref_7b)</text>
+<rect x="70" y="40" width="450" height="345" fill="none" stroke="#999"/>
+<line x1="70" x2="520" y1="385.0" y2="385.0" stroke="#eee"/>
+<text x="64" y="389.0" text-anchor="end">0.8</text>
+<line x1="70" x2="520" y1="316.0" y2="316.0" stroke="#eee"/>
+<text x="64" y="320.0" text-anchor="end">0.84</text>
+<line x1="70" x2="520" y1="247.0" y2="247.0" stroke="#eee"/>
+<text x="64" y="251.0" text-anchor="end">0.88</text>
+<line x1="70" x2="520" y1="178.0" y2="178.0" stroke="#eee"/>
+<text x="64" y="182.0" text-anchor="end">0.92</text>
+<line x1="70" x2="520" y1="109.0" y2="109.0" stroke="#eee"/>
+<text x="64" y="113.0" text-anchor="end">0.96</text>
+<line x1="70" x2="520" y1="40.0" y2="40.0" stroke="#eee"/>
+<text x="64" y="44.0" text-anchor="end">1</text>
+<text x="70.0" y="401" text-anchor="middle">-0.5</text>
+<text x="160.0" y="401" text-anchor="middle">1.5</text>
+<text x="250.0" y="401" text-anchor="middle">3.5</text>
+<text x="340.0" y="401" text-anchor="middle">5.5</text>
+<text x="430.0" y="401" text-anchor="middle">7.5</text>
+<text x="520.0" y="401" text-anchor="middle">9.5</text>
+<text x="295.0" y="428" text-anchor="middle">arm index</text>
+<text x="16" y="212.5" text-anchor="middle" transform="rotate(-90 16 212.5)">joint accuracy (primary composite)</text>
+<circle cx="88.0" cy="209.0" r="4" fill="#1f77b4"/>
+<circle cx="133.0" cy="79.8" r="4" fill="#1f77b4"/>
+<circle cx="133.0" cy="83.5" r="4" fill="#1f77b4"/>
+<circle cx="133.0" cy="97.1" r="4" fill="#1f77b4"/>
+<circle cx="178.0" cy="131.9" r="4" fill="#1f77b4"/>
+<circle cx="178.0" cy="129.5" r="4" fill="#1f77b4"/>
+<circle cx="178.0" cy="147.0" r="4" fill="#1f77b4"/>
+<circle cx="223.0" cy="79.8" r="4" fill="#1f77b4"/>
+<circle cx="223.0" cy="83.5" r="4" fill="#1f77b4"/>
+<circle cx="223.0" cy="97.1" r="4" fill="#1f77b4"/>
+<circle cx="268.0" cy="140.7" r="4" fill="#1f77b4"/>
+<circle cx="268.0" cy="133.2" r="4" fill="#1f77b4"/>
+<circle cx="268.0" cy="148.2" r="4" fill="#1f77b4"/>
+<circle cx="313.0" cy="119.5" r="4" fill="#1f77b4"/>
+<circle cx="358.0" cy="87.3" r="4" fill="#1f77b4"/>
+<circle cx="403.0" cy="84.7" r="4" fill="#1f77b4"/>
+<circle cx="493.0" cy="135.7" r="4" fill="#1f77b4"/>
+<rect x="532" y="45" width="12" height="12" fill="#1f77b4"/>
+<text x="550" y="55">confirm: each seed</text>
+<circle cx="88.0" cy="209.0" r="4" fill="#111"/>
+<text x="94.0" y="204.0" font-size="10" fill="#111">A base</text>
+<circle cx="133.0" cy="86.7" r="4" fill="#111"/>
+<text x="139.0" y="81.7" font-size="10" fill="#111">B sft</text>
+<circle cx="178.0" cy="136.1" r="4" fill="#111"/>
+<text x="184.0" y="131.1" font-size="10" fill="#111">C grpo</text>
+<circle cx="223.0" cy="86.7" r="4" fill="#111"/>
+<text x="229.0" y="81.7" font-size="10" fill="#111">B sft500</text>
+<circle cx="268.0" cy="140.7" r="4" fill="#111"/>
+<text x="274.0" y="135.7" font-size="10" fill="#111">C grpo100</text>
+<circle cx="313.0" cy="119.5" r="4" fill="#111"/>
+<text x="319.0" y="114.5" font-size="10" fill="#111">P1200 sft exposure</text>
+<circle cx="358.0" cy="87.3" r="4" fill="#111"/>
+<text x="364.0" y="82.3" font-size="10" fill="#111">D sft grpo</text>
+<circle cx="403.0" cy="84.7" r="4" fill="#111"/>
+<text x="409.0" y="79.7" font-size="10" fill="#111">D2 filtered</text>
+<circle cx="493.0" cy="135.7" r="4" fill="#111"/>
+<text x="499.0" y="130.7" font-size="10" fill="#111">ref 7b</text>
+<rect x="532" y="63" width="12" height="12" fill="#111"/>
+<text x="550" y="73">confirm: seed mean</text>
+<circle cx="97.0" cy="291.0" r="4" fill="#ff7f0e"/>
+<circle cx="142.0" cy="122.8" r="4" fill="#ff7f0e"/>
+<circle cx="142.0" cy="138.3" r="4" fill="#ff7f0e"/>
+<circle cx="142.0" cy="133.2" r="4" fill="#ff7f0e"/>
+<circle cx="187.0" cy="193.5" r="4" fill="#ff7f0e"/>
+<circle cx="187.0" cy="179.7" r="4" fill="#ff7f0e"/>
+<circle cx="187.0" cy="186.6" r="4" fill="#ff7f0e"/>
+<circle cx="232.0" cy="122.8" r="4" fill="#ff7f0e"/>
+<circle cx="232.0" cy="138.3" r="4" fill="#ff7f0e"/>
+<circle cx="232.0" cy="133.2" r="4" fill="#ff7f0e"/>
+<circle cx="277.0" cy="197.8" r="4" fill="#ff7f0e"/>
+<circle cx="277.0" cy="194.4" r="4" fill="#ff7f0e"/>
+<circle cx="277.0" cy="198.7" r="4" fill="#ff7f0e"/>
+<circle cx="322.0" cy="176.3" r="4" fill="#ff7f0e"/>
+<circle cx="367.0" cy="125.4" r="4" fill="#ff7f0e"/>
+<circle cx="412.0" cy="122.8" r="4" fill="#ff7f0e"/>
+<circle cx="502.0" cy="149.5" r="4" fill="#ff7f0e"/>
+<rect x="532" y="81" width="12" height="12" fill="#ff7f0e"/>
+<text x="550" y="91">test: each seed</text>
+<circle cx="97.0" cy="291.0" r="4" fill="#111"/>
+<text x="103.0" y="286.0" font-size="10" fill="#111"></text>
+<circle cx="142.0" cy="131.4" r="4" fill="#111"/>
+<text x="148.0" y="126.4" font-size="10" fill="#111"></text>
+<circle cx="187.0" cy="186.6" r="4" fill="#111"/>
+<text x="193.0" y="181.6" font-size="10" fill="#111"></text>
+<circle cx="232.0" cy="131.4" r="4" fill="#111"/>
+<text x="238.0" y="126.4" font-size="10" fill="#111"></text>
+<circle cx="277.0" cy="197.0" r="4" fill="#111"/>
+<text x="283.0" y="192.0" font-size="10" fill="#111"></text>
+<circle cx="322.0" cy="176.3" r="4" fill="#111"/>
+<text x="328.0" y="171.3" font-size="10" fill="#111"></text>
+<circle cx="367.0" cy="125.4" r="4" fill="#111"/>
+<text x="373.0" y="120.4" font-size="10" fill="#111"></text>
+<circle cx="412.0" cy="122.8" r="4" fill="#111"/>
+<text x="418.0" y="117.8" font-size="10" fill="#111"></text>
+<circle cx="502.0" cy="149.5" r="4" fill="#111"/>
+<text x="508.0" y="144.5" font-size="10" fill="#111"></text>
+<rect x="532" y="99" width="12" height="12" fill="#111"/>
+<text x="550" y="109">test: seed mean</text>
+</svg>

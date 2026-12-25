@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="720" height="440" fill="white"/>
+<text x="295.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">Seed variability: joint accuracy per training seed (same evaluation items)</text>
+<rect x="70" y="40" width="450" height="345" fill="none" stroke="#999"/>
+<line x1="70" x2="520" y1="385.0" y2="385.0" stroke="#eee"/>
+<text x="64" y="389.0" text-anchor="end">0.85</text>
+<line x1="70" x2="520" y1="316.0" y2="316.0" stroke="#eee"/>
+<text x="64" y="320.0" text-anchor="end">0.88</text>
+<line x1="70" x2="520" y1="247.0" y2="247.0" stroke="#eee"/>
+<text x="64" y="251.0" text-anchor="end">0.91</text>
+<line x1="70" x2="520" y1="178.0" y2="178.0" stroke="#eee"/>
+<text x="64" y="182.0" text-anchor="end">0.94</text>
+<line x1="70" x2="520" y1="109.0" y2="109.0" stroke="#eee"/>
+<text x="64" y="113.0" text-anchor="end">0.97</text>
+<line x1="70" x2="520" y1="40.0" y2="40.0" stroke="#eee"/>
+<text x="64" y="44.0" text-anchor="end">1</text>
+<text x="70.0" y="401" text-anchor="middle">41.5</text>
+<text x="160.0" y="401" text-anchor="middle">42.1</text>
+<text x="250.0" y="401" text-anchor="middle">42.7</text>
+<text x="340.0" y="401" text-anchor="middle">43.3</text>
+<text x="430.0" y="401" text-anchor="middle">43.9</text>
+<text x="520.0" y="401" text-anchor="middle">44.5</text>
+<text x="295.0" y="428" text-anchor="middle">training seed</text>
+<text x="16" y="212.5" text-anchor="middle" transform="rotate(-90 16 212.5)">joint accuracy</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="145.0,93.1 295.0,98.0 445.0,116.1"/>
+<circle cx="145.0" cy="93.1" r="4" fill="#2563eb"/>
+<circle cx="295.0" cy="98.0" r="4" fill="#2563eb"/>
+<circle cx="445.0" cy="116.1" r="4" fill="#2563eb"/>
+<rect x="532" y="45" width="12" height="12" fill="#2563eb"/>
+<text x="550" y="55">B_sft (confirm)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" points="145.0,150.4 295.0,171.1 445.0,164.2"/>
+<circle cx="145.0" cy="150.4" r="4" fill="#dc2626"/>
+<circle cx="295.0" cy="171.1" r="4" fill="#dc2626"/>
+<circle cx="445.0" cy="164.2" r="4" fill="#dc2626"/>
+<rect x="532" y="63" width="12" height="12" fill="#dc2626"/>
+<text x="550" y="73">B_sft (test)</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="145.0,162.6 295.0,159.4 445.0,182.6"/>
+<circle cx="145.0" cy="162.6" r="4" fill="#16a34a"/>
+<circle cx="295.0" cy="159.4" r="4" fill="#16a34a"/>
+<circle cx="445.0" cy="182.6" r="4" fill="#16a34a"/>
+<rect x="532" y="81" width="12" height="12" fill="#16a34a"/>
+<text x="550" y="91">C_grpo (confirm)</text>
+<polyline fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="5,4" points="145.0,244.7 295.0,226.3 445.0,235.5"/>
+<circle cx="145.0" cy="244.7" r="4" fill="#9333ea"/>
+<circle cx="295.0" cy="226.3" r="4" fill="#9333ea"/>
+<circle cx="445.0" cy="235.5" r="4" fill="#9333ea"/>
+<rect x="532" y="99" width="12" height="12" fill="#9333ea"/>
+<text x="550" y="109">C_grpo (test)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2" points="145.0,93.1 295.0,98.0 445.0,116.1"/>
+<circle cx="145.0" cy="93.1" r="4" fill="#ea580c"/>
+<circle cx="295.0" cy="98.0" r="4" fill="#ea580c"/>
+<circle cx="445.0" cy="116.1" r="4" fill="#ea580c"/>
+<rect x="532" y="117" width="12" height="12" fill="#ea580c"/>
+<text x="550" y="127">B_sft500 (confirm)</text>
+<polyline fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="5,4" points="145.0,150.4 295.0,171.1 445.0,164.2"/>
+<circle cx="145.0" cy="150.4" r="4" fill="#0891b2"/>
+<circle cx="295.0" cy="171.1" r="4" fill="#0891b2"/>
+<circle cx="445.0" cy="164.2" r="4" fill="#0891b2"/>
+<rect x="532" y="135" width="12" height="12" fill="#0891b2"/>
+<text x="550" y="145">B_sft500 (test)</text>
+<polyline fill="none" stroke="#4b5563" stroke-width="2" points="145.0,174.3 295.0,164.2 445.0,184.2"/>
+<circle cx="145.0" cy="174.3" r="4" fill="#4b5563"/>
+<circle cx="295.0" cy="164.2" r="4" fill="#4b5563"/>
+<circle cx="445.0" cy="184.2" r="4" fill="#4b5563"/>
+<rect x="532" y="153" width="12" height="12" fill="#4b5563"/>
+<text x="550" y="163">C_grpo100 (confirm)</text>
+<polyline fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4" points="145.0,250.5 295.0,245.9 445.0,251.6"/>
+<circle cx="145.0" cy="250.5" r="4" fill="#ca8a04"/>
+<circle cx="295.0" cy="245.9" r="4" fill="#ca8a04"/>
+<circle cx="445.0" cy="251.6" r="4" fill="#ca8a04"/>
+<rect x="532" y="171" width="12" height="12" fill="#ca8a04"/>
+<text x="550" y="181">C_grpo100 (test)</text>
+</svg>

@@ -55,3 +55,19 @@ Post-training targets the first directly. The fixed-representation design ensure
 - **Position robustness** for the trained arms.
 - **Human audit** of the hard and NO_CALL labels.
 - **A second model family.**
+
+## Replication session (D-078 / D-079)
+
+**Protocol:** [PT_R1_replication_protocol.md](PT_R1_replication_protocol.md).
+
+**Results:**
+- [PT_R2](PT_R2_multiseed_results.md): seeds;
+- [PT_R3](PT_R3_compute_matched_comparison.md): compute matching;
+- [PT_R4](PT_R4_grpo_learning_curve.md): GRPO curve, extension not run;
+- [PT_R5](PT_R5_second_model_family.md): Granite, not run;
+- [PT_R6](PT_R6_reward_signal_analysis.md): reward signal;
+- [PT_R7](PT_R7_generalization.md): generalisation.
+
+**Summary:** [PT_replication_summary.md](PT_replication_summary.md). **Limitations:** [PT_limitations.md](PT_limitations.md).
+
+**Paused:** further Paper 1 training waits for the frontier-model Baseline comparison (D-079).
