@@ -93,3 +93,28 @@ def test_pt_eval_forced_only_against_a_stub_server(tmp_path):
     out = [_j.loads(l) for l in open(tmp_path / "out" / "fx.m.R_name.dev.jsonl")]
     assert [o["id"] for o in out] == ["a"] and len(seen) == 1 and "structured_outputs" in seen[0]
     assert out[0]["forced"] == "t1" and out[0]["forced_outcome"] == "correct_tool" and out[0]["forced_logprob"] == -0.75 and out[0]["forced_ntok"] == 2
+
+
+def test_n7b_dev_optimal_threshold_matches_brute_force():
+    import pt_n7b_analyze as A
+    rng = np.random.default_rng(3)
+
+    class D:
+        pass
+    d = D()
+    n = 200
+    d.ids = list(range(n))
+    d.y = rng.random(n) < 0.6
+    d.S = {"m": rng.normal(size=n) + d.y * 1.0}
+    d.forced_ok = {"m": rng.random(n) < 0.7}
+    d.router = lambda det, cho, tau: (np.where(d.y, (d.S[det] >= tau) & d.forced_ok[cho], ~(d.S[det] >= tau)), d.S[det] >= tau)
+    t = A.fit_tau_opt(d, "m", "m")
+    best = max((d.router("m", "m", x)[0].mean(), x) for x in np.concatenate([[1e9], d.S["m"] - 1e-9]))[0]
+    assert abs(d.router("m", "m", t)[0].mean() - best) < 1e-12
+
+
+def test_n7b_rate_matching():
+    import pt_n7b_analyze as A
+    S = np.arange(100, dtype=float)
+    t = A.fit_tau_rate(S, 0.3)
+    assert (S >= t).mean() == 0.3
