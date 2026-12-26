@@ -96,6 +96,9 @@ def test_primary_benchmark_and_registry_if_present():
     assert all(m["availability"] == "NOT TRAINED" for m in models if m["family"] == "n9")
     comp = ROOT / "results/UTRB_comparison.json"
     if comp.exists():
-        t = json.loads(comp.read_text())["table"]
-        assert "kimi_k31" not in t and "qwen7b_base" not in t and not any(k.startswith("n9_") for k in t)   # never filled
+        c = json.loads(comp.read_text())
+        assert not any(k.startswith("n9_") for k in c["joint"]) and not any(k.startswith("n9_") for k in c["forced"])  # never filled
+        assert "kimi_k31" not in c["forced"]                    # no constrained decoding on Bedrock: never a forced cell
+        for m in c["not_included"]:
+            assert m not in c["joint"]                          # incomplete sources stay out of the table
     V.main()        # every file the primary table uses passes validation

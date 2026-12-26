@@ -114,7 +114,10 @@ def main():
             for p in preds:
                 if p["model_id"] != mid or p["dataset"] != ds:
                     continue
-                if (p["cond"] or "R_name") != want_cond:
+                pc = p["cond"] or "R_name"
+                if m["family"] == "traditional" and pc == "cpu_router" and ds == "n2_eval":
+                    pc = want_cond                     # CPU routers: same items / candidates / scoring, method-specific input processing
+                if pc != want_cond:
                     ok_cond = False
                     continue
                 if not p["dataset_sha_verified"]:
@@ -135,7 +138,7 @@ def main():
                 elif m["family"] == "frontier" and prot == "forced":
                     st = "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)"
                 elif m["family"] == "traditional" and prot == "forced":
-                    st = "DERIVABLE (CPU, argmax score)"
+                    st = "COMPLETE (argmax score)" if n == len(need) else "DERIVABLE (CPU, argmax score)"
                 elif not ok_cond and not right_cond and n == 0:
                     st = "INCOMPATIBLE PROTOCOL"
                 elif n == len(need):

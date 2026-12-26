@@ -1,0 +1,409 @@
+{
+ "decision": "D-094",
+ "assumptions": {
+  "local_gpu_usd_per_hour": 0.5,
+  "utilisation": 0.3,
+  "formula": "PT-F4"
+ },
+ "methods": {
+  "qwen15_base": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.817,
+    "p95": 2.322,
+    "p99": 2.977
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.7,
+   "items_per_s": 25.5,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 25.5,
+   "throughput_source": "n4/local.log",
+   "cost_per_1k_usd_est": 0.0182,
+   "gpu_peak_mib_window": 24065.0
+  },
+  "sft_orig": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.05,
+    "p95": 2.504,
+    "p99": 2.81
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.34,
+   "items_per_s": 22.8,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.8,
+   "throughput_source": "n4/local.log",
+   "cost_per_1k_usd_est": 0.0203,
+   "gpu_peak_mib_window": 24065.0,
+   "training_gpu_hours": 0.35
+  },
+  "grpo_orig": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.049,
+    "p95": 2.604,
+    "p99": 3.042
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.72,
+   "items_per_s": 22.7,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.7,
+   "throughput_source": "n4/local.log",
+   "cost_per_1k_usd_est": 0.0204,
+   "gpu_peak_mib_window": 24065.0,
+   "training_gpu_hours": 0.61
+  },
+  "sft_ctrl": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.069,
+    "p95": 2.519,
+    "p99": 2.735
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.2,
+   "items_per_s": 22.8,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.8,
+   "throughput_source": "n4/local.log",
+   "cost_per_1k_usd_est": 0.0203,
+   "gpu_peak_mib_window": 24065.0,
+   "training_gpu_hours": 0.39
+  },
+  "sft_hn": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.042,
+    "p95": 2.482,
+    "p99": 2.709
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.0,
+   "items_per_s": 22.8,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.8,
+   "throughput_source": "n4/local.log",
+   "cost_per_1k_usd_est": 0.0203,
+   "gpu_peak_mib_window": 24065.0,
+   "training_gpu_hours": 0.4
+  },
+  "sft_cur": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.08,
+    "p95": 2.557,
+    "p99": 2.816
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.39,
+   "items_per_s": 22.8,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.8,
+   "throughput_source": "n4/local.log",
+   "cost_per_1k_usd_est": 0.0203,
+   "gpu_peak_mib_window": 24065.0,
+   "training_gpu_hours": 0.3
+  },
+  "sft_hn_merged": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.827,
+    "p95": 2.201,
+    "p99": 2.44
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 3.99,
+   "items_per_s": 25.8,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 25.8,
+   "throughput_source": "n4g/local.log",
+   "cost_per_1k_usd_est": 0.0179,
+   "gpu_peak_mib_window": 21955.0,
+   "training_gpu_hours": 0.4
+  },
+  "grpo_uni": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.082,
+    "p95": 2.503,
+    "p99": 2.733
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.08,
+   "items_per_s": 22.9,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.9,
+   "throughput_source": "n4g/local.log",
+   "cost_per_1k_usd_est": 0.0202,
+   "gpu_peak_mib_window": 21955.0,
+   "training_gpu_hours": 0.9
+  },
+  "grpo_dyn": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.06,
+    "p95": 2.501,
+    "p99": 2.726
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.05,
+   "items_per_s": 22.9,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.9,
+   "throughput_source": "n4g/local.log",
+   "cost_per_1k_usd_est": 0.0202,
+   "gpu_peak_mib_window": 21955.0,
+   "training_gpu_hours": 0.9
+  },
+  "grpo_anc": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 2.078,
+    "p95": 2.531,
+    "p99": 2.8
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.08,
+   "items_per_s": 22.9,
+   "requests_per_item": 1,
+   "joint_requests_per_s_est": 22.9,
+   "throughput_source": "n4g/local.log",
+   "cost_per_1k_usd_est": 0.0202,
+   "gpu_peak_mib_window": 21955.0,
+   "training_gpu_hours": 0.9
+  },
+  "sft_orig_s43": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.143,
+    "p95": 1.813,
+    "p99": 2.178
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.3,
+   "items_per_s": 21.6,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 43.2,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0107,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": 0.35
+  },
+  "sft_orig_s44": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.167,
+    "p95": 1.935,
+    "p99": 2.229
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.29,
+   "items_per_s": 20.9,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 41.8,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0111,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": 0.35
+  },
+  "grpo_orig_s43": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.149,
+    "p95": 1.842,
+    "p99": 2.194
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.66,
+   "items_per_s": 21.6,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 43.2,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0107,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": 0.61
+  },
+  "grpo_orig_s44": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.149,
+    "p95": 1.864,
+    "p99": 2.3
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.66,
+   "items_per_s": 21.6,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 43.2,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0107,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": 0.61
+  },
+  "grpo_extended": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.148,
+    "p95": 1.839,
+    "p99": 2.153
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.61,
+   "items_per_s": 21.6,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 43.2,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0107,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": 1.22
+  },
+  "sft_then_grpo": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.157,
+    "p95": 1.854,
+    "p99": 2.133
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.32,
+   "items_per_s": 21.6,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 43.2,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0107,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": "0.35 + ~0.2 (est.)"
+  },
+  "grpo_filtered": {
+   "environment": "vLLM 0.17.1, 1 x RTX 3090, LoRA, 48 workers, maintenance window",
+   "latency_s": {
+    "p50": 1.152,
+    "p95": 1.822,
+    "p99": 2.106
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.32,
+   "items_per_s": 21.5,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 43.0,
+   "throughput_source": "utrb_w1/local.log",
+   "cost_per_1k_usd_est": 0.0108,
+   "gpu_peak_mib_window": null,
+   "training_gpu_hours": "0.35 + ~0.2 (est.)"
+  },
+  "qwen7b_base": {
+   "environment": "shared 7B vLLM service (other users possible)",
+   "latency_s": {
+    "p50": 0.944,
+    "p95": 1.537,
+    "p99": 1.753
+   },
+   "prompt_tokens_mean": 879.0,
+   "output_tokens_mean": 4.7,
+   "items_per_s": 4.9,
+   "requests_per_item": 2,
+   "joint_requests_per_s_est": 9.8,
+   "throughput_source": "utrb7b/run.log",
+   "cost_per_1k_usd_est": 0.0472,
+   "cost_note": "shared service at 8 conservative workers (not its capacity; PT-F4 measured 17.6 req/s at 16 workers): indicative only",
+   "gpu_peak_mib_window": "shared (~20 GB resident)"
+  },
+  "kimi_k31": {
+   "environment": "Bedrock us-east-1, concurrency 4, 120 req/min client limit, internet",
+   "latency_s": {
+    "p50": 0.673,
+    "p95": 4.231,
+    "p99": 11.034
+   },
+   "latency_s_end_to_end": {
+    "p50": 0.722,
+    "p95": 5.77,
+    "p99": 12.229
+   },
+   "items_per_s": 1.715,
+   "input_tokens_incl_cache_mean": 965.7,
+   "output_tokens_incl_reasoning_mean": 213.7,
+   "cost_usd_run_est": 21.312,
+   "cost_per_1k_usd_est": 7.504,
+   "retries": 433,
+   "throttled_attempts": 433,
+   "truncated": 0,
+   "api_failures": 0,
+   "run": "20261226T142833Z-380984",
+   "price_source": "AWS Price List API, AmazonBedrock, 'Kimi K3' USE1 mantle *-standard (K3.1 not listed; re-checked 2026-12-25)"
+  },
+  "random_uniform": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 3e-06
+   },
+   "request_embedding_ms_included": 0.0,
+   "items_per_s": 384615.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  },
+  "random_prior": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 2e-06
+   },
+   "request_embedding_ms_included": 0.0,
+   "items_per_s": 476190.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  },
+  "keyword": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 0.000265
+   },
+   "request_embedding_ms_included": 0.0,
+   "items_per_s": 3772.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  },
+  "bm25": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 0.000318
+   },
+   "request_embedding_ms_included": 0.0,
+   "items_per_s": 3142.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  },
+  "bge_m3": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 0.020055
+   },
+   "request_embedding_ms_included": 20.0,
+   "items_per_s": 18315.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  },
+  "supervised_lr": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 0.000731
+   },
+   "request_embedding_ms_included": 0.0,
+   "items_per_s": 1367.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  },
+  "supervised_lr_emb": {
+   "environment": "workstation CPU, one core",
+   "latency_s": {
+    "p50": 0.02079
+   },
+   "request_embedding_ms_included": 20.0,
+   "items_per_s": 1266.0,
+   "cost_per_1k_usd_est": 0.0,
+   "note": "latency includes ~20 ms bge-m3 request embedding (CPU, batch 32) for embedding-based routers"
+  }
+ }
+}

@@ -4,39 +4,87 @@
  "primary_tool_items": 2105,
  "coverage": {
   "primary_utrb_v1": {
-   "bm25": {
+   "random_uniform": {
     "joint": {
-     "status": "MISSING (CPU-runnable)",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "DERIVABLE (CPU, argmax score)",
-     "items": 0,
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "bm25": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
      "needed": 2105
     }
    },
    "bge_m3": {
     "joint": {
-     "status": "MISSING (CPU-runnable)",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "DERIVABLE (CPU, argmax score)",
-     "items": 0,
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "supervised_lr": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
      "needed": 2105
     }
    },
    "supervised_lr_emb": {
     "joint": {
-     "status": "MISSING (CPU-runnable)",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "DERIVABLE (CPU, argmax score)",
-     "items": 0,
+     "status": "COMPLETE (argmax score)",
+     "items": 2105,
      "needed": 2105
     }
    },
@@ -66,13 +114,13 @@
    },
    "qwen7b_base": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
@@ -90,25 +138,25 @@
    },
    "sft_orig_s43": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
    "sft_orig_s44": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
@@ -119,68 +167,68 @@
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
    "grpo_orig_s43": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
    "grpo_orig_s44": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
    "sft_then_grpo": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
    "grpo_filtered": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
    "grpo_extended": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2105,
      "needed": 2105
     }
    },
@@ -318,8 +366,8 @@
    },
    "kimi_k31": {
     "joint": {
-     "status": "MISSING",
-     "items": 0,
+     "status": "COMPLETE",
+     "items": 2840,
      "needed": 2840
     },
     "forced": {
@@ -378,6 +426,42 @@
    }
   },
   "pt_test|R_name": {
+   "random_uniform": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
    "bm25": {
     "joint": {
      "status": "MISSING (CPU-runnable)",
@@ -391,6 +475,18 @@
     }
    },
    "bge_m3": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "supervised_lr": {
     "joint": {
      "status": "MISSING (CPU-runnable)",
      "items": 0,
@@ -752,6 +848,42 @@
    }
   },
   "pt_confirm_r1|R_name": {
+   "random_uniform": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
    "bm25": {
     "joint": {
      "status": "MISSING (CPU-runnable)",
@@ -765,6 +897,18 @@
     }
    },
    "bge_m3": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "supervised_lr": {
     "joint": {
      "status": "MISSING (CPU-runnable)",
      "items": 0,
@@ -1126,6 +1270,42 @@
    }
   },
   "pt_f_scale|R_name": {
+   "random_uniform": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
    "bm25": {
     "joint": {
      "status": "INCOMPATIBLE PROTOCOL",
@@ -1139,6 +1319,18 @@
     }
    },
    "bge_m3": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "supervised_lr": {
     "joint": {
      "status": "INCOMPATIBLE PROTOCOL",
      "items": 0,
@@ -1500,6 +1692,42 @@
    }
   },
   "baseline_confirm|R_name": {
+   "random_uniform": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
    "bm25": {
     "joint": {
      "status": "INCOMPATIBLE PROTOCOL",
@@ -1513,6 +1741,18 @@
     }
    },
    "bge_m3": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "supervised_lr": {
     "joint": {
      "status": "INCOMPATIBLE PROTOCOL",
      "items": 0,
@@ -1874,6 +2114,42 @@
    }
   },
   "baseline_confirm|P1-B zero": {
+   "random_uniform": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
    "bm25": {
     "joint": {
      "status": "INCOMPATIBLE PROTOCOL",
@@ -1887,6 +2163,18 @@
     }
    },
    "bge_m3": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "supervised_lr": {
     "joint": {
      "status": "INCOMPATIBLE PROTOCOL",
      "items": 0,
@@ -2248,6 +2536,42 @@
    }
   },
   "baseline_confirm|P1-B": {
+   "random_uniform": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "random_prior": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "keyword": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
    "bm25": {
     "joint": {
      "status": "COMPLETE",
@@ -2261,6 +2585,18 @@
     }
    },
    "bge_m3": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "supervised_lr": {
     "joint": {
      "status": "COMPLETE",
      "items": 5600,
@@ -2622,7 +2958,7 @@
    }
   }
  },
- "prediction_files": 389,
+ "prediction_files": 408,
  "files_by_dataset": {
   "baseline_dev": 17,
   "baseline_confirm": 47,
@@ -2631,8 +2967,8 @@
   "n2_final_scale_k50_100": 40,
   "pt_f_perturb": 5,
   "pt_f_scale_position": 5,
-  "n2_dev": 48,
-  "n2_eval": 19,
+  "n2_dev": 50,
+  "n2_eval": 36,
   "pt_confirm_r1": 27,
   "n2_final_confirm_hard": 27,
   "pt_dev": 44,

@@ -37,7 +37,7 @@ def score(pred, ex):
     return "correct_tool" if pred in ex["gold"] else "wrong_tool"
 
 
-def validate_predictions(rows, protocol, items, item_ids, models, dataset_sha=None, expected_sha=None, cond="R_name"):
+def validate_predictions(rows, protocol, items, item_ids, models, dataset_sha=None, expected_sha=None, cond="R_name", alias=None):
     if expected_sha is not None and dataset_sha != expected_sha:
         raise ValueError("dataset file differs from the benchmark source file")
     ids = [r["id"] for r in rows]
@@ -47,7 +47,7 @@ def validate_predictions(rows, protocol, items, item_ids, models, dataset_sha=No
     got = set(ids) & set(items)
     if not need <= got:
         raise ValueError(f"missing {len(need - got)} benchmark items")
-    ms = {(r.get("model") or "").split("/")[-1] for r in rows}
+    ms = {(alias or r.get("model") or "").split("/")[-1] for r in rows}
     if len(ms) != 1:
         raise ValueError(f"more than one model in a prediction file: {sorted(ms)[:4]}")
     import utrb_registry as R
@@ -60,17 +60,23 @@ def validate_predictions(rows, protocol, items, item_ids, models, dataset_sha=No
     for r in rows:
         if r["id"] not in need:
             continue
-        if (r.get("cond") or cond) != cond:
+        if (r.get("cond") or cond) not in (cond, "cpu_router"):
             raise ValueError(f"prompt condition {r.get('cond')} != {cond}")
         ex = items[r["id"]]
-        valid = {c["tool_id"] for c in ex["candidates"]} | {"NO_CALL", "INVALID", "SKIPPED"}
+        valid = {c["tool_id"] for c in ex["candidates"]} | {"NO_CALL", "INVALID", "SKIPPED", "API_FAILURE"}
         if protocol == "joint":
             if r.get("outcome") == "forced_only":
                 raise ValueError("forced-choice rows in a joint-routing file")
             if r.get("pred") not in valid:
                 raise ValueError(f"prediction is not a candidate id or NO_CALL: {r.get('pred')}")
-            if r["outcome"] != score(r["pred"], ex):
+            exp = score(r["pred"], ex)
+            if r["outcome"] != exp and not (r["outcome"] == "api_failure" and r["pred"] == "API_FAILURE"):
                 raise ValueError(f"outcome {r['outcome']} inconsistent with the scoring rule for {r['id']}")
+            if "forced" in r and ex["label"] == "tool":
+                if r["forced"] == "NO_CALL" or r["forced"] not in valid:
+                    raise ValueError(f"forced pick in a joint+forced row is not a candidate id: {r['forced']}")
+                if "forced_outcome" in r and r["forced_outcome"] != ("correct_tool" if r["forced"] in ex["gold"] else "wrong_tool"):
+                    raise ValueError(f"forced outcome inconsistent for {r['id']}")
         elif protocol == "forced":
             if r.get("outcome") != "forced_only":
                 raise ValueError("joint rows in a forced-choice file")
@@ -109,12 +115,28 @@ def main():
     tool = [i for i in man["item_ids"] if man["annotations"][i]["label"] == "tool"]
     n = 0
     for m, p in C.JOINT.items():
-        rows = U.rows(C.RUN / f"{p}.R_name.eval.jsonl")
-        assert validate_predictions(rows, "joint", items, man["item_ids"], models, sha, man["source_sha256"]) == m, m
+        f = C.RUN / f"{p}.jsonl"
+        if not f.exists():
+            continue
+        assert validate_predictions(U.rows(f), "joint", items, man["item_ids"], models, sha, man["source_sha256"]) == m, m
         n += 1
-    for m, a in C.FORCED.items():
-        rows = U.rows(C.RUN / f"n7b/sealed/t1.{a}.R_name.eval.jsonl")
-        assert validate_predictions(rows, "forced", items, tool, models, sha, man["source_sha256"]) == m, m
+    for m, p in C.FORCED_ONLY.items():
+        f = C.RUN / f"{p}.jsonl"
+        if not f.exists():
+            continue
+        assert validate_predictions(U.rows(f), "forced", items, tool, models, sha, man["source_sha256"]) == m, m
+        n += 1
+    for c in C.CPU:
+        f = C.RUN / f"utrb_cpu/{c}.jsonl"
+        if f.exists():
+            assert validate_predictions(U.rows(f), "joint", items, man["item_ids"], models, sha, man["source_sha256"]) == C.CPU_ID.get(c, c), c
+            n += 1
+    kr, krun = C.kimi_rows()
+    if kr and set(man["item_ids"]) <= set(kr):
+        kman = json.load(open(U.BEDROCK / krun / "manifest.json"))
+        assert kman["dataset"]["sha256"] == man["source_sha256"] and kman["dataset"]["ids_manifest_sha256"] == U.sha(BM / "manifests/utrb_v1.json")
+        raw = U.rows(U.BEDROCK / krun / "results.jsonl")
+        assert validate_predictions(raw, "joint", items, man["item_ids"], models, sha, man["source_sha256"], alias="kimi") == "kimi_k31"
         n += 1
     print(f"validated {n} prediction files against UTRB-v1")
 

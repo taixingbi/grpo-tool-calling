@@ -18,10 +18,15 @@ import utrb_common as U  # noqa: E402
 OUT = Path(__file__).resolve().parent / "registry"
 
 M = [  # id, family, display, checkpoint, base, training sets, seed, served aliases, notes
-    ("bm25", "traditional", "BM25 lexical routing", None, None, [], None, ["bm25"], "P1-B CPU router; dev-tuned NO_CALL threshold"),
+    ("random_uniform", "traditional", "Random (uniform over candidates + NO_CALL)", None, None, [], 0, ["random_uniform"], "P1-B; seed 0"),
+    ("random_prior", "traditional", "Random (NO_CALL at the training prior)", None, None, ["baseline_train"], 0, ["random_prior"], "P1-B; prior from Baseline train"),
+    ("keyword", "traditional", "Keyword overlap routing", None, None, [], None, ["keyword"], "P1-B CPU router; N2-dev threshold"),
+    ("bm25", "traditional", "BM25 lexical routing", None, None, [], None, ["bm25"], "P1-B CPU router; N2-dev NO_CALL threshold"),
     ("bge_m3", "traditional", "bge-m3 embedding routing", None, "BAAI/bge-m3", [], None, ["embedding"], "P1-B CPU router; dev-tuned threshold"),
-    ("supervised_lr_emb", "traditional", "Supervised LR on lexical + embedding features (hybrid)", None, None, ["baseline_train"], None,
-     ["supervised_lr_emb"], "P1-B; trained on the Baseline train split"),
+    ("supervised_lr", "traditional", "Supervised two-stage LR, lexical features", None, None, ["baseline_train"], None,
+     ["supervised_lr"], "P1-C; fitted on the Baseline train split (refit reproduces the stored P1-C predictions 5,600 / 5,600)"),
+    ("supervised_lr_emb", "traditional", "Supervised two-stage LR, lexical + bge-m3 features", None, None, ["baseline_train"], None,
+     ["supervised_lr_emb"], "P1-C; fitted on the Baseline train split (reproduction 5,600 / 5,600)"),
     ("p1e_hybrid", "hybrid", "P1-E hybrid: BM25 retrieval, confidence gate, LLM fallback", None, None, [], None, [],
      "P1-E4, D-070 (reports/P1E_hybrid_routing.md); needs BM25 + 1.5B/7B fallback outputs on the same items"),
     ("qwen15_base", "base", "Qwen2.5-1.5B-Instruct (base)", "base", "Qwen/Qwen2.5-1.5B-Instruct@989aa79", [], None,
@@ -56,6 +61,11 @@ M = [  # id, family, display, checkpoint, base, training sets, seed, served alia
 ]
 
 
+# checkpoints whose sha256 was re-computed on gpu-node-1 on 2026-12-26 before the D-094 window (all matched)
+VERIFIED_D094 = {"ckpt/pt/r/sft_s43/trainer/checkpoint-500", "ckpt/pt/r/sft_s44/trainer/checkpoint-500", "ckpt/pt/r/grpoC_s43/step150",
+                 "ckpt/pt/r/grpoC_s44/step150", "ckpt/pt/grpoC/step300", "ckpt/pt/grpoC/step150", "ckpt/pt/grpoD/step050", "ckpt/pt/grpoD2/step050"}
+
+
 def adapter_hashes():
     h = {}
     for f in glob.glob(str(U.ROOT / "results/pt_runs/*/serve_*.adapters_sha256")) + glob.glob(str(U.ROOT / "results/pt_runs/*/serve_*.weights_sha256")):
@@ -87,6 +97,8 @@ def build():
             avail = "available (pinned hub revision / shared service)"
         else:
             avail = "recorded on gpu-node-1 (sha256 logged when served; not re-verified)" if sha_ else "CHECKPOINT UNAVAILABLE (no recorded hash)"
+            if ck in VERIFIED_D094:
+                avail = "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)"
         out.append({"id": mid, "family": fam, "display": disp, "checkpoint": ck, "base": base, "training_sets": tr, "seed": seed,
                     "served_aliases": alias, "sha256": sha_, "availability": avail, "notes": note,
                     "training_files": [str(p.relative_to(U.ROOT)) for t in tr if t in U.TRAIN for p in U.TRAIN[t]]})

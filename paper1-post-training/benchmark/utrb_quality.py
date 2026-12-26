@@ -122,6 +122,13 @@ def main():
             out[m] = {"by_k": per_k, "weighted_high_minus_low_pp": round(100 * float(np.average(diffs, weights=w)), 1) if diffs else None}
         assoc[subset] = {"n_items": sum(1 for i in tool if keep(i)), "models": out}
     hd = [i for i in tool if ann[i]["high_density"]]
+    sup = {"decision": "D-094", "note": "supplementary annotations of UTRB-v1 tool items (the frozen manifest is unchanged); lexical proxies",
+           "definition": "lexically_ambiguous: some distractor at cosine >= 0.70 with no gold-specific request token and BM25 >= gold; "
+                         "unambiguous_high_density: high_density and not flag_ambiguous and not lexically_ambiguous",
+           "items": {i: {"lexically_ambiguous": ust[i]["lexically_ambiguous"], "contradicting": ust[i]["contradicting"],
+                         "unambiguous_high_density": bool(ann[i]["high_density"] and not ann[i]["flag_ambiguous"] and not ust[i]["lexically_ambiguous"])}
+                     for i in tool}}
+    (BM / "manifests/utrb_v1_supplementary.json").write_text(json.dumps(sup, indent=1) + "\n")
     res["utrb_v1"] = {"tool_items": len(tool), "flagged": sum(ann[i]["flag_ambiguous"] for i in tool),
                       "lexically_ambiguous": sum(ust[i]["lexically_ambiguous"] for i in tool),
                       "lexically_ambiguous_high_density": sum(ust[i]["lexically_ambiguous"] for i in hd), "high_density_items": len(hd),

@@ -1,4 +1,4 @@
-# Prediction coverage (D-093)
+# Prediction coverage (D-094)
 
 Status per (model, benchmark, protocol). Items covered / needed.
 
@@ -6,21 +6,25 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
-| bm25 | MISSING (CPU-runnable) (0 / 2840) | DERIVABLE (CPU, argmax score) (0 / 2105) |
-| bge_m3 | MISSING (CPU-runnable) (0 / 2840) | DERIVABLE (CPU, argmax score) (0 / 2105) |
-| supervised_lr_emb | MISSING (CPU-runnable) (0 / 2840) | DERIVABLE (CPU, argmax score) (0 / 2105) |
+| random_uniform | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
+| random_prior | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
+| keyword | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
+| bm25 | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
+| bge_m3 | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
+| supervised_lr | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
+| supervised_lr_emb | COMPLETE (2840 / 2840) | COMPLETE (argmax score) (2105 / 2105) |
 | p1e_hybrid | MISSING (0 / 2840) | MISSING (0 / 2105) |
 | qwen15_base | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
-| qwen7b_base | MISSING (0 / 2840) | MISSING (0 / 2105) |
+| qwen7b_base | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
 | sft_orig | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
-| sft_orig_s43 | MISSING (0 / 2840) | MISSING (0 / 2105) |
-| sft_orig_s44 | MISSING (0 / 2840) | MISSING (0 / 2105) |
-| grpo_orig | COMPLETE (2840 / 2840) | MISSING (0 / 2105) |
-| grpo_orig_s43 | MISSING (0 / 2840) | MISSING (0 / 2105) |
-| grpo_orig_s44 | MISSING (0 / 2840) | MISSING (0 / 2105) |
-| sft_then_grpo | MISSING (0 / 2840) | MISSING (0 / 2105) |
-| grpo_filtered | MISSING (0 / 2840) | MISSING (0 / 2105) |
-| grpo_extended | MISSING (0 / 2840) | MISSING (0 / 2105) |
+| sft_orig_s43 | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| sft_orig_s44 | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| grpo_orig | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| grpo_orig_s43 | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| grpo_orig_s44 | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| sft_then_grpo | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| grpo_filtered | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
+| grpo_extended | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
 | sft_ctrl | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
 | sft_hn | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
 | sft_hn_merged | COMPLETE (2840 / 2840) | COMPLETE (2105 / 2105) |
@@ -32,7 +36,7 @@ Status per (model, benchmark, protocol). Items covered / needed.
 | cal_sft_hn | DERIVABLE (CPU, from components) (0 / 2840) | DERIVABLE (CPU, from components) (0 / 2105) |
 | router_hn_anc | DERIVABLE (CPU, from components) (0 / 2840) | DERIVABLE (CPU, from components) (0 / 2105) |
 | router_hn_sftorig | DERIVABLE (CPU, from components) (0 / 2840) | DERIVABLE (CPU, from components) (0 / 2105) |
-| kimi_k31 | MISSING (0 / 2840) | INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock) (0 / 2105) |
+| kimi_k31 | COMPLETE (2840 / 2840) | INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock) (0 / 2105) |
 | n9_e1 | NOT TRAINED (0 / 2840) | NOT TRAINED (0 / 2105) |
 | n9_e1w | NOT TRAINED (0 / 2840) | NOT TRAINED (0 / 2105) |
 | n9_e2 | NOT TRAINED (0 / 2840) | NOT TRAINED (0 / 2105) |
@@ -42,8 +46,12 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
+| random_uniform | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
+| random_prior | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
+| keyword | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
 | bm25 | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
 | bge_m3 | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
+| supervised_lr | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
 | supervised_lr_emb | MISSING (CPU-runnable) (0 / 2400) | DERIVABLE (CPU, argmax score) (0 / 1714) |
 | p1e_hybrid | MISSING (0 / 2400) | MISSING (0 / 1714) |
 | qwen15_base | COMPLETE (2400 / 2400) | COMPLETE (1714 / 1714) |
@@ -78,8 +86,12 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
+| random_uniform | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
+| random_prior | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
+| keyword | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
 | bm25 | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
 | bge_m3 | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
+| supervised_lr | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
 | supervised_lr_emb | MISSING (CPU-runnable) (0 / 1688) | DERIVABLE (CPU, argmax score) (0 / 1244) |
 | p1e_hybrid | MISSING (0 / 1688) | MISSING (0 / 1244) |
 | qwen15_base | COMPLETE (1688 / 1688) | COMPLETE (1244 / 1244) |
@@ -114,8 +126,12 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
+| random_uniform | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
+| random_prior | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
+| keyword | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
 | bm25 | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
 | bge_m3 | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
+| supervised_lr | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
 | supervised_lr_emb | INCOMPATIBLE PROTOCOL (0 / 1500) | DERIVABLE (CPU, argmax score) (0 / 1050) |
 | p1e_hybrid | MISSING (0 / 1500) | MISSING (0 / 1050) |
 | qwen15_base | COMPLETE (1500 / 1500) | MISSING (0 / 1050) |
@@ -150,8 +166,12 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
+| random_uniform | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| random_prior | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| keyword | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | bm25 | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | bge_m3 | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| supervised_lr | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | supervised_lr_emb | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | p1e_hybrid | MISSING (0 / 5600) | MISSING (0 / 4002) |
 | qwen15_base | PARTIALLY COMPLETE (1500 / 5600) | MISSING (0 / 4002) |
@@ -186,8 +206,12 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
+| random_uniform | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| random_prior | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| keyword | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | bm25 | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | bge_m3 | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| supervised_lr | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | supervised_lr_emb | INCOMPATIBLE PROTOCOL (0 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | p1e_hybrid | MISSING (0 / 5600) | MISSING (0 / 4002) |
 | qwen15_base | PARTIALLY COMPLETE (600 / 5600) | PARTIALLY COMPLETE (413 / 4002) |
@@ -222,8 +246,12 @@ Status per (model, benchmark, protocol). Items covered / needed.
 
 | Model | Joint routing | Forced choice |
 |---|---|---|
+| random_uniform | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| random_prior | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| keyword | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | bm25 | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | bge_m3 | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
+| supervised_lr | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | supervised_lr_emb | COMPLETE (5600 / 5600) | DERIVABLE (CPU, argmax score) (0 / 4002) |
 | p1e_hybrid | MISSING (0 / 5600) | MISSING (0 / 4002) |
 | qwen15_base | INCOMPATIBLE PROTOCOL (0 / 5600) | INCOMPATIBLE PROTOCOL (0 / 4002) |

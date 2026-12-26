@@ -2,6 +2,58 @@
  "decision": "D-093",
  "models": [
   {
+   "id": "random_uniform",
+   "family": "traditional",
+   "display": "Random (uniform over candidates + NO_CALL)",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [],
+   "seed": 0,
+   "served_aliases": [
+    "random_uniform"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-B; seed 0",
+   "training_files": []
+  },
+  {
+   "id": "random_prior",
+   "family": "traditional",
+   "display": "Random (NO_CALL at the training prior)",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [
+    "baseline_train"
+   ],
+   "seed": 0,
+   "served_aliases": [
+    "random_prior"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-B; prior from Baseline train",
+   "training_files": [
+    "data/processed/paper1/bench/train.jsonl"
+   ]
+  },
+  {
+   "id": "keyword",
+   "family": "traditional",
+   "display": "Keyword overlap routing",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [],
+   "seed": null,
+   "served_aliases": [
+    "keyword"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-B CPU router; N2-dev threshold",
+   "training_files": []
+  },
+  {
    "id": "bm25",
    "family": "traditional",
    "display": "BM25 lexical routing",
@@ -14,7 +66,7 @@
    ],
    "sha256": null,
    "availability": "available (CPU; P1-B implementation)",
-   "notes": "P1-B CPU router; dev-tuned NO_CALL threshold",
+   "notes": "P1-B CPU router; N2-dev NO_CALL threshold",
    "training_files": []
   },
   {
@@ -34,9 +86,29 @@
    "training_files": []
   },
   {
+   "id": "supervised_lr",
+   "family": "traditional",
+   "display": "Supervised two-stage LR, lexical features",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [
+    "baseline_train"
+   ],
+   "seed": null,
+   "served_aliases": [
+    "supervised_lr"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-C; fitted on the Baseline train split (refit reproduces the stored P1-C predictions 5,600 / 5,600)",
+   "training_files": [
+    "data/processed/paper1/bench/train.jsonl"
+   ]
+  },
+  {
    "id": "supervised_lr_emb",
    "family": "traditional",
-   "display": "Supervised LR on lexical + embedding features (hybrid)",
+   "display": "Supervised two-stage LR, lexical + bge-m3 features",
    "checkpoint": null,
    "base": null,
    "training_sets": [
@@ -48,7 +120,7 @@
    ],
    "sha256": null,
    "availability": "available (CPU; P1-B implementation)",
-   "notes": "P1-B; trained on the Baseline train split",
+   "notes": "P1-C; fitted on the Baseline train split (reproduction 5,600 / 5,600)",
    "training_files": [
     "data/processed/paper1/bench/train.jsonl"
    ]
@@ -140,7 +212,7 @@
     "sft43"
    ],
    "sha256": "161ce7eb5358254ba51a8745e81817d32def673fafae6573031f0373df07d28b",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-079",
    "training_files": [
     "data/processed/pt/train_sft.jsonl"
@@ -161,7 +233,7 @@
     "sft44"
    ],
    "sha256": "480492421ebcacadc6b803a91e345b099a7e732135381ca8d313bf3fd4b05660",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-079",
    "training_files": [
     "data/processed/pt/train_sft.jsonl"
@@ -183,7 +255,7 @@
     "g42"
    ],
    "sha256": "0f0b0a6b374bf43f23ab24c29ea4428192ada32708d7f1e1e182ac1cc8dbebca",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-076",
    "training_files": [
     "data/processed/pt/train_grpo.jsonl"
@@ -204,7 +276,7 @@
     "g43"
    ],
    "sha256": "66f739b33061e0fd4ff586099066ad851392908f35ad203ff104c327378b15f4",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-079",
    "training_files": [
     "data/processed/pt/train_grpo.jsonl"
@@ -225,7 +297,7 @@
     "g44"
    ],
    "sha256": "b74bad880b5f883eb0b261bbabbaa644adc62329140b375bbb098181ae4ea11f",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-079",
    "training_files": [
     "data/processed/pt/train_grpo.jsonl"
@@ -246,7 +318,7 @@
     "gD050"
    ],
    "sha256": "3e7de2428e4a8a46e55d3cf1031ab4ba2728283a9b7502ee824730979a7e3f99",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-076",
    "training_files": [
     "data/processed/pt/train_sft.jsonl",
@@ -268,7 +340,7 @@
     "gD2050"
    ],
    "sha256": "d0fa14d0fb89411987eb1b20e280c28b19e4928c4e4f27b3cc15446d034c3de1",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-077; pool = filtered subset of train_grpo",
    "training_files": [
     "data/processed/pt/train_sft.jsonl",
@@ -289,7 +361,7 @@
     "gC300"
    ],
    "sha256": "9da0e56c3d321d3ac07871f132bf0c0de9f6a8205bdd91f52058626add83b57a",
-   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "availability": "verified on gpu-node-1 before the D-094 window (sha256 matches the registry)",
    "notes": "D-077",
    "training_files": [
     "data/processed/pt/train_grpo.jsonl"
