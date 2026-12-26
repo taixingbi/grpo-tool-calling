@@ -1681,3 +1681,36 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+**D-095 · 2026-12-26 · Paper 1 final confirmation: frozen methods evaluated once on confirm2.**
+- **Freeze:** `results/PT_confirm2_freeze.json` (b11bfd2), written and pushed before any confirm2 output.
+  - 30 methods with checkpoint sha256 values;
+  - thresholds copied from D-094 (fitted on N2 dev);
+  - CPU thresholds frozen;
+  - five primary contrasts with Holm;
+  - exclusion p034485, giving 609 eligible requests;
+  - analysis / evaluator / plan sha256 values.
+- **Kimi budget:** the plan's estimate ($13–15) was wrong; the dry run gave $25.73. The user approved a $30 cap (addendum `results/PT_confirm2_freeze_addendum.json`; no change to methods or contrasts).
+- **Execution:**
+  - **Local window:** all 17 checkpoints re-verified; 103,700 requests; **downtime 2,583 s (43.1 min)**; ≤ 78 °C. The 7B was restored and verified (close script and independently).
+  - **7B (shared service):** 639 s.
+  - **Kimi:** 3,050 / 3,050, **est. $21.01** (proxy pricing; ≤ $30).
+  - **CPU routers:** frozen thresholds.
+  - **Validation:** 26 output files validated; sealed hashes and the analysis-code hash verified.
+- **Primary results** (3,045 items, Holm):
+  - **C1** SFT − base: **+16.4 [+14.4, +18.4], rejected**.
+  - **C2** calibrated hard-negative − calibrated original SFT: **−5.0 [−7.0, −3.0], rejected (reversed from UTRB-v1)**.
+  - **C3** anchoring GRPO − start: **+1.7 [+0.8, +2.6], rejected** (forced choice unchanged).
+  - **C4** SFT − 7B: +0.2 [−1.7, +2.1], not rejected.
+  - **C5** SFT − Kimi: −1.1 [−3.1, +0.8], not rejected.
+  - **Sensitivity:** all 610 requests give the same conclusions.
+- **Secondary:**
+  - **Forced choice:** SFT-derived recipes are within ±0.5 pp of SFT (89.1). GRPO from base −6.8; base −9.6.
+  - **NO_CALL:** on confirm2's genuine NO_CALL items, original SFT abstains 75.9% (13% on UTRB-v1). The hard-negative arms over-abstain.
+  - **Kimi:** correct tool 95.6, NO_CALL 70.5.
+  - **Seeds:** SFT forced 89.2 ± 0.1 over 3 seeds.
+- **Disclosure:** the Kimi runner printed one aggregate count before the frozen analysis ran; no analysis decision depended on it.
+- **Reports:** [PT_final_confirmation_results](reports/PT_final_confirmation_results.md); evidence update v0.4.
+- **Not done:** no training, annotation, N9 or Paper 2.
+
+*Accepted (pending review).*
+

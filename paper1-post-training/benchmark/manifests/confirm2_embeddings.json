@@ -1,0 +1,16 @@
+{
+ "decision": "D-094",
+ "model": "BAAI/bge-m3",
+ "cache_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+ "pooling": "CLS, L2-normalised",
+ "max_length": 512,
+ "device": "cpu float32 -> stored float16 (originals: GPU float16)",
+ "texts": 610,
+ "seconds": 13.8,
+ "file": "data/processed/pt/utrb/confirm2_embeddings.npz (gitignored)",
+ "items": [
+  "data/processed/pt/n8/confirm2.jsonl"
+ ],
+ "sha256": "0a52818274e1f7b37f409dd68557e52c1f0617f88cf6d28aa15eb47a698ca231",
+ "torch": "2.16.0"
+}

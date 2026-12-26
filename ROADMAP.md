@@ -17,7 +17,8 @@
 - 30 methods and baselines, including the 7B and Kimi;
 - tables and figures ([PT_unified_comparison.md](reports/PT_unified_comparison.md));
 - N9 still paused;
-- **next:** method / protocol freeze + confirm2 evaluation, **awaiting approval** ([PT_final_confirmation_plan.md](reports/PT_final_confirmation_plan.md)) |
+- **final confirmation done (D-095):** C1 confirmed; C2 reversed; C3 small call-shift gain; C4 / C5 no difference ([PT_final_confirmation_results.md](reports/PT_final_confirmation_results.md));
+- **next:** manuscript drafting from evidence v0.4, after review (no further experiments planned) |
 | Paper 2 — Online Continual Learning for Tool Routing (formerly Paper 3) | feedback, online updates, new tools, drift, forgetting, regression prevention | Planned, **not started**: [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) |
 
 Naming map: [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md). Repository index: [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md).

@@ -1,0 +1,8 @@
+{
+ "decision": "D-095",
+ "written_utc": "2026-12-26T15:56:03Z",
+ "freeze_sha256": "7627642e9ebe14b42385a90c3222377f175103f0a0874b1a67d30a0ed9981191",
+ "kimi_budget": "the user approved running Kimi K3.1 on confirm2 with a hard cap of $30 (dry-run estimate $25.73); C5 stays in the primary set (Holm over C1-C5)",
+ "changes_to_methods_or_contrasts": "none",
+ "written_before_any_kimi_confirm2_output": true
+}

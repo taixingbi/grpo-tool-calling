@@ -1,11 +1,11 @@
-# Paper 1 — Final confirmation plan (confirm2): PREPARED, NOT APPROVED, NOT RUN
+# Paper 1 — Final confirmation plan (confirm2): APPROVED AND EXECUTED (D-095; results in PT_final_confirmation_results.md)
 
 **Decision:** D-094.
 
-**Status:** confirm2 remains **sealed**.
-- No model has been evaluated on it, and it has not been used for training, calibration, prompt, checkpoint or method selection.
-- `pt_eval.py` refuses `data/processed/pt/n8/` unless `PT_N8_CONFIRM_APPROVED=1`; the guard is unchanged.
-- This plan requires explicit approval before any execution.
+**Status (D-095):** approved by the user and **executed once** after the freeze (`results/PT_confirm2_freeze.json`).
+- Results: [PT_final_confirmation_results.md](PT_final_confirmation_results.md).
+- **The Kimi cost estimate below ($13–15) was wrong.** The dry run gave $25.73; the user approved a $30 cap, and the actual estimate was $21.01.
+- The text below is the plan as written before execution.
 
 ## Set
 

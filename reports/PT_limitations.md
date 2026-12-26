@@ -96,4 +96,7 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
 45. **Latency and throughput come from different environments** (window load, shared service, Bedrock, CPU) and are not hardware-normalised. The 7B ran at 8 workers on a shared service.
 46. **Single seed** for every UTRB-v1 row except original SFT / GRPO (3 seeds). The 7B and Kimi are single runs.
 47. **The P1-E4 hybrid was not evaluated on UTRB-v1:** its native-prompt 1.5B and P1-E 7B components do not exist on these items.
+48. **Confirm2 is a single evaluation of single runs.** There are three training seeds only for original SFT / GRPO. C4 and C5 "no difference" are not equivalence tests. The held-out-family track has 8 requests. Confirm2 labels are rule-derived (N8), not human-validated.
+49. **The best GRPO arm was frozen from UTRB-v1** (a tie broken by the earlier registered pair). The confirm2 NO_CALL construction (genuine irrelevance rows) differs from UTRB-v1's, which is why C2 reversed. Neither construction is human-validated.
+50. **Kimi on confirm2:** one run, joint only, proxy pricing. One aggregate count was displayed before the frozen analysis ran.
 
