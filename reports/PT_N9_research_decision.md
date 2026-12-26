@@ -1,5 +1,7 @@
 # Paper 1 — N9: research decision (preparation phase)
 
+> **Status (D-093):** N9 is **PAUSED**. Neither Plan A nor Plan B is approved; nothing was trained. The criteria below are preserved unchanged. Reassessment after benchmark standardization: [PT_N9_reassessment.md](PT_N9_reassessment.md) (N9 not justified at this stage).
+
 **Decision:** D-092.
 
 **Date:** 2026-12-26.

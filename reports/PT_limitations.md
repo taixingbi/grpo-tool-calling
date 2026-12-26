@@ -84,4 +84,10 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
 33. **Uneven N9 relation coverage.** 55–60% of near-duplicates are "same operation, different entity"; creation vs modification is nearly absent. Per-relation results can only be descriptive.
 34. **Pre-existing N2 / confirm2 overlap.** One N2 `train_hn` request (trained by S-HN and the arms derived from it) near-duplicates confirm2 request p034485 (TF-IDF 0.842). N8's one-directional TF-IDF check missed it. It is registered for exclusion in any future confirm2 analysis.
 35. **N9 runtime and memory are estimates** (scaled from N3), until the in-window preflight measures them.
+36. **UTRB-v1 is development-era.** It is the inspected N2 eval minus 32 training-overlapping requests. It is the fixed primary benchmark for comparisons, not a confirmation set. Confirmatory claims need confirm2, after a method and protocol freeze.
+37. **UTRB-v1 is incomplete today.** The 7B, Kimi, the SFT / GRPO seeds 43 / 44, SFT → GRPO and filtered / extended GRPO have no predictions on it, so the 3-seed rows and the frontier reference are missing. Original GRPO has no forced-choice rows.
+38. **Legacy benchmarks are not clean under the UTRB rules.** PT test and PT-R1 confirm contain 42–51 near-duplicate requests relative to PT SFT data (trigram ≥ 0.5 / TF-IDF ≥ 0.80). PT-R1 shares 194 requests with Baseline train (this affects the CPU supervised baseline only). Their published results stand with this caveat.
+39. **UTRB NO_CALL is distribution-matched to N2 / N9 training**, which uses the same NO_CALL construction. This favours those arms on NO_CALL; it is not item contamination.
+40. **The ambiguity analysis is lexical.** "Lexically ambiguous" and "contradicting" are token- and BM25-based proxies. A request can identify a tool by paraphrase. The density-error attenuation (−18.1 → −4.7 pp) is associational and single-seed. The human-validation packet (180 items) is prepared but not annotated.
+41. **The Kimi cost estimate is not billing.** It uses the "Kimi K3" list price (K3.1 is not listed) and bills every prompt token at the cache-write price.
 

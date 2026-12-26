@@ -50,6 +50,16 @@
 | Figures | `reports/figures/pt_n_*.svg`, `pt_n4g_{tool_acc_vs_k,nocall_acc_vs_k,signal,reward,dev_vs_gpu_time}.svg`, `pt_n7_{call_rate_vs_accuracy,transitions,tool_vs_nocall,error_by_k,decoupled_architecture}.svg`, `pt_n7b_{matched_call_rate,call_pr,risk_coverage,forced_choice_vs_k,calibration_vs_posttraining,combined_router,large_k_failure}.svg` |
 | Manifests | `data/manifests/derived/pt_n2.json`, `pt_n2_inputs.json`, `pt_n4g.json` (window n4g: start / adapter / pool / code hashes, selections), `pt_n7b.json` (window n7b: checkpoint hashes, requests, downtime), `pt_n8.json` (N2-confirm2 build; data gitignored and sealed) |
 
+## Paper 1 Unified Tool Routing Benchmark (D-093)
+
+| Item | Path |
+|---|---|
+| Canonical directory | `paper1-post-training/benchmark/`: README (policy, protocols, metrics, reproduction), `manifests/utrb_v1.json` (primary benchmark), `manifests/human_validation_packet.json` (deferred), `registry/models.json`, `registry/predictions.json`, `tables/*.md` |
+| Code | `paper1-post-training/benchmark/utrb_{common,audit,build,registry,coverage,compare,quality,validate,tables}.py`; tests `tests/test_utrb.py` |
+| Results | `results/UTRB_inventory.json`, `UTRB_contamination.json`, `UTRB_coverage.json`, `UTRB_comparison.json`, `UTRB_quality.json` |
+| Reports | `reports/PT_unified_dataset_inventory.md`, `PT_unified_benchmark_design.md`, `PT_unified_contamination_audit.md`, `PT_unified_model_registry.md`, `PT_unified_prediction_coverage.md`, `PT_unified_comparison.md`, `PT_unified_inference_plan.md`, `PT_N9_reassessment.md` |
+| GPU (not launched) | `scripts/gpu/plans/utrb_w1.plan` (+ `_jobs.txt`) |
+
 ## Paper 1 N9: semantic tool discrimination (D-092, prepared; not run)
 
 | Item | Path |

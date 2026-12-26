@@ -1606,3 +1606,43 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+**D-093 · 2026-12-26 · Paper 1: Unified Tool Routing Benchmark and evaluation standardization (CPU only); N9 paused.**
+- **N9 paused:** the user paused N9 before any window; Plan A and Plan B are not approved. No node was contacted and nothing was trained.
+- **Permanent policy** ([benchmark README](paper1-post-training/benchmark/README.md)):
+  - one fixed primary benchmark, **UTRB-v1**, for every current and future method;
+  - one sealed final confirmation benchmark, **confirm2**;
+  - diagnostic sets that supplement but never replace it;
+  - separate training / dev data;
+  - joint, forced, calibrated and native protocols kept separate;
+  - thresholds fitted on dev only;
+  - a missing cell is never filled.
+- **Inventory** ([PT_unified_dataset_inventory](reports/PT_unified_dataset_inventory.md)):
+  - every reported count verified;
+  - the candidate-scale set is byte-identical to the Baseline confirm scale track (300 requests);
+  - 10,094 independent requests across the 7 evaluation sets.
+- **UTRB-v1:** the N2 eval items unchanged, minus 32 requests overlapping the union of all training sets (including the prepared N9 train; trigram ≥ 0.5 / TF-IDF ≥ 0.80 in both directions). 568 requests × K = 5–100 = 2,840 items; development-era (inspected); `manifests/utrb_v1.json`.
+- **Contamination:**
+  - the legacy PT test / PT-R1 have 42–51 near-duplicates vs PT SFT data under the stricter rules;
+  - PT-R1 shares 194 requests with Baseline train (CPU supervised baseline only);
+  - the held-out-family column is contaminated for PT-era models;
+  - confirm2: 609 eligible requests (p034485 excluded).
+- **Registry:** 31 methods with checkpoint hashes (recorded, not re-verified); N9 = NOT TRAINED. The prediction registry has 389 entries.
+- **Coverage on UTRB-v1:**
+  - COMPLETE (joint + forced) for base, original SFT, control / hard-negative / curriculum SFT, S-HN merged and the three N4 GRPO arms; original GRPO joint only.
+  - Calibrated / combined routers derived; BM25 / keyword run on CPU.
+  - MISSING: 7B, seeds 43 / 44, SFT → GRPO, filtered / extended GRPO, Kimi.
+  - The Kimi PT-R1 and scale runs are reusable on their own items.
+- **Results (single seed):**
+  - **Forced choice is flat:** original SFT 82.4, hard-negative SFT 81.7, GRPO 82.0–82.3 (all within ±0.7 pp of original SFT, CIs span 0).
+  - **Joint gains are call-decision gains:** hard-negative SFT / GRPO / calibrated S-HN / combined routers reach +7.3 to +8.3 pp overall vs original SFT, through NO_CALL.
+  - **Quality:** the within-K density association falls from −18.1 pp (all items) to −4.7 pp on unflagged, non-lexically-ambiguous items. On clean high-density items trained models reach 86–90% forced.
+- **N9 reassessment:** **not justified at this stage** ([PT_N9_reassessment](reports/PT_N9_reassessment.md)); criteria preserved.
+- **Prepared, not run:**
+  - one local window (≈ 39k requests, ≈ 31–37 min downtime, ≈ 0.6 GPU-h);
+  - the 7B on the shared service (≈ 5–6 min, no downtime);
+  - Kimi ≈ 3,000 requests ≈ $19 (estimated, not billing);
+  - bge-m3 / supervised LR / hybrid on CPU after a weights download.
+- **Not done:** no inference, training, Bedrock, annotation, confirm2 evaluation or Paper 2.
+
+*Accepted (pending review).*
+
