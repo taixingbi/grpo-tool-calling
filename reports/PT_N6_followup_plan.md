@@ -1,47 +1,60 @@
-# Paper 1 — N6: conditional follow-up plan
+# Paper 1 — N6: follow-up plan after the completed GRPO pilot
 
-**Decision:** D-086.
+**Decision:** D-088.
 
-**Status:** **proposal only; not launched.** Each step requires explicit approval.
+**Status:** **proposal only; nothing launched.** Each step needs explicit approval.
 
-## Step 1: complete the registered N4 pilot (minimum next experiment)
+**Superseded:** the D-086 plan's Step 1 (complete the registered N4 pilot) is done (D-087). Its Steps 2–4 were conditional on a GRPO gain over S-HN that passes the gates; that did not happen, so they are **dropped** for the difficulty-aware GRPO line.
 
-| Item | Plan |
-|---|---|
-| Arms | G-uni, G-dyn (oversample 2), G-anchor, all from the frozen merged S-HN step-248 checkpoint and the same pool (`grpo_pool_hn`) |
-| Changes (operational only) | `gen_chunk: 16`; `PYTORCH_ALLOC_CONF=expandable_segments:True`; extra logging (all-correct / all-wrong / mixed groups, ≥ 1 correct sample) |
-| Budget | 75 steps or 30 min each (as registered); dev selection at 25 / 50 / 75 |
-| Evaluation | dev; then the sealed N2 eval **once** (registered for these arms) plus the earlier identical items (Paper 1 confirm hard, Baseline scale K = 50 / 100) |
-| Window | about 2.0 h (3 × 33 min training + about 25 min evaluation + overhead); shared-service downtime about 2.1 h |
+## What the pilot settled
 
-## Step 2: controls needed before any GRPO claim (only if Step 1 shows a gain over S-HN)
+- **GRPO (uniform, dynamic sampling, anchoring) from S-HN:** it moves the call / no-call threshold (tool +2.7 to +4.0 pp, NO_CALL −4.7 to −8.1 pp) and does not improve selection when a call is made.
+- **Difficulty-aware variants:** they add no accuracy over uniform GRPO, although dynamic sampling extracts 37% more signal per GPU-minute.
+- **Gates:** G2 and G3 fail. By the registration, the method line is not scaled or replicated.
 
-1. **Supervision-matched control for anchoring:** SFT from S-HN on exactly the (prompt, gold) pairs that anchoring injected, at the same count and number of updates. This separates RL from added supervision.
-2. **Compute-matched comparisons:**
-   - G-dyn generates 2× rollouts per step, so report it at matched rollouts as well as matched optimizer steps;
-   - compare SFT-continued-training for the same GPU minutes.
-3. **Calibration control for the NO_CALL shift:** S-ctrl with a dev-fitted P(call) threshold. This tests whether S-HN's gain is "just" a threshold change.
+## Option A (recommended if research continues): diagnostic study of the call-threshold trade-off
 
-## Step 3: replication and confirmation (only if Steps 1–2 pass the gates)
+A change of research question; it needs approval. Every training method so far (S-conv, S-ctrl, S-HN, curriculum, GRPO) mostly relocates the operating point between missed calls and unnecessary calls. The question is whether any of them improves the frontier.
 
-**Replication:** 3 seeds of the best GRPO arm and of S-HN.
-- **Cost estimate:** about 3 × (0.4 h SFT + 0.6 h GRPO) ≈ 3 GPU-h + evaluation.
-- **Power:** with 600 requests (about 450 tool items per K) and request-clustered CIs of about ±2.5–3.5 pp in the pilot, a 3 pp gate is at the edge of detectability; seed averaging narrows the item-level CI only modestly.
+1. **A1. Analysis only (CPU, no new runs):**
+   - **Data:** plot (correct-tool accuracy, NO_CALL accuracy) operating points of every existing checkpoint on dev (SFT steps 124 / 186 / 248 for three arms; GRPO steps 25 / 50 / last for three arms).
+   - **Test:** whether any arm lies beyond the frontier traced by the others.
+   - **Selection-conditional accuracy:** report it (accuracy given that a call is made), so selection and calling are separated.
+   - **Restriction:** dev only.
+2. **A2. Call scores (one serving window, no training, about 40 min of shared-service downtime):**
+   - **Measure:** first-token log-probabilities of NO_CALL vs a tool call for the existing selected checkpoints on dev (vLLM first-token logprobs).
+   - **Analysis:** sweep a threshold, and compare arms at **matched call rate**. A threshold on S-HN or S-ctrl may reproduce GRPO's operating point without RL.
+3. **A3. Fresh confirmation set (N2-confirm2, CPU build):**
+   - **Construction:** the same builder, a different seed, disjoint pids; about 600 requests (unused eligible rows: about 2,000 unseen-tool and 2,500 seen; families limited to about 500).
+   - **Audit:** with `pt_n2_audit.py`.
+   - **Use:** evaluated once, after A1 / A2 fix the analysis.
+   - **Rule:** the current N2 eval is not used for any further development.
+4. **A4. Replication:** three seeds of S-HN and G-uni are needed only if A2 / A3 show a frontier gain. Cost: about 3 × (0.4 + 0.5) GPU-h.
 
-**A fresh confirmation set (N2-confirm2):** the current sealed N2 eval must not be used for method development. A new split is required.
-- **Sources:** about 600 further requests are available (unused eligible rows: about 2,000 unseen-tool and 2,500 seen; families limited to about 500).
-- **Construction:** the same builder, a different seed and disjoint pids.
+## Option B: stop the methodological phase
 
-## Step 4: second model family
+**Write-up instead:**
+- **Scope:** the pilot as a documented negative result.
+- **Placement:** the manuscript's limitations / "what did not work" section. Hard negatives and difficulty-aware GRPO do not close the Kimi gap and mainly trade missed calls for unnecessary calls.
+- **Cost:** none on GPU.
 
-Only if the result is positive and replicated (Granite 3.1 2B is prepared, D-078).
+## Not proposed
 
-## Remaining methodological novelty (honest assessment)
+**Experiments:**
+- **No more steps or seeds of the current GRPO arms:** the registration rule says "do not add more steps".
+- **No graded or partial-credit reward:** H4 already ruled it out, and the reward stays unchanged.
+- **No class-weighted reward:** it would be a new method. If ever considered, it must be registered first and tested on a fresh set.
 
-**What is not novel:** every component is known: dynamic sampling, budget reallocation, off-policy anchoring, curricula, hard negatives.
+**Controls no longer needed:**
+- **Anchoring control:** a supervision-matched control is unnecessary while anchoring shows no effect. If it were ever needed: SFT from the start on the 56 anchored (prompt, gold) pairs at the same step positions.
 
-**Possible contributions** (if supported):
-- (a) a controlled demonstration, specific to routing, of *which* published fix helps when the bottleneck is semantic near-miss selection among many tools;
-- (b) the abstention / missed-call trade-off induced by plausible-distractor training, and its interaction with RL.
+**Other work:**
+- **Out of scope:** Paper 2, Bedrock calls and human annotation.
 
-**Neither is established yet.**
+## Honest novelty assessment
+
+**Difficulty-aware GRPO is not novel:**
+- **Components:** dynamic sampling (DAPO, Reinforce-Rej) and off-policy label anchoring (LUFFY-like) are published.
+- **Result here:** neither helps.
+
+**Possible contribution:** the diagnostic finding that **routing gains from hard negatives and RL are mostly operating-point shifts, invisible in aggregate accuracy**. It needs Option A (A1–A3) before it can be claimed.

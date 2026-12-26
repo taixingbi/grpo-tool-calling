@@ -1,0 +1,111 @@
+{
+ "decision": "D-087",
+ "window": "n4g (gpu-node-1, RTX 3090)",
+ "window_utc": [
+  "2026-12-25T23:42:18Z",
+  "2026-12-26T01:36:30Z"
+ ],
+ "start_checkpoint": {
+  "path": "ckpt/pt/n3/hn_merged",
+  "from_adapter": "ckpt/pt/n3/hn/trainer/checkpoint-248 (frozen D-086 selection hn248)",
+  "model_safetensors_sha256": "65a013ebd61d09479e471935f92fc0a2a6e608146b475c24e2b857edba0679a9"
+ },
+ "base_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "pool": {
+  "path": "data/processed/pt/n2/grpo_pool_hn_rendered.jsonl",
+  "sha256": "fa763edb83a56ca32ce84491fb6b212dcd250c8b3ba35575f697194d89127059",
+  "rows": 1200
+ },
+ "eval_sha256": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637",
+ "dev_sha256": "0c34d5e7fb70869630ac581fc5785dd6c3dc29d6eb840fb82afef28cf8217cfa",
+ "code_sha256": {
+  "paper1-post-training/train/grpo_routing.py": "5d85be0a50bfbe8f845d397881923a223f7f033c9cb5f736c160b828f9071730",
+  "paper1-post-training/configs/pt_n4_grpo_uni.yaml": "9328dc6d182de131afb612c7959418e291de52bed82e959fd4cf8544ae064552",
+  "paper1-post-training/configs/pt_n4_grpo_dyn.yaml": "75d6701c892ad23ccaf031031349ec13e97c9014c4474cc9524ea4f7edbeca15",
+  "paper1-post-training/configs/pt_n4_grpo_anchor.yaml": "5426f7e7b2e2417878ee1d2da1cd2df54fdf7342f34a71cd67dccacc39aa798e",
+  "scripts/gpu/pt_n4g_preflight.sh": "eb440327328652146474c0c1374969440649655b13da0ef861b31205be313cbc",
+  "scripts/gpu/plans/pt_n4g.plan": "d8367d448778f7bf3440e4ff78fa74c2e82179e3bc8b66b9b9b67006a25226f8",
+  "scripts/gpu/plans/pt_n4g_jobs.txt": "0e2e43d43664a2c9263d7d945cbb81ea15bf5dc14c46b5131b5b5c8ad10d9613",
+  "paper1-post-training/eval/pt_n4g_analyze.py": "cebef00e9b2ec4347ae83342e7ffc4dfe452a5c2bab5382bbd7cb55b06bc358a"
+ },
+ "gen_chunk_selected_by_preflight": 16,
+ "runs": {
+  "uni": {
+   "steps": 74,
+   "stopped": "time limit 30 min",
+   "saved": [
+    "step025",
+    "step050",
+    "step074"
+   ]
+  },
+  "dyn": {
+   "steps": 59,
+   "stopped": "time limit 30 min",
+   "saved": [
+    "step025",
+    "step050",
+    "step059"
+   ]
+  },
+  "anchor": {
+   "steps": 74,
+   "stopped": "time limit 30 min",
+   "saved": [
+    "step025",
+    "step050",
+    "step074"
+   ]
+  }
+ },
+ "selected_adapters": {
+  "uni025": "29cd0b94cb8b2e37eb6a81976adb18826f111835ccdcd572e4ca16c993e750b3",
+  "dyn050": "a4ed882328c62109f7efd411e82713fedb876f32d5797360d425de836192a2e6",
+  "anc025": "39b99875fc20f4bb24782d8d1671332494de253d0c845f52f148cac206794903"
+ },
+ "selections": [
+  {
+   "stage": "n4_uni",
+   "selected": "uni025",
+   "dev_joint": {
+    "uni025": 0.725,
+    "uni050": 0.7146,
+    "unilast": 0.7167
+   }
+  },
+  {
+   "stage": "n4_dyn",
+   "selected": "dyn050",
+   "dev_joint": {
+    "dyn025": 0.7177,
+    "dyn050": 0.724,
+    "dynlast": 0.7177
+   }
+  },
+  {
+   "stage": "n4_anchor",
+   "selected": "anc025",
+   "dev_joint": {
+    "anc025": 0.7281,
+    "anc050": 0.7188,
+    "anclast": 0.7219
+   }
+  }
+ ],
+ "freeze_utc": "2026-12-26T01:36:44Z",
+ "eval_outputs_sealed": {
+  "final_eval.n4grpo.R_name.eval.jsonl": "82c8165598f22d388476c699e01b940f970cf4c01b72d9143217799424bb14b2",
+  "final_eval.uni025.R_name.eval.jsonl": "49f9a43b77b52a411ef12a11e3c8e49467c08aab0ce54afdb06fb164e349b782",
+  "final_eval.dyn050.R_name.eval.jsonl": "e327a083f044b005ff0f59ede5e0656a2e19f3d7a63494a924e0a10de2f56e2b",
+  "final_eval.anc025.R_name.eval.jsonl": "f64d707157f13c4ab2de810b455b6b0fcf6fceac326163d8e149beeeaf76a4f2",
+  "final_fscale.n4grpo.R_name.confirm.jsonl": "50e7a2ef8d49633f5b439bedd4f2d82b068ff4130f7ee4ee4c10562085df8de0",
+  "final_fscale.uni025.R_name.confirm.jsonl": "f03b5de2961d604aaab39a39467d50f3b15279dddf8c81769b2b022308e11748",
+  "final_fscale.dyn050.R_name.confirm.jsonl": "3bfb4d67f4870523959780206ef1aa1edee5752ba29711b95cb71b0a08c04267",
+  "final_fscale.anc025.R_name.confirm.jsonl": "0f2488658d9b6ac1ad7286d0546e6bbdf31cd81879ebc9c31a30a19b299d2724",
+  "final_fhard.n4grpo.R_name.confirm.jsonl": "6151156ae619f4ad9624109040cae2a05bf644dc9c0cef6f4bb31e8a3cbda105",
+  "final_fhard.uni025.R_name.confirm.jsonl": "d21ae46a138ba14d1a40c621a10490a4110f8d9aad6babdf13b29dd16d45c5de",
+  "final_fhard.dyn050.R_name.confirm.jsonl": "a4773edf4088e31643f64dc8c887d237c4a47ce8622d9020e15efcbb61499312",
+  "final_fhard.anc025.R_name.confirm.jsonl": "410918a862b0b99f451db5b16b0309c30edc8270c6fd626d9e2a149591a5f1df"
+ },
+ "not_committed": "checkpoints, raw predictions and train logs stay on the node / in gitignored results/pt_runs/n4g"
+}

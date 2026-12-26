@@ -1,44 +1,56 @@
-# Paper 1 — N5: research decision after the N3 / N4 pilot window
+# Paper 1 — N5: research decision after the completed N3 / N4 pilot
 
-**Decision:** D-086.
+**Decisions:** D-086 (SFT arms) and D-087 / D-088 (GRPO arms).
 
-**Gates:** pre-registered in `reports/PT_N1_method_proposal.md`, unchanged. The operational mapping was fixed in `pt_n_analyze.py` before the freeze.
+**Gates:** pre-registered in `reports/PT_N1_method_proposal.md`, unchanged. The operational mapping (fixed before the D-086 freeze) is reused in `pt_n4g_analyze.py`.
 
-## Gate status
+**Evaluation status:** the N2 eval had been inspected in D-086, so these are **pilot results, not confirmatory**.
 
-| Gate | Requires | Status |
-|---|---|---|
-| G1–G5 (GRPO vs strongest matched SFT) | an N4 GRPO arm | **not evaluable**: no GRPO arm ran (OOM) |
-| Data effect: hard negatives vs matched control | S-HN − S-ctrl on difficult routing, CI > 0 | **mixed**. Overall +10.7 [+7.9, +13.7] and K = 50 / 100 +10.3, but **tool items −3.7 [−6.0, −1.5]**. The gain is an abstention (NO_CALL) shift, with more missed calls (+7.2 pp) and slightly fewer wrong tools (−3.2 pp) |
-| No degradation | standard routing / NO_CALL | **failed for tool selection**. S-HN tool accuracy is below S-conv (−10.4 pp) and S-ctrl. On the earlier Paper 1 hard items S-HN drops to 49.0% (S-conv 77.7) |
-| Generalisation | unseen tools / families Δ ≥ 0 | **failed** vs S-ctrl (−5.5 / −6.7 pp) |
+## Gate status (primary: the best GRPO arm by dev = G-anchor, step 25, vs its S-HN start)
+
+| Gate | Criterion | Result | Status |
+|---|---|---|---|
+| G1 difficult routing | tool items ≥ +3 pp, CI > 0 | +4.0 [+3.1, +4.9] | **pass**, but the gain is a call-threshold shift (selection when both call: +0.2 [−0.1, +0.6], post-hoc) |
+| G2 large K | K = 50 + 100, CI > 0 | +0.8 [−0.8, +2.3] | **fail** |
+| G3 no degradation | NO_CALL track and K = 5 seen: lower bound > −1 pp | NO_CALL **−8.1 [−10.5, −6.0]**; K = 5 seen +2.7 [+0.7, +5.3] | **fail** |
+| G4 signal use | trained mixed-group ratio > G-uni | 64.4% vs 52.5% (dyn 90.9%) | **pass, by construction** (anchoring and dynamic sampling create or select mixed groups) |
+| G5 generalisation | unseen tool / family: Δ ≥ 0, lower bound > −2 pp | +3.7 [+2.3, +5.3] / +4.5 [+2.9, +6.3] | **pass** |
+
+**Registered rule outcome:**
+- **G2 and G3 fail,** so no GRPO configuration qualifies for replication.
+- **The difficulty-aware variants add nothing over uniform GRPO:** G-anchor − G-uni = +0.0 [−0.3, +0.4]; G-dyn − G-uni = −0.1 [−0.8, +0.6].
+- **Per §3 of the proposal:** "If GRPO variants do not beat S-HN: report the negative result with the signal diagnostics. Do not add more steps."
 
 ## Answers
 
-1. **Does hard-negative SFT improve difficult routing?**
-   - **Not in tool selection.** It improves NO_CALL decisions under plausible distractors dramatically (13–20% → 74%) and lowers the wrong-tool rate a little (−3.2 pp), but misses more calls.
-   - **Net effect:** tool-item accuracy falls (−3.7 pp vs control), and transfer to the earlier hard benchmark is negative.
-2. **Does curriculum SFT add value?** **No.** −14.6 pp overall; NO_CALL collapses (3.7%). The ordering is confounded with the label (NO_CALL before tool items within each K), so this is evidence against *this* curriculum, not curricula in general.
-3–6. **GRPO questions** (conventional GRPO on S-HN, dynamic sampling, anchoring, signal → accuracy): **unanswered.** The arms did not run. The only signal measurement is one step (5 / 8 informative groups on the hard-negative pool vs about 1 / 8 on the old pool).
-7. **K = 50 / 100:**
-   - **N2 eval:** S-HN is best at K = 100 (61.3%) but mainly via NO_CALL.
-   - **Earlier identical items:** no arm beats S-conv (71.7% at K = 100; Kimi 82.3%).
-   - **Kimi gaps:** unchanged.
-8. **Remaining semantic confusion:**
-   - **Near misses persist:** errors still fall on the most gold-like distractor more often than chance (S-HN rank-1 share 37% at K = 5).
-   - **At K = 100:** errors are diffuse.
-   - **Labels:** 16% of eval items have a distractor at cosine 0.80–0.88 to the gold. Accuracy on them is 59% vs 74% unflagged for S-HN, consistent with genuine ambiguity, unverified.
-9. **Credible path to novelty:** not yet. Every mechanism tested so far is known. One new observation, the strong over-calling of every conventionally trained router when plausible but unsuitable tools are present (NO_CALL ≤ 20%), and its trade-off with missed calls under hard-negative training, is a reproducible finding. It is not a method contribution.
+1. **Does hard-negative SFT improve difficult routing?** No for tool selection. It is an abstention shift: tool items −3.7 [−6.0, −1.5] vs the matched control; NO_CALL 73.9 vs 19.7 (D-086).
+2. **Does curriculum SFT add value?** No (−14.6 pp; confounded by label order).
+3. **Does conventional GRPO improve hard-negative SFT?** Only by moving the call threshold. Overall +0.9 [−0.0, +1.9]; correct-tool +3.9 [+3.0, +4.8]; NO_CALL −8.0 [−10.3, −6.0]. Selection accuracy when both models call is unchanged (+0.1 [−0.1, +0.3]).
+4. **Does dynamic sampling beat conventional GRPO?** No. Joint −0.1 [−0.8, +0.6]. It moves less along the trade-off (tool −1.2, NO_CALL +3.3) and uses 2× rollouts. It gives +37% useful signal per GPU-minute with no accuracy benefit.
+5. **Does label anchoring beat conventional GRPO?** No. It is indistinguishable (+0.0 [−0.3, +0.4]; every track within ±0.8 pp). Only 56 groups (9.5%) were anchored. A supervision-matched control is proposed but unneeded unless an effect appears.
+6. **Does better signal use translate into better generalisation?** No beyond the threshold effect. The unseen-tool / family gains (+3.6 / +4.4 for G-uni) have the same size as the seen-tool gain and come from fewer missed calls.
+7. **What happens at K = 50 / 100?**
+   - **N2 eval:** joint gains are about 0 (+0.0 to +0.8, CIs include 0). Tool items +3–5 pp, NO_CALL lower.
+   - **Earlier identical items:** GRPO reaches 71.0–71.3 at K = 100 (S-conv 71.7; Kimi 82.3).
+   - **Kimi gaps:** not narrowed.
+8. **What explains the remaining confusion?**
+   - **The call / no-call boundary:** the dominant movable error, which every training method so far trades back and forth.
+   - **Near-miss selection errors at small K:** unchanged by GRPO; 32–36% of wrong picks at K = 5 are the most gold-similar distractor.
+   - **Diffuse errors at K = 100:** about 16–19% rank-1.
+   - **Ambiguous labels:** GRPO's joint gain is concentrated on flagged items (58.8 → 61.7–63.3; unflagged 73.9 → 74.2–74.4).
+9. **Is there a credible path to a novel contribution?**
+   - **No difficulty-aware GRPO method contribution:** none of the components is novel, and none helps here. **Do not claim Difficulty-Aware GRPO is novel.**
+   - **What remains is diagnostic and reproducible:** (a) small-model routers over-call with plausible distractors; (b) hard-negative SFT and GRPO mainly move the call threshold rather than improve selection; (c) aggregate "routing accuracy" hides this.
+   - **What would make it a contribution:** confirmation on a fresh set, operating-point-matched comparisons and replication.
+10. **What is the minimum next experiment?** None on GPU for the method line. The cheapest decisive step is analysis-only: an operating-point (call-rate)-matched comparison of all existing arms on dev, using only existing predictions. A fresh N2-confirm2 set is needed before any confirmatory statement. See [PT_N6_followup_plan.md](PT_N6_followup_plan.md).
 
-## Recommendation: **CONDITIONAL GO** for completing the registered N4 pilot only; **NO-GO for larger-scale experiments**
+## Recommendation: **NO-GO** for further difficulty-aware GRPO experiments and for larger-scale training
 
-**What does not justify scaling:**
-- **Hard-negative SFT alone:** it trades tool accuracy for abstention, and it degrades held-out generalisation and the earlier hard benchmark.
-- **The GRPO hypotheses (H2–H4):** still untested.
+**Why:**
+- **The gates:** the registered gates fail (G2, G3).
+- **The variants:** dynamic sampling and anchoring give no benefit over uniform GRPO.
+- **The mechanism:** the only GRPO effect is a call-threshold shift, which a calibrated threshold could plausibly reproduce without RL. That is unverified, because the routers emit no call scores.
 
-**The single minimum next experiment:** rerun the three registered GRPO arms (uniform, dynamic sampling, anchoring) from the frozen S-HN step-248 checkpoint.
-- **Memory fix:** `gen_chunk` 16 and expandable segments.
-- **Logging:** all-correct / all-wrong / mixed counts.
-- **Evaluation:** on **dev** for selection. The **current sealed N2 eval may be used once** for these registered arms, since it was planned for them. Any new method cycle needs a fresh confirmation set.
+**Optional, needs approval:** a **diagnostic paper path** (call-threshold trade-off), which requires a fresh confirmation set and operating-point-matched analysis. This is a change of research question, not a continuation of the method line.
 
-**Not started:** no training, annotation, Bedrock calls, manuscript work or Paper 2 without approval.
+**Not started:** no GPU training, annotation, Bedrock calls, manuscript work or Paper 2.

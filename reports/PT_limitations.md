@@ -63,9 +63,12 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
 
 ## Methodological phase (D-086)
 
-18. **N3 / N4 are single-seed pilots.** The N4 GRPO arms did not run (OOM), so no GRPO conclusion exists.
+18. **N3 / N4 are single-seed pilots.** The N4 GRPO arms failed in D-086 (OOM) and were completed in D-087 with a memory-only fix (generation chunk 16; the sampled rollouts therefore differ from a 64-chunk run). The dynamic-sampling arm completed 59 steps vs 74 for the others in the same 30-minute budget.
 19. **N2 labels are rule-derived:**
     - **Ambiguity:** 16% of eval items are flagged (a distractor at cosine 0.80–0.88 to the gold).
     - **NO_CALL track:** dataset-irrelevance labels with plausible tools; the very low NO_CALL accuracy of earlier models may partly reflect label ambiguity.
     - **No human annotation.**
 20. **Held-out families:** the held-out-family track is unseen only for N2-trained arms (the original checkpoints saw those tools).
+21. **N2 eval no longer sealed.** It was inspected in D-086 before the GRPO arms were evaluated on it (D-087). GRPO results on it are registered-pilot results, not confirmatory. A fresh confirmation set is required for any claim.
+22. **The threshold-shift analysis is post-hoc.** The "selection accuracy when both models call" check was run after the freeze and was not registered. Greedy-only outputs give one operating point per checkpoint, so call-rate-matched comparisons are not yet possible (they need call scores).
+23. **G4 passes by construction** for dynamic sampling and anchoring, which select or create mixed groups. It measures signal use, not learning.

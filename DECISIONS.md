@@ -1456,3 +1456,35 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not in scope:** no new methods, reward changes, SFT runs, annotation, Bedrock calls or Paper 2.
 
 *Accepted (user approval of the window).*
+
+**D-088 · 2026-12-26 · Paper 1 N4-G results: registered GRPO pilot complete; NO-GO for the difficulty-aware GRPO line.**
+- **Window n4g (gpu-node-1 only):**
+  - **Memory:** preflight on 16 K = 100 prompts at generation chunk 16 peaked at 9.08 GiB.
+  - **Training:** uni 74 steps, dyn 59 steps, anchor 74 steps (30-min limit each; ≤ 9.13 GB; ≤ 74 °C; about 97% utilisation).
+  - **Service:** downtime 6,829 s; the 7B service was restored and verified independently.
+  - **Dev selections:** uni025, dyn050, anc025, frozen in `results/PT_N4G_freeze.json` (01:36:44Z) before eval outputs were read.
+- **N2 eval** (inspected in D-086; pilot comparison only): GRPO − S-HN start:
+  - **Overall:** +0.8 to +1.0.
+  - **Correct-tool:** **+2.7 to +4.0** (CI > 0).
+  - **NO_CALL:** **−4.7 to −8.1** (CI < 0).
+  - **K = 50 + 100:** +0.0 to +0.8 (CIs include 0).
+- **Difficulty-aware variants vs uniform GRPO:**
+  - **dyn − uni:** −0.1 [−0.8, +0.6].
+  - **anchor − uni:** +0.0 [−0.3, +0.4].
+- **Mechanism (post-hoc):** selection accuracy when both models call is unchanged (+0.1 to +0.3, CIs include 0). GRPO converts missed calls to calls (about 2 : 1 correct : wrong) and raises unnecessary calls.
+- **Signal:**
+  - **Drawn groups:** 53% mixed (vs about 11% on the old pool).
+  - **Dynamic sampling:** 91% of trained groups mixed and +37% non-zero advantages per GPU-minute, with no accuracy benefit.
+  - **Anchoring:** 56 groups anchored (9.5%).
+- **Gates** (best by dev = G-anchor vs start):
+  - **G1:** pass (+4.0 [+3.1, +4.9]; a threshold effect).
+  - **G2:** fail.
+  - **G3:** fail (NO_CALL −8.1 [−10.5, −6.0]).
+  - **G4:** pass (by construction).
+  - **G5:** pass.
+- **Decision:**
+  - **NO-GO** for further difficulty-aware GRPO experiments and for scale-up; no replication (registration rule).
+  - Do not claim the method is novel.
+- **Follow-up:** `reports/PT_N6_followup_plan.md`, Option A (a diagnostic study of the call-threshold trade-off: dev operating-point analysis, call scores, a fresh confirmation set) or Option B (stop), awaiting approval.
+
+*Accepted (pending review).*

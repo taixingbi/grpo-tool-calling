@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="720" height="440" fill="white"/>
+<text x="295.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">Dev joint accuracy vs GRPO GPU-minutes (from the S-HN start)</text>
+<rect x="70" y="40" width="450" height="345" fill="none" stroke="#999"/>
+<line x1="70" x2="520" y1="385.0" y2="385.0" stroke="#eee"/>
+<text x="64" y="389.0" text-anchor="end">0.5</text>
+<line x1="70" x2="520" y1="316.0" y2="316.0" stroke="#eee"/>
+<text x="64" y="320.0" text-anchor="end">0.58</text>
+<line x1="70" x2="520" y1="247.0" y2="247.0" stroke="#eee"/>
+<text x="64" y="251.0" text-anchor="end">0.66</text>
+<line x1="70" x2="520" y1="178.0" y2="178.0" stroke="#eee"/>
+<text x="64" y="182.0" text-anchor="end">0.74</text>
+<line x1="70" x2="520" y1="109.0" y2="109.0" stroke="#eee"/>
+<text x="64" y="113.0" text-anchor="end">0.82</text>
+<line x1="70" x2="520" y1="40.0" y2="40.0" stroke="#eee"/>
+<text x="64" y="44.0" text-anchor="end">0.9</text>
+<text x="70.0" y="401" text-anchor="middle">0</text>
+<text x="160.0" y="401" text-anchor="middle">6.06</text>
+<text x="250.0" y="401" text-anchor="middle">12.1</text>
+<text x="340.0" y="401" text-anchor="middle">18.2</text>
+<text x="430.0" y="401" text-anchor="middle">24.2</text>
+<text x="520.0" y="401" text-anchor="middle">30.3</text>
+<text x="295.0" y="428" text-anchor="middle">GRPO GPU-minutes (train steps)</text>
+<text x="16" y="212.5" text-anchor="middle" transform="rotate(-90 16 212.5)">dev joint accuracy</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="70.0,197.2 219.1,190.9 377.2,199.9 517.1,198.1"/>
+<circle cx="70.0" cy="197.2" r="4" fill="#2563eb"/>
+<circle cx="219.1" cy="190.9" r="4" fill="#2563eb"/>
+<circle cx="377.2" cy="199.9" r="4" fill="#2563eb"/>
+<circle cx="517.1" cy="198.1" r="4" fill="#2563eb"/>
+<rect x="532" y="45" width="12" height="12" fill="#2563eb"/>
+<text x="550" y="55">G-uni (dev joint)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="70.0,197.2 258.9,197.2 445.3,191.8 520.0,197.2"/>
+<circle cx="70.0" cy="197.2" r="4" fill="#dc2626"/>
+<circle cx="258.9" cy="197.2" r="4" fill="#dc2626"/>
+<circle cx="445.3" cy="191.8" r="4" fill="#dc2626"/>
+<circle cx="520.0" cy="197.2" r="4" fill="#dc2626"/>
+<rect x="532" y="63" width="12" height="12" fill="#dc2626"/>
+<text x="550" y="73">G-dyn (dev joint)</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="70.0,197.2 219.4,188.3 377.9,196.3 518.1,193.6"/>
+<circle cx="70.0" cy="197.2" r="4" fill="#16a34a"/>
+<circle cx="219.4" cy="188.3" r="4" fill="#16a34a"/>
+<circle cx="377.9" cy="196.3" r="4" fill="#16a34a"/>
+<circle cx="518.1" cy="193.6" r="4" fill="#16a34a"/>
+<rect x="532" y="81" width="12" height="12" fill="#16a34a"/>
+<text x="550" y="91">G-anchor (dev joint)</text>
+</svg>

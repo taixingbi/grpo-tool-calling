@@ -1,0 +1,60 @@
+{
+ "status": "post-hoc exploratory (D-088)",
+ "G-uni": {
+  "selection_acc_when_both_call": {
+   "n": 1819,
+   "delta": 0.0011,
+   "ci95": [
+    -0.0011,
+    0.0033
+   ]
+  },
+  "start_missed_now_called": {
+   "n": 128,
+   "correct": 87,
+   "wrong": 41
+  },
+  "conditional_selection_acc": {
+   "start": 0.8764,
+   "grpo": 0.8644
+  }
+ },
+ "G-dyn": {
+  "selection_acc_when_both_call": {
+   "n": 1812,
+   "delta": 0.0028,
+   "ci95": [
+    -0.0016,
+    0.0073
+   ]
+  },
+  "start_missed_now_called": {
+   "n": 89,
+   "correct": 62,
+   "wrong": 27
+  },
+  "conditional_selection_acc": {
+   "start": 0.8764,
+   "grpo": 0.8701
+  }
+ },
+ "G-anchor": {
+  "selection_acc_when_both_call": {
+   "n": 1819,
+   "delta": 0.0022,
+   "ci95": [
+    -0.0006,
+    0.0055
+   ]
+  },
+  "start_missed_now_called": {
+   "n": 132,
+   "correct": 87,
+   "wrong": 45
+  },
+  "conditional_selection_acc": {
+   "start": 0.8764,
+   "grpo": 0.8637
+  }
+ }
+}
