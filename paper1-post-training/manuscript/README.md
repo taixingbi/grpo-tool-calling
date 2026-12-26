@@ -2,4 +2,5 @@
 
 - **Archived:** [`archive/paper1_draft_v0.1_2026-12-25.md`](archive/paper1_draft_v0.1_2026-12-25.md) is draft v0.1, the empirical milestone (SFT vs GRPO vs Kimi; D-079 to D-083). It is kept unchanged.
 - **Current research:** phases N1–N5 (difficulty-aware RL / hard-negative training), reported in `reports/PT_N*`.
-- **Next draft:** written only after the methodological contribution and its evidence have been reviewed.
+- **Research update v0.2:** [`paper1_research_update_v0.2_2026-12-26.md`](paper1_research_update_v0.2_2026-12-26.md) (D-091) gives the revised framing and abstract. Every statement maps to the claim-to-evidence table in `reports/PT_manuscript_evidence_update.md`. It is not a submission draft.
+- **Next draft:** written only after the evidence table has been reviewed, and after the approved confirmation on N2-confirm2 (if any).

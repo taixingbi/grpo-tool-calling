@@ -1,5 +1,7 @@
 # Paper 1 — N7-D: decoupled-learning proposal and fresh confirmation protocol
 
+> **Status note (2026-12-26):** Superseded by D-091: N7-B criterion R3 failed, so Methods A–C are NOT pursued (decision-decoupling line closed, NO-GO). The fresh-confirmation design in §5 was implemented as N2-confirm2 (PT_N8_confirmation_dataset_audit.md). Kept unchanged below as the historical record.
+
 **Decision:** D-089.
 
 **Status:** **PROPOSAL ONLY.** Nothing here is implemented or trained.

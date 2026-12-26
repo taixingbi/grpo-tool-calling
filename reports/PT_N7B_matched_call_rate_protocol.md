@@ -1,5 +1,7 @@
 # Paper 1 — N7-B: matched-call-rate inference protocol
 
+> **Status note (2026-12-26):** Executed in D-090 (PT_N7B_inference_results.md, PT_N7_matched_call_rate_analysis.md). The sequence-level scores S2 / S3 proved invalid (post-constraint log-probs; §3 handling applied). The protocol text below is unchanged.
+
 **Decision:** D-089.
 
 **Status:** **PREPARED, NOT LAUNCHED.**

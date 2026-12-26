@@ -1,5 +1,7 @@
 # Paper 1 — N7: research decision (decision-decoupling diagnostic study)
 
+> **Status note (2026-12-26):** Superseded by D-091 (PT_N8_research_decision.md): the CONDITIONAL GO led to the approved N7-B window; registered criteria gave Outcome 1, NO-GO for decision decoupling. Kept unchanged below.
+
 **Decision:** D-089.
 
 **Scope:**

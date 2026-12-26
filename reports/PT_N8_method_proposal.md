@@ -2,7 +2,12 @@
 
 **Decision:** D-090.
 
-**Scope:** the four hypotheses requested for the next research direction. Which one, if any, is recommended follows from the N7-B results in `PT_N8_research_decision.md`.
+**Scope:** the four hypotheses requested for the next research direction.
+
+**Outcome after N7-B (D-091):**
+- **Hypothesis A** (decision decoupling) is **not recommended**: R3 failed, and the frozen two-model routers gave +0.4 pp.
+- **Hypothesis B** (contrastive discrimination), evaluated as **D** (per-K persistence), targets the measured bottleneck (distractor density at large K). It is the only direction proposed further (PT_N8_research_decision.md), pending approval.
+- **Hypothesis C** is a fallback if B's per-candidate scoring proves unstable.
 
 **Common rules for any future cycle:**
 - **Selection:** dev-only.

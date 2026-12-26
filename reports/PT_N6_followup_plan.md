@@ -1,5 +1,7 @@
 # Paper 1 — N6: follow-up plan after the completed GRPO pilot
 
+> **Status note (2026-12-26):** Superseded by D-089 (N7 diagnostic, Option A executed) and D-091 (NO-GO for decision decoupling). Kept unchanged below as the historical record.
+
 **Decision:** D-088.
 
 **Status:** **proposal only; nothing launched.** Each step needs explicit approval.

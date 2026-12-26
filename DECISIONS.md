@@ -1538,3 +1538,33 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Criteria:** R1–R4 of PT_N7B §6, unchanged. Thresholds come from dev only. The N2 eval is diagnostic.
 
 *Accepted (user approval).*
+
+**D-091 · 2026-12-26 · Paper 1 N7 / N8 results: NO-GO for decision decoupling (registered Outcome 1); confirmation set built; manuscript evidence consolidated.**
+- **N7-B window (D-090):**
+  - **Downtime:** 1,692 s.
+  - **GPU:** ≤ 21.9 GB, ≤ 77 °C.
+  - **Requests:** about 42.6k, no failures.
+  - **Service:** restored and verified independently.
+  - **Reproducibility:** 538 / 540 greedy items reproduced.
+  - **Forced choice:** NO_CALL impossible; 1–2 invalid items, counted wrong.
+  - **Scores:** the log-prob check showed post-constraint log-probs, so the sequence scores S2 / S3 are invalid (pre-registered handling: S1 only).
+- **Registered criteria (unchanged; dev-only selections frozen in `results/PT_N7B_freeze.json` before the eval analysis):**
+  - **R1 holds:** S-HN at S-conv's call rate: correct-tool −0.1 [−1.5, +1.5].
+  - **R2 no difference:** forced choice S-HN − S-conv −0.7 [−2.1, +0.9]; G-uni − start +0.3 [−0.1, +0.7].
+  - **R3 fails:** best detector + best chooser vs best calibrated single +0.4 [−0.1, +1.0]; user pair S-HN + S-conv +0.4 [−0.8, +1.5]; about 2× inference.
+- **Other findings:**
+  - **Call AUROC:** S-HN 0.870 vs S-conv 0.659.
+  - **Forced choice:** S-conv 82.4, S-HN 81.7, GRPO 82.0–82.3, base 66.1; K = 5 → 100: 90 → 73–76.
+  - **Large K:** within-K, distractor density is the main association (S-conv K = 100: 86 → 65%). Training coverage is not supported as a cause; ordering is not supported for trained models. The Kimi gap is mainly discrimination.
+- **N8-A:**
+  - **Set:** N2-confirm2 = 610 independent requests (305 tool / 305 NO_CALL) × 5 K. The audit passes.
+  - **Shortfall:** below the 1,000–1,500 target. The binding constraint is genuine NO_CALL availability; the Paper 2 reserved region is not used.
+  - **Status:** unevaluated; `pt_eval.py` refuses it without `PT_N8_CONFIRM_APPROVED=1`.
+- **N8-B:** literature verified (flagged citations resolved). The open gap is narrow: small generative selectors trained for discrimination at controlled K with calibration-controlled evaluation.
+- **Decision:**
+  - **Outcome 1, NO-GO:** the decision-decoupling method line is closed; negative findings preserved; superseded proposals bannered (paths unchanged).
+  - **Recommendation:** manuscript consolidation (v0.2 research update + claim-to-evidence table).
+  - **Optional separately justified direction:** Hypothesis B / D discrimination pilot, about 1.2 GPU-h pilot plus two inference windows, **awaiting approval**.
+- **Not started:** no training, further GPU windows, Bedrock calls, annotation, confirm2 evaluation or Paper 2.
+
+*Accepted (pending review).*
