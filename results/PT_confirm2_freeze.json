@@ -1,0 +1,378 @@
+{
+ "decision": "D-095",
+ "written_utc": "2026-12-26T15:52:52Z",
+ "statement": "written before any confirm2 output exists (checked); no method may be added after this freeze",
+ "dataset": {
+  "path": "data/processed/pt/n8/confirm2.jsonl",
+  "sha256": "19cc3364f651ab0ea4784338dad6d63aafd42dce2dd7b3547ab886573ace76f3",
+  "items": 3050,
+  "requests": 610
+ },
+ "exclusions": {
+  "pids": [
+   "p034485"
+  ],
+  "reason": "TF-IDF 0.842 near-duplicate of an N2 train_hn request (results/PT_N9_confirm2_exclusions.json)",
+  "eligible": "609 requests x 5 K = 3,045 items (primary); all 610 as a sensitivity"
+ },
+ "prompt": "R_name (routing/conditions.py SYSTEM_NAME, parse_greedy)",
+ "decoding": {
+  "temperature": 0,
+  "top_p": 1,
+  "seed": 42,
+  "max_tokens_joint": 32,
+  "max_tokens_forced": 64,
+  "forced": "structured_outputs.choice over candidate names"
+ },
+ "methods": {
+  "qwen15_base": {
+   "kind": "local",
+   "served_alias": "n7sft",
+   "checkpoint": "base",
+   "sha256": null,
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.n7sft.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "sft_orig": {
+   "kind": "local",
+   "served_alias": "sftconv",
+   "checkpoint": "ckpt/pt/sft/selected",
+   "sha256": "11ff784a2bc15a9320d8d63540dc9d2ff9889ff2f377c094cd57a8bbe4898c89",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.sftconv.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "sft_orig_s43": {
+   "kind": "local",
+   "served_alias": "s43_500",
+   "checkpoint": "ckpt/pt/r/sft_s43/trainer/checkpoint-500",
+   "sha256": "161ce7eb5358254ba51a8745e81817d32def673fafae6573031f0373df07d28b",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.s43_500.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "sft_orig_s44": {
+   "kind": "local",
+   "served_alias": "s44_500",
+   "checkpoint": "ckpt/pt/r/sft_s44/trainer/checkpoint-500",
+   "sha256": "480492421ebcacadc6b803a91e345b099a7e732135381ca8d313bf3fd4b05660",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.s44_500.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "grpo_orig": {
+   "kind": "local",
+   "served_alias": "gC150",
+   "checkpoint": "ckpt/pt/grpoC/step150",
+   "sha256": "0f0b0a6b374bf43f23ab24c29ea4428192ada32708d7f1e1e182ac1cc8dbebca",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.gC150.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "grpo_orig_s43": {
+   "kind": "local",
+   "served_alias": "g43_150",
+   "checkpoint": "ckpt/pt/r/grpoC_s43/step150",
+   "sha256": "66f739b33061e0fd4ff586099066ad851392908f35ad203ff104c327378b15f4",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.g43_150.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "grpo_orig_s44": {
+   "kind": "local",
+   "served_alias": "g44_150",
+   "checkpoint": "ckpt/pt/r/grpoC_s44/step150",
+   "sha256": "b74bad880b5f883eb0b261bbabbaa644adc62329140b375bbb098181ae4ea11f",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.g44_150.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "grpo_extended": {
+   "kind": "local",
+   "served_alias": "gC300",
+   "checkpoint": "ckpt/pt/grpoC/step300",
+   "sha256": "9da0e56c3d321d3ac07871f132bf0c0de9f6a8205bdd91f52058626add83b57a",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.gC300.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "sft_ctrl": {
+   "kind": "local",
+   "served_alias": "ctrl248",
+   "checkpoint": "ckpt/pt/n3/ctrl/trainer/checkpoint-248",
+   "sha256": "e147b935a2607c17d44ff6e5e35b9548c3ae1fcf13c3164591c40f4cd98ed444",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.ctrl248.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "sft_hn": {
+   "kind": "local",
+   "served_alias": "hn248",
+   "checkpoint": "ckpt/pt/n3/hn/trainer/checkpoint-248",
+   "sha256": "ac1bb4e35b4838d4e1f1ebbdc13207d1e2e9235290d12a6f041a5c8a555243b0",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.hn248.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "sft_cur": {
+   "kind": "local",
+   "served_alias": "cur186",
+   "checkpoint": "ckpt/pt/n3/cur/trainer/checkpoint-186",
+   "sha256": "eb3c86111a8055f33ce2965a16ba3a4bb9ddf8f31d950e15f9fcefa02f23bfea",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.cur186.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "sft_then_grpo": {
+   "kind": "local",
+   "served_alias": "gD050",
+   "checkpoint": "ckpt/pt/grpoD/step050",
+   "sha256": "3e7de2428e4a8a46e55d3cf1031ab4ba2728283a9b7502ee824730979a7e3f99",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.gD050.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "grpo_filtered": {
+   "kind": "local",
+   "served_alias": "gD2050",
+   "checkpoint": "ckpt/pt/grpoD2/step050",
+   "sha256": "d0fa14d0fb89411987eb1b20e280c28b19e4928c4e4f27b3cc15446d034c3de1",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.gD2050.R_name.confirm2.jsonl",
+   "held_out_family_valid": false
+  },
+  "sft_hn_merged": {
+   "kind": "local",
+   "served_alias": "n7grpo",
+   "checkpoint": "ckpt/pt/n3/hn_merged",
+   "sha256": "65a013ebd61d09479e471935f92fc0a2a6e608146b475c24e2b857edba0679a9",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.n7grpo.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "grpo_uni": {
+   "kind": "local",
+   "served_alias": "uni025",
+   "checkpoint": "ckpt/pt/n4g/uni/step025",
+   "sha256": "29cd0b94cb8b2e37eb6a81976adb18826f111835ccdcd572e4ca16c993e750b3",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.uni025.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "grpo_dyn": {
+   "kind": "local",
+   "served_alias": "dyn050",
+   "checkpoint": "ckpt/pt/n4g/dyn/step050",
+   "sha256": "a4ed882328c62109f7efd411e82713fedb876f32d5797360d425de836192a2e6",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.dyn050.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "grpo_anc": {
+   "kind": "local",
+   "served_alias": "anc025",
+   "checkpoint": "ckpt/pt/n4g/anchor/step025",
+   "sha256": "39b99875fc20f4bb24782d8d1671332494de253d0c845f52f148cac206794903",
+   "protocol": "joint routing + forced choice (pt_eval --forced)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2/sealed/c2.anc025.R_name.confirm2.jsonl",
+   "held_out_family_valid": true
+  },
+  "qwen7b_base": {
+   "kind": "shared7b",
+   "served_alias": "Qwen/Qwen2.5-7B-Instruct",
+   "checkpoint": "shared vLLM service :8000",
+   "protocol": "joint + forced, 8 workers",
+   "forced": true,
+   "held_out_family_valid": true,
+   "output": "results/pt_runs/confirm2_7b/sealed/c2.Qwen2.5-7B-Instruct.R_name.confirm2.jsonl"
+  },
+  "random_uniform": {
+   "kind": "cpu",
+   "router": "random_uniform",
+   "tau_n2dev_frozen": null,
+   "config": "seed 0",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/random_uniform.jsonl",
+   "held_out_family_valid": true
+  },
+  "random_prior": {
+   "kind": "cpu",
+   "router": "random_prior",
+   "tau_n2dev_frozen": null,
+   "config": "seed 0, p_no_call 0.2857 (Baseline train)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/random_prior.jsonl",
+   "held_out_family_valid": false
+  },
+  "keyword": {
+   "kind": "cpu",
+   "router": "keyword",
+   "tau_n2dev_frozen": -1000000000.0,
+   "config": "request content tokens in name: description",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/keyword.jsonl",
+   "held_out_family_valid": true
+  },
+  "bm25": {
+   "kind": "cpu",
+   "router": "bm25",
+   "tau_n2dev_frozen": -1000000000.0,
+   "config": "k1 1.2, b 0.75, registry IDF minus Paper 2 group",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/bm25.jsonl",
+   "held_out_family_valid": true
+  },
+  "bge_m3": {
+   "kind": "cpu",
+   "router": "embedding",
+   "tau_n2dev_frozen": 0.451306,
+   "config": "bge-m3 dense CLS cosine (revision 5617a9f6; request embeddings CPU, see manifests/utrb_embeddings.json)",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/embedding.jsonl",
+   "held_out_family_valid": true
+  },
+  "supervised_lr": {
+   "kind": "cpu",
+   "router": "supervised_lr",
+   "tau_n2dev_frozen": 0.0,
+   "config": "P1-C two-stage LR (lexical), fitted on Baseline train",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/supervised_lr.jsonl",
+   "held_out_family_valid": false
+  },
+  "supervised_lr_emb": {
+   "kind": "cpu",
+   "router": "supervised_lr_emb",
+   "tau_n2dev_frozen": 0.0,
+   "config": "P1-C two-stage LR (lexical + bge-m3), fitted on Baseline train",
+   "forced": true,
+   "output": "results/pt_runs/confirm2_cpu/supervised_lr_emb.jsonl",
+   "held_out_family_valid": false
+  },
+  "cal_sft_orig": {
+   "kind": "derived",
+   "detector": "sft_orig",
+   "chooser": "sft_orig",
+   "tau_s1_n2dev": 2.8680171693361567,
+   "held_out_family_valid": false
+  },
+  "cal_sft_hn": {
+   "kind": "derived",
+   "detector": "sft_hn",
+   "chooser": "sft_hn",
+   "tau_s1_n2dev": 0.014805649956221911,
+   "held_out_family_valid": true
+  },
+  "router_hn_anc": {
+   "kind": "derived",
+   "detector": "sft_hn",
+   "chooser": "grpo_anc",
+   "tau_s1_n2dev": 0.014805649956221911,
+   "held_out_family_valid": true
+  },
+  "router_hn_sftorig": {
+   "kind": "derived",
+   "detector": "sft_hn",
+   "chooser": "sft_orig",
+   "tau_s1_n2dev": 0.014805649956221911,
+   "held_out_family_valid": false
+  },
+  "kimi_k31": {
+   "kind": "kimi",
+   "model": "us.moonshotai.kimi-k3.1",
+   "protocol": "joint routing only (R_name prompt / parser)",
+   "held_out_family_valid": null,
+   "budget_rule": "runs only within an amount explicitly approved by the user; the dry-run estimate ($25.73) exceeds the $13-15 approved on 2026-12-26, so Kimi waits for a revised approval"
+  }
+ },
+ "seed_groups": {
+  "sft_orig (3 seeds)": [
+   "sft_orig",
+   "sft_orig_s43",
+   "sft_orig_s44"
+  ],
+  "grpo_orig (3 seeds)": [
+   "grpo_orig",
+   "grpo_orig_s43",
+   "grpo_orig_s44"
+  ]
+ },
+ "primary_metric": "joint routing accuracy (correct tool or correct NO_CALL) on the 3,045 eligible items",
+ "primary_contrasts": [
+  {
+   "name": "C1 original SFT vs base 1.5B",
+   "a": "sft_orig",
+   "b": "qwen15_base"
+  },
+  {
+   "name": "C2 calibrated hard-negative SFT vs calibrated original SFT",
+   "a": "cal_sft_hn",
+   "b": "cal_sft_orig"
+  },
+  {
+   "name": "C3 best GRPO variant (anchoring; frozen from UTRB-v1, tie with uniform broken by the N7-B registered pair) vs its SFT start",
+   "a": "grpo_anc",
+   "b": "sft_hn_merged"
+  },
+  {
+   "name": "C4 original SFT vs Qwen 7B",
+   "a": "sft_orig",
+   "b": "qwen7b_base"
+  },
+  {
+   "name": "C5 original SFT vs Kimi K3.1",
+   "a": "sft_orig",
+   "b": "kimi_k31"
+  }
+ ],
+ "multiplicity": "Holm across the primary contrasts at alpha 0.05 (paired request-clustered bootstrap, two-sided). If the user declines the revised Kimi budget, C5 is dropped and Holm runs over C1-C4 (registered here, before any output).",
+ "secondary": [
+  "forced choice (local models)",
+  "by K",
+  "NO_CALL",
+  "tool tracks",
+  "high density",
+  "held-out family (8 requests; valid only where held_out_family_valid)",
+  "all-610 sensitivity",
+  "multi-seed mean / sd"
+ ],
+ "caveats_registered": [
+  "NO_CALL accuracy reflects the N2 abstention convention (UTRB failure analysis)",
+  "Kimi: joint only, no call scores"
+ ],
+ "sealed_registries": [
+  "results/pt_runs/confirm2/sealed/SEALED.json",
+  "results/pt_runs/confirm2_7b/sealed/SEALED.json",
+  "results/pt_runs/confirm2_cpu/SEALED.json"
+ ],
+ "analysis_code_sha256": {
+  "paper1-post-training/benchmark/confirm2_analyze.py": "cc57820b9f88931af54b8eeeb81ba53294c53e8385b920d0b811f639dd3175bf",
+  "paper1-post-training/benchmark/utrb_common.py": "8f2c76eecb7e036043eb799e12f8f0a59cbc9e37d5d71fed2b009d5dc2e50c70",
+  "paper1-post-training/benchmark/utrb_compare.py": "e17850532ff0982502be71e99bfa944f028acf113aa598e3ab41baf69e950c0b",
+  "paper1-post-training/eval/pt_eval.py": "a55946f95d4a03f1136f7650d4acd3114b7d3c3f31f4811a9c05875908692e79",
+  "paper1-post-training/benchmark/utrb_cpu_baselines.py": "0e5f112cdbb6ba6ec58715303820d6890be56079480be2b93a380b928809b9e8",
+  "paper1-tool-routing/routing/conditions.py": "f2da967fde5d1dd2d18be1229b16ab042a4e7c6554faa28e06223c0b42f73f15",
+  "paper1-tool-routing/routing/baselines.py": "8d3cfd16c9daf18d1a8ab86d16bf6289e5d9992655b5856158171a2fdbe46676",
+  "scripts/gpu/plans/confirm2_w1.plan": "947c5aa575d2e0edb3c74aad48f29e5c9717db020152773fd95f7fb3d8b34cde",
+  "scripts/gpu/plans/confirm2_w1_jobs.txt": "f0e14a8a1293529b7e1236cec06376ad4976e5d91b612c532df9da3e7cef38b3"
+ },
+ "checkpoint_verification": "sha256 of every local checkpoint is re-verified on gpu-node-1 immediately before the window"
+}

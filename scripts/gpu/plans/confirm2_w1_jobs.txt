@@ -1,0 +1,4 @@
+# model|command (workstation): Paper 1 final confirmation (D-095; approved). Joint + forced on confirm2 (guard flag set).
+n7sft|PT_N8_CONFIRM_APPROVED=1 .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/confirm2 --cond R_name --items data/processed/pt/n8/confirm2.jsonl --models n7sft,sftconv,s43_500,s44_500,gC150,g43_150,g44_150,gC300,ctrl248,hn248,cur186 --tag c2 --forced
+c2d|PT_N8_CONFIRM_APPROVED=1 .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/confirm2 --cond R_name --items data/processed/pt/n8/confirm2.jsonl --models gD050,gD2050 --tag c2 --forced
+n7grpo|PT_N8_CONFIRM_APPROVED=1 .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/confirm2 --cond R_name --items data/processed/pt/n8/confirm2.jsonl --models n7grpo,uni025,dyn050,anc025 --tag c2 --forced

@@ -18,14 +18,22 @@ sys.path.insert(0, str(ROOT / "paper1-tool-routing"))
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--items", nargs="+", default=["data/processed/pt/n2/dev.jsonl", "data/processed/pt/n2/eval.jsonl"])
+    ap.add_argument("--name", default="utrb_embeddings")
+    a = ap.parse_args()
     import torch
     from transformers import AutoModel, AutoTokenizer
     from huggingface_hub import scan_cache_dir
     have = set()
-    for f in ("data/processed/paper1/embeddings.npz", "data/processed/pt/n2_embeddings.npz", "data/processed/paper1/p1e_embeddings.npz"):
+    for f in ("data/processed/paper1/embeddings.npz", "data/processed/pt/n2_embeddings.npz", "data/processed/paper1/p1e_embeddings.npz",
+              "data/processed/pt/utrb/utrb_embeddings.npz"):
+        if a.name == "utrb_embeddings" and f.endswith("utrb_embeddings.npz"):
+            continue
         have |= set(json.loads(str(np.load(ROOT / f)["texts"])))
     need = []
-    for f in ("data/processed/pt/n2/dev.jsonl", "data/processed/pt/n2/eval.jsonl"):
+    for f in a.items:
         for l in open(ROOT / f):
             e = json.loads(l)
             need.append(e["request"])
@@ -46,14 +54,14 @@ def main():
             out[idx] = h.numpy().astype(np.float16)
     dst = ROOT / "data/processed/pt/utrb"
     dst.mkdir(parents=True, exist_ok=True)
-    np.savez(dst / "utrb_embeddings.npz", vectors=out, texts=np.array(json.dumps(texts)))
+    np.savez(dst / f"{a.name}.npz", vectors=out, texts=np.array(json.dumps(texts)))
     import hashlib
     man = {"decision": "D-094", "model": "BAAI/bge-m3", "cache_revision": rev, "pooling": "CLS, L2-normalised", "max_length": 512,
            "device": "cpu float32 -> stored float16 (originals: GPU float16)", "texts": len(texts), "seconds": round(time.time() - t0, 1),
-           "file": "data/processed/pt/utrb/utrb_embeddings.npz (gitignored)",
-           "sha256": hashlib.sha256((dst / "utrb_embeddings.npz").read_bytes()).hexdigest(),
+           "file": f"data/processed/pt/utrb/{a.name}.npz (gitignored)", "items": a.items,
+           "sha256": hashlib.sha256((dst / f"{a.name}.npz").read_bytes()).hexdigest(),
            "torch": torch.__version__}
-    (ROOT / "paper1-post-training/benchmark/manifests/utrb_embeddings.json").write_text(json.dumps(man, indent=1) + "\n")
+    (ROOT / f"paper1-post-training/benchmark/manifests/{a.name}.json").write_text(json.dumps(man, indent=1) + "\n")
     print(json.dumps(man, indent=1))
 
 

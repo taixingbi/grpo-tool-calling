@@ -130,15 +130,15 @@ def main() -> int:
         with cf.ThreadPoolExecutor(a.workers) as pool:
             rows = list(pool.map(lambda ex: one(model, ex), items))
         wall = time.perf_counter() - t0
-        for sc in ("dev", "test", "confirm", "eval", "n9_dev", "n9_diag"):   # "eval" = the sealed N2 split (D-085); n9_diag sealed (D-092)
+        for sc in ("dev", "test", "confirm", "eval", "n9_dev", "n9_diag", "confirm2"):   # "eval" = N2 (D-085); n9_diag (D-092); confirm2 (D-095), sealed
             rs = [r for r in rows if r["split"] == sc]
             if not rs:
                 continue
-            p = (out / "sealed" if sc in ("test", "confirm", "eval", "n9_diag") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
+            p = (out / "sealed" if sc in ("test", "confirm", "eval", "n9_diag", "confirm2") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
             with open(p, "w") as f:
                 for r in rs:
                     f.write(json.dumps(r) + "\n")
-            if sc in ("test", "confirm", "eval", "n9_diag"):
+            if sc in ("test", "confirm", "eval", "n9_diag", "confirm2"):
                 reg = json.loads(seal_p.read_text()) if seal_p.exists() else {}
                 reg[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "n": len(rs),
                                "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

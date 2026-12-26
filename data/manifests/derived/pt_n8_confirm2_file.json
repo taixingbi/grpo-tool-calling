@@ -1,0 +1,8 @@
+{
+ "decision": "D-095",
+ "note": "file-level view of pt_n8.json for the bedrock-runtime loader (same sha256, same item count)",
+ "file": {
+  "sha256": "19cc3364f651ab0ea4784338dad6d63aafd42dce2dd7b3547ab886573ace76f3",
+  "n": 3050
+ }
+}

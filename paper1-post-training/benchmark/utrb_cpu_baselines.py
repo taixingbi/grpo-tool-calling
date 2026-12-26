@@ -30,7 +30,7 @@ from routing.core import NO_CALL, outcome  # noqa: E402
 
 OUT = ROOT / "results/pt_runs/utrb_cpu"
 EMB = ["data/processed/paper1/embeddings.npz", "data/processed/pt/n2_embeddings.npz", "data/processed/paper1/p1e_embeddings.npz",
-       "data/processed/pt/utrb/utrb_embeddings.npz"]
+       "data/processed/pt/utrb/utrb_embeddings.npz", "data/processed/pt/utrb/confirm2_embeddings.npz"]
 
 
 def rows(p):
@@ -40,6 +40,8 @@ def rows(p):
 def load_emb():
     E = {}
     for f in EMB:
+        if not (ROOT / f).exists():
+            continue
         d = np.load(ROOT / f, allow_pickle=False)
         V = d["vectors"].astype(np.float32)
         V /= np.linalg.norm(V, axis=1, keepdims=True) + 1e-9
@@ -55,6 +57,17 @@ def scores_of(r, ex):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--items", default="data/processed/pt/n2/eval.jsonl")
+    ap.add_argument("--out", default=None, help="output directory (default results/pt_runs/utrb_cpu)")
+    ap.add_argument("--frozen-tau-from", default=None, help="directory of <router>.meta.json whose tau_n2dev is reused (no retuning)")
+    a = ap.parse_args()
+    global OUT
+    if a.out:
+        OUT = ROOT / a.out
+    if "/pt/n8/" in a.items and __import__("os").environ.get("PT_N8_CONFIRM_APPROVED") != "1":
+        raise SystemExit("refusing to evaluate the sealed N2-confirm2 set without PT_N8_CONFIRM_APPROVED=1")
     from p1b_build import tool_group
     reg = [json.loads(l) for l in open(ROOT / "data/processed/paper1/registry.jsonl")]
     bm = RB.BM25Router([f"{t['name']}: {t['description']}" for t in reg if tool_group(t["name"]) != "paper2"])
@@ -72,7 +85,7 @@ def main():
         new = {ex["id"]: r.route_ex(ex) for ex in bcf}
         repro[r.name] = {"baseline_confirm_items": len(old), "identical_predictions": sum(new[i] == old[i] for i in old),
                          "tau_baseline_dev": float(r.tau)}
-    dev, ev = rows("data/processed/pt/n2/dev.jsonl"), rows("data/processed/pt/n2/eval.jsonl")
+    dev, ev = rows("data/processed/pt/n2/dev.jsonl"), rows(a.items)
     p_nc = sum(e["label"] == "no_call" for e in btr) / len(btr)
     routers = [RB.RandomRouter(0), RB.RandomRouter(0, p_no_call=p_nc), RB.KeywordRouter(), bm, emb, sup, sup2]
     OUT.mkdir(parents=True, exist_ok=True)
@@ -80,7 +93,11 @@ def main():
     for r in routers:
         tau = None
         if hasattr(r, "tune"):
-            tau = float(r.tune(dev))
+            if a.frozen_tau_from:
+                tau = json.load(open(ROOT / a.frozen_tau_from / f"{r.name}.meta.json"))["tau_n2dev"]
+                r.tau = tau
+            else:
+                tau = float(r.tune(dev))
         frng = random.Random(1)
         out = []
         t0 = time.perf_counter()
@@ -110,7 +127,7 @@ def main():
                            "keyword": "request content tokens in name: description", "bm25": "k1 1.2, b 0.75, registry IDF minus Paper 2 group",
                            "embedding": "bge-m3 dense CLS cosine (revision 5617a9f6; request embeddings CPU, see manifests/utrb_embeddings.json)",
                            "supervised_lr": "P1-C two-stage LR (lexical), fitted on Baseline train", "supervised_lr_emb": "P1-C two-stage LR (lexical + bge-m3), fitted on Baseline train"}[r.name],
-                "calibration": "NO_CALL threshold maximising N2-dev joint accuracy (ties -> smaller)" if tau is not None else "none"}
+                "calibration": ("frozen N2-dev threshold copied from " + a.frozen_tau_from if a.frozen_tau_from else "NO_CALL threshold maximising N2-dev joint accuracy (ties -> smaller)") if tau is not None else "none", "items": a.items}
         (OUT / f"{r.name}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
         summary["routers"][r.name] = meta
         print(r.name, meta["tau_n2dev"], meta["ms_per_item_cpu_one_core"])
