@@ -4,25 +4,25 @@
  "files": {
   "n9_train.inputs.jsonl.gz": {
    "rows": 4000,
-   "sha256": "e2ec25baac7bb6c2580d28e814d7a2bed5e5ff49d08f25e8a20a04f76b7ce3ba",
-   "tokens_pack_gold": 2678369,
-   "tokens_pack_negs": 2748112,
-   "tokens_pack_all": 2943253,
+   "sha256": "c38d5015cde65bb49af990fe30c9b8f3330df195098e2a605bd1724d4e075c12",
+   "tokens_pack_gold": 2623900,
+   "tokens_pack_negs": 2691559,
+   "tokens_pack_all": 2874540,
    "max_pack_gold": 2361,
    "max_pack_negs": 2361,
-   "max_pack_all": 2728,
-   "mean_cand_tokens": 4.34,
+   "max_pack_all": 2711,
+   "mean_cand_tokens": 4.31,
    "max_pack_all_by_k": {
-    "5": 357,
-    "10": 493,
-    "20": 1117,
-    "50": 1493,
-    "100": 2728
+    "5": 339,
+    "10": 538,
+    "20": 1121,
+    "50": 1459,
+    "100": 2711
    }
   },
   "n9_val.inputs.jsonl.gz": {
    "rows": 128,
-   "sha256": "e417c745dac1642844e66e3323c41370adf77ae3f6cc105544151ebe0f862c91",
+   "sha256": "fd865827493ba86f5cb58a71b1862a6ff5b6184547a5fac9d9701f3f2081268e",
    "tokens_pack_gold": 163115,
    "tokens_pack_negs": 167520,
    "tokens_pack_all": 195725,
@@ -41,6 +41,6 @@
  "relative_forward_tokens": {
   "gold (E1, E1w)": 1.0,
   "negs (E2)": 1.026,
-  "all (E3)": 1.099
+  "all (E3)": 1.096
  }
 }

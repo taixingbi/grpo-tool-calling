@@ -21,9 +21,11 @@ Definitions
   loss negatives       per tool item: up to 8 ND distractors with a functional tag, by cosine; filled up with the
                        highest-cosine remaining distractors, never an `unclassified` ND (E2's InfoNCE set; every arm sees the same candidate list)
 Splits (gitignored data/processed/pt/n9/)
-  train.jsonl  the 4,000 N2 train_hn requests: tool rows rebuilt (same request, gold, K; density drawn
-               low .25 / mid .35 / high .40, downgraded when the gold lacks neighbours); the 1,713 NO_CALL rows copied
-               verbatim from train_hn (identical NO_CALL component in every arm, and identical to S-HN's)
+  train.jsonl  4,000 rows: the 1,713 N2 train_hn NO_CALL rows copied verbatim (identical NO_CALL component in every
+               arm, and identical to S-HN's) + 2,287 tool rows from the PT training-region tool requests, assigned to
+               (K, density) cells (N2 K marginal x low .25 / mid .35 / high .40) and filled only with requests whose
+               gold supports the cell's exact near-duplicate count (capacity-aware; no downgrades); no request that
+               near-duplicates a confirm2 request (pid / normalised / template / trigram / TF-IDF, both directions)
   dev.jsonl    100 fresh seen-gold requests x K = 20, 50, 100 x 3 levels (checkpoint selection)
   diag.jsonl   up to 450 (>= 350) fresh seen-gold requests x K = 5, 10, 20, 50, 100 x 3 levels (the pilot's registered test; SEALED
                until the pilot freeze). dev / diag requests: independent of every earlier request and of confirm2
@@ -227,39 +229,88 @@ def main() -> int:
         return e
 
     out = collections.defaultdict(list)
-    # ---- training: the N2 train_hn requests
+    # ---- training. NO_CALL: the 1,713 N2 train_hn NO_CALL rows verbatim. Tool: 2,287 training-region requests (the PT
+    # train_sft / train_grpo tool rows with a trainable gold) assigned to (K, density) cells with the N2 K marginal x
+    # TRAIN_W; a cell is filled only from requests whose gold has enough valid near-duplicates for the cell's
+    # specification (exact density, no downgrades); requests near-duplicating a confirm2 request are excluded.
     pool_rows = {}
     for l in open(PROC / "pool.jsonl"):
         r = json.loads(l)
         pool_rows[r["pid"]] = r
     n2_train = [json.loads(l) for l in open(PT / "n2/train_hn.jsonl")]
     for e in n2_train:
-        pid = e["provenance"]["pid"]
         if e["label"] != "tool":
             ne = dict(e, id=e["id"].replace("n2.train_hn.", "n9.train."), split="n9_train")
             ne["n9"] = None
             out["train"].append(ne)
             stats["train_nocall_copied"] += 1
+    n_tool = sum(e["label"] == "tool" for e in n2_train)
+    conf2 = [json.loads(l) for l in open(PT / "n8/confirm2.jsonl")]      # exclusion only: pid and request text
+    c2_pid, c2_txt = {c["provenance"]["pid"] for c in conf2}, [c["request"] for c in conf2]
+    del conf2
+    c2_norm, c2_sk = {anorm(t) for t in c2_txt}, {skeleton(t) for t in c2_txt}
+    c2_gr = [grams(anorm(t)) for t in c2_txt]
+    TF2 = Tfidf(c2_txt)
+
+    def near_conf2(t):
+        if anorm(t) in c2_norm or skeleton(t) in c2_sk or TF2.best(t) >= TFIDF_MAX:
+            return True
+        g_ = grams(anorm(t))
+        return any(len(g_ & h) / max(1, len(g_ | h)) >= NEAR_J for h in c2_gr if g_ & h)
+    cand = []
+    for e in (json.loads(l) for s in ("train_sft", "train_grpo") for l in open(PT / f"{s}.jsonl")):
+        if e["label"] != "tool":
             continue
-        gtool = next(c for c in e["candidates"] if c["tool_id"] in e["gold"])
-        g = name2idx[(gtool["name"], gtool["description"])]
-        K = e["k"]
-        irng = random.Random(f"{SEED}:train:{pid}")
-        lvl = irng.choices(LEVELS, weights=[TRAIN_W[x] for x in LEVELS])[0]
-        _, m0, h0 = DENS[K]
-        avail = len(nd_pool(g))
-        n_high = min(h0, avail)
-        n_mid = min(m0, avail)
-        t = triple(g, K, irng, n_mid=n_mid, n_high=n_high)
-        assert t is not None, pid
-        if (lvl == "high" and n_high < h0) or (lvl == "mid" and n_mid < m0):
-            stats[f"train_{lvl}_downgraded"] += 1
-        dis, nd = t[lvl]
-        base = {"id": f"n9.train.{e['track']}.{pid}", "request": e["request"], "split": "n9_train", "track": e["track"],
-                "provenance": dict(e["provenance"])}
-        ne = item(base, g, dis, nd, random.Random(f"{SEED}:train:fin:{pid}"))
-        ne["n9"]["density"] = lvl
-        out["train"].append(ne)
+        r = pool_rows[e["provenance"]["pid"]]
+        g_ = next((t for t in r["offered"] if t["name"] == r["gold_name"]), None)
+        g = name2idx.get((g_["name"], g_["description"])) if g_ else None
+        if g is None or not mask[g]:
+            continue
+        if r["pid"] in c2_pid or near_conf2(r["request"]):
+            stats["train_reject_near_confirm2"] += 1
+            continue
+        cand.append((e, r, g))
+    # reverse direction: confirm2 requests whose best TF-IDF match is a candidate training request
+    TFt = Tfidf([r["request"] for _, r, _ in cand])
+    bad = set()
+    for t in c2_txt:
+        q = TFt._w(TFt._f(t))
+        hits = collections.Counter(k for w in q for k in TFt.inv.get(w, ())[:3000])
+        for k, _ in hits.most_common(60):
+            if sum(x * TFt.vecs[k].get(w, 0.0) for w, x in q.items()) >= TFIDF_MAX:
+                bad.add(k)
+    stats["train_reject_near_confirm2_reverse"] = len(bad)
+    cand = [c for k, c in enumerate(cand) if k not in bad]
+    stats["train_tool_candidates"] = len(cand)
+    random.Random(f"{SEED}:train:order").shuffle(cand)
+    KW = {5: .20, 10: .30, 20: .25, 50: .15, 100: .10}       # the N2 training K marginal
+    cells = {(K, l): round(n_tool * KW[K] * TRAIN_W[l]) for K in KW for l in LEVELS}
+    diff = n_tool - sum(cells.values())
+    cells[(10, "high")] += diff
+    used = set()
+    for (K, lvl), n in sorted(cells.items(), key=lambda kv: (-DENS[kv[0][0]][LEVELS.index(kv[0][1])], -kv[0][0])):
+        need = DENS[K][LEVELS.index(lvl)]
+        got = 0
+        for k, (e, r, g) in enumerate(cand):
+            if got >= n:
+                break
+            if k in used or len(nd_pool(g)) < need:
+                continue
+            irng = random.Random(f"{SEED}:train:{r['pid']}")
+            t = triple(g, K, irng, n_mid=need, n_high=need)          # exactly `need` near-duplicates (0 for low)
+            if t is None:
+                continue
+            used.add(k)
+            got += 1
+            dis, nd = t["high"]
+            base = {"id": f"n9.train.{e['track']}.{r['pid']}", "request": r["request"], "split": "n9_train", "track": e["track"],
+                    "provenance": {"pid": r["pid"], "source": r["source"], "from_split": e["split"]}}
+            ne = item(base, g, dis, nd, random.Random(f"{SEED}:train:fin:{r['pid']}"))
+            ne["n9"]["density"] = lvl
+            out["train"].append(ne)
+        assert got == n, f"cell {(K, lvl)}: {got} / {n}"
+    stats["train_tool_rows"] = sum(e["label"] == "tool" for e in out["train"])
+    stats["train_distinct_tool_golds"] = len({e["gold_name"] for e in out["train"] if e["label"] == "tool"})
     # ---- dev / diag: fresh, independent requests
     prior, prior_pids, per_file = prior_requests()
     conf2 = [json.loads(l) for l in open(PT / "n8/confirm2.jsonl")]      # exclusion only: pid and request text

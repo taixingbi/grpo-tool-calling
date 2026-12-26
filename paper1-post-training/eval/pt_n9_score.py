@@ -6,7 +6,7 @@ For every item: s_c = sum log p("<name><|im_end|>" | prompt) for every candidate
 (pt_n9_losses; verified equal to K separate forwards in tests/test_pt_n9.py). Never vLLM post-constraint log-probs.
 Per item it writes: the score of every candidate, score-argmax correctness, pairwise wins of the gold over each
 near-duplicate distractor (n9.relations), the margin to the best near-duplicate and to the best distractor.
-diag outputs go to <out-dir>/sealed/ with their sha256 (PT_N9_DIAG_COLLECT=1 required, as pt_eval).
+diag outputs go to <out-dir>/sealed/ with their sha256 in SEALED_SCORES.json (PT_N9_DIAG_COLLECT=1 required, as pt_eval).
 """
 import argparse
 import hashlib
@@ -90,7 +90,7 @@ def main():
         for r in rows:
             f.write(json.dumps(r) + "\n")
     if diag:
-        sp = out / "SEALED.json"
+        sp = out / "SEALED_SCORES.json"
         reg = json.loads(sp.read_text()) if sp.exists() else {}
         reg[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "n": len(rows), "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         sp.write_text(json.dumps(reg, indent=1) + "\n")

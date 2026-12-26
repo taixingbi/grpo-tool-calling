@@ -77,10 +77,13 @@
  },
  "build_stats": {
   "train_nocall_copied": 1713,
-  "train_mid_downgraded": 248,
-  "train_high_downgraded": 532,
+  "train_reject_near_confirm2": 1,
+  "train_reject_near_confirm2_reverse": 0,
+  "train_tool_candidates": 5250,
   "nd_excluded_equivalent": 867,
   "nd_excluded_unclassified": 529,
+  "train_tool_rows": 2287,
+  "train_distinct_tool_golds": 864,
   "reject_pid_or_reserved": 2625,
   "reject_gold_too_few_near_duplicates": 16078,
   "reject_gold_not_seen_trainable": 16334,
@@ -94,25 +97,25 @@
  "files": {
   "train.jsonl": {
    "n": 4000,
-   "sha256": "140d370eaf03db0931b219ed0dee58bf5df4d02d08c6eec8700d2f493f83a7e2",
+   "sha256": "6c22ff05c0e28b0f3db231c7905d6cfbdc3cb5c91a34e92664a50ed7f977fbc1",
    "requests": 4000,
    "label": {
     "no_call": 1713,
     "tool": 2287
    },
    "k": {
-    "5": 738,
-    "10": 1212,
-    "20": 985,
-    "50": 644,
-    "100": 421
+    "5": 774,
+    "10": 1219,
+    "20": 992,
+    "50": 610,
+    "100": 405
    },
    "density": {
-    "mid": 820,
-    "high": 912,
-    "low": 555
+    "high": 915,
+    "mid": 800,
+    "low": 572
    },
-   "flag_ambiguous": 943
+   "flag_ambiguous": 1176
   },
   "dev.jsonl": {
    "n": 900,

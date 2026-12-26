@@ -1568,3 +1568,41 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not started:** no training, further GPU windows, Bedrock calls, annotation, confirm2 evaluation or Paper 2.
 
 *Accepted (pending review).*
+
+**D-092 · 2026-12-26 · Paper 1 N9: semantic tool discrimination, preparation phase (CPU only) → CONDITIONAL GO; pilot prepared, not launched.**
+- **Scope:** the GRPO and decision-decoupling lines stay closed (D-088, D-091); their results, criteria and artifacts are unchanged. CPU only; no node contact, Bedrock, annotation, confirm2 evaluation or Paper 2.
+- **N9-A literature** ([PT_N9A](reports/PT_N9A_literature_novelty_review.md)):
+  - **No methodological gap.** E2 = Click / CPO on in-context tool names (FIRST is the closest setting); E3 = PRO's first factor / ListNet top-1 + SFT (LLM-as-Jev is the closest application).
+  - **Dataset:** a refinement of ToolMATH.
+  - **Framing:** empirical contribution. The priors are pessimistic (2610.35981, 2510.14824).
+- **E2 vs E3, verified:**
+  - At τ = 1 the listwise term is exactly name-weighted SFT in the saturated regime (unit test), so it is consolidated into the **E1w** control (tool-item weight 1 + λ).
+  - E2 (InfoNCE over ≤ 8 mined functional near-duplicates, τ 1) is primary.
+  - E3 (all K, τ 0.5) is exploratory, under Plan B.
+  - λ = 1 for all; values fixed before training.
+- **N9-B data** (`data/manifests/derived/pt_n9.json`; audit `results/PT_N9_audit.json` ok):
+  - **train:** 4,000 rows. The 1,713 NO_CALL rows are N2 `train_hn` verbatim (token-identical to S-HN). The 2,287 tool rows are training-region requests in capacity-aware (K, density) cells with exact near-duplicate counts.
+  - **First design replaced before any freeze:** reusing N2 tool requests forced 532 / 912 high-density downgrades.
+  - **dev / diag:** dev 100 and diag 396 fresh independent requests in matched low / mid / high triples, length-matched to a 0.38% median.
+  - **Diag shortfall (documented):** diag is below the planned 450, because only 496 independent requests qualify (gold cap raised 2 → 4).
+  - **Relations:** rule-based, not validated.
+  - **Ambiguity flags:** up to 70% of high-density diag items, confounded with density; registered sensitivities.
+  - **Pre-existing overlap:** an N2 `train_hn` request (TF-IDF 0.842) near-duplicates confirm2 p034485. It is not in N9 train; the pid is registered for exclusion (`results/PT_N9_confirm2_exclusions.json`).
+- **N9-C / E:**
+  - **Scoring:** packed teacher-forced candidate scoring (one forward instead of K; unconstrained; never vLLM post-constraint log-probs).
+  - **Logits:** computed only at scored positions.
+  - **Trainer:** `pt_n9_train.py`.
+  - **Tests:** 13 tests (packed = naive under transformers 4.57.6; the real trainer runs every arm on CPU, reproducibly).
+- **N9-F / G** ([PT_N9G](reports/PT_N9G_preregistered_pilot_plan.md)), frozen before training:
+  - **Primary H1:** E2 − E1 forced choice on diag K 50 / 100 high density, ≥ +3 pp with CI > 0.
+  - **Fixed-sequence H2:** E2 − E1w, CI > 0.
+  - **Gates:** C3 scale, C4 call-neutral discrimination, C5 non-degradation, C6 compute ≤ 1.25×.
+  - **Power:** MDE ≈ 3.9–5.1 pp, i.e. a screening pilot.
+- **GPU proposal (not approved):**
+  - **W1 training:** Plan A E1 / E1w / E2 ≈ 1.2 GPU-h, ≈ 80 min downtime. Plan B + E3 ≈ 1.6 GPU-h, ≈ 107 min.
+  - **W2 / W3 inference:** ≈ 30–43 min each.
+  - **Safeguards:** in-window pack check, memory preflight and time gates; gpu-node-1 only.
+- **Decision:** **CONDITIONAL GO.** Open conditions: novelty (empirical framing), power, label quality, Plan A / B, and W1 downtime. **Waiting for explicit approval.**
+
+*Accepted (pending review).*
+

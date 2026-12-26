@@ -2,8 +2,9 @@
  "decision": "D-092",
  "violations": [],
  "integrity": {
-  "nocall_identical": 1713,
-  "tool_same_request_gold_k": 2287
+  "nocall_identical_to_n2": 1713,
+  "tool_from_training_region_with_pool_gold": 2287,
+  "nocall_rows": 1713
  },
  "density_items": {
   "dev:high": 300,
@@ -12,9 +13,9 @@
   "diag:high": 1980,
   "diag:low": 1980,
   "diag:mid": 1980,
-  "train:high": 912,
-  "train:low": 555,
-  "train:mid": 820
+  "train:high": 915,
+  "train:low": 572,
+  "train:mid": 800
  },
  "nesting": {
   "nested": 2280
@@ -143,21 +144,21 @@
   "diag:mid:k20": 0.381,
   "diag:mid:k50": 0.551,
   "diag:mid:k100": 0.619,
-  "train:high:k5": 0.494,
-  "train:high:k10": 0.586,
-  "train:high:k20": 0.62,
-  "train:high:k50": 0.613,
-  "train:high:k100": 0.689,
+  "train:high:k5": 0.514,
+  "train:high:k10": 0.673,
+  "train:high:k20": 0.782,
+  "train:high:k50": 0.854,
+  "train:high:k100": 0.923,
   "train:low:k5": 0.0,
   "train:low:k10": 0.0,
   "train:low:k20": 0.0,
   "train:low:k50": 0.0,
   "train:low:k100": 0.0,
-  "train:mid:k5": 0.261,
-  "train:mid:k10": 0.34,
-  "train:mid:k20": 0.395,
-  "train:mid:k50": 0.493,
-  "train:mid:k100": 0.539
+  "train:mid:k5": 0.463,
+  "train:mid:k10": 0.408,
+  "train:mid:k20": 0.63,
+  "train:mid:k50": 0.583,
+  "train:mid:k100": 0.775
  },
  "ambiguity_by_split_level": {
   "dev:high": {
@@ -191,61 +192,61 @@
    "rate": 0.393
   },
   "train:high": {
-   "flagged": 540,
-   "n": 912,
-   "rate": 0.592
+   "flagged": 659,
+   "n": 915,
+   "rate": 0.72
   },
   "train:low": {
    "flagged": 0,
-   "n": 555,
+   "n": 572,
    "rate": 0.0
   },
   "train:mid": {
-   "flagged": 316,
-   "n": 820,
-   "rate": 0.385
+   "flagged": 430,
+   "n": 800,
+   "rate": 0.537
   }
  },
  "relation_tags": {
   "train": {
    "same_op_diff_entity": {
-    "n": 4031,
-    "share": 0.53
+    "n": 7085,
+    "share": 0.551
    },
    "unclassified": {
-    "n": 1184,
-    "share": 0.156
-   },
-   "current_vs_historical": {
-    "n": 754,
-    "share": 0.099
+    "n": 1860,
+    "share": 0.145
    },
    "search_vs_retrieval": {
-    "n": 727,
-    "share": 0.096
+    "n": 1387,
+    "share": 0.108
+   },
+   "current_vs_historical": {
+    "n": 1200,
+    "share": 0.093
    },
    "read_vs_write": {
-    "n": 351,
-    "share": 0.046
+    "n": 531,
+    "share": 0.041
    },
    "different_op_and_entity": {
-    "n": 290,
-    "share": 0.038
+    "n": 396,
+    "share": 0.031
    },
    "same_entity_diff_op": {
-    "n": 131,
-    "share": 0.017
+    "n": 174,
+    "share": 0.014
    },
    "scope_prerequisite": {
-    "n": 98,
-    "share": 0.013
+    "n": 145,
+    "share": 0.011
    },
    "individual_vs_aggregate": {
-    "n": 42,
+    "n": 77,
     "share": 0.006
    },
    "create_vs_modify": {
-    "n": 2,
+    "n": 1,
     "share": 0.0
    }
   },
@@ -416,14 +417,7 @@
    "p_gt_0.01": true
   }
  },
- "confirm2_preexisting_train_overlap": [
-  {
-   "n9_train_pid": "p039664",
-   "inherited_from_n2_train_hn": true,
-   "confirm2_pid": "p034485",
-   "tfidf": 0.842
-  }
- ],
+ "confirm2_preexisting_train_overlap": [],
  "contamination": {
   "dev_vs_prior": {
    "pid": 0,
@@ -465,7 +459,7 @@
    "exact_normalised": 0,
    "template": 0,
    "trigram_j50": 0,
-   "tfidf_80": 1
+   "tfidf_80": 0
   },
   "dev_vs_confirm2": {
    "pid": 0,

@@ -192,8 +192,9 @@ def test_trainer_cpu_dry_run_all_arms(tmp_path):
     m.save_pretrained(tmp_path / "tiny")
     AutoTokenizer.from_pretrained(str(tokdir)).save_pretrained(tmp_path / "tiny")
     with gzip.open(p, "rt") as f:
-        rows = [json.loads(l) for _, l in zip(range(400), f)]
-    rows = sorted(rows, key=lambda r: -len(r["cands"]))[:3] + [r for r in rows if r["label"] == "no_call"][:3] + rows[:4]
+        rows = [json.loads(l) for l in f]
+    tool = [r for r in rows if r["label"] == "tool"]
+    rows = sorted(tool, key=lambda r: -len(r["cands"]))[:3] + [r for r in rows if r["label"] == "no_call"][:3] + tool[:4]
     random.Random(0).shuffle(rows)
     for name in ("train", "val"):
         with gzip.open(tmp_path / f"{name}.jsonl.gz", "wt") as f:

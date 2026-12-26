@@ -72,20 +72,28 @@ def main() -> int:
     res = {"decision": "D-092", "violations": V}
     # ---- integrity
     integ = collections.Counter()
+    pool = {}
+    for l in open(ROOT / "data/processed/paper1/pool.jsonl"):
+        r = json.loads(l)
+        pool[r["pid"]] = r
+    tr_tool_pids = {json.loads(l)["provenance"]["pid"] for s in ("train_sft", "train_grpo") for l in open(PT / f"{s}.jsonl")
+                    if json.loads(l)["label"] == "tool"}
     for e in S["train"]:
-        o = n2[e["provenance"]["pid"]]
+        pid = e["provenance"]["pid"]
         if e["label"] == "no_call":
+            o = n2[pid]
             same = o["candidates"] == e["candidates"] and o["request"] == e["request"] and o["label"] == e["label"]
-            integ["nocall_identical"] += same
+            integ["nocall_identical_to_n2"] += same
             if not same:
                 V.append(f"train NO_CALL row differs from N2: {e['id']}")
         else:
-            og = next(c for c in o["candidates"] if c["tool_id"] in o["gold"])
             ng = next(c for c in e["candidates"] if c["tool_id"] in e["gold"])
-            ok = (og["name"], og["description"]) == (ng["name"], ng["description"]) and o["k"] == e["k"] == len(e["candidates"]) and o["request"] == e["request"]
-            integ["tool_same_request_gold_k"] += ok
+            r = pool[pid]
+            ok = pid in tr_tool_pids and ng["name"] == r["gold_name"] and e["request"] == r["request"] and e["k"] == len(e["candidates"])
+            integ["tool_from_training_region_with_pool_gold"] += ok
             if not ok:
-                V.append(f"train tool row changed request/gold/K: {e['id']}")
+                V.append(f"train tool row not a training-region request with its pool gold: {e['id']}")
+    integ["nocall_rows"] = sum(e["label"] == "no_call" for e in S["train"])
     for s, rs in S.items():
         for e in rs:
             nm = [norm_name(c["name"]) for c in e["candidates"]]
@@ -106,8 +114,8 @@ def main() -> int:
             spec = dict(zip(("low", "mid", "high"), DENS[K]))[lvl]
             if s != "train" and m["n_near_dup"] != spec:
                 V.append(f"{s} density mismatch {e['id']}")
-            if s == "train" and m["n_near_dup"] > spec:
-                V.append(f"train density above spec {e['id']}")
+            if s == "train" and m["n_near_dup"] != spec:
+                V.append(f"train density not the specification {e['id']}")
             if lvl == "low" and m["density70"] != 0:
                 V.append(f"low item with a cos>=0.70 distractor {e['id']}")
             g = next(c for c in e["candidates"] if c["tool_id"] in e["gold"])

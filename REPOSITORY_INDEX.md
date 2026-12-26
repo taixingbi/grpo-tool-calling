@@ -49,3 +49,15 @@
 | Results | `results/PT_N1_failure_mechanisms.json`, `PT_N2_audit.json`, `PT_N_freeze.json`, `PT_N_comparison.json`, `PT_N4G_freeze.json`, `PT_N4G_comparison.json`, `PT_N4G_posthoc_threshold.json` (post-hoc), `PT_N7A_diagnostics.json`, `PT_N7B_freeze.json`, `PT_N7B_analysis.json`, `PT_N7E_large_k.json`, `PT_N8_audit.json`, `PT_N8_power.json` |
 | Figures | `reports/figures/pt_n_*.svg`, `pt_n4g_{tool_acc_vs_k,nocall_acc_vs_k,signal,reward,dev_vs_gpu_time}.svg`, `pt_n7_{call_rate_vs_accuracy,transitions,tool_vs_nocall,error_by_k,decoupled_architecture}.svg`, `pt_n7b_{matched_call_rate,call_pr,risk_coverage,forced_choice_vs_k,calibration_vs_posttraining,combined_router,large_k_failure}.svg` |
 | Manifests | `data/manifests/derived/pt_n2.json`, `pt_n2_inputs.json`, `pt_n4g.json` (window n4g: start / adapter / pool / code hashes, selections), `pt_n7b.json` (window n7b: checkpoint hashes, requests, downtime), `pt_n8.json` (N2-confirm2 build; data gitignored and sealed) |
+
+## Paper 1 N9: semantic tool discrimination (D-092, prepared; not run)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/PT_N9A_literature_novelty_review.md`, `PT_N9B_distractor_density_dataset.md`, `PT_N9C_training_methodology.md`, `PT_N9D_experimental_controls.md`, `PT_N9E_technical_feasibility.md`, `PT_N9F_evaluation_protocol.md`, `PT_N9G_preregistered_pilot_plan.md`, `PT_N9_research_decision.md` |
+| Data code | `paper1-post-training/data/pt_n9_build.py` (seed 92001), `pt_n9_relations.py` (rule-based functional relations), `pt_n9_audit.py`; data in `data/processed/pt/n9/` (gitignored; `diag.jsonl` sealed until the freeze) |
+| Training | `paper1-post-training/train/pt_n9_losses.py` (packed teacher-forced scoring, softmax CE), `pt_n9_train.py`, `pt_n9_make_inputs.py`; configs `paper1-post-training/configs/pt_n9_{e1,e1w,e2,e3}.yaml` |
+| Evaluation | `paper1-post-training/eval/pt_n9_score.py`, `pt_n9_pack_check.py`, `pt_n9_power.py`, `pt_n9_analyze.py` (`--select` freeze, registered analysis); `pt_eval.py` (N9 splits; refuses `pt/n9/diag` without `PT_N9_DIAG_COLLECT=1`) |
+| GPU (not launched) | `scripts/gpu/pt_n9_preflight.sh`; plans `scripts/gpu/plans/pt_n9_w1.plan`, `pt_n9_w2.plan`, `pt_n9_w3.plan` (+ `_jobs.txt`) |
+| Results / manifests | `results/PT_N9_audit.json`, `PT_N9_power.json`, `PT_N9_confirm2_exclusions.json`; `data/manifests/derived/pt_n9.json`, `pt_n9_inputs.json` |
+| Tests | `tests/test_pt_n9.py` (needs torch + transformers; the node pins transformers 4.57.6) |

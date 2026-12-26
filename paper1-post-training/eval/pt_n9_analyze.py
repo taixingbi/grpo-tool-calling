@@ -111,6 +111,12 @@ def analyze(run=RUN, fr_p=ROOT / "results/PT_N9_freeze.json", out=None):
     fr = json.loads(Path(fr_p).read_text())
     for name, h in fr["sealed_files_at_freeze"].items():
         assert sha(run / "sealed" / name) == h, f"sealed file changed after the freeze: {name}"
+    for reg_name in ("SEALED.json", "SEALED_SCORES.json"):     # hashes recorded at collection (pt_eval / pt_n9_score)
+        rp = run / "sealed" / reg_name
+        if rp.exists():
+            for name, v in json.loads(rp.read_text()).items():
+                if (run / "sealed" / name).exists():
+                    assert sha(run / "sealed" / name) == v["sha256"], f"sealed file differs from its collection hash: {name}"
     items = {e["id"]: e for e in map(json.loads, open(ROOT / "data/processed/pt/n9/diag.jsonl"))}
     models = [m for m in ("e0",) + ARMS if (run / f"sealed/diag.{m}.R_name.n9_diag.jsonl").exists()]
     Y = {m: {r["id"]: correct(r) for r in rows(run / f"sealed/diag.{m}.R_name.n9_diag.jsonl")} for m in models}

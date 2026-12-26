@@ -1,12 +1,14 @@
 {
  "decision": "D-092",
- "note": "confirm2 requests near-duplicating an (inherited N2) training request; exclude from any future confirm2 analysis as a registered sensitivity (primary analysis: report with and without)",
+ "note": "Pre-existing overlap found by the N9 audit (two-directional TF-IDF): an N2 train_hn tool request (trained by S-HN and N2-derived arms) near-duplicates one confirm2 request. It is NOT in the rebuilt N9 training set. Register the confirm2 pid for exclusion as a sensitivity analysis in any future confirm2 evaluation (report with and without).",
  "pairs": [
   {
-   "n9_train_pid": "p039664",
    "inherited_from_n2_train_hn": true,
    "confirm2_pid": "p034485",
-   "tfidf": 0.842
+   "tfidf": 0.842,
+   "in_n9_train": false,
+   "source": "N2 train_hn (tool row)",
+   "n2_train_pid": "p039664"
   }
  ]
 }
