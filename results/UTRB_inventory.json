@@ -1,0 +1,515 @@
+{
+ "decision": "D-093",
+ "datasets": {
+  "baseline_confirm": {
+   "path": "data/processed/paper1/bench/confirm.jsonl",
+   "role": "Original Tool Routing Baseline confirm (P1-B)",
+   "sha256": "46803f49b8bc5ef1f8df097727e91e5441a1ba69ec2a542592acdee09d833121",
+   "rows": 5600,
+   "independent_requests": 4400,
+   "candidate_variants_per_request": {
+    "1": 4100,
+    "5": 300
+   },
+   "labels": {
+    "tool": 4002,
+    "no_call": 1598
+   },
+   "requests_by_label": null,
+   "tracks": {
+    "seen": 1000,
+    "unseen_tool": 1000,
+    "hard": 600,
+    "scale": 1500,
+    "unseen_family": 1500
+   },
+   "k": {
+    "1": 628,
+    "2": 169,
+    "3": 142,
+    "4": 138,
+    "5": 365,
+    "6": 26,
+    "7": 13,
+    "8": 8,
+    "9": 3,
+    "10": 2905,
+    "12": 1,
+    "15": 170,
+    "19": 62,
+    "20": 368,
+    "26": 1,
+    "37": 1,
+    "50": 300,
+    "100": 300
+   },
+   "sources": {
+    "xlam60k": 3300,
+    "xlam_irrelevance": 440,
+    "when2call_train": 347,
+    "glaive_v2": 13,
+    "bfcl_irrelevance": 118,
+    "bfcl_simple_python": 169,
+    "bfcl_parallel": 87,
+    "bfcl_multiple": 71,
+    "bfcl_parallel_multiple": 5,
+    "bfcl_live_irrelevance": 176,
+    "bfcl_live_simple": 18,
+    "bfcl_live_multiple": 24,
+    "bfcl_live_parallel": 5,
+    "bfcl_live_parallel_multiple": 2,
+    "when2call_test": 525,
+    "env_p4g": 62,
+    "env_p4h_support": 44,
+    "env_p4h_orders": 24,
+    "env_p3": 170
+   },
+   "licences": {
+    "CC BY 4.0": 4612,
+    "Apache 2.0": 688,
+    "project-generated (repository licence)": 300
+   },
+   "gold_group": {
+    "seen": 1571,
+    "dev_unseen": 1550,
+    "not_in_registry": 873,
+    "exposed": 8
+   },
+   "gold_in_n2_held_out_family": 591,
+   "density70": {
+    "computable": 3050,
+    "of_tool_items": 4002,
+    "mean": 2.46,
+    "share_ge1": 0.501,
+    "share_ge5": 0.208
+   },
+   "flag_ambiguous": 0
+  },
+  "pt_test": {
+   "path": "data/processed/pt/test.jsonl",
+   "role": "Original Paper 1 sealed test (PT, D-076)",
+   "sha256": "cf5cadb740217ea037b6b5e9bf6ea3b7615a0d7da7f1af0627167e13b2ec2a69",
+   "rows": 2400,
+   "independent_requests": 2400,
+   "candidate_variants_per_request": {
+    "1": 2400
+   },
+   "labels": {
+    "tool": 1714,
+    "no_call": 686
+   },
+   "requests_by_label": {
+    "tool": 1714,
+    "no_call": 686
+   },
+   "tracks": {
+    "seen_tool": 500,
+    "unseen_tool": 600,
+    "nocall": 500,
+    "family": 400,
+    "hard": 400
+   },
+   "k": {
+    "1": 241,
+    "2": 61,
+    "3": 46,
+    "4": 16,
+    "5": 17,
+    "6": 1,
+    "7": 5,
+    "8": 6,
+    "9": 4,
+    "10": 2003
+   },
+   "sources": {
+    "xlam60k": 1700,
+    "when2call_train": 147,
+    "xlam_irrelevance": 150,
+    "glaive_v2": 3,
+    "bfcl_live_irrelevance": 86,
+    "when2call_test": 159,
+    "bfcl_multiple": 18,
+    "bfcl_simple_python": 54,
+    "bfcl_live_simple": 6,
+    "bfcl_live_multiple": 11,
+    "bfcl_irrelevance": 28,
+    "bfcl_parallel": 36,
+    "bfcl_live_parallel": 2
+   },
+   "licences": {
+    "CC BY 4.0": 2156,
+    "Apache 2.0": 244
+   },
+   "gold_group": {
+    "seen": 723,
+    "test_unseen": 802,
+    "not_in_registry": 188,
+    "dev_unseen": 1
+   },
+   "gold_in_n2_held_out_family": 340,
+   "density70": {
+    "computable": 1500,
+    "of_tool_items": 1714,
+    "mean": 0.24,
+    "share_ge1": 0.143,
+    "share_ge5": 0.005
+   },
+   "flag_ambiguous": 0
+  },
+  "pt_confirm_r1": {
+   "path": "data/processed/pt/confirm.jsonl",
+   "role": "Paper 1 replication confirm split (PT-R1, D-079)",
+   "sha256": "b0f05dbdc0521f48bb7e0cf2cf2810772a443db50a309f407fd06618db5ee495",
+   "rows": 1688,
+   "independent_requests": 1688,
+   "candidate_variants_per_request": {
+    "1": 1688
+   },
+   "labels": {
+    "tool": 1244,
+    "no_call": 444
+   },
+   "requests_by_label": {
+    "tool": 1244,
+    "no_call": 444
+   },
+   "tracks": {
+    "seen_tool": 400,
+    "unseen_tool": 500,
+    "nocall": 400,
+    "family": 88,
+    "hard": 300
+   },
+   "k": {
+    "1": 63,
+    "2": 13,
+    "3": 7,
+    "4": 2,
+    "5": 2,
+    "10": 1601
+   },
+   "sources": {
+    "xlam60k": 1360,
+    "xlam_irrelevance": 128,
+    "when2call_train": 106,
+    "glaive_v2": 6,
+    "bfcl_irrelevance": 7,
+    "bfcl_live_irrelevance": 30,
+    "bfcl_simple_python": 13,
+    "bfcl_parallel": 8,
+    "when2call_test": 17,
+    "bfcl_live_multiple": 5,
+    "bfcl_live_simple": 3,
+    "bfcl_multiple": 4,
+    "bfcl_parallel_multiple": 1
+   },
+   "licences": {
+    "CC BY 4.0": 1611,
+    "Apache 2.0": 77
+   },
+   "gold_group": {
+    "seen": 553,
+    "test_unseen": 650,
+    "not_in_registry": 41
+   },
+   "gold_in_n2_held_out_family": 245,
+   "density70": {
+    "computable": 1200,
+    "of_tool_items": 1244,
+    "mean": 0.2,
+    "share_ge1": 0.116,
+    "share_ge5": 0.006
+   },
+   "flag_ambiguous": 0
+  },
+  "pt_f_scale": {
+   "path": "data/processed/pt/f_scale.jsonl",
+   "role": "Historical candidate-scale benchmark (PT-F, D-081 / D-083)",
+   "sha256": "8e198f351b9acfbc6de9835d0eb5a109ce3ef599c115d6d2825ed23f6268ad38",
+   "rows": 1500,
+   "independent_requests": 300,
+   "candidate_variants_per_request": {
+    "5": 300
+   },
+   "labels": {
+    "tool": 1050,
+    "no_call": 450
+   },
+   "requests_by_label": {
+    "tool": 210,
+    "no_call": 90
+   },
+   "tracks": {
+    "scale": 1500
+   },
+   "k": {
+    "5": 300,
+    "10": 300,
+    "20": 300,
+    "50": 300,
+    "100": 300
+   },
+   "sources": {
+    "xlam60k": 1050,
+    "xlam_irrelevance": 275,
+    "when2call_train": 170,
+    "glaive_v2": 5
+   },
+   "licences": {
+    "CC BY 4.0": 1495,
+    "Apache 2.0": 5
+   },
+   "gold_group": {
+    "seen": 525,
+    "dev_unseen": 525
+   },
+   "gold_in_n2_held_out_family": 180,
+   "density70": {
+    "computable": 1050,
+    "of_tool_items": 1050,
+    "mean": 4.84,
+    "share_ge1": 0.881,
+    "share_ge5": 0.371
+   },
+   "flag_ambiguous": 0
+  },
+  "n2_eval": {
+   "path": "data/processed/pt/n2/eval.jsonl",
+   "role": "N2 hard-negative eval (D-085; inspected since D-086)",
+   "sha256": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637",
+   "rows": 3000,
+   "independent_requests": 600,
+   "candidate_variants_per_request": {
+    "5": 600
+   },
+   "labels": {
+    "tool": 2250,
+    "no_call": 750
+   },
+   "requests_by_label": {
+    "tool": 450,
+    "no_call": 150
+   },
+   "tracks": {
+    "seen_tool": 750,
+    "unseen_tool": 750,
+    "unseen_family": 750,
+    "nocall": 750
+   },
+   "k": {
+    "5": 600,
+    "10": 600,
+    "20": 600,
+    "50": 600,
+    "100": 600
+   },
+   "sources": {
+    "xlam60k": 2250,
+    "xlam_irrelevance": 510,
+    "when2call_train": 220,
+    "glaive_v2": 20
+   },
+   "licences": {
+    "CC BY 4.0": 2980,
+    "Apache 2.0": 20
+   },
+   "gold_group": {
+    "seen": 1500,
+    "test_unseen": 750
+   },
+   "gold_in_n2_held_out_family": 750,
+   "density70": {
+    "computable": 2250,
+    "of_tool_items": 2250,
+    "mean": 6.25,
+    "share_ge1": 0.871,
+    "share_ge5": 0.377
+   },
+   "flag_ambiguous": 485
+  },
+  "n9_diag": {
+   "path": "data/processed/pt/n9/diag.jsonl",
+   "role": "N9 controlled-density diagnostic (D-092; sealed, never evaluated)",
+   "sha256": "c43a34f8fb8c60cf3fa1fc5b0bdbfebc52fb37474f5adc28e41d595d6edf6f3f",
+   "rows": 5940,
+   "independent_requests": 396,
+   "candidate_variants_per_request": {
+    "15": 396
+   },
+   "labels": {
+    "tool": 5940
+   },
+   "requests_by_label": {
+    "tool": 396
+   },
+   "tracks": {
+    "seen_tool": 5940
+   },
+   "k": {
+    "5": 1188,
+    "10": 1188,
+    "20": 1188,
+    "50": 1188,
+    "100": 1188
+   },
+   "sources": {
+    "xlam60k": 5940
+   },
+   "licences": {
+    "CC BY 4.0": 5940
+   },
+   "gold_group": {
+    "seen": 5940
+   },
+   "gold_in_n2_held_out_family": 0,
+   "density70": {
+    "computable": 5940,
+    "of_tool_items": 5940,
+    "mean": 5.67,
+    "share_ge1": 0.667,
+    "share_ge5": 0.4
+   },
+   "flag_ambiguous": 2163
+  },
+  "confirm2": {
+   "path": "data/processed/pt/n8/confirm2.jsonl",
+   "role": "N2-confirm2 final confirmation (D-090; sealed, never evaluated)",
+   "sha256": "19cc3364f651ab0ea4784338dad6d63aafd42dce2dd7b3547ab886573ace76f3",
+   "rows": 3050,
+   "independent_requests": 610,
+   "candidate_variants_per_request": {
+    "5": 610
+   },
+   "labels": {
+    "tool": 1525,
+    "no_call": 1525
+   },
+   "requests_by_label": {
+    "tool": 305,
+    "no_call": 305
+   },
+   "tracks": {
+    "seen_tool": 690,
+    "unseen_tool": 795,
+    "unseen_family": 40,
+    "nocall": 1525
+   },
+   "k": {
+    "5": 610,
+    "10": 610,
+    "20": 610,
+    "50": 610,
+    "100": 610
+   },
+   "sources": {
+    "xlam60k": 1525,
+    "xlam_irrelevance": 825,
+    "when2call_train": 690,
+    "glaive_v2": 10
+   },
+   "licences": {
+    "CC BY 4.0": 3040,
+    "Apache 2.0": 10
+   },
+   "gold_group": {
+    "seen": 690,
+    "dev_unseen": 835
+   },
+   "gold_in_n2_held_out_family": 330,
+   "density70": {
+    "computable": 1525,
+    "of_tool_items": 1525,
+    "mean": 1.81,
+    "share_ge1": 0.63,
+    "share_ge5": 0.102
+   },
+   "flag_ambiguous": 207
+  }
+ },
+ "shared_requests": {
+  "baseline_confirm|pt_test": {
+   "pid": 0,
+   "template": 0
+  },
+  "baseline_confirm|pt_confirm_r1": {
+   "pid": 0,
+   "template": 0
+  },
+  "baseline_confirm|pt_f_scale": {
+   "pid": 300,
+   "template": 297
+  },
+  "baseline_confirm|n2_eval": {
+   "pid": 0,
+   "template": 0
+  },
+  "baseline_confirm|n9_diag": {
+   "pid": 0,
+   "template": 0
+  },
+  "baseline_confirm|confirm2": {
+   "pid": 0,
+   "template": 0
+  },
+  "pt_confirm_r1|pt_test": {
+   "pid": 0,
+   "template": 0
+  },
+  "pt_confirm_r1|pt_f_scale": {
+   "pid": 0,
+   "template": 0
+  },
+  "pt_f_scale|pt_test": {
+   "pid": 0,
+   "template": 0
+  },
+  "n2_eval|pt_test": {
+   "pid": 0,
+   "template": 0
+  },
+  "n2_eval|pt_confirm_r1": {
+   "pid": 0,
+   "template": 0
+  },
+  "n2_eval|pt_f_scale": {
+   "pid": 0,
+   "template": 0
+  },
+  "n2_eval|n9_diag": {
+   "pid": 0,
+   "template": 0
+  },
+  "n9_diag|pt_test": {
+   "pid": 0,
+   "template": 0
+  },
+  "n9_diag|pt_confirm_r1": {
+   "pid": 0,
+   "template": 0
+  },
+  "n9_diag|pt_f_scale": {
+   "pid": 0,
+   "template": 0
+  },
+  "confirm2|pt_test": {
+   "pid": 0,
+   "template": 0
+  },
+  "confirm2|pt_confirm_r1": {
+   "pid": 0,
+   "template": 0
+  },
+  "confirm2|pt_f_scale": {
+   "pid": 0,
+   "template": 0
+  },
+  "confirm2|n2_eval": {
+   "pid": 0,
+   "template": 0
+  },
+  "confirm2|n9_diag": {
+   "pid": 0,
+   "template": 0
+  }
+ }
+}

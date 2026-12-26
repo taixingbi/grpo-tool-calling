@@ -1,0 +1,7 @@
+# model|command (workstation): Paper 1 UTRB (D-093; PREPARED). Joint routing + forced choice (--forced) for the missing
+# PT-era checkpoints; forced choice only for the original GRPO (its joint rows exist). Dev rows for calibration first.
+utrb_base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/utrb --cond R_name --items data/processed/pt/n2/dev.jsonl --models s43_500,s44_500,g43_150,g44_150,gC300 --tag n2dev
+utrb_base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/utrb --cond R_name --items data/processed/pt/n2/eval.jsonl --models s43_500,s44_500,g43_150,g44_150,gC300 --tag utrb --forced
+utrb_base|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/utrb --cond R_name --items data/processed/pt/n2/eval.jsonl --models gC150 --tag utrbf --forced-only --only-label tool
+utrb_d|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/utrb --cond R_name --items data/processed/pt/n2/dev.jsonl --models gD050,gD2050 --tag n2dev
+utrb_d|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/utrb --cond R_name --items data/processed/pt/n2/eval.jsonl --models gD050,gD2050 --tag utrb --forced

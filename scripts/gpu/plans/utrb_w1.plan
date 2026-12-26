@@ -1,0 +1,8 @@
+# Paper 1 UTRB (D-093; PREPARED, NOT APPROVED, NOT RUN): the minimum missing local inference for the primary benchmark.
+# Inference only, gpu-node-1, watchdog 45 min (estimate ~32 min of shared 7B downtime). Items: the full N2 eval file
+# (3,000; the UTRB-v1 manifest selects its 2,840), so rows are identical in kind to the stored N3 / N4 / N7-B rows.
+# Phase utrb_base: PT-era adapters on the pinned base (SFT seeds 43 / 44, GRPO seeds 43 / 44, extended GRPO C300, and the
+# original GRPO C150 for forced choice only). Phase utrb_d: SFT -> GRPO (D050) and filtered GRPO (D2050) on the merged SFT.
+# requires: scripts/gpu/serve_lora.sh ckpt/pt/r/sft_s43/trainer/checkpoint-500/adapter_model.safetensors ckpt/pt/r/sft_s44/trainer/checkpoint-500/adapter_model.safetensors ckpt/pt/r/grpoC_s43/step150/adapter_model.safetensors ckpt/pt/r/grpoC_s44/step150/adapter_model.safetensors ckpt/pt/grpoC/step300/adapter_model.safetensors ckpt/pt/grpoC/step150/adapter_model.safetensors ckpt/pt/sft_sel_merged/model.safetensors ckpt/pt/grpoD/step050/adapter_model.safetensors ckpt/pt/grpoD2/step050/adapter_model.safetensors
+utrb_serve_base|1500|bash scripts/gpu/serve_lora.sh utrb_base base s43_500=ckpt/pt/r/sft_s43/trainer/checkpoint-500 s44_500=ckpt/pt/r/sft_s44/trainer/checkpoint-500 g43_150=ckpt/pt/r/grpoC_s43/step150 g44_150=ckpt/pt/r/grpoC_s44/step150 gC300=ckpt/pt/grpoC/step300 gC150=ckpt/pt/grpoC/step150
+utrb_serve_d|900|bash scripts/gpu/serve_lora.sh utrb_d ckpt/pt/sft_sel_merged gD050=ckpt/pt/grpoD/step050 gD2050=ckpt/pt/grpoD2/step050

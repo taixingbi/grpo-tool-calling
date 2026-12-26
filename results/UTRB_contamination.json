@@ -1,0 +1,1098 @@
+{
+ "decision": "D-093",
+ "training_sets": {
+  "pt_sft": [
+   "data/processed/pt/train_sft.jsonl"
+  ],
+  "pt_grpo": [
+   "data/processed/pt/train_grpo.jsonl"
+  ],
+  "n2_hn": [
+   "data/processed/pt/n2/train_hn.jsonl"
+  ],
+  "n2_ctrl": [
+   "data/processed/pt/n2/train_ctrl.jsonl"
+  ],
+  "n2_cur": [
+   "data/processed/pt/n2/train_hn_cur.jsonl"
+  ],
+  "n2_grpo_pool": [
+   "data/processed/pt/n2/grpo_pool_hn.jsonl"
+  ],
+  "n9_train": [
+   "data/processed/pt/n9/train.jsonl"
+  ],
+  "baseline_train": [
+   "data/processed/paper1/bench/train.jsonl"
+  ]
+ },
+ "pairs": {
+  "baseline_confirm|pt_sft": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 71,
+    "tfidf_80": 40
+   },
+   "requests_with_any_overlap": 83,
+   "tool_items": 4002,
+   "gold_is_training_gold": 1393,
+   "gold_in_training_candidates": 1571,
+   "overlapping_request_pids_sample": [
+    "p000677",
+    "p001738",
+    "p001776",
+    "p003994",
+    "p004465"
+   ]
+  },
+  "pt_test|pt_sft": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 39,
+    "tfidf_80": 26
+   },
+   "requests_with_any_overlap": 51,
+   "tool_items": 1714,
+   "gold_is_training_gold": 618,
+   "gold_in_training_candidates": 723,
+   "overlapping_request_pids_sample": [
+    "p000578",
+    "p001108",
+    "p001141",
+    "p001338",
+    "p003656"
+   ]
+  },
+  "pt_confirm_r1|pt_sft": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 31,
+    "tfidf_80": 21
+   },
+   "requests_with_any_overlap": 42,
+   "tool_items": 1244,
+   "gold_is_training_gold": 487,
+   "gold_in_training_candidates": 553,
+   "overlapping_request_pids_sample": [
+    "p000116",
+    "p001920",
+    "p014061",
+    "p014785",
+    "p016988"
+   ]
+  },
+  "pt_f_scale|pt_sft": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 5,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 5,
+   "tool_items": 1050,
+   "gold_is_training_gold": 480,
+   "gold_in_training_candidates": 525,
+   "overlapping_request_pids_sample": [
+    "p032357",
+    "p040657",
+    "p040919",
+    "p059888",
+    "p064741"
+   ]
+  },
+  "n2_eval|pt_sft": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 13,
+    "tfidf_80": 8
+   },
+   "requests_with_any_overlap": 17,
+   "tool_items": 2250,
+   "gold_is_training_gold": 1360,
+   "gold_in_training_candidates": 1500,
+   "overlapping_request_pids_sample": [
+    "p005110",
+    "p009016",
+    "p014653",
+    "p014810",
+    "p017498"
+   ]
+  },
+  "n9_diag|pt_sft": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 4755,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|pt_sft": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 1,
+   "tool_items": 1525,
+   "gold_is_training_gold": 650,
+   "gold_in_training_candidates": 690,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|pt_grpo": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 23,
+    "tfidf_80": 13
+   },
+   "requests_with_any_overlap": 33,
+   "tool_items": 4002,
+   "gold_is_training_gold": 1098,
+   "gold_in_training_candidates": 1571,
+   "overlapping_request_pids_sample": [
+    "p000630",
+    "p005782",
+    "p007204",
+    "p009737",
+    "p012160"
+   ]
+  },
+  "pt_test|pt_grpo": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 14,
+    "tfidf_80": 13
+   },
+   "requests_with_any_overlap": 20,
+   "tool_items": 1714,
+   "gold_is_training_gold": 481,
+   "gold_in_training_candidates": 723,
+   "overlapping_request_pids_sample": [
+    "p000097",
+    "p006233",
+    "p007046",
+    "p008095",
+    "p011094"
+   ]
+  },
+  "pt_confirm_r1|pt_grpo": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 17,
+    "tfidf_80": 12
+   },
+   "requests_with_any_overlap": 22,
+   "tool_items": 1244,
+   "gold_is_training_gold": 372,
+   "gold_in_training_candidates": 553,
+   "overlapping_request_pids_sample": [
+    "p003104",
+    "p003371",
+    "p005452",
+    "p011727",
+    "p016336"
+   ]
+  },
+  "pt_f_scale|pt_grpo": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 2,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 3,
+   "tool_items": 1050,
+   "gold_is_training_gold": 395,
+   "gold_in_training_candidates": 525,
+   "overlapping_request_pids_sample": [
+    "p034181",
+    "p042668",
+    "p044033"
+   ]
+  },
+  "n2_eval|pt_grpo": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 11,
+    "tfidf_80": 4
+   },
+   "requests_with_any_overlap": 11,
+   "tool_items": 2250,
+   "gold_is_training_gold": 1095,
+   "gold_in_training_candidates": 1500,
+   "overlapping_request_pids_sample": [
+    "p002778",
+    "p014121",
+    "p022133",
+    "p030203",
+    "p034298"
+   ]
+  },
+  "n9_diag|pt_grpo": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 3765,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|pt_grpo": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 1525,
+   "gold_is_training_gold": 425,
+   "gold_in_training_candidates": 690,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|n2_hn": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 45,
+    "tfidf_80": 22
+   },
+   "requests_with_any_overlap": 51,
+   "tool_items": 4002,
+   "gold_is_training_gold": 1005,
+   "gold_in_training_candidates": 1259,
+   "overlapping_request_pids_sample": [
+    "p000677",
+    "p001738",
+    "p001776",
+    "p005782",
+    "p006286"
+   ]
+  },
+  "pt_test|n2_hn": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 15,
+    "tfidf_80": 15
+   },
+   "requests_with_any_overlap": 25,
+   "tool_items": 1714,
+   "gold_is_training_gold": 431,
+   "gold_in_training_candidates": 571,
+   "overlapping_request_pids_sample": [
+    "p001108",
+    "p001338",
+    "p003656",
+    "p004448",
+    "p006233"
+   ]
+  },
+  "pt_confirm_r1|n2_hn": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 21,
+    "tfidf_80": 14
+   },
+   "requests_with_any_overlap": 29,
+   "tool_items": 1244,
+   "gold_is_training_gold": 369,
+   "gold_in_training_candidates": 458,
+   "overlapping_request_pids_sample": [
+    "p000116",
+    "p001920",
+    "p014061",
+    "p016988",
+    "p017802"
+   ]
+  },
+  "pt_f_scale|n2_hn": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 3,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 3,
+   "tool_items": 1050,
+   "gold_is_training_gold": 365,
+   "gold_in_training_candidates": 440,
+   "overlapping_request_pids_sample": [
+    "p040657",
+    "p059888",
+    "p064741"
+   ]
+  },
+  "n2_eval|n2_hn": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 8,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 9,
+   "tool_items": 2250,
+   "gold_is_training_gold": 625,
+   "gold_in_training_candidates": 750,
+   "overlapping_request_pids_sample": [
+    "p014653",
+    "p017498",
+    "p018496",
+    "p022441",
+    "p037885"
+   ]
+  },
+  "n9_diag|n2_hn": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 4230,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|n2_hn": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 1,
+   "tool_items": 1525,
+   "gold_is_training_gold": 430,
+   "gold_in_training_candidates": 535,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|n2_ctrl": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 45,
+    "tfidf_80": 22
+   },
+   "requests_with_any_overlap": 51,
+   "tool_items": 4002,
+   "gold_is_training_gold": 1005,
+   "gold_in_training_candidates": 1259,
+   "overlapping_request_pids_sample": [
+    "p000677",
+    "p001738",
+    "p001776",
+    "p005782",
+    "p006286"
+   ]
+  },
+  "pt_test|n2_ctrl": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 15,
+    "tfidf_80": 15
+   },
+   "requests_with_any_overlap": 25,
+   "tool_items": 1714,
+   "gold_is_training_gold": 431,
+   "gold_in_training_candidates": 571,
+   "overlapping_request_pids_sample": [
+    "p001108",
+    "p001338",
+    "p003656",
+    "p004448",
+    "p006233"
+   ]
+  },
+  "pt_confirm_r1|n2_ctrl": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 21,
+    "tfidf_80": 14
+   },
+   "requests_with_any_overlap": 29,
+   "tool_items": 1244,
+   "gold_is_training_gold": 369,
+   "gold_in_training_candidates": 458,
+   "overlapping_request_pids_sample": [
+    "p000116",
+    "p001920",
+    "p014061",
+    "p016988",
+    "p017802"
+   ]
+  },
+  "pt_f_scale|n2_ctrl": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 3,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 3,
+   "tool_items": 1050,
+   "gold_is_training_gold": 365,
+   "gold_in_training_candidates": 440,
+   "overlapping_request_pids_sample": [
+    "p040657",
+    "p059888",
+    "p064741"
+   ]
+  },
+  "n2_eval|n2_ctrl": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 8,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 9,
+   "tool_items": 2250,
+   "gold_is_training_gold": 625,
+   "gold_in_training_candidates": 750,
+   "overlapping_request_pids_sample": [
+    "p014653",
+    "p017498",
+    "p018496",
+    "p022441",
+    "p037885"
+   ]
+  },
+  "n9_diag|n2_ctrl": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 4230,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|n2_ctrl": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 1,
+   "tool_items": 1525,
+   "gold_is_training_gold": 430,
+   "gold_in_training_candidates": 535,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|n2_cur": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 45,
+    "tfidf_80": 22
+   },
+   "requests_with_any_overlap": 51,
+   "tool_items": 4002,
+   "gold_is_training_gold": 1005,
+   "gold_in_training_candidates": 1259,
+   "overlapping_request_pids_sample": [
+    "p000677",
+    "p001738",
+    "p001776",
+    "p005782",
+    "p006286"
+   ]
+  },
+  "pt_test|n2_cur": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 15,
+    "tfidf_80": 15
+   },
+   "requests_with_any_overlap": 25,
+   "tool_items": 1714,
+   "gold_is_training_gold": 431,
+   "gold_in_training_candidates": 571,
+   "overlapping_request_pids_sample": [
+    "p001108",
+    "p001338",
+    "p003656",
+    "p004448",
+    "p006233"
+   ]
+  },
+  "pt_confirm_r1|n2_cur": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 21,
+    "tfidf_80": 14
+   },
+   "requests_with_any_overlap": 29,
+   "tool_items": 1244,
+   "gold_is_training_gold": 369,
+   "gold_in_training_candidates": 458,
+   "overlapping_request_pids_sample": [
+    "p000116",
+    "p001920",
+    "p014061",
+    "p016988",
+    "p017802"
+   ]
+  },
+  "pt_f_scale|n2_cur": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 3,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 3,
+   "tool_items": 1050,
+   "gold_is_training_gold": 365,
+   "gold_in_training_candidates": 440,
+   "overlapping_request_pids_sample": [
+    "p040657",
+    "p059888",
+    "p064741"
+   ]
+  },
+  "n2_eval|n2_cur": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 8,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 9,
+   "tool_items": 2250,
+   "gold_is_training_gold": 625,
+   "gold_in_training_candidates": 750,
+   "overlapping_request_pids_sample": [
+    "p014653",
+    "p017498",
+    "p018496",
+    "p022441",
+    "p037885"
+   ]
+  },
+  "n9_diag|n2_cur": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 4230,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|n2_cur": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 1,
+   "tool_items": 1525,
+   "gold_is_training_gold": 430,
+   "gold_in_training_candidates": 535,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|n2_grpo_pool": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 9,
+    "tfidf_80": 3
+   },
+   "requests_with_any_overlap": 10,
+   "tool_items": 4002,
+   "gold_is_training_gold": 655,
+   "gold_in_training_candidates": 1259,
+   "overlapping_request_pids_sample": [
+    "p009737",
+    "p012160",
+    "p033899",
+    "p034181",
+    "p035474"
+   ]
+  },
+  "pt_test|n2_grpo_pool": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 7,
+    "tfidf_80": 6
+   },
+   "requests_with_any_overlap": 10,
+   "tool_items": 1714,
+   "gold_is_training_gold": 258,
+   "gold_in_training_candidates": 571,
+   "overlapping_request_pids_sample": [
+    "p000097",
+    "p007046",
+    "p008095",
+    "p020479",
+    "p024711"
+   ]
+  },
+  "pt_confirm_r1|n2_grpo_pool": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 7,
+    "tfidf_80": 5
+   },
+   "requests_with_any_overlap": 10,
+   "tool_items": 1244,
+   "gold_is_training_gold": 230,
+   "gold_in_training_candidates": 458,
+   "overlapping_request_pids_sample": [
+    "p003371",
+    "p016336",
+    "p038009",
+    "p041108",
+    "p041753"
+   ]
+  },
+  "pt_f_scale|n2_grpo_pool": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 1,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 2,
+   "tool_items": 1050,
+   "gold_is_training_gold": 250,
+   "gold_in_training_candidates": 440,
+   "overlapping_request_pids_sample": [
+    "p034181",
+    "p042668"
+   ]
+  },
+  "n2_eval|n2_grpo_pool": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 4,
+    "tfidf_80": 3
+   },
+   "requests_with_any_overlap": 5,
+   "tool_items": 2250,
+   "gold_is_training_gold": 440,
+   "gold_in_training_candidates": 750,
+   "overlapping_request_pids_sample": [
+    "p002778",
+    "p014121",
+    "p038406",
+    "p044503",
+    "p076511"
+   ]
+  },
+  "n9_diag|n2_grpo_pool": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 2595,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|n2_grpo_pool": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 1525,
+   "gold_is_training_gold": 285,
+   "gold_in_training_candidates": 535,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|n9_train": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 42,
+    "tfidf_80": 22
+   },
+   "requests_with_any_overlap": 50,
+   "tool_items": 4002,
+   "gold_is_training_gold": 997,
+   "gold_in_training_candidates": 1259,
+   "overlapping_request_pids_sample": [
+    "p001738",
+    "p001776",
+    "p005444",
+    "p006286",
+    "p006877"
+   ]
+  },
+  "pt_test|n9_train": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 19,
+    "tfidf_80": 17
+   },
+   "requests_with_any_overlap": 28,
+   "tool_items": 1714,
+   "gold_is_training_gold": 435,
+   "gold_in_training_candidates": 571,
+   "overlapping_request_pids_sample": [
+    "p000578",
+    "p001108",
+    "p001338",
+    "p003656",
+    "p004448"
+   ]
+  },
+  "pt_confirm_r1|n9_train": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 20,
+    "tfidf_80": 11
+   },
+   "requests_with_any_overlap": 26,
+   "tool_items": 1244,
+   "gold_is_training_gold": 359,
+   "gold_in_training_candidates": 458,
+   "overlapping_request_pids_sample": [
+    "p000116",
+    "p001920",
+    "p003104",
+    "p014061",
+    "p014785"
+   ]
+  },
+  "pt_f_scale|n9_train": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 2,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 3,
+   "tool_items": 1050,
+   "gold_is_training_gold": 360,
+   "gold_in_training_candidates": 440,
+   "overlapping_request_pids_sample": [
+    "p040657",
+    "p042668",
+    "p064741"
+   ]
+  },
+  "n2_eval|n9_train": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 11,
+    "tfidf_80": 4
+   },
+   "requests_with_any_overlap": 13,
+   "tool_items": 2250,
+   "gold_is_training_gold": 620,
+   "gold_in_training_candidates": 750,
+   "overlapping_request_pids_sample": [
+    "p002778",
+    "p014653",
+    "p017498",
+    "p018496",
+    "p019983"
+   ]
+  },
+  "n9_diag|n9_train": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 4080,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|n9_train": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 1525,
+   "gold_is_training_gold": 430,
+   "gold_in_training_candidates": 535,
+   "overlapping_request_pids_sample": null
+  },
+  "baseline_confirm|baseline_train": {
+   "requests": 4400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 68,
+    "tfidf_80": 47
+   },
+   "requests_with_any_overlap": 90,
+   "tool_items": 4002,
+   "gold_is_training_gold": 1413,
+   "gold_in_training_candidates": 1571,
+   "overlapping_request_pids_sample": [
+    "p000630",
+    "p001384",
+    "p002353",
+    "p003694",
+    "p004876"
+   ]
+  },
+  "pt_test|baseline_train": {
+   "requests": 2400,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 4,
+    "trigram_j50": 48,
+    "tfidf_80": 36
+   },
+   "requests_with_any_overlap": 62,
+   "tool_items": 1714,
+   "gold_is_training_gold": 630,
+   "gold_in_training_candidates": 723,
+   "overlapping_request_pids_sample": [
+    "p000097",
+    "p000578",
+    "p001108",
+    "p001141",
+    "p001338"
+   ]
+  },
+  "pt_confirm_r1|baseline_train": {
+   "requests": 1688,
+   "request_overlap": {
+    "pid": 194,
+    "exact_normalised": 194,
+    "template": 201,
+    "trigram_j50": 227,
+    "tfidf_80": 227
+   },
+   "requests_with_any_overlap": 244,
+   "tool_items": 1244,
+   "gold_is_training_gold": 511,
+   "gold_in_training_candidates": 553,
+   "overlapping_request_pids_sample": [
+    "p000116",
+    "p000661",
+    "p001773",
+    "p001842",
+    "p001888"
+   ]
+  },
+  "pt_f_scale|baseline_train": {
+   "requests": 300,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 6,
+    "tfidf_80": 2
+   },
+   "requests_with_any_overlap": 7,
+   "tool_items": 1050,
+   "gold_is_training_gold": 475,
+   "gold_in_training_candidates": 525,
+   "overlapping_request_pids_sample": [
+    "p032357",
+    "p034181",
+    "p040657",
+    "p040919",
+    "p044033"
+   ]
+  },
+  "n2_eval|baseline_train": {
+   "requests": 600,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 20,
+    "tfidf_80": 10
+   },
+   "requests_with_any_overlap": 22,
+   "tool_items": 2250,
+   "gold_is_training_gold": 1395,
+   "gold_in_training_candidates": 1500,
+   "overlapping_request_pids_sample": [
+    "p002778",
+    "p005110",
+    "p007527",
+    "p014121",
+    "p017498"
+   ]
+  },
+  "n9_diag|baseline_train": {
+   "requests": 396,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0
+   },
+   "requests_with_any_overlap": 0,
+   "tool_items": 5940,
+   "gold_is_training_gold": 5100,
+   "gold_in_training_candidates": 5940,
+   "overlapping_request_pids_sample": null
+  },
+  "confirm2|baseline_train": {
+   "requests": 610,
+   "request_overlap": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 1
+   },
+   "requests_with_any_overlap": 1,
+   "tool_items": 1525,
+   "gold_is_training_gold": 640,
+   "gold_in_training_candidates": 690,
+   "overlapping_request_pids_sample": null
+  }
+ }
+}

@@ -1,0 +1,612 @@
+{
+ "decision": "D-093",
+ "models": [
+  {
+   "id": "bm25",
+   "family": "traditional",
+   "display": "BM25 lexical routing",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [],
+   "seed": null,
+   "served_aliases": [
+    "bm25"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-B CPU router; dev-tuned NO_CALL threshold",
+   "training_files": []
+  },
+  {
+   "id": "bge_m3",
+   "family": "traditional",
+   "display": "bge-m3 embedding routing",
+   "checkpoint": null,
+   "base": "BAAI/bge-m3",
+   "training_sets": [],
+   "seed": null,
+   "served_aliases": [
+    "embedding"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-B CPU router; dev-tuned threshold",
+   "training_files": []
+  },
+  {
+   "id": "supervised_lr_emb",
+   "family": "traditional",
+   "display": "Supervised LR on lexical + embedding features (hybrid)",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [
+    "baseline_train"
+   ],
+   "seed": null,
+   "served_aliases": [
+    "supervised_lr_emb"
+   ],
+   "sha256": null,
+   "availability": "available (CPU; P1-B implementation)",
+   "notes": "P1-B; trained on the Baseline train split",
+   "training_files": [
+    "data/processed/paper1/bench/train.jsonl"
+   ]
+  },
+  {
+   "id": "p1e_hybrid",
+   "family": "hybrid",
+   "display": "P1-E hybrid: BM25 retrieval, confidence gate, LLM fallback",
+   "checkpoint": null,
+   "base": null,
+   "training_sets": [],
+   "seed": null,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "derivable after its components (BM25, 1.5B / 7B fallback) exist on the benchmark",
+   "notes": "P1-E4, D-070 (reports/P1E_hybrid_routing.md); needs BM25 + 1.5B/7B fallback outputs on the same items",
+   "training_files": []
+  },
+  {
+   "id": "qwen15_base",
+   "family": "base",
+   "display": "Qwen2.5-1.5B-Instruct (base)",
+   "checkpoint": "base",
+   "base": "Qwen/Qwen2.5-1.5B-Instruct@989aa79",
+   "training_sets": [],
+   "seed": null,
+   "served_aliases": [
+    "base",
+    "fbase",
+    "n3sft",
+    "n7sft"
+   ],
+   "sha256": null,
+   "availability": "available (pinned hub revision / shared service)",
+   "notes": "aliases n3sft / n7sft / fbase are the base model served under a phase name",
+   "training_files": []
+  },
+  {
+   "id": "qwen7b_base",
+   "family": "base",
+   "display": "Qwen2.5-7B-Instruct (shared service)",
+   "checkpoint": "shared vLLM :8000",
+   "base": "Qwen/Qwen2.5-7B-Instruct",
+   "training_sets": [],
+   "seed": null,
+   "served_aliases": [
+    "Qwen2.5-7B-Instruct"
+   ],
+   "sha256": null,
+   "availability": "available (pinned hub revision / shared service)",
+   "notes": "the shared 7B service; inference needs no downtime but uses the shared server",
+   "training_files": []
+  },
+  {
+   "id": "sft_orig",
+   "family": "post-trained",
+   "display": "Original SFT (seed 42)",
+   "checkpoint": "ckpt/pt/sft/selected",
+   "base": "base",
+   "training_sets": [
+    "pt_sft"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "sftsel",
+    "sftconv",
+    "sft42",
+    "sft500"
+   ],
+   "sha256": "11ff784a2bc15a9320d8d63540dc9d2ff9889ff2f377c094cd57a8bbe4898c89",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-076",
+   "training_files": [
+    "data/processed/pt/train_sft.jsonl"
+   ]
+  },
+  {
+   "id": "sft_orig_s43",
+   "family": "post-trained",
+   "display": "Original SFT seed 43",
+   "checkpoint": "ckpt/pt/r/sft_s43/trainer/checkpoint-500",
+   "base": "base",
+   "training_sets": [
+    "pt_sft"
+   ],
+   "seed": 43,
+   "served_aliases": [
+    "s43_500",
+    "sft43"
+   ],
+   "sha256": "161ce7eb5358254ba51a8745e81817d32def673fafae6573031f0373df07d28b",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-079",
+   "training_files": [
+    "data/processed/pt/train_sft.jsonl"
+   ]
+  },
+  {
+   "id": "sft_orig_s44",
+   "family": "post-trained",
+   "display": "Original SFT seed 44",
+   "checkpoint": "ckpt/pt/r/sft_s44/trainer/checkpoint-500",
+   "base": "base",
+   "training_sets": [
+    "pt_sft"
+   ],
+   "seed": 44,
+   "served_aliases": [
+    "s44_500",
+    "sft44"
+   ],
+   "sha256": "480492421ebcacadc6b803a91e345b099a7e732135381ca8d313bf3fd4b05660",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-079",
+   "training_files": [
+    "data/processed/pt/train_sft.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_orig",
+   "family": "post-trained",
+   "display": "Original GRPO from base (C, step 150)",
+   "checkpoint": "ckpt/pt/grpoC/step150",
+   "base": "base",
+   "training_sets": [
+    "pt_grpo"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "gC150",
+    "grpoconv",
+    "g42"
+   ],
+   "sha256": "0f0b0a6b374bf43f23ab24c29ea4428192ada32708d7f1e1e182ac1cc8dbebca",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-076",
+   "training_files": [
+    "data/processed/pt/train_grpo.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_orig_s43",
+   "family": "post-trained",
+   "display": "Original GRPO seed 43 (step 150)",
+   "checkpoint": "ckpt/pt/r/grpoC_s43/step150",
+   "base": "base",
+   "training_sets": [
+    "pt_grpo"
+   ],
+   "seed": 43,
+   "served_aliases": [
+    "g43_150",
+    "g43"
+   ],
+   "sha256": "66f739b33061e0fd4ff586099066ad851392908f35ad203ff104c327378b15f4",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-079",
+   "training_files": [
+    "data/processed/pt/train_grpo.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_orig_s44",
+   "family": "post-trained",
+   "display": "Original GRPO seed 44 (step 150)",
+   "checkpoint": "ckpt/pt/r/grpoC_s44/step150",
+   "base": "base",
+   "training_sets": [
+    "pt_grpo"
+   ],
+   "seed": 44,
+   "served_aliases": [
+    "g44_150",
+    "g44"
+   ],
+   "sha256": "b74bad880b5f883eb0b261bbabbaa644adc62329140b375bbb098181ae4ea11f",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-079",
+   "training_files": [
+    "data/processed/pt/train_grpo.jsonl"
+   ]
+  },
+  {
+   "id": "sft_then_grpo",
+   "family": "post-trained",
+   "display": "SFT -> GRPO (D, step 50)",
+   "checkpoint": "ckpt/pt/grpoD/step050",
+   "base": "ckpt/pt/sft_sel_merged",
+   "training_sets": [
+    "pt_sft",
+    "pt_grpo"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "gD050"
+   ],
+   "sha256": "3e7de2428e4a8a46e55d3cf1031ab4ba2728283a9b7502ee824730979a7e3f99",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-076",
+   "training_files": [
+    "data/processed/pt/train_sft.jsonl",
+    "data/processed/pt/train_grpo.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_filtered",
+   "family": "post-trained",
+   "display": "Filtered GRPO (D2, step 50)",
+   "checkpoint": "ckpt/pt/grpoD2/step050",
+   "base": "ckpt/pt/sft_sel_merged",
+   "training_sets": [
+    "pt_sft",
+    "pt_grpo"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "gD2050"
+   ],
+   "sha256": "d0fa14d0fb89411987eb1b20e280c28b19e4928c4e4f27b3cc15446d034c3de1",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-077; pool = filtered subset of train_grpo",
+   "training_files": [
+    "data/processed/pt/train_sft.jsonl",
+    "data/processed/pt/train_grpo.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_extended",
+   "family": "post-trained",
+   "display": "Extended GRPO (C, step 300)",
+   "checkpoint": "ckpt/pt/grpoC/step300",
+   "base": "base",
+   "training_sets": [
+    "pt_grpo"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "gC300"
+   ],
+   "sha256": "9da0e56c3d321d3ac07871f132bf0c0de9f6a8205bdd91f52058626add83b57a",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-077",
+   "training_files": [
+    "data/processed/pt/train_grpo.jsonl"
+   ]
+  },
+  {
+   "id": "sft_ctrl",
+   "family": "post-trained",
+   "display": "Matched-control SFT (N3)",
+   "checkpoint": "ckpt/pt/n3/ctrl/trainer/checkpoint-248",
+   "base": "base",
+   "training_sets": [
+    "n2_ctrl"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "ctrl248"
+   ],
+   "sha256": "e147b935a2607c17d44ff6e5e35b9548c3ae1fcf13c3164591c40f4cd98ed444",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-086",
+   "training_files": [
+    "data/processed/pt/n2/train_ctrl.jsonl"
+   ]
+  },
+  {
+   "id": "sft_hn",
+   "family": "post-trained",
+   "display": "Hard-negative SFT (N3)",
+   "checkpoint": "ckpt/pt/n3/hn/trainer/checkpoint-248",
+   "base": "base",
+   "training_sets": [
+    "n2_hn"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "hn248"
+   ],
+   "sha256": "ac1bb4e35b4838d4e1f1ebbdc13207d1e2e9235290d12a6f041a5c8a555243b0",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-086",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl"
+   ]
+  },
+  {
+   "id": "sft_hn_merged",
+   "family": "post-trained",
+   "display": "Hard-negative SFT, merged (GRPO start)",
+   "checkpoint": "ckpt/pt/n3/hn_merged",
+   "base": "base",
+   "training_sets": [
+    "n2_hn"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "n4grpo",
+    "n7grpo"
+   ],
+   "sha256": "65a013ebd61d09479e471935f92fc0a2a6e608146b475c24e2b857edba0679a9",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "merged copy of hn248; numerically ~ S-HN",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl"
+   ]
+  },
+  {
+   "id": "sft_cur",
+   "family": "post-trained",
+   "display": "Curriculum SFT (N3)",
+   "checkpoint": "ckpt/pt/n3/cur/trainer/checkpoint-186",
+   "base": "base",
+   "training_sets": [
+    "n2_cur"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "cur186"
+   ],
+   "sha256": "eb3c86111a8055f33ce2965a16ba3a4bb9ddf8f31d950e15f9fcefa02f23bfea",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-086",
+   "training_files": [
+    "data/processed/pt/n2/train_hn_cur.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_uni",
+   "family": "post-trained",
+   "display": "Uniform GRPO (N4, step 25)",
+   "checkpoint": "ckpt/pt/n4g/uni/step025",
+   "base": "ckpt/pt/n3/hn_merged",
+   "training_sets": [
+    "n2_hn",
+    "n2_grpo_pool"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "uni025"
+   ],
+   "sha256": "29cd0b94cb8b2e37eb6a81976adb18826f111835ccdcd572e4ca16c993e750b3",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-087",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl",
+    "data/processed/pt/n2/grpo_pool_hn.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_dyn",
+   "family": "post-trained",
+   "display": "Dynamic-sampling GRPO (N4, step 50)",
+   "checkpoint": "ckpt/pt/n4g/dyn/step050",
+   "base": "ckpt/pt/n3/hn_merged",
+   "training_sets": [
+    "n2_hn",
+    "n2_grpo_pool"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "dyn050"
+   ],
+   "sha256": "a4ed882328c62109f7efd411e82713fedb876f32d5797360d425de836192a2e6",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-087",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl",
+    "data/processed/pt/n2/grpo_pool_hn.jsonl"
+   ]
+  },
+  {
+   "id": "grpo_anc",
+   "family": "post-trained",
+   "display": "Label-anchoring GRPO (N4, step 25)",
+   "checkpoint": "ckpt/pt/n4g/anchor/step025",
+   "base": "ckpt/pt/n3/hn_merged",
+   "training_sets": [
+    "n2_hn",
+    "n2_grpo_pool"
+   ],
+   "seed": 42,
+   "served_aliases": [
+    "anc025"
+   ],
+   "sha256": "39b99875fc20f4bb24782d8d1671332494de253d0c845f52f148cac206794903",
+   "availability": "recorded on gpu-node-1 (sha256 logged when served; not re-verified)",
+   "notes": "D-087",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl",
+    "data/processed/pt/n2/grpo_pool_hn.jsonl"
+   ]
+  },
+  {
+   "id": "cal_sft_orig",
+   "family": "calibrated",
+   "display": "Calibrated original SFT (dev threshold on S1)",
+   "checkpoint": "= sft_orig",
+   "base": "base",
+   "training_sets": [
+    "pt_sft"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "derived from component predictions",
+   "notes": "derived on CPU from joint rows; threshold fit on N2 dev only",
+   "training_files": [
+    "data/processed/pt/train_sft.jsonl"
+   ]
+  },
+  {
+   "id": "cal_sft_hn",
+   "family": "calibrated",
+   "display": "Calibrated hard-negative SFT (dev threshold on S1)",
+   "checkpoint": "= sft_hn",
+   "base": "base",
+   "training_sets": [
+    "n2_hn"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "derived from component predictions",
+   "notes": "derived on CPU from joint rows; threshold fit on N2 dev only",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl"
+   ]
+  },
+  {
+   "id": "router_hn_anc",
+   "family": "combined",
+   "display": "Combined router: S-HN detector + G-anchor chooser (N7-B R3 pair)",
+   "checkpoint": "= sft_hn + grpo_anc",
+   "base": null,
+   "training_sets": [
+    "n2_hn",
+    "n2_grpo_pool"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "derived from component predictions",
+   "notes": "D-090 frozen pair; ~2x inference",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl",
+    "data/processed/pt/n2/grpo_pool_hn.jsonl"
+   ]
+  },
+  {
+   "id": "router_hn_sftorig",
+   "family": "combined",
+   "display": "Combined router: S-HN detector + original-SFT chooser",
+   "checkpoint": "= sft_hn + sft_orig",
+   "base": null,
+   "training_sets": [
+    "n2_hn",
+    "pt_sft"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "derived from component predictions",
+   "notes": "D-090 user-primary pair; ~2x inference",
+   "training_files": [
+    "data/processed/pt/n2/train_hn.jsonl",
+    "data/processed/pt/train_sft.jsonl"
+   ]
+  },
+  {
+   "id": "kimi_k31",
+   "family": "frontier",
+   "display": "Kimi K3.1 (Bedrock, us.moonshotai.kimi-k3.1)",
+   "checkpoint": "API",
+   "base": null,
+   "training_sets": [
+    "unknown (frontier pre-training)"
+   ],
+   "seed": null,
+   "served_aliases": [
+    "kimi"
+   ],
+   "sha256": null,
+   "availability": "API (paid; new calls need approval)",
+   "notes": "existing paid runs only",
+   "training_files": []
+  },
+  {
+   "id": "n9_e1",
+   "family": "n9",
+   "display": "E1 matched-data SFT",
+   "checkpoint": null,
+   "base": "base",
+   "training_sets": [
+    "n9_train"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "NOT TRAINED",
+   "notes": "NOT TRAINED (D-092 prepared; paused)",
+   "training_files": [
+    "data/processed/pt/n9/train.jsonl"
+   ]
+  },
+  {
+   "id": "n9_e1w",
+   "family": "n9",
+   "display": "E1w name-weighted SFT",
+   "checkpoint": null,
+   "base": "base",
+   "training_sets": [
+    "n9_train"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "NOT TRAINED",
+   "notes": "NOT TRAINED",
+   "training_files": [
+    "data/processed/pt/n9/train.jsonl"
+   ]
+  },
+  {
+   "id": "n9_e2",
+   "family": "n9",
+   "display": "E2 SFT + InfoNCE over mined near-duplicates",
+   "checkpoint": null,
+   "base": "base",
+   "training_sets": [
+    "n9_train"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "NOT TRAINED",
+   "notes": "NOT TRAINED",
+   "training_files": [
+    "data/processed/pt/n9/train.jsonl"
+   ]
+  },
+  {
+   "id": "n9_e3",
+   "family": "n9",
+   "display": "E3 SFT + listwise (tau 0.5)",
+   "checkpoint": null,
+   "base": "base",
+   "training_sets": [
+    "n9_train"
+   ],
+   "seed": 42,
+   "served_aliases": [],
+   "sha256": null,
+   "availability": "NOT TRAINED",
+   "notes": "NOT TRAINED",
+   "training_files": [
+    "data/processed/pt/n9/train.jsonl"
+   ]
+  }
+ ]
+}

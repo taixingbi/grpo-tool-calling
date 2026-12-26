@@ -1,0 +1,2641 @@
+{
+ "decision": "D-093",
+ "primary_items": 2840,
+ "primary_tool_items": 2105,
+ "coverage": {
+  "primary_utrb_v1": {
+   "bm25": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2840,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 2105,
+     "needed": 2105
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2105
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2840
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2105
+    }
+   }
+  },
+  "pt_test|R_name": {
+   "bm25": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 1714,
+     "needed": 1714
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 2400,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1714
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 2400
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1714
+    }
+   }
+  },
+  "pt_confirm_r1|R_name": {
+   "bm25": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "MISSING (CPU-runnable)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "COMPLETE",
+     "items": 1244,
+     "needed": 1244
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 300,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1688,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1244
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1688
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1244
+    }
+   }
+  },
+  "pt_f_scale|R_name": {
+   "bm25": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 1500,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1050
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1500
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 1050
+    }
+   }
+  },
+  "baseline_confirm|R_name": {
+   "bm25": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 1500,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   }
+  },
+  "baseline_confirm|P1-B zero": {
+   "bm25": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "PARTIALLY COMPLETE",
+     "items": 413,
+     "needed": 4002
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   }
+  },
+  "baseline_confirm|P1-B": {
+   "bm25": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "bge_m3": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "supervised_lr_emb": {
+    "joint": {
+     "status": "COMPLETE",
+     "items": 5600,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, argmax score)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "p1e_hybrid": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "qwen15_base": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "qwen7b_base": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig_s43": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_orig_s44": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig_s43": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_orig_s44": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_then_grpo": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_filtered": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_extended": {
+    "joint": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "MISSING",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_ctrl": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_hn": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_hn_merged": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "sft_cur": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_uni": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_dyn": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "grpo_anc": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "cal_sft_orig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "cal_sft_hn": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "router_hn_anc": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "router_hn_sftorig": {
+    "joint": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "DERIVABLE (CPU, from components)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "kimi_k31": {
+    "joint": {
+     "status": "INCOMPATIBLE PROTOCOL",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "INCOMPATIBLE PROTOCOL (no constrained decoding via Bedrock)",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e1": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e1w": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e2": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   },
+   "n9_e3": {
+    "joint": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 5600
+    },
+    "forced": {
+     "status": "NOT TRAINED",
+     "items": 0,
+     "needed": 4002
+    }
+   }
+  }
+ },
+ "prediction_files": 389,
+ "files_by_dataset": {
+  "baseline_dev": 17,
+  "baseline_confirm": 47,
+  "pt_f_scale": 40,
+  "pt_f_latency": 40,
+  "n2_final_scale_k50_100": 40,
+  "pt_f_perturb": 5,
+  "pt_f_scale_position": 5,
+  "n2_dev": 48,
+  "n2_eval": 19,
+  "pt_confirm_r1": 27,
+  "n2_final_confirm_hard": 27,
+  "pt_dev": 44,
+  "pt_test": 30
+ }
+}

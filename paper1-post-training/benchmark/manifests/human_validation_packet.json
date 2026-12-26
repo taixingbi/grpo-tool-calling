@@ -1,0 +1,16 @@
+{
+ "decision": "D-093",
+ "status": "DEFERRED: not annotated (no human annotation in this phase)",
+ "items": 180,
+ "strata": {
+  "n9_diag:mid:flag": 30,
+  "n9_diag:mid:clean": 30,
+  "n9_diag:high:flag": 30,
+  "n9_diag:high:clean": 30,
+  "utrb_v1:high:flag": 30,
+  "utrb_v1:high:clean": 30
+ },
+ "file": "data/processed/pt/utrb/human_validation_packet.jsonl (gitignored)",
+ "sha256": "65f363a5d3eaa8988040cc7107b5b945e3a1c7cac7a45d537a5662108c154891",
+ "use_rule": "answers may only define registered exclusion lists before a freeze; never for training, tuning or selection; the packet contains no model predictions"
+}
