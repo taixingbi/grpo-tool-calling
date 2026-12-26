@@ -1,0 +1,46 @@
+{
+ "decision": "D-092",
+ "max_len": 3584,
+ "files": {
+  "n9_train.inputs.jsonl.gz": {
+   "rows": 4000,
+   "sha256": "e2ec25baac7bb6c2580d28e814d7a2bed5e5ff49d08f25e8a20a04f76b7ce3ba",
+   "tokens_pack_gold": 2678369,
+   "tokens_pack_negs": 2748112,
+   "tokens_pack_all": 2943253,
+   "max_pack_gold": 2361,
+   "max_pack_negs": 2361,
+   "max_pack_all": 2728,
+   "mean_cand_tokens": 4.34,
+   "max_pack_all_by_k": {
+    "5": 357,
+    "10": 493,
+    "20": 1117,
+    "50": 1493,
+    "100": 2728
+   }
+  },
+  "n9_val.inputs.jsonl.gz": {
+   "rows": 128,
+   "sha256": "e417c745dac1642844e66e3323c41370adf77ae3f6cc105544151ebe0f862c91",
+   "tokens_pack_gold": 163115,
+   "tokens_pack_negs": 167520,
+   "tokens_pack_all": 195725,
+   "max_pack_gold": 2217,
+   "max_pack_negs": 2258,
+   "max_pack_all": 2673,
+   "mean_cand_tokens": 4.37,
+   "max_pack_all_by_k": {
+    "20": 731,
+    "50": 1417,
+    "100": 2673
+   }
+  }
+ },
+ "nocall_rows_token_identical_to_n2": 1713,
+ "relative_forward_tokens": {
+  "gold (E1, E1w)": 1.0,
+  "negs (E2)": 1.026,
+  "all (E3)": 1.099
+ }
+}

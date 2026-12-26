@@ -1,0 +1,26 @@
+# Paper 1 / N9 (D-092): E2 SFT + InfoNCE over gold + <= 8 mined functional near-duplicate negatives.
+# Shared by every N9 arm (pt_n3_sft.yaml optimisation; one epoch over the 4,000 N9 rows): only the n9 block differs.
+# Values fixed before any N9 training (no tuning in the pilot). PREPARED, NOT RUN.
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 3584
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 250
+save_steps: 62
+logging_steps: 5
+attn: sdpa
+n9: {pack: negs, aux: softmax, lam: 1.0, tau: 1.0, tool_weight: 1.0}

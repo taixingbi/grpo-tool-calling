@@ -1,0 +1,12 @@
+{
+ "decision": "D-092",
+ "note": "confirm2 requests near-duplicating an (inherited N2) training request; exclude from any future confirm2 analysis as a registered sensitivity (primary analysis: report with and without)",
+ "pairs": [
+  {
+   "n9_train_pid": "p039664",
+   "inherited_from_n2_train_hn": true,
+   "confirm2_pid": "p034485",
+   "tfidf": 0.842
+  }
+ ]
+}

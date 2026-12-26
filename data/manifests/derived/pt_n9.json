@@ -1,0 +1,158 @@
+{
+ "decision": "D-092",
+ "seed": 92001,
+ "density_counts": {
+  "5": {
+   "low": 0,
+   "mid": 1,
+   "high": 4
+  },
+  "10": {
+   "low": 0,
+   "mid": 2,
+   "high": 8
+  },
+  "20": {
+   "low": 0,
+   "mid": 4,
+   "high": 12
+  },
+  "50": {
+   "low": 0,
+   "mid": 6,
+   "high": 16
+  },
+  "100": {
+   "low": 0,
+   "mid": 8,
+   "high": 24
+  }
+ },
+ "train_density_weights": {
+  "low": 0.25,
+  "mid": 0.35,
+  "high": 0.4
+ },
+ "thresholds": {
+  "near_dup_cos": [
+   0.7,
+   0.88
+  ],
+  "unclassified_max_cos": 0.8,
+  "random_max_cos": 0.6,
+  "loss_negatives": 8
+ },
+ "independence_reference": {
+  "prior_files": {
+   "data/processed/paper1/bench/train.jsonl": 8400,
+   "data/processed/paper1/bench/dev.jsonl": 2400,
+   "data/processed/paper1/bench/confirm.jsonl": 5600,
+   "data/processed/pt/train_sft.jsonl": 8000,
+   "data/processed/pt/train_grpo.jsonl": 3000,
+   "data/processed/pt/dev.jsonl": 837,
+   "data/processed/pt/test.jsonl": 2400,
+   "data/processed/pt/confirm.jsonl": 1688,
+   "data/processed/pt/n2/train_hn.jsonl": 4000,
+   "data/processed/pt/n2/train_ctrl.jsonl": 4000,
+   "data/processed/pt/n2/grpo_pool_hn.jsonl": 1200,
+   "data/processed/pt/n2/dev.jsonl": 960,
+   "data/processed/pt/n2/eval.jsonl": 3000,
+   "data/processed/pt/n2/final_confirm_hard.jsonl": 300,
+   "data/processed/pt/n2/final_scale_k50_100.jsonl": 600,
+   "data/processed/paper1/bench_e/dev.jsonl": 1437,
+   "data/processed/paper1/bench_e/confirm.jsonl": 2908,
+   "data/processed/paper1/bench_e/xdomain_dev.jsonl": 100,
+   "data/processed/paper1/bench_e/xdomain_confirm.jsonl": 200
+  },
+  "plus": "N2 train_hn requests; N2-confirm2 pids and request texts (exclusion only)"
+ },
+ "families_reproduced": {
+  "held_out_clusters": [
+   9,
+   20,
+   23,
+   29
+  ],
+  "held_out_tools": 1084
+ },
+ "build_stats": {
+  "train_nocall_copied": 1713,
+  "train_mid_downgraded": 248,
+  "train_high_downgraded": 532,
+  "nd_excluded_equivalent": 867,
+  "nd_excluded_unclassified": 529,
+  "reject_pid_or_reserved": 2625,
+  "reject_gold_too_few_near_duplicates": 16078,
+  "reject_gold_not_seen_trainable": 16334,
+  "reject_exact_normalised": 364,
+  "reject_near_duplicate": 69,
+  "reject_template": 127,
+  "reject_gold_cap": 516,
+  "reject_tfidf": 5,
+  "fresh_requests": 496
+ },
+ "files": {
+  "train.jsonl": {
+   "n": 4000,
+   "sha256": "140d370eaf03db0931b219ed0dee58bf5df4d02d08c6eec8700d2f493f83a7e2",
+   "requests": 4000,
+   "label": {
+    "no_call": 1713,
+    "tool": 2287
+   },
+   "k": {
+    "5": 738,
+    "10": 1212,
+    "20": 985,
+    "50": 644,
+    "100": 421
+   },
+   "density": {
+    "mid": 820,
+    "high": 912,
+    "low": 555
+   },
+   "flag_ambiguous": 943
+  },
+  "dev.jsonl": {
+   "n": 900,
+   "sha256": "912eadcbd59d55245c48bd49fe8b3632cd053ab460d6f52d5714be6b2255d7c6",
+   "requests": 100,
+   "label": {
+    "tool": 900
+   },
+   "k": {
+    "20": 300,
+    "50": 300,
+    "100": 300
+   },
+   "density": {
+    "low": 300,
+    "mid": 300,
+    "high": 300
+   },
+   "flag_ambiguous": 429
+  },
+  "diag.jsonl": {
+   "n": 5940,
+   "sha256": "c43a34f8fb8c60cf3fa1fc5b0bdbfebc52fb37474f5adc28e41d595d6edf6f3f",
+   "requests": 396,
+   "label": {
+    "tool": 5940
+   },
+   "k": {
+    "5": 1188,
+    "10": 1188,
+    "20": 1188,
+    "50": 1188,
+    "100": 1188
+   },
+   "density": {
+    "low": 1980,
+    "mid": 1980,
+    "high": 1980
+   },
+   "flag_ambiguous": 2163
+  }
+ }
+}

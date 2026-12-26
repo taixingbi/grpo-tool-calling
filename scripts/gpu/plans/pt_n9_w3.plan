@@ -1,0 +1,8 @@
+# Paper 1 N9 window W3 (D-092; PREPARED, NOT APPROVED, NOT RUN): inference only, watchdog 45 min (target 30-40).
+# Phase n9sel: the selected models on the N2 eval split (greedy joint routing + forced choice: NO_CALL, unseen-tool,
+# held-out-family, call AUROC, matched call rate). Then, with vLLM stopped, teacher-forced unconstrained candidate
+# scores (pt_n9_score.py, HF, packed) on N9 diag K = 50 / 100 (low + high density) and N9-dev high density, for
+# pairwise near-duplicate discrimination. Score outputs on diag are sealed (sha256) like pt_eval's.
+# requires: scripts/gpu/serve_lora.sh paper1-post-training/eval/pt_n9_score.py data/processed/pt/n9/diag.jsonl data/processed/pt/n2/eval.jsonl
+pt_n9_serve_sel|1500|S=$(cat window/n9_sel.txt) && bash scripts/gpu/serve_lora.sh n9sel base e0=ckpt/pt/sft/selected $(for kv in $S; do a=${kv%=*}; echo $a=ckpt/pt/n9/$a/trainer/checkpoint-${kv#*=}; done)
+pt_n9_score|1500|S=$(cat window/n9_sel.txt) && export PT_N9_DIAG_COLLECT=1 && for kv in e0=ckpt/pt/sft/selected $(for x in $S; do a=${x%=*}; echo $a=ckpt/pt/n9/$a/trainer/checkpoint-${x#*=}; done); do m=${kv%=*}; d=${kv#*=}; .venv-gpu/bin/python paper1-post-training/eval/pt_n9_score.py --items data/processed/pt/n9/diag.jsonl --k 50,100 --density low,high --adapter $d --tag $m --out-dir runs/n9_score || exit 1; .venv-gpu/bin/python paper1-post-training/eval/pt_n9_score.py --items data/processed/pt/n9/dev.jsonl --density high --adapter $d --tag $m --out-dir runs/n9_score || exit 1; done

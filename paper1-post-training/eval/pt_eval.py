@@ -68,6 +68,9 @@ def main() -> int:
     # N8-A (D-090): the fresh confirmation set is sealed; it is evaluated only after explicit approval and a registered freeze
     if "/pt/n8/" in str(Path(a.items).resolve()) and os.environ.get("PT_N8_CONFIRM_APPROVED") != "1":
         raise SystemExit("refusing to evaluate the sealed N2-confirm2 set (data/processed/pt/n8); set PT_N8_CONFIRM_APPROVED=1 only after approval")
+    # N9 (D-092): the N9 diag split is the pilot's registered test; it is collected (sealed) only inside an approved window
+    if "/pt/n9/diag" in str(Path(a.items).resolve()) and os.environ.get("PT_N9_DIAG_COLLECT") != "1":
+        raise SystemExit("refusing to evaluate the sealed N9 diag split; it is collected only inside the approved N9 window (PT_N9_DIAG_COLLECT=1)")
     items = [json.loads(l) for l in open(a.items)][: a.limit]
     if a.only_label:
         items = [ex for ex in items if ex["label"] == a.only_label]
@@ -127,20 +130,20 @@ def main() -> int:
         with cf.ThreadPoolExecutor(a.workers) as pool:
             rows = list(pool.map(lambda ex: one(model, ex), items))
         wall = time.perf_counter() - t0
-        for sc in ("dev", "test", "confirm", "eval"):   # "eval" = the sealed N2 split (D-085)
+        for sc in ("dev", "test", "confirm", "eval", "n9_dev", "n9_diag"):   # "eval" = the sealed N2 split (D-085); n9_diag sealed (D-092)
             rs = [r for r in rows if r["split"] == sc]
             if not rs:
                 continue
-            p = (out / "sealed" if sc in ("test", "confirm", "eval") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
+            p = (out / "sealed" if sc in ("test", "confirm", "eval", "n9_diag") else out) / f"{a.tag}.{model.split('/')[-1]}.{cond}.{sc}.jsonl"
             with open(p, "w") as f:
                 for r in rs:
                     f.write(json.dumps(r) + "\n")
-            if sc in ("test", "confirm", "eval"):
+            if sc in ("test", "confirm", "eval", "n9_diag"):
                 reg = json.loads(seal_p.read_text()) if seal_p.exists() else {}
                 reg[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "n": len(rs),
                                "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
                 seal_p.write_text(json.dumps(reg, indent=1) + "\n")
-        dev = [r for r in rows if r["split"] == "dev"]
+        dev = [r for r in rows if r["split"] in ("dev", "n9_dev")]
         msg = {"model": model, "cond": cond, "n": len(rows), "wall_s": round(wall, 1), "rows_per_s": round(len(rows) / wall, 1),
                "skipped": sum(r["outcome"] == "skipped" for r in rows)}
         if dev and not a.forced_only:
