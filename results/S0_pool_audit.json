@@ -1,0 +1,346 @@
+{
+ "decision": "D-096",
+ "prior_files": {
+  "data/processed/paper1/bench/confirm.jsonl": 5600,
+  "data/processed/paper1/bench/dev.jsonl": 2400,
+  "data/processed/paper1/bench/train.jsonl": 8400,
+  "data/processed/paper1/bench_e/confirm.jsonl": 2908,
+  "data/processed/paper1/bench_e/dev.jsonl": 1437,
+  "data/processed/paper1/bench_e/llm/latency.jsonl": 240,
+  "data/processed/paper1/bench_e/llm/main.jsonl": 3145,
+  "data/processed/paper1/bench_e/llm/regress.jsonl": 600,
+  "data/processed/paper1/bench_e/llm/ret_bm25.jsonl": 8644,
+  "data/processed/paper1/bench_e/llm/ret_emb.jsonl": 8644,
+  "data/processed/paper1/bench_e/llm/rot.jsonl": 6240,
+  "data/processed/paper1/bench_e/llm/scale.jsonl": 1500,
+  "data/processed/paper1/bench_e/xdomain_confirm.jsonl": 200,
+  "data/processed/paper1/bench_e/xdomain_dev.jsonl": 100,
+  "data/processed/pt/annotation_packet.jsonl": 1060,
+  "data/processed/pt/confirm.jsonl": 1688,
+  "data/processed/pt/dev.jsonl": 837,
+  "data/processed/pt/f_latency.jsonl": 200,
+  "data/processed/pt/f_perturb.jsonl": 5064,
+  "data/processed/pt/f_scale.jsonl": 1500,
+  "data/processed/pt/f_scale_position.jsonl": 840,
+  "data/processed/pt/latency100.jsonl": 100,
+  "data/processed/pt/n2/dev.jsonl": 960,
+  "data/processed/pt/n2/eval.jsonl": 3000,
+  "data/processed/pt/n2/final_confirm_hard.jsonl": 300,
+  "data/processed/pt/n2/final_scale_k50_100.jsonl": 600,
+  "data/processed/pt/n2/grpo_pool_hn.jsonl": 1200,
+  "data/processed/pt/n2/train_ctrl.jsonl": 4000,
+  "data/processed/pt/n2/train_hn.jsonl": 4000,
+  "data/processed/pt/n2/train_hn_cur.jsonl": 4000,
+  "data/processed/pt/n8/confirm2.jsonl": 3050,
+  "data/processed/pt/n9/dev.jsonl": 900,
+  "data/processed/pt/n9/diag.jsonl": 5940,
+  "data/processed/pt/n9/train.jsonl": 4000,
+  "data/processed/pt/test.jsonl": 2400,
+  "data/processed/pt/test_kscale.jsonl": 6400,
+  "data/processed/pt/test_position.jsonl": 2200,
+  "data/processed/pt/train_grpo.jsonl": 3000,
+  "data/processed/pt/train_sft.jsonl": 8000,
+  "data/processed/pt/utrb/human_validation_packet.jsonl": 180
+ },
+ "n_prior_requests": 115477,
+ "n_prior_pids": 31674,
+ "n_paper2_reserved": 10327,
+ "stats": {
+  "eligible_p2": 2720,
+  "eligible_train": 37687,
+  "train_reject_pid_used": 22212,
+  "train_reject_paper2_reserved": 4238,
+  "eligible_eval": 12590,
+  "eval_reject_pid_used": 7632,
+  "train_reject_exact_normalised": 6480,
+  "eval_reject_paper2_reserved": 1064,
+  "eval_reject_template": 640,
+  "train_reject_template": 1405,
+  "train_reject_trigram_j50": 690,
+  "eval_reject_trigram_j50": 538,
+  "eval_reject_exact_normalised": 1892,
+  "eval_reject_tfidf_80": 19,
+  "train_reject_tfidf_80": 63,
+  "train_reject_template_within_new": 151,
+  "eval_reject_template_within_new": 46
+ },
+ "independent_candidates": [
+  {
+   "region": "train",
+   "source": "xlam60k",
+   "label": "tool",
+   "used_in_earlier_project_sft": true,
+   "n": 2067
+  },
+  {
+   "region": "eval",
+   "source": "xlam60k",
+   "label": "tool",
+   "used_in_earlier_project_sft": true,
+   "n": 667
+  },
+  {
+   "region": "train",
+   "source": "bfcl_live_irrelevance",
+   "label": "no_call:dataset_irrelevant",
+   "used_in_earlier_project_sft": false,
+   "n": 187
+  },
+  {
+   "region": "train",
+   "source": "when2call_test",
+   "label": "no_call:gold_removed_by_dataset",
+   "used_in_earlier_project_sft": false,
+   "n": 61
+  },
+  {
+   "region": "eval",
+   "source": "bfcl_live_irrelevance",
+   "label": "no_call:dataset_irrelevant",
+   "used_in_earlier_project_sft": false,
+   "n": 30
+  },
+  {
+   "region": "eval",
+   "source": "when2call_test",
+   "label": "no_call:gold_removed_by_dataset",
+   "used_in_earlier_project_sft": false,
+   "n": 24
+  },
+  {
+   "region": "train",
+   "source": "bfcl_live_multiple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 18
+  },
+  {
+   "region": "train",
+   "source": "when2call_test",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 16
+  },
+  {
+   "region": "train",
+   "source": "xlam60k",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 14
+  },
+  {
+   "region": "train",
+   "source": "env_p3",
+   "label": "tool",
+   "used_in_earlier_project_sft": true,
+   "n": 14
+  },
+  {
+   "region": "train",
+   "source": "bfcl_live_simple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 12
+  },
+  {
+   "region": "eval",
+   "source": "bfcl_live_multiple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 9
+  },
+  {
+   "region": "train",
+   "source": "env_p3",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 9
+  },
+  {
+   "region": "eval",
+   "source": "env_p3",
+   "label": "tool",
+   "used_in_earlier_project_sft": true,
+   "n": 7
+  },
+  {
+   "region": "train",
+   "source": "env_p3",
+   "label": "no_call:env_no_tool",
+   "used_in_earlier_project_sft": false,
+   "n": 7
+  },
+  {
+   "region": "train",
+   "source": "env_p4h_orders",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 7
+  },
+  {
+   "region": "train",
+   "source": "bfcl_simple_python",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 6
+  },
+  {
+   "region": "train",
+   "source": "env_p3",
+   "label": "no_call:env_no_tool",
+   "used_in_earlier_project_sft": true,
+   "n": 6
+  },
+  {
+   "region": "train",
+   "source": "env_p4h_support",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 6
+  },
+  {
+   "region": "train",
+   "source": "bfcl_multiple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 5
+  },
+  {
+   "region": "eval",
+   "source": "xlam60k",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 4
+  },
+  {
+   "region": "eval",
+   "source": "env_p3",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 4
+  },
+  {
+   "region": "eval",
+   "source": "when2call_test",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 3
+  },
+  {
+   "region": "train",
+   "source": "bfcl_live_parallel",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 3
+  },
+  {
+   "region": "eval",
+   "source": "env_p4g",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 3
+  },
+  {
+   "region": "train",
+   "source": "env_p4g",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 3
+  },
+  {
+   "region": "train",
+   "source": "bfcl_live_parallel_multiple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 2
+  },
+  {
+   "region": "train",
+   "source": "env_p4g",
+   "label": "no_call:env_no_tool",
+   "used_in_earlier_project_sft": false,
+   "n": 2
+  },
+  {
+   "region": "eval",
+   "source": "env_p4h_orders",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 2
+  },
+  {
+   "region": "eval",
+   "source": "env_p4h_support",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 2
+  },
+  {
+   "region": "eval",
+   "source": "bfcl_multiple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  },
+  {
+   "region": "eval",
+   "source": "bfcl_simple_python",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  },
+  {
+   "region": "train",
+   "source": "bfcl_parallel",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  },
+  {
+   "region": "train",
+   "source": "bfcl_irrelevance",
+   "label": "no_call:dataset_irrelevant",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  },
+  {
+   "region": "eval",
+   "source": "bfcl_live_simple",
+   "label": "tool",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  },
+  {
+   "region": "eval",
+   "source": "env_p3",
+   "label": "no_call:env_no_tool",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  },
+  {
+   "region": "train",
+   "source": "env_p4h_orders",
+   "label": "no_call:env_no_tool",
+   "used_in_earlier_project_sft": false,
+   "n": 1
+  }
+ ],
+ "independent_by_region": {
+  "eval": {
+   "total": 759,
+   "tool": 704,
+   "no_call": 55,
+   "tool_xlam60k_not_in_earlier_sft": 4,
+   "distinct_gold_tools": 457
+  },
+  "train": {
+   "total": 2448,
+   "tool": 2183,
+   "no_call": 265,
+   "tool_xlam60k_not_in_earlier_sft": 14,
+   "distinct_gold_tools": 958
+  }
+ },
+ "eval_tool_requests_whose_gold_is_a_pt_train_sft_gold": 598,
+ "n_pt_train_sft_gold_tools": 1369
+}

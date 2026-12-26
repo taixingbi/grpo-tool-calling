@@ -1,6 +1,22 @@
 # Roadmap
 
-## Current roadmap (D-072, 2026-12-25): Baseline + two papers
+## Current roadmap (D-096, 2026-12-26): skill-first tool routing
+
+Skill optimization (prompts, tool descriptions, routing skills) is studied **before** further model post-training. Post-training is considered where skill-level optimization reaches measurable limits. All completed SFT, GRPO, retrieval and frontier-model results are preserved as evidence and baselines. Skill optimization is **not** assumed to be superior.
+
+| Unit | Scope | Status |
+|---|---|---|
+| Baseline — Tool Routing Benchmark | BM25, bge-m3, hybrids, Qwen base models, Kimi K3.1, UTRB-v1, confirm2 | complete; preserved |
+| **Paper 1 (working) — Skill optimization vs model post-training for tool routing** | can skill optimization improve a frozen small LM, recover SFT's gain or add to it; do skills transfer across models and survive model changes; which errors need post-training | **S0 preparation done (D-096):** verified literature review, controlled design, transfer / interference / architecture plans, dataset audit. **CONDITIONAL GO** for a minimum pilot, **awaiting approval** ([S0_research_decision.md](reports/S0_research_decision.md)). The completed post-training study (below) is its post-training half |
+| **Paper 2 (working) — Continual skill learning in non-stationary agent environments** | frozen model; skill creation / refinement / interference / removal; regression prevention, validation and rollback; tool, query, workflow and model changes | literature and dataset investigation only ([S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md)); **not started** |
+
+**Archived directions:**
+- the earlier Paper 2 plan, "Online Continual Learning for Tool Routing" ([PAPER2_roadmap.md](reports/PAPER2_roadmap.md));
+- the post-training study, D-073 to D-095.
+
+Both are kept as they are.
+
+## Previous roadmap (D-072, 2026-12-25; superseded by D-096, kept for the record)
 
 | Unit | Scope | Status |
 |---|---|---|

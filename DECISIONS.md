@@ -1714,3 +1714,36 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+
+**D-096 · 2026-12-26 · Roadmap revision: skill-first tool routing (S0, research preparation only).**
+- **Direction:** skill optimization is studied before further model post-training.
+  - **Paper 1 (working):** skill optimization vs model post-training for tool routing.
+  - **Paper 2 (working):** continual skill learning in non-stationary agent environments, with a frozen model.
+  - These are working directions, not titles or novelty claims.
+- **Preserved, not reopened:**
+  - the completed post-training study (D-073 to D-095);
+  - the Baseline;
+  - UTRB-v1;
+  - confirm2 (frozen historical confirmation; not used for skill optimization and not called independent for skill methods);
+  - N9 (paused).
+- **S0 work:**
+  - verified literature review (about 120 works over 15 topics, five agents plus an independent 10-item spot-check) with a comparison matrix;
+  - skill levels S0–S3 (Paper 1 = S1 / S2);
+  - gap analysis;
+  - controlled factorial design (E0–E7) with length / rewrite / shuffle / single-rewrite controls and multi-axis budgets;
+  - cross-model transfer and model-change design;
+  - interference plan;
+  - production architectures A / B / C (a separate axis);
+  - Paper 2 foundations;
+  - CPU pool audit (`paper1-post-training/skills/s0_pool_audit.py` → `results/S0_pool_audit.json`).
+- **Findings:**
+  - **Literature:** every proposed mechanism already exists. Closest: Prompt Optimization for Decision Models (2612.23206), A Single Rewrite Suffices (2606.30775; pair editing < 0.5%), JTPRO, VGCO, Skill++, Trace-Free+. Small-model evidence favours fine-tuning (2612.05231).
+  - **Remaining gaps are empirical** (G1–G6): a controlled skill-vs-SFT/GRPO comparison at 1.5B, base → SFT transfer, per-edit interference, error attribution.
+  - **Data:** 704 independent eval-region tool requests remain, but only 55 genuine NO_CALL. A balanced confirm3 of about 640 requests requires reserving all 320 independent genuine NO_CALL requests.
+- **Recommendation:**
+  - **CONDITIONAL GO** for a minimum skill pilot: 3 windows of ≤ 60 min (about 1.5 h downtime), 0 training, Bedrock cap $175 (proxy), confirm3 sealed first. **Awaiting approval.**
+  - **NO-GO** for Paper 2 experiments now.
+  - [S0_research_decision.md](reports/S0_research_decision.md).
+- **Not done:** no GPU use or node contact; no Bedrock calls; no skill optimization; no training; no annotation; no confirm2 reuse.
+
+*Accepted (pending review).*

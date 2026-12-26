@@ -2,7 +2,9 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 — Tool Routing Post-Training (SFT, GRPO)** | **active** | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
+| **Paper 1 (working, D-096) — Skill optimization vs model post-training** | **S0 prepared; pilot awaiting approval** | [reports/S0_research_decision.md](reports/S0_research_decision.md) | `paper1-post-training/skills/` (S0: `s0_pool_audit.py`) | `reports/S0_*.md` | `results/S0_pool_audit.json` | D-096 |
+| **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
+| Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
 | Paper 2 — Online Continual Learning | planned | [paper2-online-continual-learning/README.md](paper2-online-continual-learning/README.md) | — | [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) | — | — |
 | Historical Agent Execution Research (Phases 0–4H) | archived | [archive/historical-agent-execution/README.md](archive/historical-agent-execution/README.md) | `src/`, `scripts/p1_*`–`p4h_*`, `configs/` | `reports/P0_*` … `P4H_*` | `results/` (phase files) | D-001 to D-064, D-067 |
@@ -73,3 +75,12 @@
 | GPU (not launched) | `scripts/gpu/pt_n9_preflight.sh`; plans `scripts/gpu/plans/pt_n9_w1.plan`, `pt_n9_w2.plan`, `pt_n9_w3.plan` (+ `_jobs.txt`) |
 | Results / manifests | `results/PT_N9_audit.json`, `PT_N9_power.json`, `PT_N9_confirm2_exclusions.json`; `data/manifests/derived/pt_n9.json`, `pt_n9_inputs.json` |
 | Tests | `tests/test_pt_n9.py` (needs torch + transformers; the node pins transformers 4.57.6) |
+
+## S0: skill-first roadmap preparation (D-096)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/S0_skill_optimization_literature_review.md`, `S0_related_work_comparison_matrix.md`, `S0_skill_definition_and_scope.md`, `S0_research_gap_analysis.md`, `S0_cross_model_transfer_design.md`, `S0_skill_interference_analysis_plan.md`, `S0_controlled_experiment_design.md`, `S0_production_routing_architecture.md`, `S0_dataset_and_contamination_plan.md`, `S0_paper2_continual_skill_learning.md`, `S0_research_decision.md` |
+| Code | `paper1-post-training/skills/s0_pool_audit.py` (CPU; counts only) |
+| Results | `results/S0_pool_audit.json` |
+| Tests | `tests/test_s0.py` |

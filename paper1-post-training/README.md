@@ -49,3 +49,11 @@
 | Unified Tool Routing Benchmark: policy, inventory, UTRB-v1, contamination, registry, coverage, comparison, inference plan, N9 reassessment | D-093 | [benchmark dir](benchmark/README.md), [inventory](../reports/PT_unified_dataset_inventory.md), [design](../reports/PT_unified_benchmark_design.md), [contamination](../reports/PT_unified_contamination_audit.md), [registry](../reports/PT_unified_model_registry.md), [coverage](../reports/PT_unified_prediction_coverage.md), [comparison](../reports/PT_unified_comparison.md), [inference plan](../reports/PT_unified_inference_plan.md), [N9 reassessment](../reports/PT_N9_reassessment.md) | done (CPU) |
 | UTRB-v1 completion: missing inference (window, 7B, Kimi, CPU baselines), unified joint + forced tables, frontier, efficiency, failure analysis, N9 reassessment, confirm2 plan | D-094 | [comparison](../reports/PT_unified_comparison.md), [inference](../reports/PT_unified_inference_results.md), [frontier](../reports/PT_unified_frontier_comparison.md), [efficiency](../reports/PT_unified_efficiency_analysis.md), [failures](../reports/PT_unified_failure_analysis.md), [confirm2 plan](../reports/PT_final_confirmation_plan.md), [evidence v0.3](manuscript/paper1_evidence_update_v0.3_2026-12-26.md) | done |
 | Final confirmation on confirm2 (frozen methods, one evaluation) | D-095 | [results](../reports/PT_final_confirmation_results.md), [plan](../reports/PT_final_confirmation_plan.md), [evidence v0.4](manuscript/paper1_evidence_update_v0.4_2026-12-26.md) | done |
+
+## Skill-first preparation (experiment index, D-096)
+
+| Step | Decision | Report(s) | Status |
+|---|---|---|---|
+| S0 literature, skill definition, gaps, designs, dataset audit, Paper 2 foundations | D-096 | [S0_research_decision](../reports/S0_research_decision.md) (index of all eleven S0 reports) | done (CPU only) |
+| S0 pool audit (unused-request inventory for a future confirm3) | D-096 | [S0_dataset_and_contamination_plan](../reports/S0_dataset_and_contamination_plan.md); `skills/s0_pool_audit.py`; `results/S0_pool_audit.json` | done |
+| S1 minimum skill pilot (P0 confirm3 build + W1–W3 + Kimi) | — | [S0_controlled_experiment_design §7](../reports/S0_controlled_experiment_design.md) | **awaiting approval** |
