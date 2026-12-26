@@ -13,7 +13,11 @@
 - **UTRB-v1** fixed primary benchmark;
 - registry, coverage and identical-item comparison;
 - N9 **paused** / not justified;
-- minimum missing inference (one ≈ 35 min window + 7B on the shared service + optional Kimi ≈ $19) **awaiting approval**, then a method / protocol freeze and confirm2 ([PT_unified_inference_plan.md](reports/PT_unified_inference_plan.md)) |
+- minimum missing inference (one ≈ 35 min window + 7B on the shared service + optional Kimi ≈ $19) **awaiting approval**, then a method / protocol freeze and confirm2 ([PT_unified_inference_plan.md](reports/PT_unified_inference_plan.md)); **UTRB-v1 completed (D-094):**
+- 30 methods and baselines, including the 7B and Kimi;
+- tables and figures ([PT_unified_comparison.md](reports/PT_unified_comparison.md));
+- N9 still paused;
+- **next:** method / protocol freeze + confirm2 evaluation, **awaiting approval** ([PT_final_confirmation_plan.md](reports/PT_final_confirmation_plan.md)) |
 | Paper 2 — Online Continual Learning for Tool Routing (formerly Paper 3) | feedback, online updates, new tools, drift, forgetting, regression prevention | Planned, **not started**: [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) |
 
 Naming map: [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md). Repository index: [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md).

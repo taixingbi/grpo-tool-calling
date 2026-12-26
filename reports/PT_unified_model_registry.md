@@ -4,16 +4,20 @@
 
 **Machine-readable:** `paper1-post-training/benchmark/registry/models.json`, produced by `utrb_registry.py`.
 
-**Hashes.** The sha256 values are the adapter or merged-weight hashes logged on gpu-node-1 when each checkpoint was last served (`results/pt_runs/*/serve_*`, `data/manifests/derived/pt_n7b.json`). In this phase they are **recorded, not re-verified**, because the node was not contacted.
+**Hashes.** The sha256 values are the adapter or merged-weight hashes logged on gpu-node-1 when each checkpoint was last served (`results/pt_runs/*/serve_*`, `data/manifests/derived/pt_n7b.json`).
+
+**D-094 update:** before the D-094 window, the sha256 values of the 8 checkpoints evaluated in it were recomputed on the node, and all matched: SFT s43 / s44, GRPO s43 / s44, extended GRPO, original GRPO, SFT → GRPO, filtered GRPO, plus the merged SFT base 5f39957f…. The N3 / N4 checkpoints were verified before N7-B (D-090).
 
 ## Methods
 
 | Id | Method | Checkpoint (gpu-node-1) | sha256 (prefix) | Training data | Seed | Served as | Availability |
 |---|---|---|---|---|---|---|---|
-| bm25 | BM25 lexical routing (P1-B) | — | — | none (registry document frequencies) | — | bm25 | CPU |
-| bge_m3 | bge-m3 embedding routing (P1-B) | — | — | none (BAAI/bge-m3) | — | embedding | CPU (needs request embeddings) |
-| supervised_lr_emb | Supervised LR, lexical + embedding features | — | — | Baseline train | — | supervised_lr_emb | CPU |
-| p1e_hybrid | P1-E4 hybrid: BM25 → confidence gate → LLM fallback (D-070) | — | — | none | — | — | derivable after BM25 + 1.5B / 7B fallback outputs |
+| random_uniform / random_prior | Random routers (P1-B; seed 0; prior from Baseline train) | — | — | — | 0 | — | CPU (evaluated D-094) |
+| keyword | Keyword overlap (P1-B) | — | — | none | — | keyword | CPU (evaluated D-094) |
+| bm25 | BM25 lexical routing (P1-B) | — | — | none (registry document frequencies) | — | bm25 | CPU (evaluated D-094) |
+| bge_m3 | bge-m3 embedding routing (P1-B) | revision 5617a9f6 | — | none (BAAI/bge-m3) | — | embedding | CPU (evaluated D-094; request embeddings on CPU) |
+| supervised_lr / supervised_lr_emb | Supervised two-stage LR (lexical / + bge-m3) | — | — | Baseline train | — | supervised_lr(_emb) | CPU (refit reproduces P1-C 5,600 / 5,600; evaluated D-094) |
+| p1e_hybrid | P1-E4 hybrid: BM25 → confidence gate → LLM fallback (D-070) | — | — | none | — | — | MISSING on UTRB-v1 (components not available) |
 | qwen15_base | Qwen2.5-1.5B-Instruct | hub @989aa79 | — | — | — | base / n3sft / n7sft / fbase | available |
 | qwen7b_base | Qwen2.5-7B-Instruct | shared vLLM service | — | — | — | Qwen/Qwen2.5-7B-Instruct | shared service (no downtime) |
 | sft_orig | Original SFT | ckpt/pt/sft/selected | 11ff784a2bc15a93 | PT train_sft | 42 | sftsel / sftconv / sft42 | recorded |

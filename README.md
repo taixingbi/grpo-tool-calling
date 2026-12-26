@@ -29,7 +29,11 @@ The focus is training and evaluation, not a new agent framework.
 - **N9:** not justified at this stage.
 - **Missing inference** (7B, PT-era seeds and variants, Kimi): planned, awaiting approval.
 
-See [paper1-post-training/benchmark/](paper1-post-training/benchmark/README.md) and [PT_unified_comparison.md](reports/PT_unified_comparison.md). Manuscript v0.1 archived (D-084): [paper1-post-training/manuscript/](paper1-post-training/manuscript/) [PT_final_evidence_summary.md](reports/PT_final_evidence_summary.md) | [paper1-post-training/](paper1-post-training) |
+See [paper1-post-training/benchmark/](paper1-post-training/benchmark/README.md) and [PT_unified_comparison.md](reports/PT_unified_comparison.md). **UTRB-v1 completed (D-094):** all 30 available methods and baselines on identical items, including Qwen 7B and Kimi K3.1 (est. $21.34 of a $25 cap) after one 20-minute window.
+- **Recipes:** SFT supplies the discrimination gain; no later recipe moves it, and joint gains are call-threshold gains.
+- **7B:** the post-trained 1.5B matches or beats it.
+- **Kimi:** best tool selection (97.5% on unambiguous hard items), but it ignores UTRB's NO_CALL convention.
+- **Next:** confirm2 plan ready, awaiting approval ([PT_unified_comparison.md](reports/PT_unified_comparison.md)). Manuscript v0.1 archived (D-084): [paper1-post-training/manuscript/](paper1-post-training/manuscript/) [PT_final_evidence_summary.md](reports/PT_final_evidence_summary.md) | [paper1-post-training/](paper1-post-training) |
 | Baseline — Tool Routing Baseline (formerly "Paper 1"): benchmark, lexical / embedding / frozen-LLM routing, NO_CALL calibration, position, scalability, exploratory hybrids, cost | complete (preparatory, not a paper); **frontier-model baseline added (D-080):** Kimi K3.1 on Bedrock reaches 93.8% core on the P1-B confirm benchmark (frozen 7B 83.4%), but NO_CALL 85.2% (no better than the 7B) and 82.7% at K = 100, at 620 ms P50 and $4.48 per 1,000 decisions: routing is not solved | [baseline/](baseline), [summary](reports/BASELINE_final_summary.md), [frontier](reports/BASELINE_frontier_model.md), [decision](reports/BASELINE_research_decision.md) |
 | Paper 2 — Online Continual Learning for Tool Routing (formerly "Paper 3") | planned, not started | [paper2-online-continual-learning/](paper2-online-continual-learning) |
 | Historical Agent Execution Research (Phases 0–4H) | archived | [archive/historical-agent-execution/](archive/historical-agent-execution) |

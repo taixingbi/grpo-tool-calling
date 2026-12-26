@@ -79,3 +79,20 @@ On the scale set, Kimi leads original SFT by 10.6 pp at K = 100 (82.3 vs 71.7, i
 3. **The labels hold up:** the deferred human validation confirms that most flagged high-density N9 items have one correct tool.
 
 If all three hold, a revised N9 Plan A would be preregistered as a new version (D-092 criteria kept, changes versioned) with the primary subset restricted to validated-unambiguous items. Its power would need to be re-estimated on that smaller subset first.
+
+## D-094 update: the completed benchmark
+
+N9 **remains PAUSED**. The D-092 criteria are unchanged. The brief's four conditions, checked against the completed UTRB-v1 evidence:
+
+| Condition | Evidence | Met? |
+|---|---|---|
+| 1. Kimi or the 7B beats the strongest small model by ≥ 5 pp on unambiguous high-density items | **Kimi:** +11.5 pp joint vs joint [+5.9, +18.1]; conservatively +7.0 [+2.5, +12.4] against the small model's forced choice (200 items, 77 requests). **7B:** −3.5 [−11.2, +4.0]. | **Kimi: yes** (point estimate ≥ 5 in both contrasts). The 7B: no. |
+| 2. Supported by paired uncertainty | The joint-vs-joint CI lower bound is +5.9 (> 5). The conservative contrast's lower bound is +2.5: > 0 but < 5. | **Partly:** a gap exists; its size (≥ 5 pp) is supported only by the less conservative contrast |
+| 3. Label quality established by human validation | The 180-item packet is prepared, not annotated. 30% of UTRB tool items are flagged or lexically ambiguous; the N9 diag confound is unresolved. | **No** |
+| 4. The pilot has adequate statistical power | **Headroom:** the small models reach 90–90.5% forced choice on unambiguous high-density UTRB items and Kimi 97.5%, so the attainable discrimination headroom is about 7 pp. **N9 diag:** restricting the primary subset to validated-unambiguous items would shrink it well below 792 items. The D-092 MDE was already 3.9–5.1 pp on the full subset. | **No** (power would need re-estimation on the validated subset) |
+
+**Conclusion:**
+- **Science has improved:** there is now identical-item evidence that real discrimination headroom exists on clean hard items. The frontier model shows it is achievable.
+- **Still not met:** two required conditions (label validation, power) remain unmet.
+- **Recommendation:** keep N9 paused.
+- **Next step, if pursued:** human validation of the deferred packet, then a versioned re-estimate of N9's power on validated-unambiguous items, before any training proposal.

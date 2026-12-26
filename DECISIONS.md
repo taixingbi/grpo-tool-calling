@@ -1646,3 +1646,38 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+**D-094 · 2026-12-26 · Paper 1: UTRB-v1 completed: every available method on identical items (approved inference; Bedrock cap $25).**
+- **UTRB-v1 unchanged:** 568 requests, 2,840 items (2,105 tool / 735 NO_CALL), source sha256 fcd48820…. Ambiguity results are supplementary (`manifests/utrb_v1_supplementary.json`).
+- **Local window `utrb_w1`** (gpu-node-1 only):
+  - **Pre-stop checks:** all 8 checkpoint sha256 values matched the registry, the restore preflight passed, and 338 GB disk was free.
+  - **Workload:** 39,000 requests (SFT s43 / s44, GRPO s43 / s44, extended GRPO, SFT → GRPO, filtered GRPO joint + forced; original GRPO forced).
+  - **Downtime: 1,177 s (19.6 min).** About 0.32 GPU-h; peak 21,955 MiB; ≤ 77 °C.
+  - **Restoration:** the 7B was restored and verified by the close script and independently (health 200, model listed, test reply, 20.2 GB).
+- **Qwen 7B on the shared service:** 3,000 items joint + forced at 8 workers, 616 s; no failures.
+- **Kimi K3.1** (bedrock-runtime 428b1bc; `utrb_v1` split = the 2,840 manifest ids):
+  - 2,840 / 2,840 successful; 0 failures, truncations or invalid outputs; 433 throttled retries.
+  - **Estimated $21.31 + $0.03 smoke = $21.34 ≤ $25** (Kimi K3 proxy prices; not billing).
+  - Temperature and top-p are unsupported (not sent); no forced choice.
+- **CPU baselines:**
+  - random ×2, keyword, BM25, bge-m3 (public revision 5617a9f6, downloaded anonymously; CPU embeddings agree with the GPU ones at cosine ≥ 0.99999);
+  - supervised LR ×2 (refit reproduces P1-C 5,600 / 5,600);
+  - thresholds fitted on N2 dev;
+  - the P1-E4 hybrid is MISSING (components not available).
+- **Validation:** 36 prediction files pass `utrb_validate.py`.
+- **Results** ([PT_unified_comparison](reports/PT_unified_comparison.md)):
+  - **SFT vs base:** SFT +13.5 pp overall / +16.5 forced over base (3 seeds: forced 82.5 ± 0.3).
+  - **GRPO from base** is worse (forced 70.8 ± 0.6).
+  - **Later recipes:** SFT → GRPO / filtered GRPO equal SFT. No recipe moves forced choice beyond ±0.7 pp of SFT.
+  - **N-phase joint gains** (+7.3 to +8.3) are call-decision gains; calibrated hard-negative SFT gives 71.9 vs 72.2 for the best GRPO.
+  - **7B ≤ post-trained 1.5B** (forced −2.6 [−5.0, −0.2]).
+  - **Kimi:** best tool selection (90.9 correct tool; 97.5 on unambiguous high density; +7.0 [+2.5, +12.4] vs the small model's forced choice; only −5.5 pp from K = 5 to 100) but 7.8% NO_CALL. Overall 69.4 vs 72.2 for the best small model (−2.8 [−6.4, +1.1]).
+  - **Density:** the association falls to −2.6 to −6 pp on unambiguous items.
+- **Benchmark caveats (documented):**
+  - UTRB NO_CALL items offer request-matched tools; NO_CALL accuracy measures the N2 abstention convention.
+  - The retrieval routers face BM25 / embedding-mined distractors.
+- **N9:** still PAUSED. Kimi's gap on clean hard items satisfies condition 1; label validation and power remain unmet ([PT_N9_reassessment](reports/PT_N9_reassessment.md)).
+- **Confirm2:** sealed; [final confirmation plan](reports/PT_final_confirmation_plan.md) prepared (609 eligible requests), **awaiting approval**.
+- **Not done:** no training, annotation, confirm2 evaluation or Paper 2.
+
+*Accepted (pending review).*
+

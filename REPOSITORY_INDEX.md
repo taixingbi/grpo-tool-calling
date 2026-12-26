@@ -58,7 +58,8 @@
 | Code | `paper1-post-training/benchmark/utrb_{common,audit,build,registry,coverage,compare,quality,validate,tables}.py`; tests `tests/test_utrb.py` |
 | Results | `results/UTRB_inventory.json`, `UTRB_contamination.json`, `UTRB_coverage.json`, `UTRB_comparison.json`, `UTRB_quality.json` |
 | Reports | `reports/PT_unified_dataset_inventory.md`, `PT_unified_benchmark_design.md`, `PT_unified_contamination_audit.md`, `PT_unified_model_registry.md`, `PT_unified_prediction_coverage.md`, `PT_unified_comparison.md`, `PT_unified_inference_plan.md`, `PT_N9_reassessment.md` |
-| GPU (not launched) | `scripts/gpu/plans/utrb_w1.plan` (+ `_jobs.txt`) |
+| GPU | `scripts/gpu/plans/utrb_w1.plan` (+ `_jobs.txt`; executed D-094) |
+| D-094 completion | code `utrb_{cpu_baselines,embed_cpu,efficiency,failures,figures}.py`; results `results/UTRB_efficiency.json`, `UTRB_failures.json`; manifests `utrb_v1_supplementary.json`, `utrb_embeddings.json`; tables `utrb_v1_{primary,forced_choice,multiseed,efficiency}.md`; figures `reports/figures/utrb_*.svg`; reports `PT_unified_inference_results.md`, `PT_unified_frontier_comparison.md`, `PT_unified_efficiency_analysis.md`, `PT_unified_failure_analysis.md`, `PT_final_confirmation_plan.md`; manuscript `paper1-post-training/manuscript/paper1_evidence_update_v0.3_2026-12-26.md`; Kimi run in the bedrock-runtime repo (`results/tool_routing/20261226T142833Z-380984`, sanitized aggregates only) |
 
 ## Paper 1 N9: semantic tool discrimination (D-092, prepared; not run)
 

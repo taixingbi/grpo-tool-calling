@@ -90,4 +90,10 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
 39. **UTRB NO_CALL is distribution-matched to N2 / N9 training**, which uses the same NO_CALL construction. This favours those arms on NO_CALL; it is not item contamination.
 40. **The ambiguity analysis is lexical.** "Lexically ambiguous" and "contradicting" are token- and BM25-based proxies. A request can identify a tool by paraphrase. The density-error attenuation (−18.1 → −4.7 pp) is associational and single-seed. The human-validation packet (180 items) is prepared but not annotated.
 41. **The Kimi cost estimate is not billing.** It uses the "Kimi K3" list price (K3.1 is not listed) and bills every prompt token at the cache-write price.
+42. **UTRB NO_CALL measures a convention.** NO_CALL items carry request-matched "plausible" tools. The tools models call on them are as request-similar (bge-m3 cosine about 0.60–0.63) as correct tools (about 0.61–0.64). Only N2-trained arms learned to abstain there. Overall accuracy and NO_CALL comparisons with Kimi, the 7B and PT-era models are convention-dependent.
+43. **UTRB distractors were mined with BM25 and bge-m3.** The request's BM25 top tools and the gold's bge-m3 neighbours are distractors at every K, so the retrieval routers are adversarially disadvantaged. BM25's argmax is the same distractor at every K.
+44. **Kimi:** joint routing only (no constrained decoding on Bedrock); no call scores; sampling parameters unsupported; non-deterministic decoding; proxy (K3) pricing; one run. The unambiguous high-density contrast rests on 200 items / 77 requests.
+45. **Latency and throughput come from different environments** (window load, shared service, Bedrock, CPU) and are not hardware-normalised. The 7B ran at 8 workers on a shared service.
+46. **Single seed** for every UTRB-v1 row except original SFT / GRPO (3 seeds). The 7B and Kimi are single runs.
+47. **The P1-E4 hybrid was not evaluated on UTRB-v1:** its native-prompt 1.5B and P1-E 7B components do not exist on these items.
 
