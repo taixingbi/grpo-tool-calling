@@ -54,12 +54,19 @@ def main() -> int:
     ap.add_argument("--endpoint", default="http://127.0.0.1:18100")
     ap.add_argument("--workers", type=int, default=48)
     ap.add_argument("--forced", action="store_true")
+    # N7-B (D-089; prepared, not run): request B only (decoding constrained to the candidate names) with its sequence
+    # log-probability, for forced-choice tool discrimination; --only-label tool restricts to tool items.
+    ap.add_argument("--forced-only", action="store_true")
+    ap.add_argument("--only-label", default=None, choices=["tool", "no_call"])
+    ap.add_argument("--nocall-seq", action="store_true", help="with --forced-only: also the log-prob of the sequence NO_CALL (same prompt)")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--tokenizer", default=str(ROOT / "data/raw/qwen25_1p5b_tokenizer"), help="chat template used to render prompts (PT-R5: Granite)")
     a = ap.parse_args()
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
     items = [json.loads(l) for l in open(a.items)][: a.limit]
+    if a.only_label:
+        items = [ex for ex in items if ex["label"] == a.only_label]
     url = a.endpoint.rstrip("/") + "/v1/completions"
     out = Path(a.out_dir)
     (out / "sealed").mkdir(parents=True, exist_ok=True)
@@ -69,11 +76,27 @@ def main() -> int:
     def one(model, ex):
         p = prompts[ex["id"]]
         t0 = time.perf_counter()
-        r = post(url, {"model": model, "prompt": p, "max_tokens": 32, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 20})
+        r = {} if a.forced_only else post(url, {"model": model, "prompt": p, "max_tokens": 32, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 20})
         lat = time.perf_counter() - t0
         row = {"id": ex["id"], "split": ex["split"], "track": ex["track"], "label": ex["label"], "k": ex["k"], "cond": cond, "model": model,
                "provisional": ex["provenance"].get("provisional", False), "alias": ex["provenance"].get("gold_alias_of_train_tool"),
                "subtype": ex.get("subtype")}
+        if a.forced_only:
+            idmap = C.identifiers(ex, cond)
+            rb = post(url, {"model": model, "prompt": p, "max_tokens": 64, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 1,
+                            "structured_outputs": {"choice": list(idmap)}})
+            if "error" in rb:
+                return dict(row, pred="SKIPPED", outcome="skipped", forced="INVALID", error=rb["error"][:120])
+            chb = rb["choices"][0]
+            lp = [x for x in ((chb.get("logprobs") or {}).get("token_logprobs") or []) if x is not None]
+            f = idmap.get(chb["text"].strip(), "INVALID")
+            if a.nocall_seq:
+                rn = post(url, {"model": model, "prompt": p, "max_tokens": 16, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 1,
+                                "structured_outputs": {"choice": ["NO_CALL"]}})
+                ln = [x for x in ((rn.get("choices", [{}])[0].get("logprobs") or {}).get("token_logprobs") or []) if x is not None] if "error" not in rn else []
+                row.update(nocall_logprob=round(sum(ln), 5) if ln else None, nocall_ntok=len(ln))
+            return dict(row, pred=None, outcome="forced_only", forced=f, forced_outcome=outcome(f, ex) if f != "INVALID" else "invalid_output",
+                        forced_logprob=round(sum(lp), 5), forced_ntok=len(lp), latency_a=round(time.perf_counter() - t0, 4))
         if "error" in r:
             return dict(row, pred="SKIPPED", outcome="skipped", error=r["error"][:120])
         ch = r["choices"][0]
@@ -116,7 +139,7 @@ def main() -> int:
         dev = [r for r in rows if r["split"] == "dev"]
         msg = {"model": model, "cond": cond, "n": len(rows), "wall_s": round(wall, 1), "rows_per_s": round(len(rows) / wall, 1),
                "skipped": sum(r["outcome"] == "skipped" for r in rows)}
-        if dev:
+        if dev and not a.forced_only:
             msg["dev_joint"] = round(sum(r["outcome"] in ("correct_tool", "correct_no_call") for r in dev) / len(dev), 4)
         print(json.dumps(msg), flush=True)
     return 0

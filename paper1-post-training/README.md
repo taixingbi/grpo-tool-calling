@@ -32,3 +32,14 @@
 - [PT_grpo_results.md](../reports/PT_grpo_results.md)
 - [PT_comparison.md](../reports/PT_comparison.md)
 - [PT_progress_report.md](../reports/PT_progress_report.md)
+
+## Methodological phase (experiment index, D-084 to D-089)
+
+| Step | Decision | Report(s) | Status |
+|---|---|---|---|
+| N1 literature, failure mechanisms, registered gates | D-084 | [PT_N1_literature_review](../reports/PT_N1_literature_review.md), [PT_N1_failure_mechanisms](../reports/PT_N1_failure_mechanisms.md), [PT_N1_method_proposal](../reports/PT_N1_method_proposal.md) | done |
+| N2 hard-negative data, splits, audit | D-085 | [PT_N2_dataset_construction](../reports/PT_N2_dataset_construction.md), [PT_N2_contamination_audit](../reports/PT_N2_contamination_audit.md) | done (audit passes) |
+| N3 SFT pilots (hard-negative, control, curriculum) | D-086 | [PT_N3_sft_pilot_results](../reports/PT_N3_sft_pilot_results.md) | done |
+| N4 GRPO pilots (uniform, dynamic sampling, anchoring) | D-087 / D-088 | [PT_N4_grpo_pilot_results](../reports/PT_N4_grpo_pilot_results.md), [PT_N4_learning_signal_analysis](../reports/PT_N4_learning_signal_analysis.md) | done; **NO-GO** |
+| N5 / N6 comparison, decision, follow-up | D-086 / D-088 | [PT_N5_controlled_comparison](../reports/PT_N5_controlled_comparison.md), [PT_N5_research_decision](../reports/PT_N5_research_decision.md), [PT_N6_followup_plan](../reports/PT_N6_followup_plan.md) | done |
+| N7 decision-decoupling diagnostics (CPU) | D-089 | [PT_N7A](../reports/PT_N7A_decision_diagnostics.md), [PT_N7B protocol](../reports/PT_N7B_matched_call_rate_protocol.md), [PT_N7C](../reports/PT_N7C_literature_novelty_review.md), [PT_N7D](../reports/PT_N7D_decoupled_learning_proposal.md), [PT_N7 decision](../reports/PT_N7_research_decision.md) | N7-A done; N7-B prepared, **awaiting approval** |

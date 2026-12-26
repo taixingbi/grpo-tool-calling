@@ -1488,3 +1488,32 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Follow-up:** `reports/PT_N6_followup_plan.md`, Option A (a diagnostic study of the call-threshold trade-off: dev operating-point analysis, call scores, a fresh confirmation set) or Option B (stop), awaiting approval.
 
 *Accepted (pending review).*
+
+**D-089 · 2026-12-26 · Paper 1 N7: decision-decoupling diagnostic study (CPU only); difficulty-aware GRPO closed as NO-GO.**
+- **Closure:** the D-088 NO-GO stands; all results, gates, checkpoints and artifacts are preserved.
+- **N7-A (existing predictions only, no node contact):**
+  - **Metrics:** per-model call metrics with explicit denominators.
+  - **Call AUROC:** from the stored first-token p_call / p_nc.
+  - **Decomposition:** exact split of tool-item changes into call behaviour vs discrimination; paired transitions.
+  - **Matching:** downward call-rate matching with dev-fitted τ (exact).
+  - **Subsets:** K, semantic / lexical hardness, unseen tools / families, flags.
+  - **Historical benchmarks:** kept separate (Kimi only there).
+- **Findings:**
+  - **GRPO from S-HN is entirely a call-threshold effect:** 98% call part; AUROC −0.003; calibrated to the start's call rate: +0.1 [−0.5, +0.7].
+  - **Hard-negative SFT improves call ranking:** AUROC 0.870 vs 0.612 control. Calibrated down, the control and original SFT are 12.4 / 9.7 pp worse.
+  - **No method improves discrimination over original SFT.** Original SFT over base: +12.4.
+  - **K degrades both decisions.**
+  - **The Kimi gap is mostly discrimination** (+13.1 at K 50 / 100).
+  - **Two-stage composite** of existing predictions: +1.6 [+0.0, +3.2] over S-HN (exploratory, post-hoc).
+- **N7-B: prepared, not launched.**
+  - **Plan:** `pt_n7b.plan` / jobs.
+  - **Mode:** `pt_eval.py --forced-only / --only-label / --nocall-seq` (stub-server test).
+  - **Size:** about 39k requests, about 38–46 min of shared-7B downtime.
+  - **Criteria:** R1–R4, pre-registered.
+- **N7-C: verified literature.**
+  - **Already established:** the decomposition (MetaTool, When2Call); the abstention trade-off (When2Call; concurrent Tools Inside-Out, arXiv:2612.35696).
+  - **Not novel:** the decomposition, calibration, and their combination.
+- **N7-D:** Methods A–C and the mandatory Method D baseline, plus the N2-confirm2 design; proposals only.
+- **Decision: CONDITIONAL GO.** Matched-call-rate inference (N7-B) is needed to resolve whether S-HN's advantage survives upward and whether any arm differs in forced-choice discrimination. No GPU execution without approval.
+
+*Accepted (pending review).*

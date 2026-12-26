@@ -39,13 +39,13 @@
 | Deferred audit | `paper1-post-training/annotation/pt_f_flags.json` (ids only) |
 | Manuscript | `paper1-post-training/manuscript/archive/paper1_draft_v0.1_2026-12-25.md` (archived v0.1) |
 
-## Paper 1 methodological phase N1–N6 (D-084 to D-088)
+## Paper 1 methodological phase N1–N7 (D-084 to D-089)
 
 | Item | Path |
 |---|---|
-| Reports | `reports/PT_N1_literature_review.md`, `PT_N1_failure_mechanisms.md`, `PT_N1_method_proposal.md`, `PT_N2_dataset_construction.md`, `PT_N2_contamination_audit.md`, `PT_N3_sft_pilot_results.md`, `PT_N4_grpo_pilot_results.md`, `PT_N4_learning_signal_analysis.md`, `PT_N5_controlled_comparison.md`, `PT_N5_research_decision.md`, `PT_N6_followup_plan.md` |
-| Code | `paper1-post-training/data/pt_n2_build.py`, `pt_n2_audit.py`; `train/pt_n2_make_inputs.py`; `eval/pt_n1_failure.py`, `pt_n_analyze.py`, `pt_n_figures.py`, `pt_n4g_analyze.py` (GRPO pilot, D-087), `pt_n4g_posthoc.py` (post-hoc threshold check, D-088); `train/grpo_routing.py` (`--gen-chunk`, `--preflight`, group-type logging); `scripts/gpu/pt_n4g_preflight.sh`; plans `scripts/gpu/plans/pt_n4.plan`, `pt_n4g.plan` (+ `_jobs.txt`); tests `tests/test_pt_n4g.py` |
+| Reports | `reports/PT_N1_literature_review.md`, `PT_N1_failure_mechanisms.md`, `PT_N1_method_proposal.md`, `PT_N2_dataset_construction.md`, `PT_N2_contamination_audit.md`, `PT_N3_sft_pilot_results.md`, `PT_N4_grpo_pilot_results.md`, `PT_N4_learning_signal_analysis.md`, `PT_N5_controlled_comparison.md`, `PT_N5_research_decision.md`, `PT_N6_followup_plan.md`, `PT_N7A_decision_diagnostics.md`, `PT_N7B_matched_call_rate_protocol.md`, `PT_N7C_literature_novelty_review.md`, `PT_N7D_decoupled_learning_proposal.md`, `PT_N7_research_decision.md` |
+| Code | `paper1-post-training/data/pt_n2_build.py`, `pt_n2_audit.py`; `train/pt_n2_make_inputs.py`; `eval/pt_n1_failure.py`, `pt_n_analyze.py`, `pt_n_figures.py`, `pt_n4g_analyze.py` (GRPO pilot, D-087), `pt_n4g_posthoc.py` (post-hoc threshold check, D-088); `train/grpo_routing.py` (`--gen-chunk`, `--preflight`, group-type logging); `scripts/gpu/pt_n4g_preflight.sh`; plans `scripts/gpu/plans/pt_n4.plan`, `pt_n4g.plan` (+ `_jobs.txt`); tests `tests/test_pt_n4g.py`; N7: `eval/pt_n7a_diagnostics.py`, `eval/pt_n7_figures.py`, `pt_eval.py --forced-only/--only-label/--nocall-seq` (prepared), plans `scripts/gpu/plans/pt_n7b.plan` (+ `_jobs.txt`, not launched), tests `tests/test_pt_n7.py` |
 | Configs | `paper1-post-training/configs/pt_n3_sft.yaml`, `pt_n4_grpo_{uni,dyn,anchor}.yaml` |
-| Results | `results/PT_N1_failure_mechanisms.json`, `PT_N2_audit.json`, `PT_N_freeze.json`, `PT_N_comparison.json`, `PT_N4G_freeze.json`, `PT_N4G_comparison.json`, `PT_N4G_posthoc_threshold.json` (post-hoc) |
-| Figures | `reports/figures/pt_n_*.svg`, `pt_n4g_{tool_acc_vs_k,nocall_acc_vs_k,signal,reward,dev_vs_gpu_time}.svg` |
+| Results | `results/PT_N1_failure_mechanisms.json`, `PT_N2_audit.json`, `PT_N_freeze.json`, `PT_N_comparison.json`, `PT_N4G_freeze.json`, `PT_N4G_comparison.json`, `PT_N4G_posthoc_threshold.json` (post-hoc), `PT_N7A_diagnostics.json` |
+| Figures | `reports/figures/pt_n_*.svg`, `pt_n4g_{tool_acc_vs_k,nocall_acc_vs_k,signal,reward,dev_vs_gpu_time}.svg`, `pt_n7_{call_rate_vs_accuracy,transitions,tool_vs_nocall,error_by_k,decoupled_architecture}.svg` |
 | Manifests | `data/manifests/derived/pt_n2.json`, `pt_n2_inputs.json`, `pt_n4g.json` (window n4g: start / adapter / pool / code hashes, selections) |
