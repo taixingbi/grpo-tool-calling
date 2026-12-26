@@ -1,0 +1,135 @@
+{
+ "decision": "D-090",
+ "items": 3050,
+ "requests": 610,
+ "requests_by_track": {
+  "seen_tool": 138,
+  "unseen_tool": 159,
+  "unseen_family": 8,
+  "nocall": 305
+ },
+ "overlap_with_prior": {
+  "pid": 0,
+  "exact": 0,
+  "normalised": 0,
+  "template": 0,
+  "near_dup_jaccard_0.5": 0,
+  "tfidf_0.80": 0
+ },
+ "overlap_distribution": {
+  "trigram_jaccard_p99": 0.473,
+  "trigram_jaccard_max": 0.486,
+  "tfidf_p99": 0.764,
+  "tfidf_max": 0.797
+ },
+ "prior_requests": 67430,
+ "within_set_duplicates": {
+  "template_dups": 0,
+  "normalised_dups": 0,
+  "tfidf_pairs_0.80": 0
+ },
+ "tools": {
+  "dup_candidate_names": 0,
+  "baseline_exposed_distractors": 0,
+  "seen_gold_not_trained": 0,
+  "unseen_gold_in_training": 0,
+  "unseen_gold_functional_alias": 0,
+  "unseen_family_trained_neighbour": 0
+ },
+ "gold_shown_in_baseline_evaluations_requests": {
+  "seen_tool": 138,
+  "unseen_tool": 159,
+  "unseen_family": 8
+ },
+ "labels": {
+  "tool_gold_count_ne_1": 0,
+  "tool_gold_not_candidate": 0,
+  "k_mismatch": 0,
+  "nocall_gold_not_NO_CALL": 0,
+  "request_missing_K": 0,
+  "request_label_inconsistent": 0
+ },
+ "balance": {
+  "K5": {
+   "tool": 305,
+   "no_call": 305,
+   "gold_position_quartiles": [
+    59,
+    72,
+    69,
+    105
+   ],
+   "chi2_df3": 5.47
+  },
+  "K10": {
+   "tool": 305,
+   "no_call": 305,
+   "gold_position_quartiles": [
+    91,
+    51,
+    63,
+    100
+   ],
+   "chi2_df3": 2.5
+  },
+  "K20": {
+   "tool": 305,
+   "no_call": 305,
+   "gold_position_quartiles": [
+    76,
+    72,
+    70,
+    87
+   ],
+   "chi2_df3": 2.27
+  },
+  "K50": {
+   "tool": 305,
+   "no_call": 305,
+   "gold_position_quartiles": [
+    87,
+    67,
+    64,
+    87
+   ],
+   "chi2_df3": 3.18
+  },
+  "K100": {
+   "tool": 305,
+   "no_call": 305,
+   "gold_position_quartiles": [
+    82,
+    75,
+    67,
+    81
+   ],
+   "chi2_df3": 1.87
+  }
+ },
+ "provenance": {
+  "missing_source_or_licence": 0,
+  "licence_not_allowed": 0
+ },
+ "licences": {
+  "CC BY 4.0": 608,
+  "Apache 2.0": 2
+ },
+ "sources": {
+  "xlam60k": 305,
+  "xlam_irrelevance": 165,
+  "when2call_train": 138,
+  "glaive_v2": 2
+ },
+ "flags": {
+  "flag_ambiguous_items": 207,
+  "flag_ambiguous_by_track": {
+   "nocall": 0.0472,
+   "seen_tool": 0.0797,
+   "unseen_family": 0.125,
+   "unseen_tool": 0.0943
+  },
+  "fine_grained_tool_items": 390
+ },
+ "violations": [],
+ "ok": true
+}

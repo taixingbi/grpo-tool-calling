@@ -1,0 +1,87 @@
+{
+ "decision": "D-090",
+ "seed": 88001,
+ "targets": {
+  "seen_tool": 600,
+  "unseen_tool": 600,
+  "unseen_family": 600,
+  "nocall": 900
+ },
+ "achieved_requests": {
+  "seen_tool": 138,
+  "unseen_tool": 159,
+  "unseen_family": 8,
+  "nocall": 305
+ },
+ "items": 3050,
+ "sha256": "19cc3364f651ab0ea4784338dad6d63aafd42dce2dd7b3547ab886573ace76f3",
+ "k": [
+  5,
+  10,
+  20,
+  50,
+  100
+ ],
+ "tool_groups_in_registry": {
+  "seen": 4541,
+  "unseen_tool": 1109,
+  "unseen_family": 228,
+  "alias": 566
+ },
+ "trained_names": 2955,
+ "prior_request_files": {
+  "data/processed/paper1/bench/train.jsonl": 8400,
+  "data/processed/paper1/bench/dev.jsonl": 2400,
+  "data/processed/paper1/bench/confirm.jsonl": 5600,
+  "data/processed/pt/train_sft.jsonl": 8000,
+  "data/processed/pt/train_grpo.jsonl": 3000,
+  "data/processed/pt/dev.jsonl": 837,
+  "data/processed/pt/test.jsonl": 2400,
+  "data/processed/pt/confirm.jsonl": 1688,
+  "data/processed/pt/n2/train_hn.jsonl": 4000,
+  "data/processed/pt/n2/train_ctrl.jsonl": 4000,
+  "data/processed/pt/n2/grpo_pool_hn.jsonl": 1200,
+  "data/processed/pt/n2/dev.jsonl": 960,
+  "data/processed/pt/n2/eval.jsonl": 3000,
+  "data/processed/pt/n2/final_confirm_hard.jsonl": 300,
+  "data/processed/pt/n2/final_scale_k50_100.jsonl": 600,
+  "data/processed/paper1/bench_e/dev.jsonl": 1437,
+  "data/processed/paper1/bench_e/confirm.jsonl": 2908,
+  "data/processed/paper1/bench_e/xdomain_dev.jsonl": 100,
+  "data/processed/paper1/bench_e/xdomain_confirm.jsonl": 200
+ },
+ "prior_requests": 67430,
+ "filters": {
+  "near_dup_jaccard": 0.5,
+  "tfidf_max": 0.8
+ },
+ "build_stats": {
+  "reject_pid_or_reserved": 16345,
+  "reject_template": 539,
+  "reject_exact_normalised": 5080,
+  "reject_tfidf": 18,
+  "skip_gold_alias": 1719,
+  "reject_near_duplicate": 405,
+  "collected_seen_tool": 600,
+  "collected_unseen_tool": 159,
+  "collected_unseen_family": 8,
+  "collected_nocall": 305
+ },
+ "sources": {
+  "xlam60k": 305,
+  "xlam_irrelevance": 165,
+  "when2call_train": 138,
+  "glaive_v2": 2
+ },
+ "licenses": {
+  "CC BY 4.0": 608,
+  "Apache 2.0": 2
+ },
+ "flag_ambiguous_by_track": {
+  "seen_tool": 0.0797,
+  "unseen_tool": 0.0943,
+  "unseen_family": 0.125,
+  "nocall": 0.0472
+ },
+ "fine_grained_tool_items": 0.2557
+}
