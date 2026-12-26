@@ -194,4 +194,6 @@ No Bedrock use during the reservation window (2027-01-04 05:00Z – 01-05 06:30Z
 
 ## 14. Commits and push status
 
-Filled in at the end of S0 (see the D-096 entry in [DECISIONS.md](../DECISIONS.md)).
+- `faf28de`: all S0 reports, the pool audit (code + counts), tests and documentation updates. Pushed to `origin/main`.
+- This follow-up commit records the hash. Pushed.
+- **bedrock-runtime:** unchanged in S0 (no Bedrock calls, no config change).
