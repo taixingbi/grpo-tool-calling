@@ -1,6 +1,6 @@
-# Paper 1 N7-B (D-089): PREPARED, NOT LAUNCHED. Requires explicit approval before any node contact.
+# Paper 1 N7-B (D-089 prepared; D-090 approved and executed): inference only, watchdog 58 min (hard stop before 60 min of downtime).
 # Inference only (no training): forced-choice tool decisions and sequence-level call scores for the frozen checkpoints.
 # Phase 1 serves the SFT-family adapters on the base model, phase 2 the GRPO adapters on the merged S-HN start.
-# requires: scripts/gpu/serve_lora.sh ckpt/pt/sft/selected/adapter_model.safetensors ckpt/pt/n3/ctrl/trainer/checkpoint-248/adapter_model.safetensors ckpt/pt/n3/hn/trainer/checkpoint-248/adapter_model.safetensors ckpt/pt/n3/hn_merged/model.safetensors ckpt/pt/n4g/uni/step025/adapter_model.safetensors ckpt/pt/n4g/dyn/step050/adapter_model.safetensors ckpt/pt/n4g/anchor/step025/adapter_model.safetensors
-pt_n7b_serve_sft|1800|bash scripts/gpu/serve_lora.sh n7sft base sftconv=ckpt/pt/sft/selected ctrl248=ckpt/pt/n3/ctrl/trainer/checkpoint-248 hn248=ckpt/pt/n3/hn/trainer/checkpoint-248
+# requires: scripts/gpu/serve_lora.sh ckpt/pt/sft/selected/adapter_model.safetensors ckpt/pt/n3/ctrl/trainer/checkpoint-248/adapter_model.safetensors ckpt/pt/n3/hn/trainer/checkpoint-248/adapter_model.safetensors ckpt/pt/n3/cur/trainer/checkpoint-186/adapter_model.safetensors ckpt/pt/n3/hn_merged/model.safetensors ckpt/pt/n4g/uni/step025/adapter_model.safetensors ckpt/pt/n4g/dyn/step050/adapter_model.safetensors ckpt/pt/n4g/anchor/step025/adapter_model.safetensors
+pt_n7b_serve_sft|1800|bash scripts/gpu/serve_lora.sh n7sft base sftconv=ckpt/pt/sft/selected ctrl248=ckpt/pt/n3/ctrl/trainer/checkpoint-248 hn248=ckpt/pt/n3/hn/trainer/checkpoint-248 cur186=ckpt/pt/n3/cur/trainer/checkpoint-186
 pt_n7b_serve_grpo|1800|bash scripts/gpu/serve_lora.sh n7grpo ckpt/pt/n3/hn_merged uni025=ckpt/pt/n4g/uni/step025 dyn050=ckpt/pt/n4g/dyn/step050 anc025=ckpt/pt/n4g/anchor/step025

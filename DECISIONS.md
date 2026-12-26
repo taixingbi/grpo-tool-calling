@@ -1517,3 +1517,24 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Decision: CONDITIONAL GO.** Matched-call-rate inference (N7-B) is needed to resolve whether S-HN's advantage survives upward and whether any arm differs in forced-choice discrimination. No GPU execution without approval.
 
 *Accepted (pending review).*
+
+**D-090 · 2026-12-26 · Paper 1 N7 / N8: approved N7-B inference window. Execution plan recorded before running.**
+- **Approval:** the user approved the prepared N7-B window (inference only; about 38–46 min of shared-7B downtime; gpu-node-1 only). The difficulty-aware GRPO line stays closed (D-088).
+- **Integrity (verified before execution):**
+  - commits 12c8b10 and 83e886f on main;
+  - N2 dev / eval sha256 match `data/manifests/derived/pt_n2.json` (candidate order is part of the hashed files);
+  - all 30 stored prediction files match their freeze records;
+  - checkpoint sha256 values are compared on the node with the serve-time records (`results/pt_runs/n4*/serve_*.adapters_sha256`, `pt_n4g.json`).
+- **Models:**
+  - the approved eight: Base, S-conv, S-ctrl, S-HN (hn248), S-HN-cur (cur186), G-uni (uni025), G-dyn (dyn050), G-anchor (anc025);
+  - plus the merged S-HN start for Tier 1 only, because it is the registered GRPO reference (PT_N7B §2). Adding S-HN-cur follows the approval; it was optional in the prepared plan.
+- **Requests:**
+  - **M0:** 60-item greedy reproducibility per model plus the registered log-prob semantics check (5 items, 2 models);
+  - **Tier 1:** forced-choice tool on all tool items, dev 720 + eval 2,250, 9 models;
+  - **Tier 2:** forced tool + NO_CALL sequence log-prob on dev 960, 8 models;
+  - **Total:** about 43k requests.
+- **Forced choice:** constrained to the candidate names only (vLLM `structured_outputs.choice`), so NO_CALL and invalid names are impossible; checked in the analysis (INVALID count must be 0).
+- **Safety:** watchdog 58 min; the EXIT trap restores the 7B service. Tier 2 on eval is not run (it needs separate approval).
+- **Criteria:** R1–R4 of PT_N7B §6, unchanged. Thresholds come from dev only. The N2 eval is diagnostic.
+
+*Accepted (user approval).*
