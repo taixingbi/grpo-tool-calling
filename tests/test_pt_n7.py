@@ -118,3 +118,14 @@ def test_n7b_rate_matching():
     S = np.arange(100, dtype=float)
     t = A.fit_tau_rate(S, 0.3)
     assert (S >= t).mean() == 0.3
+
+
+def test_pt_eval_refuses_sealed_confirm2(tmp_path):
+    import subprocess
+    d = tmp_path / "data/processed/pt/n8"
+    d.mkdir(parents=True)
+    (d / "confirm2.jsonl").write_text("")
+    env = {k: v for k, v in __import__("os").environ.items() if k != "PT_N8_CONFIRM_APPROVED"}
+    r = subprocess.run([sys.executable, str(ROOT / "paper1-post-training/eval/pt_eval.py"), "--items", str(d / "confirm2.jsonl"), "--cond", "R_name",
+                        "--models", "m", "--out-dir", str(tmp_path / "o"), "--tag", "x", "--endpoint", "http://127.0.0.1:9"], capture_output=True, text=True, env=env, timeout=60)
+    assert r.returncode != 0 and "refusing" in (r.stderr + r.stdout)

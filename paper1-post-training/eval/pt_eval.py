@@ -14,6 +14,7 @@ import argparse
 import concurrent.futures as cf
 import hashlib
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -64,6 +65,9 @@ def main() -> int:
     a = ap.parse_args()
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
+    # N8-A (D-090): the fresh confirmation set is sealed; it is evaluated only after explicit approval and a registered freeze
+    if "/pt/n8/" in str(Path(a.items).resolve()) and os.environ.get("PT_N8_CONFIRM_APPROVED") != "1":
+        raise SystemExit("refusing to evaluate the sealed N2-confirm2 set (data/processed/pt/n8); set PT_N8_CONFIRM_APPROVED=1 only after approval")
     items = [json.loads(l) for l in open(a.items)][: a.limit]
     if a.only_label:
         items = [ex for ex in items if ex["label"] == a.only_label]

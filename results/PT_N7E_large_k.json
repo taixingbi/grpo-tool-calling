@@ -1,0 +1,4055 @@
+{
+ "decision": "D-090",
+ "status": "diagnostic; associations within K, not causal",
+ "models": {
+  "Base": {
+   "acc_by_K": {
+    "K5": 0.8067,
+    "K10": 0.7067,
+    "K20": 0.6622,
+    "K50": 0.6067,
+    "K100": 0.5244
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 87,
+     "chosen_is_top1_gold_similar": 0.425,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.477,
+     "mean_cos_gold_chosen": 0.726,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.414,
+     "chosen_desc_longer_than_gold": 0.414,
+     "chosen_pos_first_quarter": 0.195,
+     "chosen_pos_last_quarter": 0.345,
+     "chosen_is_trained_name": 0.736
+    },
+    "K10": {
+     "n": 132,
+     "chosen_is_top1_gold_similar": 0.28,
+     "chosen_in_top5": 0.826,
+     "mean_rank_frac": 0.381,
+     "mean_cos_gold_chosen": 0.711,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.371,
+     "chosen_desc_longer_than_gold": 0.432,
+     "chosen_pos_first_quarter": 0.22,
+     "chosen_pos_last_quarter": 0.371,
+     "chosen_is_trained_name": 0.697
+    },
+    "K20": {
+     "n": 152,
+     "chosen_is_top1_gold_similar": 0.23,
+     "chosen_in_top5": 0.566,
+     "mean_rank_frac": 0.295,
+     "mean_cos_gold_chosen": 0.707,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.289,
+     "chosen_desc_longer_than_gold": 0.362,
+     "chosen_pos_first_quarter": 0.211,
+     "chosen_pos_last_quarter": 0.257,
+     "chosen_is_trained_name": 0.704
+    },
+    "K50": {
+     "n": 176,
+     "chosen_is_top1_gold_similar": 0.182,
+     "chosen_in_top5": 0.432,
+     "mean_rank_frac": 0.229,
+     "mean_cos_gold_chosen": 0.702,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.244,
+     "chosen_desc_longer_than_gold": 0.358,
+     "chosen_pos_first_quarter": 0.347,
+     "chosen_pos_last_quarter": 0.216,
+     "chosen_is_trained_name": 0.716
+    },
+    "K100": {
+     "n": 214,
+     "chosen_is_top1_gold_similar": 0.136,
+     "chosen_in_top5": 0.313,
+     "mean_rank_frac": 0.214,
+     "mean_cos_gold_chosen": 0.688,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.224,
+     "chosen_desc_longer_than_gold": 0.36,
+     "chosen_pos_first_quarter": 0.379,
+     "chosen_pos_last_quarter": 0.145,
+     "chosen_is_trained_name": 0.715
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.6735,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.6577,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.6558,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8067,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.6467,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.5333,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.7153,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.6593,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.6199,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.6718,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.6913,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.6294,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.6133,
+      "no": 0.76
+     },
+     "flagged": {
+      "yes": 0.4845,
+      "no": 0.711
+     },
+     "track": {
+      "seen_tool": 0.6267,
+      "unseen_tool": 0.76,
+      "unseen_family": 0.6
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.5743,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.625,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.62,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7133,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.6067,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.5,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.6525,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.6026,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.5686,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.5573,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.6779,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.5824,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.58,
+      "no": 0.66
+     },
+     "flagged": {
+      "yes": 0.4021,
+      "no": 0.6629
+     },
+     "track": {
+      "seen_tool": 0.6133,
+      "unseen_tool": 0.66,
+      "unseen_family": 0.5467
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.5533,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.5168,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.5033,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.6933,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.4933,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.3867,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.6463,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.4837,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.4467,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.5267,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.5235,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.5235,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.4833,
+      "no": 0.6067
+     },
+     "flagged": {
+      "yes": 0.3093,
+      "no": 0.5836
+     },
+     "track": {
+      "seen_tool": 0.4867,
+      "unseen_tool": 0.6067,
+      "unseen_family": 0.48
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.364,
+    "wrong_at_all_K": 0.091,
+    "correct_K5_wrong_K100": 0.324,
+    "wrong_K5_correct_K100": 0.042
+   }
+  },
+  "S-conv": {
+   "acc_by_K": {
+    "K5": 0.8956,
+    "K10": 0.8622,
+    "K20": 0.8267,
+    "K50": 0.7756,
+    "K100": 0.7578
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 47,
+     "chosen_is_top1_gold_similar": 0.298,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.559,
+     "mean_cos_gold_chosen": 0.714,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.596,
+     "chosen_desc_longer_than_gold": 0.468,
+     "chosen_pos_first_quarter": 0.17,
+     "chosen_pos_last_quarter": 0.362,
+     "chosen_is_trained_name": 0.809
+    },
+    "K10": {
+     "n": 62,
+     "chosen_is_top1_gold_similar": 0.21,
+     "chosen_in_top5": 0.823,
+     "mean_rank_frac": 0.385,
+     "mean_cos_gold_chosen": 0.716,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.581,
+     "chosen_desc_longer_than_gold": 0.435,
+     "chosen_pos_first_quarter": 0.29,
+     "chosen_pos_last_quarter": 0.258,
+     "chosen_is_trained_name": 0.71
+    },
+    "K20": {
+     "n": 78,
+     "chosen_is_top1_gold_similar": 0.179,
+     "chosen_in_top5": 0.474,
+     "mean_rank_frac": 0.306,
+     "mean_cos_gold_chosen": 0.71,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.526,
+     "chosen_desc_longer_than_gold": 0.449,
+     "chosen_pos_first_quarter": 0.256,
+     "chosen_pos_last_quarter": 0.295,
+     "chosen_is_trained_name": 0.654
+    },
+    "K50": {
+     "n": 101,
+     "chosen_is_top1_gold_similar": 0.168,
+     "chosen_in_top5": 0.436,
+     "mean_rank_frac": 0.246,
+     "mean_cos_gold_chosen": 0.701,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.386,
+     "chosen_desc_longer_than_gold": 0.337,
+     "chosen_pos_first_quarter": 0.287,
+     "chosen_pos_last_quarter": 0.317,
+     "chosen_is_trained_name": 0.634
+    },
+    "K100": {
+     "n": 109,
+     "chosen_is_top1_gold_similar": 0.138,
+     "chosen_in_top5": 0.312,
+     "mean_rank_frac": 0.233,
+     "mean_cos_gold_chosen": 0.686,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.358,
+     "chosen_desc_longer_than_gold": 0.376,
+     "chosen_pos_first_quarter": 0.275,
+     "chosen_pos_last_quarter": 0.239,
+     "chosen_is_trained_name": 0.706
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.8163,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8188,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8442,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.92,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.82,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.74,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8403,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.8148,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8246,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7863,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8121,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8706,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.8067,
+      "no": 0.8667
+     },
+     "flagged": {
+      "yes": 0.6804,
+      "no": 0.8669
+     },
+     "track": {
+      "seen_tool": 0.8267,
+      "unseen_tool": 0.8667,
+      "unseen_family": 0.7867
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.7905,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7697,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7667,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8867,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.76,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.68,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7872,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7821,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7582,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.771,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7785,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7765,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7467,
+      "no": 0.8333
+     },
+     "flagged": {
+      "yes": 0.6392,
+      "no": 0.813
+     },
+     "track": {
+      "seen_tool": 0.7933,
+      "unseen_tool": 0.8333,
+      "unseen_family": 0.7
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8133,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7718,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6887,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.86,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7667,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6467,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7687,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.7516,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7533,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7405,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7248,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7167,
+      "no": 0.84
+     },
+     "flagged": {
+      "yes": 0.6082,
+      "no": 0.7989
+     },
+     "track": {
+      "seen_tool": 0.74,
+      "unseen_tool": 0.84,
+      "unseen_family": 0.6933
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.669,
+    "wrong_at_all_K": 0.049,
+    "correct_K5_wrong_K100": 0.151,
+    "wrong_K5_correct_K100": 0.013
+   }
+  },
+  "S-ctrl": {
+   "acc_by_K": {
+    "K5": 0.8778,
+    "K10": 0.82,
+    "K20": 0.7889,
+    "K50": 0.7222,
+    "K100": 0.7067
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 55,
+     "chosen_is_top1_gold_similar": 0.327,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.541,
+     "mean_cos_gold_chosen": 0.72,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.545,
+     "chosen_desc_longer_than_gold": 0.455,
+     "chosen_pos_first_quarter": 0.145,
+     "chosen_pos_last_quarter": 0.364,
+     "chosen_is_trained_name": 0.709
+    },
+    "K10": {
+     "n": 81,
+     "chosen_is_top1_gold_similar": 0.198,
+     "chosen_in_top5": 0.84,
+     "mean_rank_frac": 0.395,
+     "mean_cos_gold_chosen": 0.713,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.543,
+     "chosen_desc_longer_than_gold": 0.432,
+     "chosen_pos_first_quarter": 0.247,
+     "chosen_pos_last_quarter": 0.309,
+     "chosen_is_trained_name": 0.654
+    },
+    "K20": {
+     "n": 95,
+     "chosen_is_top1_gold_similar": 0.242,
+     "chosen_in_top5": 0.568,
+     "mean_rank_frac": 0.28,
+     "mean_cos_gold_chosen": 0.718,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.442,
+     "chosen_desc_longer_than_gold": 0.411,
+     "chosen_pos_first_quarter": 0.126,
+     "chosen_pos_last_quarter": 0.368,
+     "chosen_is_trained_name": 0.6
+    },
+    "K50": {
+     "n": 125,
+     "chosen_is_top1_gold_similar": 0.128,
+     "chosen_in_top5": 0.392,
+     "mean_rank_frac": 0.257,
+     "mean_cos_gold_chosen": 0.698,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.352,
+     "chosen_desc_longer_than_gold": 0.416,
+     "chosen_pos_first_quarter": 0.232,
+     "chosen_pos_last_quarter": 0.376,
+     "chosen_is_trained_name": 0.68
+    },
+    "K100": {
+     "n": 132,
+     "chosen_is_top1_gold_similar": 0.144,
+     "chosen_in_top5": 0.371,
+     "mean_rank_frac": 0.217,
+     "mean_cos_gold_chosen": 0.696,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.348,
+     "chosen_desc_longer_than_gold": 0.432,
+     "chosen_pos_first_quarter": 0.303,
+     "chosen_pos_last_quarter": 0.205,
+     "chosen_is_trained_name": 0.697
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7823,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7651,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8182,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.9067,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.78,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.68,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.7708,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.7556,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8304,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7786,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7517,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8294,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7567,
+      "no": 0.8533
+     },
+     "flagged": {
+      "yes": 0.5979,
+      "no": 0.8414
+     },
+     "track": {
+      "seen_tool": 0.76,
+      "unseen_tool": 0.8533,
+      "unseen_family": 0.7533
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.723,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7237,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.72,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.86,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7267,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.58,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.6879,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7372,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7386,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.6947,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7248,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7412,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.6967,
+      "no": 0.7733
+     },
+     "flagged": {
+      "yes": 0.5258,
+      "no": 0.7762
+     },
+     "track": {
+      "seen_tool": 0.7133,
+      "unseen_tool": 0.7733,
+      "unseen_family": 0.68
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.76,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7181,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6424,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8533,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7067,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.56,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7075,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.6732,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.74,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7023,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.6846,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7294,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.6767,
+      "no": 0.7667
+     },
+     "flagged": {
+      "yes": 0.5155,
+      "no": 0.7592
+     },
+     "track": {
+      "seen_tool": 0.7,
+      "unseen_tool": 0.7667,
+      "unseen_family": 0.6533
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.593,
+    "wrong_at_all_K": 0.071,
+    "correct_K5_wrong_K100": 0.193,
+    "wrong_K5_correct_K100": 0.022
+   }
+  },
+  "S-HN": {
+   "acc_by_K": {
+    "K5": 0.8978,
+    "K10": 0.8511,
+    "K20": 0.8289,
+    "K50": 0.7778,
+    "K100": 0.7289
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 46,
+     "chosen_is_top1_gold_similar": 0.348,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.527,
+     "mean_cos_gold_chosen": 0.728,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.587,
+     "chosen_desc_longer_than_gold": 0.457,
+     "chosen_pos_first_quarter": 0.13,
+     "chosen_pos_last_quarter": 0.435,
+     "chosen_is_trained_name": 0.739
+    },
+    "K10": {
+     "n": 67,
+     "chosen_is_top1_gold_similar": 0.179,
+     "chosen_in_top5": 0.881,
+     "mean_rank_frac": 0.378,
+     "mean_cos_gold_chosen": 0.72,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.463,
+     "chosen_desc_longer_than_gold": 0.493,
+     "chosen_pos_first_quarter": 0.343,
+     "chosen_pos_last_quarter": 0.179,
+     "chosen_is_trained_name": 0.657
+    },
+    "K20": {
+     "n": 77,
+     "chosen_is_top1_gold_similar": 0.169,
+     "chosen_in_top5": 0.584,
+     "mean_rank_frac": 0.301,
+     "mean_cos_gold_chosen": 0.708,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.416,
+     "chosen_desc_longer_than_gold": 0.519,
+     "chosen_pos_first_quarter": 0.286,
+     "chosen_pos_last_quarter": 0.312,
+     "chosen_is_trained_name": 0.688
+    },
+    "K50": {
+     "n": 100,
+     "chosen_is_top1_gold_similar": 0.16,
+     "chosen_in_top5": 0.46,
+     "mean_rank_frac": 0.236,
+     "mean_cos_gold_chosen": 0.705,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.33,
+     "chosen_desc_longer_than_gold": 0.38,
+     "chosen_pos_first_quarter": 0.28,
+     "chosen_pos_last_quarter": 0.26,
+     "chosen_is_trained_name": 0.66
+    },
+    "K100": {
+     "n": 122,
+     "chosen_is_top1_gold_similar": 0.148,
+     "chosen_in_top5": 0.377,
+     "mean_rank_frac": 0.216,
+     "mean_cos_gold_chosen": 0.69,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.311,
+     "chosen_desc_longer_than_gold": 0.426,
+     "chosen_pos_first_quarter": 0.287,
+     "chosen_pos_last_quarter": 0.164,
+     "chosen_is_trained_name": 0.738
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.8367,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7987,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8506,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.92,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.8,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7667,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8125,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.837,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8363,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7939,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8121,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8706,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.8033,
+      "no": 0.88
+     },
+     "flagged": {
+      "yes": 0.7113,
+      "no": 0.8612
+     },
+     "track": {
+      "seen_tool": 0.8267,
+      "unseen_tool": 0.88,
+      "unseen_family": 0.78
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.7838,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7697,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.78,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.88,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7667,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6867,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7872,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7756,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7712,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7557,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7718,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7567,
+      "no": 0.82
+     },
+     "flagged": {
+      "yes": 0.5876,
+      "no": 0.83
+     },
+     "track": {
+      "seen_tool": 0.8067,
+      "unseen_tool": 0.82,
+      "unseen_family": 0.7067
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7867,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.745,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6556,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8267,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7133,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6467,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.6871,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.7712,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7267,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7252,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.698,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7588,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7,
+      "no": 0.7867
+     },
+     "flagged": {
+      "yes": 0.5464,
+      "no": 0.779
+     },
+     "track": {
+      "seen_tool": 0.7267,
+      "unseen_tool": 0.7867,
+      "unseen_family": 0.6733
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.638,
+    "wrong_at_all_K": 0.053,
+    "correct_K5_wrong_K100": 0.189,
+    "wrong_K5_correct_K100": 0.02
+   }
+  },
+  "S-HN-cur": {
+   "acc_by_K": {
+    "K5": 0.8511,
+    "K10": 0.8289,
+    "K20": 0.7933,
+    "K50": 0.7178,
+    "K100": 0.6733
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 67,
+     "chosen_is_top1_gold_similar": 0.313,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.541,
+     "mean_cos_gold_chosen": 0.707,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.493,
+     "chosen_desc_longer_than_gold": 0.388,
+     "chosen_pos_first_quarter": 0.209,
+     "chosen_pos_last_quarter": 0.388,
+     "chosen_is_trained_name": 0.716
+    },
+    "K10": {
+     "n": 77,
+     "chosen_is_top1_gold_similar": 0.195,
+     "chosen_in_top5": 0.779,
+     "mean_rank_frac": 0.404,
+     "mean_cos_gold_chosen": 0.702,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.455,
+     "chosen_desc_longer_than_gold": 0.442,
+     "chosen_pos_first_quarter": 0.442,
+     "chosen_pos_last_quarter": 0.156,
+     "chosen_is_trained_name": 0.623
+    },
+    "K20": {
+     "n": 93,
+     "chosen_is_top1_gold_similar": 0.172,
+     "chosen_in_top5": 0.484,
+     "mean_rank_frac": 0.352,
+     "mean_cos_gold_chosen": 0.688,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.398,
+     "chosen_desc_longer_than_gold": 0.398,
+     "chosen_pos_first_quarter": 0.323,
+     "chosen_pos_last_quarter": 0.226,
+     "chosen_is_trained_name": 0.677
+    },
+    "K50": {
+     "n": 127,
+     "chosen_is_top1_gold_similar": 0.181,
+     "chosen_in_top5": 0.433,
+     "mean_rank_frac": 0.243,
+     "mean_cos_gold_chosen": 0.7,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.346,
+     "chosen_desc_longer_than_gold": 0.315,
+     "chosen_pos_first_quarter": 0.425,
+     "chosen_pos_last_quarter": 0.213,
+     "chosen_is_trained_name": 0.74
+    },
+    "K100": {
+     "n": 147,
+     "chosen_is_top1_gold_similar": 0.129,
+     "chosen_in_top5": 0.327,
+     "mean_rank_frac": 0.206,
+     "mean_cos_gold_chosen": 0.691,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.286,
+     "chosen_desc_longer_than_gold": 0.469,
+     "chosen_pos_first_quarter": 0.497,
+     "chosen_pos_last_quarter": 0.143,
+     "chosen_is_trained_name": 0.68
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7823,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7919,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8052,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.9,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.78,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8194,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.7778,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.7836,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7863,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7651,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8235,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7633,
+      "no": 0.8533
+     },
+     "flagged": {
+      "yes": 0.6701,
+      "no": 0.8272
+     },
+     "track": {
+      "seen_tool": 0.8,
+      "unseen_tool": 0.8533,
+      "unseen_family": 0.7267
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.7162,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7105,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7267,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8467,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7067,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7801,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.6603,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.719,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.687,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7584,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7059,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.6933,
+      "no": 0.7667
+     },
+     "flagged": {
+      "yes": 0.5155,
+      "no": 0.7734
+     },
+     "track": {
+      "seen_tool": 0.7467,
+      "unseen_tool": 0.7667,
+      "unseen_family": 0.64
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7114,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6093,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.82,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.6333,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.5667,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7415,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.6275,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6533,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.6641,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.6577,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.6941,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.64,
+      "no": 0.74
+     },
+     "flagged": {
+      "yes": 0.4845,
+      "no": 0.7252
+     },
+     "track": {
+      "seen_tool": 0.7,
+      "unseen_tool": 0.74,
+      "unseen_family": 0.58
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.576,
+    "wrong_at_all_K": 0.069,
+    "correct_K5_wrong_K100": 0.209,
+    "wrong_K5_correct_K100": 0.031
+   }
+  },
+  "S-HN start": {
+   "acc_by_K": {
+    "K5": 0.8978,
+    "K10": 0.8556,
+    "K20": 0.8267,
+    "K50": 0.7756,
+    "K100": 0.7311
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 46,
+     "chosen_is_top1_gold_similar": 0.348,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.527,
+     "mean_cos_gold_chosen": 0.728,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.587,
+     "chosen_desc_longer_than_gold": 0.457,
+     "chosen_pos_first_quarter": 0.13,
+     "chosen_pos_last_quarter": 0.435,
+     "chosen_is_trained_name": 0.739
+    },
+    "K10": {
+     "n": 65,
+     "chosen_is_top1_gold_similar": 0.185,
+     "chosen_in_top5": 0.877,
+     "mean_rank_frac": 0.373,
+     "mean_cos_gold_chosen": 0.724,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.462,
+     "chosen_desc_longer_than_gold": 0.492,
+     "chosen_pos_first_quarter": 0.338,
+     "chosen_pos_last_quarter": 0.169,
+     "chosen_is_trained_name": 0.677
+    },
+    "K20": {
+     "n": 78,
+     "chosen_is_top1_gold_similar": 0.192,
+     "chosen_in_top5": 0.59,
+     "mean_rank_frac": 0.293,
+     "mean_cos_gold_chosen": 0.71,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.436,
+     "chosen_desc_longer_than_gold": 0.526,
+     "chosen_pos_first_quarter": 0.256,
+     "chosen_pos_last_quarter": 0.321,
+     "chosen_is_trained_name": 0.692
+    },
+    "K50": {
+     "n": 101,
+     "chosen_is_top1_gold_similar": 0.149,
+     "chosen_in_top5": 0.446,
+     "mean_rank_frac": 0.249,
+     "mean_cos_gold_chosen": 0.702,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.347,
+     "chosen_desc_longer_than_gold": 0.406,
+     "chosen_pos_first_quarter": 0.277,
+     "chosen_pos_last_quarter": 0.248,
+     "chosen_is_trained_name": 0.644
+    },
+    "K100": {
+     "n": 121,
+     "chosen_is_top1_gold_similar": 0.165,
+     "chosen_in_top5": 0.372,
+     "mean_rank_frac": 0.221,
+     "mean_cos_gold_chosen": 0.691,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.322,
+     "chosen_desc_longer_than_gold": 0.43,
+     "chosen_pos_first_quarter": 0.273,
+     "chosen_pos_last_quarter": 0.174,
+     "chosen_is_trained_name": 0.736
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.8299,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7987,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8506,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.9067,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.8,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8194,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.837,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8246,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7863,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8054,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8765,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.8033,
+      "no": 0.8733
+     },
+     "flagged": {
+      "yes": 0.7113,
+      "no": 0.8584
+     },
+     "track": {
+      "seen_tool": 0.8267,
+      "unseen_tool": 0.8733,
+      "unseen_family": 0.78
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.777,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7697,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.78,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.88,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.76,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6867,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7801,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7821,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7647,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7557,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7718,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7941,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7533,
+      "no": 0.82
+     },
+     "flagged": {
+      "yes": 0.5773,
+      "no": 0.83
+     },
+     "track": {
+      "seen_tool": 0.8067,
+      "unseen_tool": 0.82,
+      "unseen_family": 0.7
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7933,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7517,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.649,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8333,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7267,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6333,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.6939,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.7647,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7333,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7252,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7047,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7588,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7033,
+      "no": 0.7867
+     },
+     "flagged": {
+      "yes": 0.5361,
+      "no": 0.7847
+     },
+     "track": {
+      "seen_tool": 0.7267,
+      "unseen_tool": 0.7867,
+      "unseen_family": 0.68
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.642,
+    "wrong_at_all_K": 0.056,
+    "correct_K5_wrong_K100": 0.187,
+    "wrong_K5_correct_K100": 0.02
+   }
+  },
+  "G-uni": {
+   "acc_by_K": {
+    "K5": 0.8978,
+    "K10": 0.8556,
+    "K20": 0.8289,
+    "K50": 0.7778,
+    "K100": 0.74
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 46,
+     "chosen_is_top1_gold_similar": 0.348,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.527,
+     "mean_cos_gold_chosen": 0.728,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.587,
+     "chosen_desc_longer_than_gold": 0.457,
+     "chosen_pos_first_quarter": 0.13,
+     "chosen_pos_last_quarter": 0.435,
+     "chosen_is_trained_name": 0.739
+    },
+    "K10": {
+     "n": 65,
+     "chosen_is_top1_gold_similar": 0.169,
+     "chosen_in_top5": 0.892,
+     "mean_rank_frac": 0.379,
+     "mean_cos_gold_chosen": 0.717,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.492,
+     "chosen_desc_longer_than_gold": 0.492,
+     "chosen_pos_first_quarter": 0.354,
+     "chosen_pos_last_quarter": 0.169,
+     "chosen_is_trained_name": 0.692
+    },
+    "K20": {
+     "n": 77,
+     "chosen_is_top1_gold_similar": 0.208,
+     "chosen_in_top5": 0.597,
+     "mean_rank_frac": 0.293,
+     "mean_cos_gold_chosen": 0.709,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.429,
+     "chosen_desc_longer_than_gold": 0.519,
+     "chosen_pos_first_quarter": 0.26,
+     "chosen_pos_last_quarter": 0.325,
+     "chosen_is_trained_name": 0.701
+    },
+    "K50": {
+     "n": 100,
+     "chosen_is_top1_gold_similar": 0.17,
+     "chosen_in_top5": 0.49,
+     "mean_rank_frac": 0.231,
+     "mean_cos_gold_chosen": 0.707,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.35,
+     "chosen_desc_longer_than_gold": 0.39,
+     "chosen_pos_first_quarter": 0.26,
+     "chosen_pos_last_quarter": 0.28,
+     "chosen_is_trained_name": 0.66
+    },
+    "K100": {
+     "n": 117,
+     "chosen_is_top1_gold_similar": 0.171,
+     "chosen_in_top5": 0.376,
+     "mean_rank_frac": 0.225,
+     "mean_cos_gold_chosen": 0.689,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.325,
+     "chosen_desc_longer_than_gold": 0.436,
+     "chosen_pos_first_quarter": 0.274,
+     "chosen_pos_last_quarter": 0.179,
+     "chosen_is_trained_name": 0.744
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.8367,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8054,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8442,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.9133,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7933,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.78,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8194,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.837,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8304,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.8015,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7987,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8765,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.81,
+      "no": 0.8667
+     },
+     "flagged": {
+      "yes": 0.7113,
+      "no": 0.8612
+     },
+     "track": {
+      "seen_tool": 0.8267,
+      "unseen_tool": 0.8667,
+      "unseen_family": 0.7933
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.7838,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7763,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.88,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7667,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6867,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7943,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7756,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7647,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7634,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7651,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7567,
+      "no": 0.82
+     },
+     "flagged": {
+      "yes": 0.5979,
+      "no": 0.8272
+     },
+     "track": {
+      "seen_tool": 0.8133,
+      "unseen_tool": 0.82,
+      "unseen_family": 0.7
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7933,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7718,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6556,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8333,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.74,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6467,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7007,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.7778,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.74,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7481,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7047,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7647,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7067,
+      "no": 0.8067
+     },
+     "flagged": {
+      "yes": 0.5464,
+      "no": 0.7932
+     },
+     "track": {
+      "seen_tool": 0.7267,
+      "unseen_tool": 0.8067,
+      "unseen_family": 0.6867
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.642,
+    "wrong_at_all_K": 0.051,
+    "correct_K5_wrong_K100": 0.18,
+    "wrong_K5_correct_K100": 0.022
+   }
+  },
+  "G-dyn": {
+   "acc_by_K": {
+    "K5": 0.8978,
+    "K10": 0.8578,
+    "K20": 0.84,
+    "K50": 0.7778,
+    "K100": 0.7422
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 46,
+     "chosen_is_top1_gold_similar": 0.348,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.527,
+     "mean_cos_gold_chosen": 0.728,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.587,
+     "chosen_desc_longer_than_gold": 0.435,
+     "chosen_pos_first_quarter": 0.13,
+     "chosen_pos_last_quarter": 0.391,
+     "chosen_is_trained_name": 0.717
+    },
+    "K10": {
+     "n": 64,
+     "chosen_is_top1_gold_similar": 0.172,
+     "chosen_in_top5": 0.891,
+     "mean_rank_frac": 0.384,
+     "mean_cos_gold_chosen": 0.719,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.484,
+     "chosen_desc_longer_than_gold": 0.484,
+     "chosen_pos_first_quarter": 0.359,
+     "chosen_pos_last_quarter": 0.156,
+     "chosen_is_trained_name": 0.719
+    },
+    "K20": {
+     "n": 72,
+     "chosen_is_top1_gold_similar": 0.208,
+     "chosen_in_top5": 0.583,
+     "mean_rank_frac": 0.296,
+     "mean_cos_gold_chosen": 0.711,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.458,
+     "chosen_desc_longer_than_gold": 0.528,
+     "chosen_pos_first_quarter": 0.292,
+     "chosen_pos_last_quarter": 0.292,
+     "chosen_is_trained_name": 0.722
+    },
+    "K50": {
+     "n": 100,
+     "chosen_is_top1_gold_similar": 0.19,
+     "chosen_in_top5": 0.51,
+     "mean_rank_frac": 0.221,
+     "mean_cos_gold_chosen": 0.71,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.34,
+     "chosen_desc_longer_than_gold": 0.38,
+     "chosen_pos_first_quarter": 0.25,
+     "chosen_pos_last_quarter": 0.27,
+     "chosen_is_trained_name": 0.66
+    },
+    "K100": {
+     "n": 116,
+     "chosen_is_top1_gold_similar": 0.172,
+     "chosen_in_top5": 0.388,
+     "mean_rank_frac": 0.22,
+     "mean_cos_gold_chosen": 0.69,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.336,
+     "chosen_desc_longer_than_gold": 0.422,
+     "chosen_pos_first_quarter": 0.25,
+     "chosen_pos_last_quarter": 0.172,
+     "chosen_is_trained_name": 0.75
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.8299,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8255,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8636,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.92,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.8067,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7933,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8403,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.8444,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8363,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.8092,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8054,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8941,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.8167,
+      "no": 0.8867
+     },
+     "flagged": {
+      "yes": 0.7216,
+      "no": 0.8725
+     },
+     "track": {
+      "seen_tool": 0.84,
+      "unseen_tool": 0.8867,
+      "unseen_family": 0.7933
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.7838,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7763,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.88,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.68,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7943,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7756,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7647,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7557,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7651,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8059,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7567,
+      "no": 0.82
+     },
+     "flagged": {
+      "yes": 0.5876,
+      "no": 0.83
+     },
+     "track": {
+      "seen_tool": 0.8067,
+      "unseen_tool": 0.82,
+      "unseen_family": 0.7067
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7867,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7718,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6689,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8333,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.74,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6533,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.7075,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.7908,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7267,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7405,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7047,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7765,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7133,
+      "no": 0.8
+     },
+     "flagged": {
+      "yes": 0.567,
+      "no": 0.7904
+     },
+     "track": {
+      "seen_tool": 0.7333,
+      "unseen_tool": 0.8,
+      "unseen_family": 0.6933
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.649,
+    "wrong_at_all_K": 0.051,
+    "correct_K5_wrong_K100": 0.178,
+    "wrong_K5_correct_K100": 0.022
+   }
+  },
+  "G-anchor": {
+   "acc_by_K": {
+    "K5": 0.8978,
+    "K10": 0.8556,
+    "K20": 0.8289,
+    "K50": 0.78,
+    "K100": 0.7378
+   },
+   "wrong_picks_by_K": {
+    "K5": {
+     "n": 46,
+     "chosen_is_top1_gold_similar": 0.348,
+     "chosen_in_top5": 1.0,
+     "mean_rank_frac": 0.527,
+     "mean_cos_gold_chosen": 0.728,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.587,
+     "chosen_desc_longer_than_gold": 0.457,
+     "chosen_pos_first_quarter": 0.13,
+     "chosen_pos_last_quarter": 0.435,
+     "chosen_is_trained_name": 0.739
+    },
+    "K10": {
+     "n": 65,
+     "chosen_is_top1_gold_similar": 0.169,
+     "chosen_in_top5": 0.877,
+     "mean_rank_frac": 0.379,
+     "mean_cos_gold_chosen": 0.722,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.462,
+     "chosen_desc_longer_than_gold": 0.492,
+     "chosen_pos_first_quarter": 0.354,
+     "chosen_pos_last_quarter": 0.154,
+     "chosen_is_trained_name": 0.662
+    },
+    "K20": {
+     "n": 77,
+     "chosen_is_top1_gold_similar": 0.195,
+     "chosen_in_top5": 0.597,
+     "mean_rank_frac": 0.296,
+     "mean_cos_gold_chosen": 0.71,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.429,
+     "chosen_desc_longer_than_gold": 0.519,
+     "chosen_pos_first_quarter": 0.247,
+     "chosen_pos_last_quarter": 0.338,
+     "chosen_is_trained_name": 0.688
+    },
+    "K50": {
+     "n": 99,
+     "chosen_is_top1_gold_similar": 0.182,
+     "chosen_in_top5": 0.505,
+     "mean_rank_frac": 0.225,
+     "mean_cos_gold_chosen": 0.708,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.343,
+     "chosen_desc_longer_than_gold": 0.374,
+     "chosen_pos_first_quarter": 0.263,
+     "chosen_pos_last_quarter": 0.263,
+     "chosen_is_trained_name": 0.657
+    },
+    "K100": {
+     "n": 118,
+     "chosen_is_top1_gold_similar": 0.169,
+     "chosen_in_top5": 0.398,
+     "mean_rank_frac": 0.218,
+     "mean_cos_gold_chosen": 0.69,
+     "chosen_more_lexically_similar_to_request_than_gold": 0.314,
+     "chosen_desc_longer_than_gold": 0.424,
+     "chosen_pos_first_quarter": 0.28,
+     "chosen_pos_last_quarter": 0.178,
+     "chosen_is_trained_name": 0.754
+    }
+   },
+   "within_K": {
+    "K20": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 147,
+       "acc": 0.8299,
+       "range": [
+        433.0,
+        517.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7987,
+       "range": [
+        518.0,
+        556.0
+       ]
+      },
+      "t3": {
+       "n": 154,
+       "acc": 0.8571,
+       "range": [
+        557.0,
+        720.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.92,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7933,
+       "range": [
+        3.0,
+        8.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        8.0,
+        11.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 144,
+       "acc": 0.8125,
+       "range": [
+        0.0,
+        0.263
+       ]
+      },
+      "t2": {
+       "n": 135,
+       "acc": 0.837,
+       "range": [
+        0.316,
+        0.579
+       ]
+      },
+      "t3": {
+       "n": 171,
+       "acc": 0.8363,
+       "range": [
+        0.632,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7863,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.8054,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8824,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.8067,
+      "no": 0.8733
+     },
+     "flagged": {
+      "yes": 0.701,
+      "no": 0.864
+     },
+     "track": {
+      "seen_tool": 0.8267,
+      "unseen_tool": 0.8733,
+      "unseen_family": 0.7867
+     }
+    },
+    "K50": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 148,
+       "acc": 0.7838,
+       "range": [
+        896.0,
+        1107.0
+       ]
+      },
+      "t2": {
+       "n": 152,
+       "acc": 0.7829,
+       "range": [
+        1108.0,
+        1168.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        1169.0,
+        1426.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.88,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7733,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6867,
+       "range": [
+        14.0,
+        26.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 141,
+       "acc": 0.7943,
+       "range": [
+        0.0,
+        0.327
+       ]
+      },
+      "t2": {
+       "n": 156,
+       "acc": 0.7756,
+       "range": [
+        0.347,
+        0.653
+       ]
+      },
+      "t3": {
+       "n": 153,
+       "acc": 0.7712,
+       "range": [
+        0.673,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.771,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7651,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.8,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.7567,
+      "no": 0.8267
+     },
+     "flagged": {
+      "yes": 0.6082,
+      "no": 0.8272
+     },
+     "track": {
+      "seen_tool": 0.8133,
+      "unseen_tool": 0.8267,
+      "unseen_family": 0.7
+     }
+    },
+    "K100": {
+     "prompt_tokens": {
+      "t1": {
+       "n": 150,
+       "acc": 0.7933,
+       "range": [
+        1799.0,
+        2112.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7651,
+       "range": [
+        2113.0,
+        2190.0
+       ]
+      },
+      "t3": {
+       "n": 151,
+       "acc": 0.6556,
+       "range": [
+        2191.0,
+        2525.0
+       ]
+      }
+     },
+     "distractor_density_cos70": {
+      "t1": {
+       "n": 150,
+       "acc": 0.8333,
+       "range": [
+        0.0,
+        3.0
+       ]
+      },
+      "t2": {
+       "n": 150,
+       "acc": 0.7267,
+       "range": [
+        3.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.6533,
+       "range": [
+        14.0,
+        46.0
+       ]
+      }
+     },
+     "gold_position": {
+      "t1": {
+       "n": 147,
+       "acc": 0.6939,
+       "range": [
+        0.0,
+        0.333
+       ]
+      },
+      "t2": {
+       "n": 153,
+       "acc": 0.7778,
+       "range": [
+        0.343,
+        0.657
+       ]
+      },
+      "t3": {
+       "n": 150,
+       "acc": 0.74,
+       "range": [
+        0.667,
+        1.0
+       ]
+      }
+     },
+     "gold_desc_len": {
+      "t1": {
+       "n": 131,
+       "acc": 0.7481,
+       "range": [
+        6.0,
+        11.0
+       ]
+      },
+      "t2": {
+       "n": 149,
+       "acc": 0.7047,
+       "range": [
+        12.0,
+        14.0
+       ]
+      },
+      "t3": {
+       "n": 170,
+       "acc": 0.7588,
+       "range": [
+        15.0,
+        32.0
+       ]
+      }
+     },
+     "gold_trained": {
+      "yes": 0.71,
+      "no": 0.7933
+     },
+     "flagged": {
+      "yes": 0.5464,
+      "no": 0.7904
+     },
+     "track": {
+      "seen_tool": 0.7333,
+      "unseen_tool": 0.7933,
+      "unseen_family": 0.6867
+     }
+    }
+   },
+   "request_trajectories": {
+    "n": 450,
+    "correct_at_all_K": 0.64,
+    "wrong_at_all_K": 0.051,
+    "correct_K5_wrong_K100": 0.184,
+    "wrong_K5_correct_K100": 0.024
+   }
+  }
+ },
+ "kimi_vs_local_scale_K50_100_wrong_picks": {
+  "Kimi K3.1": {
+   "K50": {
+    "n_wrong_tool": 27,
+    "embedding_coverage": 27,
+    "chosen_is_most_gold_similar_distractor": 0.296,
+    "chosen_in_top3_gold_similar": 0.593,
+    "mean_cos_gold_chosen": 0.773,
+    "mean_median_cos_gold_distractor": 0.588,
+    "mean_jaccard_gold_chosen": 0.276,
+    "chosen_pos_last_quartile": 0.185,
+    "gold_pos_last_quartile": 0.296,
+    "by_track": {
+     "scale": 27
+    },
+    "by_k": {
+     "50": 27
+    },
+    "bm25_agrees_share": null
+   },
+   "K100": {
+    "n_wrong_tool": 30,
+    "embedding_coverage": 30,
+    "chosen_is_most_gold_similar_distractor": 0.3,
+    "chosen_in_top3_gold_similar": 0.433,
+    "mean_cos_gold_chosen": 0.756,
+    "mean_median_cos_gold_distractor": 0.575,
+    "mean_jaccard_gold_chosen": 0.255,
+    "chosen_pos_last_quartile": 0.2,
+    "gold_pos_last_quartile": 0.2,
+    "by_track": {
+     "scale": 30
+    },
+    "by_k": {
+     "100": 30
+    },
+    "bm25_agrees_share": null
+   }
+  },
+  "S-conv": {
+   "K50": {
+    "n_wrong_tool": 49,
+    "embedding_coverage": 49,
+    "chosen_is_most_gold_similar_distractor": 0.245,
+    "chosen_in_top3_gold_similar": 0.429,
+    "mean_cos_gold_chosen": 0.75,
+    "mean_median_cos_gold_distractor": 0.582,
+    "mean_jaccard_gold_chosen": 0.229,
+    "chosen_pos_last_quartile": 0.224,
+    "gold_pos_last_quartile": 0.224,
+    "by_track": {
+     "scale": 49
+    },
+    "by_k": {
+     "50": 49
+    },
+    "bm25_agrees_share": null
+   },
+   "K100": {
+    "n_wrong_tool": 58,
+    "embedding_coverage": 58,
+    "chosen_is_most_gold_similar_distractor": 0.224,
+    "chosen_in_top3_gold_similar": 0.448,
+    "mean_cos_gold_chosen": 0.745,
+    "mean_median_cos_gold_distractor": 0.565,
+    "mean_jaccard_gold_chosen": 0.223,
+    "chosen_pos_last_quartile": 0.379,
+    "gold_pos_last_quartile": 0.138,
+    "by_track": {
+     "scale": 58
+    },
+    "by_k": {
+     "100": 58
+    },
+    "bm25_agrees_share": null
+   }
+  },
+  "S-HN": {
+   "K50": {
+    "n_wrong_tool": 33,
+    "embedding_coverage": 33,
+    "chosen_is_most_gold_similar_distractor": 0.182,
+    "chosen_in_top3_gold_similar": 0.606,
+    "mean_cos_gold_chosen": 0.757,
+    "mean_median_cos_gold_distractor": 0.58,
+    "mean_jaccard_gold_chosen": 0.226,
+    "chosen_pos_last_quartile": 0.182,
+    "gold_pos_last_quartile": 0.212,
+    "by_track": {
+     "scale": 33
+    },
+    "by_k": {
+     "50": 33
+    },
+    "bm25_agrees_share": null
+   },
+   "K100": {
+    "n_wrong_tool": 43,
+    "embedding_coverage": 43,
+    "chosen_is_most_gold_similar_distractor": 0.163,
+    "chosen_in_top3_gold_similar": 0.465,
+    "mean_cos_gold_chosen": 0.742,
+    "mean_median_cos_gold_distractor": 0.567,
+    "mean_jaccard_gold_chosen": 0.21,
+    "chosen_pos_last_quartile": 0.186,
+    "gold_pos_last_quartile": 0.256,
+    "by_track": {
+     "scale": 43
+    },
+    "by_k": {
+     "100": 43
+    },
+    "bm25_agrees_share": null
+   }
+  }
+ }
+}
