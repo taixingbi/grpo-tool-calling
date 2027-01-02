@@ -1,0 +1,11 @@
+{
+ "frozen_before": "any evaluation answer with memory",
+ "config": {
+  "k": 3,
+  "lessons": 6,
+  "place": "before"
+ },
+ "bank": "86f5cc563ca642600cf237493b2908ca86be8cb836c3b50c6e3a54b3e61e69af",
+ "evaluation_prompts": "32f33a3884cc6c7b02f87765ab50fec4bc5805c8da6db38fc94e283b6a7b051b",
+ "experiences": 127
+}

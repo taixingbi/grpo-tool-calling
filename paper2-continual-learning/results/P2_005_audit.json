@@ -1,0 +1,94 @@
+{
+ "first_attempts": {
+  "p2": {
+   "answered": 936,
+   "wrong": 246,
+   "in_house": 496,
+   "evaluation_only": 440
+  },
+  "p2_002": {
+   "answered": 468,
+   "wrong": 142,
+   "in_house": 468,
+   "evaluation_only": 0
+  },
+  "p2_004/s2": {
+   "answered": 271,
+   "wrong": 79,
+   "in_house": 271,
+   "evaluation_only": 0
+  },
+  "p2_004/s3": {
+   "answered": 272,
+   "wrong": 137,
+   "in_house": 272,
+   "evaluation_only": 0
+  }
+ },
+ "retries": {
+  "P2-003, requests of P2-002": {
+   "R1 wrong": 66,
+   "R1 right": 1,
+   "R4 wrong": 41,
+   "R4 right": 7
+  },
+  "P2-004 S2": {
+   "R1 wrong": 39,
+   "R1 right": 2,
+   "R4 wrong": 55,
+   "R4 right": 50,
+   "R6 wrong": 32,
+   "R6 right": 9,
+   "R7 wrong": 10,
+   "R7 right": 31
+  },
+  "P2-004 S3": {
+   "R1 wrong": 122,
+   "R1 right": 5,
+   "R4 wrong": 77,
+   "R4 right": 27,
+   "R6 wrong": 80,
+   "R6 right": 47,
+   "R7 wrong": 29,
+   "R7 right": 98
+  }
+ },
+ "excluded": {
+  "was given the right call (R7)": 129,
+  "second repair of the same request": 4,
+  "used the true parameter names (R6)": 56,
+  "orders tools, held out": 1,
+  "first answer was already right": 29,
+  "held-out family": 3
+ },
+ "reusable_repairs": 55,
+ "templates": 19,
+ "by_family": {
+  "H03_date_count": 24,
+  "B5_email_filter_extraction": 8,
+  "H04_aggregate_period": 8,
+  "H09_clarify_missing": 5,
+  "B3_relative_date_event": 3,
+  "H13_no_tool_context": 2,
+  "H12_read_not_write": 2,
+  "H2_redundant_avoidance": 1,
+  "F1_default_params": 1,
+  "E2_no_suitable_tool": 1
+ },
+ "by_tool": {
+  "expense_totals": 32,
+  "search_email": 9,
+  "no call": 8,
+  "create_calendar_event": 4,
+  "get_expense": 2
+ },
+ "by_arm": {
+  "R4": 47,
+  "R1": 8
+ },
+ "by_kind": {
+  "wrong arguments": 44,
+  "wrong tool": 8,
+  "missed call": 3
+ }
+}

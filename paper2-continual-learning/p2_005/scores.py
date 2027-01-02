@@ -102,7 +102,8 @@ def load(d, arms=None):
     arms = [a for a in (arms or sorted(n)) if n[a] == len(it)]
     R = []
     for k, i in it.items():
-        ref, x = reference(hid[k]), {"id": k, "item": i, "group": i["group"], "family": i["family"], "setting": T5.setting(i["family"], i["group"], i["split"]), "gt": gd[f"{k}|{arms[0]}"]["gold_tool"], "ref": ref, "arms": {}}
+        ref = reference(hid[k])
+        x = {"id": k, "item": i, "group": i["group"], "family": i["family"], "setting": T5.setting(i["family"], i["group"], i["split"]), "gt": gd[f"{k}|{arms[0]}"]["gold_tool"], "ref": ref, "arms": {}}
         for a in arms:
             o, ok, used = ob[f"{k}|{a}"], gd[f"{k}|{a}"]["ok"], pr[f"{k}|{a}"]["used"]
             sig = [] if ok else [tuple(s) for s in M.signature(i, o["call"], ref)]

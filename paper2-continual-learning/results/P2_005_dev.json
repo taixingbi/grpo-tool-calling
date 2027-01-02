@@ -1,0 +1,196 @@
+{
+ "requests": 152,
+ "bank": 127,
+ "arms": {
+  "M0": {
+   "accuracy": {
+    "k": 92.0,
+    "n": 152,
+    "templates": 37,
+    "pct": 60.5,
+    "ci": [
+     45.7,
+     75.4
+    ]
+   },
+   "difference": {
+    "n": 152,
+    "templates": 37,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "level": 95
+   },
+   "tokens": 2495,
+   "by_family": {
+    "A2_incident_lookup": 6,
+    "B2_arithmetic": 10,
+    "B3_relative_date_event": 12,
+    "B5_email_filter_extraction": 6,
+    "F3_optional_missing": 13,
+    "G3_missing_record": 6,
+    "H01_id_lookup": 7,
+    "H03_date_count": 12,
+    "H07_tz_write": 8,
+    "H09_clarify_missing": 2,
+    "H12_read_not_write": 4,
+    "H13_no_tool_context": 5,
+    "H2_redundant_avoidance": 1
+   }
+  },
+  "M2:k2b": {
+   "accuracy": {
+    "k": 104.0,
+    "n": 152,
+    "templates": 37,
+    "pct": 68.4,
+    "ci": [
+     54.1,
+     82.1
+    ]
+   },
+   "difference": {
+    "n": 152,
+    "templates": 37,
+    "diff": 7.9,
+    "ci": [
+     -6.9,
+     23.3
+    ],
+    "level": 95
+   },
+   "tokens": 2781,
+   "by_family": {
+    "A2_incident_lookup": 1,
+    "B2_arithmetic": 10,
+    "B3_relative_date_event": 14,
+    "B5_email_filter_extraction": 2,
+    "F3_optional_missing": 13,
+    "G3_missing_record": 4,
+    "H01_id_lookup": 8,
+    "H03_date_count": 22,
+    "H07_tz_write": 6,
+    "H09_clarify_missing": 5,
+    "H12_read_not_write": 6,
+    "H13_no_tool_context": 8,
+    "H2_redundant_avoidance": 5
+   }
+  },
+  "M2:k3a": {
+   "accuracy": {
+    "k": 114.0,
+    "n": 152,
+    "templates": 37,
+    "pct": 75.0,
+    "ci": [
+     61.8,
+     87.7
+    ]
+   },
+   "difference": {
+    "n": 152,
+    "templates": 37,
+    "diff": 14.5,
+    "ci": [
+     2.7,
+     28.6
+    ],
+    "level": 95
+   },
+   "tokens": 2912,
+   "by_family": {
+    "A2_incident_lookup": 6,
+    "B2_arithmetic": 9,
+    "B3_relative_date_event": 10,
+    "B5_email_filter_extraction": 6,
+    "F3_optional_missing": 16,
+    "G3_missing_record": 6,
+    "H01_id_lookup": 7,
+    "H03_date_count": 24,
+    "H07_tz_write": 7,
+    "H09_clarify_missing": 5,
+    "H12_read_not_write": 8,
+    "H13_no_tool_context": 8,
+    "H2_redundant_avoidance": 2
+   }
+  },
+  "M2:k3b": {
+   "accuracy": {
+    "k": 115.0,
+    "n": 152,
+    "templates": 37,
+    "pct": 75.7,
+    "ci": [
+     60.8,
+     89.3
+    ]
+   },
+   "difference": {
+    "n": 152,
+    "templates": 37,
+    "diff": 15.1,
+    "ci": [
+     2.4,
+     29.4
+    ],
+    "level": 95
+   },
+   "tokens": 2906,
+   "by_family": {
+    "A2_incident_lookup": 6,
+    "B2_arithmetic": 10,
+    "B3_relative_date_event": 15,
+    "B5_email_filter_extraction": 2,
+    "F3_optional_missing": 13,
+    "G3_missing_record": 6,
+    "H01_id_lookup": 7,
+    "H03_date_count": 24,
+    "H07_tz_write": 7,
+    "H09_clarify_missing": 6,
+    "H12_read_not_write": 7,
+    "H13_no_tool_context": 8,
+    "H2_redundant_avoidance": 4
+   }
+  },
+  "M2:k4b": {
+   "accuracy": {
+    "k": 103.0,
+    "n": 152,
+    "templates": 37,
+    "pct": 67.8,
+    "ci": [
+     52.6,
+     82.5
+    ]
+   },
+   "difference": {
+    "n": 152,
+    "templates": 37,
+    "diff": 7.2,
+    "ci": [
+     -5.5,
+     22.0
+    ],
+    "level": 95
+   },
+   "tokens": 3034,
+   "by_family": {
+    "A2_incident_lookup": 6,
+    "B2_arithmetic": 9,
+    "B3_relative_date_event": 14,
+    "B5_email_filter_extraction": 3,
+    "F3_optional_missing": 11,
+    "G3_missing_record": 6,
+    "H01_id_lookup": 5,
+    "H03_date_count": 24,
+    "H07_tz_write": 5,
+    "H09_clarify_missing": 6,
+    "H12_read_not_write": 4,
+    "H13_no_tool_context": 8,
+    "H2_redundant_avoidance": 2
+   }
+  }
+ }
+}
