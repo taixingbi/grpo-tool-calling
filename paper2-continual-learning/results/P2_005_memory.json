@@ -1,0 +1,1830 @@
+{
+ "requests": 409,
+ "templates": 77,
+ "bank": 127,
+ "settings": {
+  "seen template": 153,
+  "unseen template": 39,
+  "unseen family": 67,
+  "control": 72,
+  "unseen tools": 78
+ },
+ "arms": {
+  "M0": {
+   "accuracy": {
+    "all": {
+     "k": 256.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 62.6,
+     "ci": [
+      53.3,
+      72.0
+     ]
+    },
+    "related": {
+     "k": 88.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 45.8,
+     "ci": [
+      31.6,
+      60.8
+     ]
+    },
+    "unrelated": {
+     "k": 168.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 77.4,
+     "ci": [
+      67.4,
+      86.3
+     ]
+    },
+    "cross-family": {
+     "k": 100.0,
+     "n": 145,
+     "templates": 27,
+     "pct": 69.0,
+     "ci": [
+      55.0,
+      81.5
+     ]
+    },
+    "seen template": {
+     "k": 65.0,
+     "n": 153,
+     "templates": 24,
+     "pct": 42.5,
+     "ci": [
+      27.6,
+      58.9
+     ]
+    },
+    "unseen template": {
+     "k": 23.0,
+     "n": 39,
+     "templates": 4,
+     "pct": 59.0,
+     "ci": [
+      26.7,
+      90.6
+     ]
+    },
+    "control": {
+     "k": 68.0,
+     "n": 72,
+     "templates": 22,
+     "pct": 94.4,
+     "ci": [
+      89.0,
+      98.6
+     ]
+    },
+    "unseen family": {
+     "k": 48.0,
+     "n": 67,
+     "templates": 15,
+     "pct": 71.6,
+     "ci": [
+      50.7,
+      89.6
+     ]
+    },
+    "unseen tools": {
+     "k": 52.0,
+     "n": 78,
+     "templates": 12,
+     "pct": 66.7,
+     "ci": [
+      47.1,
+      83.3
+     ]
+    }
+   },
+   "by_family": {
+    "A2_incident_lookup": [
+     9,
+     9
+    ],
+    "B2_arithmetic": [
+     11,
+     12
+    ],
+    "B3_relative_date_event": [
+     18,
+     34
+    ],
+    "B4_metric_entity_resolution": [
+     10,
+     15
+    ],
+    "B5_email_filter_extraction": [
+     5,
+     33
+    ],
+    "D2_metrics_vs_logs": [
+     6,
+     6
+    ],
+    "D3_calendar_read_vs_write": [
+     3,
+     12
+    ],
+    "E2_no_suitable_tool": [
+     14,
+     14
+    ],
+    "F2_required_missing": [
+     5,
+     6
+    ],
+    "F3_optional_missing": [
+     9,
+     10
+    ],
+    "G2_invalid_arg_recovery": [
+     7,
+     11
+    ],
+    "G3_missing_record": [
+     9,
+     9
+    ],
+    "H01_id_lookup": [
+     7,
+     8
+    ],
+    "H03_date_count": [
+     37,
+     52
+    ],
+    "H04_aggregate_period": [
+     5,
+     10
+    ],
+    "H07_tz_write": [
+     12,
+     12
+    ],
+    "H08_unit_write": [
+     26,
+     32
+    ],
+    "H09_clarify_missing": [
+     13,
+     32
+    ],
+    "H12_read_not_write": [
+     15,
+     32
+    ],
+    "H13_no_tool_context": [
+     20,
+     32
+    ],
+    "H2_redundant_avoidance": [
+     0,
+     8
+    ],
+    "X1_timezone_answer": [
+     15,
+     20
+    ]
+   },
+   "right_tool": {
+    "k": 294.0,
+    "n": 325,
+    "templates": 61,
+    "pct": 90.5,
+    "ci": [
+     84.4,
+     95.3
+    ]
+   },
+   "right_parameters_given_right_tool": {
+    "k": 204.0,
+    "n": 294,
+    "templates": 59,
+    "pct": 69.4,
+    "ci": [
+     56.9,
+     81.7
+    ]
+   },
+   "call_or_no_call": {
+    "k": 354.0,
+    "n": 409,
+    "templates": 77,
+    "pct": 86.6,
+    "ci": [
+     79.9,
+     92.3
+    ]
+   },
+   "ran_without_error": {
+    "k": 365.0,
+    "n": 409,
+    "templates": 77,
+    "pct": 89.2,
+    "ci": [
+     85.0,
+     93.2
+    ]
+   },
+   "repeated_failures": {
+    "all": {
+     "k": 103.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 25.2,
+     "ci": [
+      15.9,
+      34.9
+     ]
+    },
+    "related": {
+     "k": 98.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 51.0,
+     "ci": [
+      35.7,
+      65.6
+     ]
+    },
+    "unrelated": {
+     "k": 5.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 2.3,
+     "ci": [
+      0.4,
+      5.0
+     ]
+    },
+    "cross-family": {
+     "k": 2.0,
+     "n": 145,
+     "templates": 27,
+     "pct": 1.4,
+     "ci": [
+      0.0,
+      4.3
+     ]
+    },
+    "seen template": {
+     "k": 84.0,
+     "n": 153,
+     "templates": 24,
+     "pct": 54.9,
+     "ci": [
+      38.3,
+      70.1
+     ]
+    },
+    "unseen template": {
+     "k": 14.0,
+     "n": 39,
+     "templates": 4,
+     "pct": 35.9,
+     "ci": [
+      0.0,
+      73.3
+     ]
+    },
+    "control": {
+     "k": 3.0,
+     "n": 72,
+     "templates": 22,
+     "pct": 4.2,
+     "ci": [
+      0.0,
+      9.2
+     ]
+    },
+    "unseen family": {
+     "k": 0.0,
+     "n": 67,
+     "templates": 15,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "unseen tools": {
+     "k": 2.0,
+     "n": 78,
+     "templates": 12,
+     "pct": 2.6,
+     "ci": [
+      0.0,
+      8.3
+     ]
+    }
+   },
+   "tokens": 2263,
+   "seconds": 1.83,
+   "accuracy_after_cleaning": {
+    "all": {
+     "k": 259.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 63.3,
+     "ci": [
+      53.9,
+      72.9
+     ]
+    },
+    "related": {
+     "k": 91.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 47.4,
+     "ci": [
+      32.2,
+      63.4
+     ]
+    },
+    "unrelated": {
+     "k": 168.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 77.4,
+     "ci": [
+      67.4,
+      86.3
+     ]
+    }
+   },
+   "families_in_bank": 13
+  },
+  "M1": {
+   "accuracy": {
+    "all": {
+     "k": 258.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 63.1,
+     "ci": [
+      54.5,
+      72.0
+     ]
+    },
+    "related": {
+     "k": 94.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 49.0,
+     "ci": [
+      35.9,
+      63.0
+     ]
+    },
+    "unrelated": {
+     "k": 164.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 75.6,
+     "ci": [
+      65.9,
+      84.6
+     ]
+    },
+    "cross-family": {
+     "k": 100.0,
+     "n": 145,
+     "templates": 27,
+     "pct": 69.0,
+     "ci": [
+      55.2,
+      81.2
+     ]
+    },
+    "seen template": {
+     "k": 78.0,
+     "n": 153,
+     "templates": 24,
+     "pct": 51.0,
+     "ci": [
+      35.5,
+      67.1
+     ]
+    },
+    "unseen template": {
+     "k": 16.0,
+     "n": 39,
+     "templates": 4,
+     "pct": 41.0,
+     "ci": [
+      21.1,
+      66.7
+     ]
+    },
+    "control": {
+     "k": 64.0,
+     "n": 72,
+     "templates": 22,
+     "pct": 88.9,
+     "ci": [
+      79.4,
+      96.3
+     ]
+    },
+    "unseen family": {
+     "k": 52.0,
+     "n": 67,
+     "templates": 15,
+     "pct": 77.6,
+     "ci": [
+      58.3,
+      93.0
+     ]
+    },
+    "unseen tools": {
+     "k": 48.0,
+     "n": 78,
+     "templates": 12,
+     "pct": 61.5,
+     "ci": [
+      42.3,
+      78.6
+     ]
+    }
+   },
+   "by_family": {
+    "A2_incident_lookup": [
+     9,
+     9
+    ],
+    "B2_arithmetic": [
+     11,
+     12
+    ],
+    "B3_relative_date_event": [
+     12,
+     34
+    ],
+    "B4_metric_entity_resolution": [
+     10,
+     15
+    ],
+    "B5_email_filter_extraction": [
+     8,
+     33
+    ],
+    "D2_metrics_vs_logs": [
+     6,
+     6
+    ],
+    "D3_calendar_read_vs_write": [
+     2,
+     12
+    ],
+    "E2_no_suitable_tool": [
+     9,
+     14
+    ],
+    "F2_required_missing": [
+     3,
+     6
+    ],
+    "F3_optional_missing": [
+     9,
+     10
+    ],
+    "G2_invalid_arg_recovery": [
+     6,
+     11
+    ],
+    "G3_missing_record": [
+     8,
+     9
+    ],
+    "H01_id_lookup": [
+     6,
+     8
+    ],
+    "H03_date_count": [
+     49,
+     52
+    ],
+    "H04_aggregate_period": [
+     3,
+     10
+    ],
+    "H07_tz_write": [
+     12,
+     12
+    ],
+    "H08_unit_write": [
+     25,
+     32
+    ],
+    "H09_clarify_missing": [
+     5,
+     32
+    ],
+    "H12_read_not_write": [
+     15,
+     32
+    ],
+    "H13_no_tool_context": [
+     30,
+     32
+    ],
+    "H2_redundant_avoidance": [
+     0,
+     8
+    ],
+    "X1_timezone_answer": [
+     20,
+     20
+    ]
+   },
+   "right_tool": {
+    "k": 286.0,
+    "n": 325,
+    "templates": 61,
+    "pct": 88.0,
+    "ci": [
+     82.6,
+     92.9
+    ]
+   },
+   "right_parameters_given_right_tool": {
+    "k": 211.0,
+    "n": 286,
+    "templates": 61,
+    "pct": 73.8,
+    "ci": [
+     62.5,
+     85.2
+    ]
+   },
+   "call_or_no_call": {
+    "k": 345.0,
+    "n": 409,
+    "templates": 77,
+    "pct": 84.4,
+    "ci": [
+     77.7,
+     90.1
+    ]
+   },
+   "ran_without_error": {
+    "k": 347.0,
+    "n": 409,
+    "templates": 77,
+    "pct": 84.8,
+    "ci": [
+     79.0,
+     90.4
+    ]
+   },
+   "repeated_failures": {
+    "all": {
+     "k": 94.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 23.0,
+     "ci": [
+      14.5,
+      31.6
+     ]
+    },
+    "related": {
+     "k": 84.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 43.8,
+     "ci": [
+      29.8,
+      56.9
+     ]
+    },
+    "unrelated": {
+     "k": 10.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 4.6,
+     "ci": [
+      1.3,
+      8.7
+     ]
+    },
+    "cross-family": {
+     "k": 4.0,
+     "n": 145,
+     "templates": 27,
+     "pct": 2.8,
+     "ci": [
+      0.0,
+      7.0
+     ]
+    },
+    "seen template": {
+     "k": 67.0,
+     "n": 153,
+     "templates": 24,
+     "pct": 43.8,
+     "ci": [
+      28.5,
+      58.9
+     ]
+    },
+    "unseen template": {
+     "k": 17.0,
+     "n": 39,
+     "templates": 4,
+     "pct": 43.6,
+     "ci": [
+      0.0,
+      66.7
+     ]
+    },
+    "control": {
+     "k": 6.0,
+     "n": 72,
+     "templates": 22,
+     "pct": 8.3,
+     "ci": [
+      1.4,
+      17.7
+     ]
+    },
+    "unseen family": {
+     "k": 0.0,
+     "n": 67,
+     "templates": 15,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "unseen tools": {
+     "k": 4.0,
+     "n": 78,
+     "templates": 12,
+     "pct": 5.1,
+     "ci": [
+      0.0,
+      13.2
+     ]
+    }
+   },
+   "tokens": 2645,
+   "seconds": 3.73,
+   "accuracy_after_cleaning": {
+    "all": {
+     "k": 266.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 65.0,
+     "ci": [
+      56.4,
+      73.8
+     ]
+    },
+    "related": {
+     "k": 102.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 53.1,
+     "ci": [
+      39.0,
+      67.2
+     ]
+    },
+    "unrelated": {
+     "k": 164.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 75.6,
+     "ci": [
+      65.9,
+      84.6
+     ]
+    }
+   },
+   "retrieval": {
+    "with_memory": 409,
+    "same_family_pct": 7.6,
+    "same_template_pct": 1.4,
+    "needed_tool_pct": 9.9,
+    "mean_similarity": 0.601,
+    "same_mistake_as_without_memory_pct": {
+     "k": 22.0,
+     "n": 153,
+     "templates": 43,
+     "pct": 14.4,
+     "ci": [
+      6.3,
+      22.0
+     ]
+    }
+   },
+   "difference": {
+    "all": {
+     "n": 409,
+     "templates": 77,
+     "diff": 0.5,
+     "ci": [
+      -6.6,
+      8.2
+     ],
+     "level": 95
+    },
+    "related": {
+     "n": 192,
+     "templates": 28,
+     "diff": 3.1,
+     "ci": [
+      -9.8,
+      17.6
+     ],
+     "level": 95
+    },
+    "unrelated": {
+     "n": 217,
+     "templates": 49,
+     "diff": -1.8,
+     "ci": [
+      -8.5,
+      5.6
+     ],
+     "level": 95
+    },
+    "cross-family": {
+     "n": 145,
+     "templates": 27,
+     "diff": 0.0,
+     "ci": [
+      -9.5,
+      10.6
+     ],
+     "level": 95
+    },
+    "seen template": {
+     "n": 153,
+     "templates": 24,
+     "diff": 8.5,
+     "ci": [
+      -5.6,
+      24.3
+     ],
+     "level": 95
+    },
+    "unseen template": {
+     "n": 39,
+     "templates": 4,
+     "diff": -17.9,
+     "ci": [
+      -40.6,
+      0.0
+     ],
+     "level": 95
+    },
+    "control": {
+     "n": 72,
+     "templates": 22,
+     "diff": -5.6,
+     "ci": [
+      -13.3,
+      1.4
+     ],
+     "level": 95
+    },
+    "unseen family": {
+     "n": 67,
+     "templates": 15,
+     "diff": 6.0,
+     "ci": [
+      -4.6,
+      21.7
+     ],
+     "level": 95
+    },
+    "unseen tools": {
+     "n": 78,
+     "templates": 12,
+     "diff": -5.1,
+     "ci": [
+      -18.6,
+      8.1
+     ],
+     "level": 95
+    }
+   },
+   "fixed": {
+    "all": 54,
+    "related": 36,
+    "unrelated": 18,
+    "cross-family": 16,
+    "seen template": 32,
+    "unseen template": 4,
+    "control": 2,
+    "unseen family": 7,
+    "unseen tools": 9
+   },
+   "broken": {
+    "all": 52,
+    "related": 30,
+    "unrelated": 22,
+    "cross-family": 16,
+    "seen template": 19,
+    "unseen template": 11,
+    "control": 6,
+    "unseen family": 3,
+    "unseen tools": 13
+   },
+   "right_without_memory": {
+    "all": 256,
+    "related": 88,
+    "unrelated": 168,
+    "cross-family": 100,
+    "seen template": 65,
+    "unseen template": 23,
+    "control": 68,
+    "unseen family": 48,
+    "unseen tools": 52
+   },
+   "same_wrong_call_pct": {
+    "k": 34.0,
+    "n": 153,
+    "templates": 43,
+    "pct": 22.2,
+    "ci": [
+     14.0,
+     32.3
+    ]
+   },
+   "wrong_with_a_copied_value": 27,
+   "repeated_failures_difference": {
+    "all": {
+     "n": 409,
+     "templates": 77,
+     "diff": -2.2,
+     "ci": [
+      -8.8,
+      3.6
+     ],
+     "level": 95
+    },
+    "related": {
+     "n": 192,
+     "templates": 28,
+     "diff": -7.3,
+     "ci": [
+      -20.6,
+      4.8
+     ],
+     "level": 95
+    },
+    "unrelated": {
+     "n": 217,
+     "templates": 49,
+     "diff": 2.3,
+     "ci": [
+      -0.5,
+      5.5
+     ],
+     "level": 95
+    },
+    "cross-family": {
+     "n": 145,
+     "templates": 27,
+     "diff": 1.4,
+     "ci": [
+      0.0,
+      4.4
+     ],
+     "level": 95
+    },
+    "seen template": {
+     "n": 153,
+     "templates": 24,
+     "diff": -11.1,
+     "ci": [
+      -26.1,
+      2.2
+     ],
+     "level": 95
+    },
+    "unseen template": {
+     "n": 39,
+     "templates": 4,
+     "diff": 7.7,
+     "ci": [
+      -6.7,
+      25.0
+     ],
+     "level": 95
+    },
+    "control": {
+     "n": 72,
+     "templates": 22,
+     "diff": 4.2,
+     "ci": [
+      -1.7,
+      11.4
+     ],
+     "level": 95
+    },
+    "unseen family": {
+     "n": 67,
+     "templates": 15,
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "level": 95
+    },
+    "unseen tools": {
+     "n": 78,
+     "templates": 12,
+     "diff": 2.6,
+     "ci": [
+      0.0,
+      8.3
+     ],
+     "level": 95
+    }
+   },
+   "family_resampled": {
+    "related": {
+     "n": 192,
+     "clusters": 9,
+     "diff": 3.1,
+     "ci": [
+      -15.6,
+      21.1
+     ],
+     "leave_one_out_min": -5.0,
+     "clusters_above_zero": 4
+    },
+    "all": {
+     "n": 409,
+     "clusters": 22,
+     "diff": 0.5,
+     "ci": [
+      -9.6,
+      9.4
+     ],
+     "leave_one_out_min": -2.8,
+     "clusters_above_zero": 4
+    }
+   },
+   "added_tokens": 382,
+   "points_per_100_added_tokens": 0.13,
+   "difference_after_cleaning": {
+    "all": {
+     "n": 409,
+     "templates": 77,
+     "diff": 1.7,
+     "ci": [
+      -5.6,
+      9.5
+     ],
+     "level": 95
+    },
+    "related": {
+     "n": 192,
+     "templates": 28,
+     "diff": 5.7,
+     "ci": [
+      -8.0,
+      20.2
+     ],
+     "level": 95
+    },
+    "unrelated": {
+     "n": 217,
+     "templates": 49,
+     "diff": -1.8,
+     "ci": [
+      -8.5,
+      5.6
+     ],
+     "level": 95
+    }
+   },
+   "families_in_bank": 13
+  },
+  "M2": {
+   "accuracy": {
+    "all": {
+     "k": 284.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 69.4,
+     "ci": [
+      60.0,
+      78.6
+     ]
+    },
+    "related": {
+     "k": 115.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 59.9,
+     "ci": [
+      44.7,
+      75.9
+     ]
+    },
+    "unrelated": {
+     "k": 169.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 77.9,
+     "ci": [
+      67.7,
+      87.0
+     ]
+    },
+    "cross-family": {
+     "k": 105.0,
+     "n": 145,
+     "templates": 27,
+     "pct": 72.4,
+     "ci": [
+      57.7,
+      85.1
+     ]
+    },
+    "seen template": {
+     "k": 102.0,
+     "n": 153,
+     "templates": 24,
+     "pct": 66.7,
+     "ci": [
+      50.0,
+      82.1
+     ]
+    },
+    "unseen template": {
+     "k": 13.0,
+     "n": 39,
+     "templates": 4,
+     "pct": 33.3,
+     "ci": [
+      10.0,
+      74.2
+     ]
+    },
+    "control": {
+     "k": 64.0,
+     "n": 72,
+     "templates": 22,
+     "pct": 88.9,
+     "ci": [
+      80.9,
+      95.9
+     ]
+    },
+    "unseen family": {
+     "k": 54.0,
+     "n": 67,
+     "templates": 15,
+     "pct": 80.6,
+     "ci": [
+      62.9,
+      94.2
+     ]
+    },
+    "unseen tools": {
+     "k": 51.0,
+     "n": 78,
+     "templates": 12,
+     "pct": 65.4,
+     "ci": [
+      42.1,
+      84.6
+     ]
+    }
+   },
+   "by_family": {
+    "A2_incident_lookup": [
+     9,
+     9
+    ],
+    "B2_arithmetic": [
+     9,
+     12
+    ],
+    "B3_relative_date_event": [
+     11,
+     34
+    ],
+    "B4_metric_entity_resolution": [
+     10,
+     15
+    ],
+    "B5_email_filter_extraction": [
+     13,
+     33
+    ],
+    "D2_metrics_vs_logs": [
+     6,
+     6
+    ],
+    "D3_calendar_read_vs_write": [
+     5,
+     12
+    ],
+    "E2_no_suitable_tool": [
+     8,
+     14
+    ],
+    "F2_required_missing": [
+     4,
+     6
+    ],
+    "F3_optional_missing": [
+     8,
+     10
+    ],
+    "G2_invalid_arg_recovery": [
+     4,
+     11
+    ],
+    "G3_missing_record": [
+     9,
+     9
+    ],
+    "H01_id_lookup": [
+     7,
+     8
+    ],
+    "H03_date_count": [
+     52,
+     52
+    ],
+    "H04_aggregate_period": [
+     7,
+     10
+    ],
+    "H07_tz_write": [
+     12,
+     12
+    ],
+    "H08_unit_write": [
+     26,
+     32
+    ],
+    "H09_clarify_missing": [
+     18,
+     32
+    ],
+    "H12_read_not_write": [
+     14,
+     32
+    ],
+    "H13_no_tool_context": [
+     32,
+     32
+    ],
+    "H2_redundant_avoidance": [
+     1,
+     8
+    ],
+    "X1_timezone_answer": [
+     19,
+     20
+    ]
+   },
+   "right_tool": {
+    "k": 278.0,
+    "n": 325,
+    "templates": 61,
+    "pct": 85.5,
+    "ci": [
+     78.3,
+     92.1
+    ]
+   },
+   "right_parameters_given_right_tool": {
+    "k": 222.0,
+    "n": 278,
+    "templates": 59,
+    "pct": 79.9,
+    "ci": [
+     69.4,
+     89.8
+    ]
+   },
+   "call_or_no_call": {
+    "k": 348.0,
+    "n": 409,
+    "templates": 77,
+    "pct": 85.1,
+    "ci": [
+     78.3,
+     90.9
+    ]
+   },
+   "ran_without_error": {
+    "k": 365.0,
+    "n": 409,
+    "templates": 77,
+    "pct": 89.2,
+    "ci": [
+     83.7,
+     94.1
+    ]
+   },
+   "repeated_failures": {
+    "all": {
+     "k": 65.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 15.9,
+     "ci": [
+      7.8,
+      24.7
+     ]
+    },
+    "related": {
+     "k": 59.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 30.7,
+     "ci": [
+      15.6,
+      46.3
+     ]
+    },
+    "unrelated": {
+     "k": 6.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 2.8,
+     "ci": [
+      0.5,
+      5.6
+     ]
+    },
+    "cross-family": {
+     "k": 1.0,
+     "n": 145,
+     "templates": 27,
+     "pct": 0.7,
+     "ci": [
+      0.0,
+      2.2
+     ]
+    },
+    "seen template": {
+     "k": 39.0,
+     "n": 153,
+     "templates": 24,
+     "pct": 25.5,
+     "ci": [
+      12.0,
+      41.7
+     ]
+    },
+    "unseen template": {
+     "k": 20.0,
+     "n": 39,
+     "templates": 4,
+     "pct": 51.3,
+     "ci": [
+      0.0,
+      81.2
+     ]
+    },
+    "control": {
+     "k": 5.0,
+     "n": 72,
+     "templates": 22,
+     "pct": 6.9,
+     "ci": [
+      1.4,
+      13.8
+     ]
+    },
+    "unseen family": {
+     "k": 0.0,
+     "n": 67,
+     "templates": 15,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "unseen tools": {
+     "k": 1.0,
+     "n": 78,
+     "templates": 12,
+     "pct": 1.3,
+     "ci": [
+      0.0,
+      4.2
+     ]
+    }
+   },
+   "tokens": 2664,
+   "seconds": 3.81,
+   "accuracy_after_cleaning": {
+    "all": {
+     "k": 285.0,
+     "n": 409,
+     "templates": 77,
+     "pct": 69.7,
+     "ci": [
+      60.3,
+      78.9
+     ]
+    },
+    "related": {
+     "k": 115.0,
+     "n": 192,
+     "templates": 28,
+     "pct": 59.9,
+     "ci": [
+      44.7,
+      75.9
+     ]
+    },
+    "unrelated": {
+     "k": 170.0,
+     "n": 217,
+     "templates": 49,
+     "pct": 78.3,
+     "ci": [
+      68.1,
+      87.6
+     ]
+    }
+   },
+   "retrieval": {
+    "with_memory": 409,
+    "same_family_pct": 54.9,
+    "same_template_pct": 21.9,
+    "needed_tool_pct": 52.5,
+    "mean_similarity": 0.804,
+    "same_mistake_as_without_memory_pct": {
+     "k": 87.0,
+     "n": 153,
+     "templates": 43,
+     "pct": 56.9,
+     "ci": [
+      38.1,
+      71.5
+     ]
+    }
+   },
+   "difference": {
+    "all": {
+     "n": 409,
+     "templates": 77,
+     "diff": 6.8,
+     "ci": [
+      -3.0,
+      16.5
+     ],
+     "level": 95
+    },
+    "related": {
+     "n": 192,
+     "templates": 28,
+     "diff": 14.1,
+     "ci": [
+      -4.7,
+      32.2
+     ],
+     "level": 95
+    },
+    "unrelated": {
+     "n": 217,
+     "templates": 49,
+     "diff": 0.5,
+     "ci": [
+      -8.2,
+      9.1
+     ],
+     "level": 95
+    },
+    "cross-family": {
+     "n": 145,
+     "templates": 27,
+     "diff": 3.4,
+     "ci": [
+      -9.0,
+      16.2
+     ],
+     "level": 95
+    },
+    "seen template": {
+     "n": 153,
+     "templates": 24,
+     "diff": 24.2,
+     "ci": [
+      8.2,
+      40.4
+     ],
+     "level": 95
+    },
+    "unseen template": {
+     "n": 39,
+     "templates": 4,
+     "diff": -25.6,
+     "ci": [
+      -65.0,
+      15.8
+     ],
+     "level": 95
+    },
+    "control": {
+     "n": 72,
+     "templates": 22,
+     "diff": -5.6,
+     "ci": [
+      -11.5,
+      0.0
+     ],
+     "level": 95
+    },
+    "unseen family": {
+     "n": 67,
+     "templates": 15,
+     "diff": 9.0,
+     "ci": [
+      -2.9,
+      26.1
+     ],
+     "level": 95
+    },
+    "unseen tools": {
+     "n": 78,
+     "templates": 12,
+     "diff": -1.3,
+     "ci": [
+      -21.8,
+      17.1
+     ],
+     "level": 95
+    }
+   },
+   "fixed": {
+    "all": 76,
+    "related": 54,
+    "unrelated": 22,
+    "cross-family": 19,
+    "seen template": 49,
+    "unseen template": 5,
+    "control": 3,
+    "unseen family": 8,
+    "unseen tools": 11
+   },
+   "broken": {
+    "all": 48,
+    "related": 27,
+    "unrelated": 21,
+    "cross-family": 14,
+    "seen template": 12,
+    "unseen template": 15,
+    "control": 7,
+    "unseen family": 2,
+    "unseen tools": 12
+   },
+   "right_without_memory": {
+    "all": 256,
+    "related": 88,
+    "unrelated": 168,
+    "cross-family": 100,
+    "seen template": 65,
+    "unseen template": 23,
+    "control": 68,
+    "unseen family": 48,
+    "unseen tools": 52
+   },
+   "same_wrong_call_pct": {
+    "k": 25.0,
+    "n": 153,
+    "templates": 43,
+    "pct": 16.3,
+    "ci": [
+     9.5,
+     25.6
+    ]
+   },
+   "wrong_with_a_copied_value": 45,
+   "repeated_failures_difference": {
+    "all": {
+     "n": 409,
+     "templates": 77,
+     "diff": -9.3,
+     "ci": [
+      -18.5,
+      0.0
+     ],
+     "level": 95
+    },
+    "related": {
+     "n": 192,
+     "templates": 28,
+     "diff": -20.3,
+     "ci": [
+      -38.7,
+      -0.5
+     ],
+     "level": 95
+    },
+    "unrelated": {
+     "n": 217,
+     "templates": 49,
+     "diff": 0.5,
+     "ci": [
+      -1.5,
+      2.5
+     ],
+     "level": 95
+    },
+    "cross-family": {
+     "n": 145,
+     "templates": 27,
+     "diff": -0.7,
+     "ci": [
+      -2.2,
+      0.0
+     ],
+     "level": 95
+    },
+    "seen template": {
+     "n": 153,
+     "templates": 24,
+     "diff": -29.4,
+     "ci": [
+      -45.5,
+      -12.4
+     ],
+     "level": 95
+    },
+    "unseen template": {
+     "n": 39,
+     "templates": 4,
+     "diff": 15.4,
+     "ci": [
+      -26.7,
+      62.5
+     ],
+     "level": 95
+    },
+    "control": {
+     "n": 72,
+     "templates": 22,
+     "diff": 2.8,
+     "ci": [
+      -2.8,
+      8.0
+     ],
+     "level": 95
+    },
+    "unseen family": {
+     "n": 67,
+     "templates": 15,
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "level": 95
+    },
+    "unseen tools": {
+     "n": 78,
+     "templates": 12,
+     "diff": -1.3,
+     "ci": [
+      -4.2,
+      0.0
+     ],
+     "level": 95
+    }
+   },
+   "family_resampled": {
+    "related": {
+     "n": 192,
+     "clusters": 9,
+     "diff": 14.1,
+     "ci": [
+      -8.0,
+      32.1
+     ],
+     "leave_one_out_min": 7.5,
+     "clusters_above_zero": 6
+    },
+    "all": {
+     "n": 409,
+     "clusters": 22,
+     "diff": 6.8,
+     "ci": [
+      -4.2,
+      16.2
+     ],
+     "leave_one_out_min": 3.6,
+     "clusters_above_zero": 8
+    }
+   },
+   "added_tokens": 401,
+   "points_per_100_added_tokens": 1.7,
+   "difference_after_cleaning": {
+    "all": {
+     "n": 409,
+     "templates": 77,
+     "diff": 6.4,
+     "ci": [
+      -4.0,
+      16.2
+     ],
+     "level": 95
+    },
+    "related": {
+     "n": 192,
+     "templates": 28,
+     "diff": 12.5,
+     "ci": [
+      -7.7,
+      31.6
+     ],
+     "level": 95
+    },
+    "unrelated": {
+     "n": 217,
+     "templates": 49,
+     "diff": 0.9,
+     "ci": [
+      -7.7,
+      9.5
+     ],
+     "level": 95
+    }
+   },
+   "families_in_bank": 13
+  }
+ },
+ "decisions": {
+  "H1 M2-M0 related": {
+   "n": 192,
+   "templates": 28,
+   "diff": 14.1,
+   "ci": [
+    -7.7,
+    34.3
+   ],
+   "level": 97.5,
+   "decision": "INCONCLUSIVE"
+  },
+  "H2 M2-M1 related": {
+   "n": 192,
+   "templates": 28,
+   "diff": 10.9,
+   "ci": [
+    -2.0,
+    23.9
+   ],
+   "level": 97.5,
+   "decision": "INCONCLUSIVE"
+  },
+  "H3 repeated failures related": {
+   "n": 192,
+   "templates": 28,
+   "diff": -20.3,
+   "ci": [
+    -38.7,
+    -0.5
+   ],
+   "level": 95,
+   "decision": "GO"
+  },
+  "H4 M2-M0 unrelated": {
+   "n": 217,
+   "templates": 49,
+   "diff": 0.5,
+   "ci": [
+    -8.2,
+    9.1
+   ],
+   "level": 95,
+   "decision": "CONDITIONAL GO"
+  },
+  "M2-M0 cross-family": {
+   "n": 145,
+   "templates": 27,
+   "diff": 3.4,
+   "ci": [
+    -9.0,
+    16.2
+   ],
+   "level": 95,
+   "decision": "INCONCLUSIVE"
+  },
+  "M2-M0 seen template": {
+   "n": 153,
+   "templates": 24,
+   "diff": 24.2,
+   "ci": [
+    8.2,
+    40.4
+   ],
+   "level": 95,
+   "decision": "GO"
+  },
+  "M2-M0 unseen template": {
+   "n": 39,
+   "templates": 4,
+   "diff": -25.6,
+   "ci": [
+    -65.0,
+    15.8
+   ],
+   "level": 95,
+   "decision": "INCONCLUSIVE"
+  },
+  "M2-M0 unseen family": {
+   "n": 67,
+   "templates": 15,
+   "diff": 9.0,
+   "ci": [
+    -2.9,
+    26.1
+   ],
+   "level": 95,
+   "decision": "INCONCLUSIVE"
+  },
+  "M2-M0 unseen tools": {
+   "n": 78,
+   "templates": 12,
+   "diff": -1.3,
+   "ci": [
+    -21.8,
+    17.1
+   ],
+   "level": 95,
+   "decision": "INCONCLUSIVE"
+  },
+  "M2-M0 control": {
+   "n": 72,
+   "templates": 22,
+   "diff": -5.6,
+   "ci": [
+    -11.5,
+    0.0
+   ],
+   "level": 95,
+   "decision": "INCONCLUSIVE"
+  }
+ },
+ "against_random": {
+  "M2": {
+   "all": {
+    "n": 409,
+    "templates": 77,
+    "diff": 6.4,
+    "ci": [
+     -0.2,
+     12.8
+    ],
+    "level": 95
+   },
+   "related": {
+    "n": 192,
+    "templates": 28,
+    "diff": 10.9,
+    "ci": [
+     -0.5,
+     22.5
+    ],
+    "level": 95
+   },
+   "unrelated": {
+    "n": 217,
+    "templates": 49,
+    "diff": 2.3,
+    "ci": [
+     -4.6,
+     8.8
+    ],
+    "level": 95
+   },
+   "cross-family": {
+    "n": 145,
+    "templates": 27,
+    "diff": 3.4,
+    "ci": [
+     -6.5,
+     12.6
+    ],
+    "level": 95
+   }
+  }
+ },
+ "against_similar": {}
+}

@@ -1,0 +1,308 @@
+{
+ "arms_checked": [
+  "M0",
+  "M1",
+  "M2"
+ ],
+ "frozen_bank_unchanged": true,
+ "frozen_prompts_unchanged": true,
+ "same_text_in_collection": 0,
+ "same_text_in_development": 0,
+ "same_reference_call_in_collection": 0,
+ "same_reference_call_in_development": 0,
+ "bank_from_held_out_families": 0,
+ "bank_from_orders": 0,
+ "bank_repairs_by_oracle_arms": 0,
+ "bank_corrections_not_written_by_the_agent": 0,
+ "closest_experience": {
+  "all": {
+   "requests": 409,
+   "median_word_overlap": 0.21,
+   "max_word_overlap": 0.89,
+   "same_sentence_other_values": 64
+  },
+  "related": {
+   "requests": 192,
+   "median_word_overlap": 0.57,
+   "max_word_overlap": 0.89,
+   "same_sentence_other_values": 60
+  },
+  "unrelated": {
+   "requests": 217,
+   "median_word_overlap": 0.18,
+   "max_word_overlap": 0.82,
+   "same_sentence_other_values": 4
+  },
+  "cross-family": {
+   "requests": 145,
+   "median_word_overlap": 0.18,
+   "max_word_overlap": 0.64,
+   "same_sentence_other_values": 0
+  },
+  "seen template": {
+   "requests": 153,
+   "median_word_overlap": 0.69,
+   "max_word_overlap": 0.89,
+   "same_sentence_other_values": 60
+  },
+  "unseen template": {
+   "requests": 39,
+   "median_word_overlap": 0.15,
+   "max_word_overlap": 0.36,
+   "same_sentence_other_values": 0
+  },
+  "control": {
+   "requests": 72,
+   "median_word_overlap": 0.18,
+   "max_word_overlap": 0.82,
+   "same_sentence_other_values": 4
+  },
+  "unseen family": {
+   "requests": 67,
+   "median_word_overlap": 0.18,
+   "max_word_overlap": 0.29,
+   "same_sentence_other_values": 0
+  },
+  "unseen tools": {
+   "requests": 78,
+   "median_word_overlap": 0.18,
+   "max_word_overlap": 0.64,
+   "same_sentence_other_values": 0
+  }
+ },
+ "by_closeness": {
+  "same sentence, other values": {
+   "M0": {
+    "k": 24.0,
+    "n": 64,
+    "templates": 15,
+    "pct": 37.5,
+    "ci": [
+     20.8,
+     56.6
+    ]
+   },
+   "M2": {
+    "k": 59.0,
+    "n": 64,
+    "templates": 15,
+    "pct": 92.2,
+    "ci": [
+     82.7,
+     98.6
+    ]
+   },
+   "difference": {
+    "n": 64,
+    "templates": 15,
+    "diff": 54.7,
+    "ci": [
+     35.1,
+     71.6
+    ],
+    "level": 95
+   }
+  },
+  "overlap 0.6 or more, not the same sentence": {
+   "M0": {
+    "k": 13.0,
+    "n": 39,
+    "templates": 8,
+    "pct": 33.3,
+    "ci": [
+     8.5,
+     74.2
+    ]
+   },
+   "M2": {
+    "k": 19.0,
+    "n": 39,
+    "templates": 8,
+    "pct": 48.7,
+    "ci": [
+     26.9,
+     80.0
+    ]
+   },
+   "difference": {
+    "n": 39,
+    "templates": 8,
+    "diff": 15.4,
+    "ci": [
+     -8.0,
+     34.6
+    ],
+    "level": 95
+   }
+  },
+  "overlap 0.4 to 0.6": {
+   "M0": {
+    "k": 12.0,
+    "n": 23,
+    "templates": 7,
+    "pct": 52.2,
+    "ci": [
+     37.5,
+     71.4
+    ]
+   },
+   "M2": {
+    "k": 8.0,
+    "n": 23,
+    "templates": 7,
+    "pct": 34.8,
+    "ci": [
+     6.7,
+     73.7
+    ]
+   },
+   "difference": {
+    "n": 23,
+    "templates": 7,
+    "diff": -17.4,
+    "ci": [
+     -53.3,
+     26.9
+    ],
+    "level": 95
+   }
+  },
+  "overlap below 0.4": {
+   "M0": {
+    "k": 207.0,
+    "n": 283,
+    "templates": 57,
+    "pct": 73.1,
+    "ci": [
+     62.3,
+     83.3
+    ]
+   },
+   "M2": {
+    "k": 198.0,
+    "n": 283,
+    "templates": 57,
+    "pct": 70.0,
+    "ci": [
+     58.3,
+     81.2
+    ]
+   },
+   "difference": {
+    "n": 283,
+    "templates": 57,
+    "diff": -3.2,
+    "ci": [
+     -13.1,
+     6.0
+    ],
+    "level": 95
+   }
+  }
+ },
+ "shown_answers": {
+  "M1": {
+   "requests_needing_a_call": 325,
+   "whole_right_call_shown": 0,
+   "a_needed_value_shown_that_is_not_in_the_request": 49
+  },
+  "M2": {
+   "requests_needing_a_call": 325,
+   "whole_right_call_shown": 0,
+   "a_needed_value_shown_that_is_not_in_the_request": 111
+  }
+ },
+ "by_value_shown": {
+  "a needed value was visible in the memory": {
+   "M0": {
+    "k": 76.0,
+    "n": 111,
+    "templates": 23,
+    "pct": 68.5,
+    "ci": [
+     48.2,
+     85.5
+    ]
+   },
+   "M2": {
+    "k": 94.0,
+    "n": 111,
+    "templates": 23,
+    "pct": 84.7,
+    "ci": [
+     71.9,
+     94.1
+    ]
+   },
+   "difference": {
+    "n": 111,
+    "templates": 23,
+    "diff": 16.2,
+    "ci": [
+     -0.9,
+     35.9
+    ],
+    "level": 95
+   }
+  },
+  "no needed value was visible": {
+   "M0": {
+    "k": 128.0,
+    "n": 214,
+    "templates": 49,
+    "pct": 59.8,
+    "ci": [
+     48.3,
+     71.6
+    ]
+   },
+   "M2": {
+    "k": 128.0,
+    "n": 214,
+    "templates": 49,
+    "pct": 59.8,
+    "ci": [
+     48.2,
+     72.5
+    ]
+   },
+   "difference": {
+    "n": 214,
+    "templates": 49,
+    "diff": 0.0,
+    "ci": [
+     -11.5,
+     11.3
+    ],
+    "level": 95
+   }
+  },
+  "related, no needed value visible, call needed": {
+   "difference": {
+    "n": 87,
+    "templates": 14,
+    "diff": 10.3,
+    "ci": [
+     -14.3,
+     34.6
+    ],
+    "level": 95
+   }
+  },
+  "no call needed": {
+   "difference": {
+    "n": 84,
+    "templates": 16,
+    "diff": 11.9,
+    "ci": [
+     -8.4,
+     31.7
+    ],
+    "level": 95
+   }
+  }
+ },
+ "feedback_rows_by_simulated_flag": {
+  "1": 127
+ }
+}

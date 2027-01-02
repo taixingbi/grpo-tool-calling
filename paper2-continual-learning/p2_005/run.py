@@ -93,7 +93,10 @@ def online(e, g, step):
         for s in range(ROUNDS):
             if not bad:
                 break
-            js = [job(it[k], obs[k], big[k]["call"], "R4", s, G.BIG) if k in big else job(it[k], obs[k], own.get(k, {"call": None})["call"], "R4s", s, Q) for k in bad]
+            new_own = [k for k in bad if k not in big and k not in own]                          # right without memory, wrong with it: no second answer stored yet
+            if new_own:
+                own |= dict(zip(new_own, G.R.act(e, [{"messages": G.P.base(it[k]), "tools": it[k]["tools"]} for k in new_own], G.TEMP, 77)))
+            js = [job(it[k], obs[k], big[k]["call"], "R4", s, G.BIG) if k in big else job(it[k], obs[k], own[k]["call"], "R4s", s, Q) for k in bad]
             stem("fix", [{"key": j["key"], "hint": j["hint"], **r} for j, r in zip(js, G.act(e, js, G.TEMP, 201 + s))])
             observe(d, "fix")
             gd = G.by(d, "fix_gold")
